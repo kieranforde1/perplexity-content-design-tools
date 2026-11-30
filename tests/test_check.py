@@ -256,6 +256,13 @@ def test_marks_point_at_the_words_that_break_the_rule() -> None:
     assert found == ["Enable", "enables"]
 
 
+def test_marks_skip_phrases_that_name_something_else() -> None:
+    avoid = {"term": "Pro", "status": "avoid"}
+    text = "The RTX PRO card is not Pro."
+    found = [text[s:e] for s, e in check.marks(avoid, text, "sentence", "Example", ("RTX PRO",))]
+    assert found == ["Pro"]
+
+
 def test_singular_use_of_a_plural_term_is_not_another_spelling(tmp_path: Path) -> None:
     pieces = [
         ("sentence", "Ask the Gadget Helpers for tips.", "https://e.com/a", "help"),

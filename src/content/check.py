@@ -215,7 +215,7 @@ def avoid_findings(
         pages = {u.text.string.source_url for u in found}
         forms = Counter(u.form for u in found)
         written = ", ".join(f"'{f}' ({n})" for f, n in forms.most_common(3))
-        what = "a deprecated name" if entry["status"] == "deprecated" else "a word to avoid"
+        what = "a retired name" if entry["status"] == "deprecated" else "a word to avoid"
         question = ""
         fix = replacement_fix(term, replacement)
         if replacement:
@@ -247,32 +247,30 @@ def avoid_findings(
     return findings
 
 
-def spelling_of(term: str, form: str, text: str, start: int, kind: str, company: str) -> str | None:
-    """How one use of a term to use is written: "" for the glossary form, a category for
-    another spelling, or None where it isn't compared at all. Labels and running text are
-    judged by the same rules as the skill's script (matching.spelling_problem)."""
-    group = terms.group_of(kind)
-    if group is None:
-        return None
-    return spelling_problem(term, form, text, start, labels=group == "labels", company=company)
-
-
-def marks(entry: dict[str, str], text: str, kind: str, company: str) -> list[tuple[int, int]]:
+def marks(
+    entry: dict[str, str], text: str, kind: str, company: str, other_things: tuple[str, ...] = ()
+) -> list[tuple[int, int]]:
     """Where a string breaks a glossary rule, so the viewer can highlight those words.
 
-    It uses the same tests as the check itself, on the string's own text."""
+    It uses the same tests as the check itself, on the string's own text, so a phrase
+    that names something else (the config's `other_things`) isn't highlighted either."""
     term = entry["term"]
+    elsewhere = spans_of(other_things, text)
     found = []
     for match in form_pattern(term, company).finditer(text):
         start, end = match.start(), match.end()
-        if inside_identifier(text, start, end):
+        if inside_identifier(text, start, end) or is_inside(start, end, elsewhere):
             continue
         form = match.group()
         if entry["status"] in STATUS_CATEGORIES:
             if skips_lowercase(entry["status"], term, form):
                 continue
-        elif not spelling_of(term, form, text, start, kind, company):
-            continue
+        else:
+            group = terms.group_of(kind)
+            if group is None or not spelling_problem(
+                term, form, text, start, labels=group == "labels", company=company
+            ):
+                continue
         found.append((start, end))
     return found
 
@@ -284,12 +282,16 @@ def spelling_findings(entry: dict[str, str], texts: list[Text], target: Target) 
     by_group: dict[tuple[str, str], list[Use]] = defaultdict(list)
     as_glossary: Counter[str] = Counter()
     for use in uses_of(term, texts, company, target.check.other_things.get(term, ())):
-        kind = use.text.string.kind
-        category = spelling_of(term, use.form, use.text.text, use.start, kind, company)
+        # Labels and running text are judged apart, by the same rules as the skill's
+        # script. Other kinds of string aren't compared.
+        group = terms.group_of(use.text.string.kind)
+        if group is None:
+            continue
+        category = spelling_problem(
+            term, use.form, use.text.text, use.start, labels=group == "labels", company=company
+        )
         if category is None:
             continue
-        group = terms.group_of(kind)
-        assert group is not None
         if category:
             by_group[(group, category)].append(use)
         else:

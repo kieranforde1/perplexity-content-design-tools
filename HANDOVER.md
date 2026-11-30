@@ -12,7 +12,8 @@ Last updated: 2026-11-30.
 ## Where things stand
 
 - Pull requests 6 to 35 are merged into `main` (last: #35, the renames, the wording pass
-  and the review tab for the precision sample). Nothing else was open on 2026-11-30.
+  and the review tab for the precision sample). #36 (this file after #35) and the QA and
+  tidy-up pass built on it were open on 2026-11-30. Check with `gh pr list`.
 - The command is `content` (for example `uv run content check --target perplexity`), and
   the package is `src/content/`.
 - Built: fetch, extract, typed, terms, review, glossary check, check (with `--baseline`),
@@ -21,7 +22,7 @@ Last updated: 2026-11-30.
 - Numbers: 592 pages, 45,066 strings (516 typed in from the app), 106 glossary rows,
   9 patterns (115 rules in all), 62 terms for review, 106 findings across 76 of those
   rules, 1,325 strings that break at least one, 1,149 of 1,200 committed excerpts and
-  263 tests. The precision sample holds 102 strings, none marked yet.
+  265 tests. The precision sample holds 102 strings, none marked yet.
 - The viewer is published with GitHub Pages from `docs/` on `main`, at the repo's Pages
   address (the repo is `perplexity-content-design-tools`). It carries a noindex tag.
 
@@ -79,6 +80,12 @@ Each of these came from the owner. Don't undo one without asking.
   precision sample. `FETCH_CONTACT` replaced `AUDIT_CONTACT`. The words the project uses
   are listed in AGENTS.md under "Words this project uses". Don't call the tools "the
   audit".
+- **`term_candidates.csv` stays committed (2026-11-30).** It's the record of why each
+  candidate term was kept or rejected, so nothing is dropped silently. It holds counts
+  and reasons, not page text.
+- **The viewer source is three files (2026-11-30).** `viewer.html`, `viewer.css` and
+  `viewer.js`. `content view` pastes them, and `viewer_check.js`, into one page, so the
+  built page still works offline.
 - **One set of rules (2026-11-30).** `src/content/matching.py` is the only Python copy of
   the matching rules. The skill's script carries it word for word. The viewer's
   JavaScript copy is held to it by a test over every committed excerpt. Phrases that
@@ -133,29 +140,40 @@ cp viewer/perplexity/evidence.html docs/index.html
    the Precision sample tab and mark each string yes (a real problem) or no (the check is
    wrong), with a note where the answer isn't obvious. Then run `content sample --score`,
    `content view --evidence-only` and the Pages copy step. The Check tab shows the result.
-2. **A QA, simplification and tidying pass.** See "Candidates for the next tidy-up".
-3. **Before the link is shared:** re-check every card (see "Decisions to keep").
+2. **Before the link is shared:** re-check every card (see "Decisions to keep").
+3. **Left from the tidy-up pass.** See "Found in the tidy-up pass".
 
-## Candidates for the next tidy-up
+## Found in the tidy-up pass
 
-Found on 2026-11-30 and not yet looked at. Check each one before acting: some may not
-be worth the change.
+Checked on 2026-11-30. Done:
 
-- `src/content/viewer.html` is 1,464 lines: CSS, HTML and the JavaScript for every tab in
-  one file. It has to stay one file when built (the viewer works offline), but the source
-  could be split, the way `viewer_check.js` already is.
-- `terms.py` (650 lines), `check.py` (513) and `patterns.py` (506) are the largest modules.
-  Look for functions that do two jobs and names a reader can't follow.
-- `targets/perplexity.yaml` is 440 lines. Check every exception and stage rule still
-  matches something, and remove any that don't.
-- `term_candidates.csv` (4,832 rows) is committed. Decide whether a reader needs it, or
-  whether `terms.csv` is enough.
-- The review page (`content review`) has only been tested through its API and a static
-  render. Click through each tab once with the server running.
-- The JavaScript copy of the rules (`viewer_check.js`) is the one remaining duplicate.
-  It's held to the Python rules by a test, so leave it unless there's a simpler way.
-- Read the README top to bottom as a design engineer would, and cut anything that repeats
-  AGENTS.md or HANDOVER.md.
+- The viewer passes WCAG 2.2 AA checks for contrast (text, borders, focus ring), reflow at
+  320px, labels and keyboard use of the tabs, in light and dark mode. Placeholder text
+  was the one failure (3.98:1 in dark mode) and now uses the muted color.
+- The review page was clicked through with the server running. Every tab loads and
+  counts its rows.
+- Viewer highlights and new precision draws now skip the config's `other_things`, as the
+  check does. Before, "RTX PRO" could be highlighted as a use of "Pro".
+- Config entries that did nothing were removed: plurals already covered by the singular,
+  and `macOS` (candidate terms start with a capital letter). `Slack thread` and
+  `master the` stay: they match nothing on the site but protect drafts.
+- The README's review section names the current tabs, and its strings-table section
+  points to AGENTS.md instead of repeating it.
+
+Left, for the owner to decide:
+
+- **"Deprecated name" or "retired name".** The category value `deprecated name` is shown
+  in the script's output and the Try it box, but the viewer and docs say "retired". The
+  value is also in `precision_sample.csv`, so renaming it means changing that file.
+- **A longer term claims the words.** `content check` doesn't count "portal" inside
+  "API Portal" for words to avoid. The skill's script and the Try it box apply the same
+  idea with simpler code (`skill_check_text.py`, `viewer_check.js`), and the two can
+  disagree in edge cases. Moving the rule into `matching.py` would make it one copy.
+- **The card "The audit key has two names"** is about Perplexity's Audit API key, but
+  reads like the word the project avoids. "The Audit API key has two names" is clearer.
+- Smaller code changes, not made: `terms.best_of` repeats grouping that `spellings()`
+  does, `terms.general_word` does two jobs, and the token pre-filter is written in both
+  `check.py` and `terms.py`.
 - On the old machine only: `cache/perplexity/snippets.csv` is unused since the rename and
   can be deleted by hand.
 

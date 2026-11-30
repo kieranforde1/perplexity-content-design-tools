@@ -1,6 +1,6 @@
 ---
 name: {{skill_name}}
-description: "Load when writing, auditing, repairing or reviewing product text for {{display_name}}: navigation labels, buttons, headings, error messages, empty states, settings, docs pages and help articles. Also load when naming, renaming or retiring a feature, when a message is said in more than one place, and when checking a draft against the glossary. Brand voice and visual identity go to {{display_name}}'s published Brand Hub. Charts and data visuals go to {{display_name}}'s own chart skill, pplx-graph. Built from an outside-in audit of public sources. Unofficial."
+description: "Load when writing, checking, repairing or reviewing product text for {{display_name}}: navigation labels, buttons, headings, error messages, empty states, settings, docs pages and help articles. Also load when naming, renaming or retiring a feature, when a message is said in more than one place, and when checking a draft against the glossary. Brand voice and visual identity go to {{display_name}}'s published Brand Hub. Charts and data visuals go to {{display_name}}'s own chart skill, pplx-graph. Built from public sources, from the outside in. Unofficial."
 license: MIT
 compatibility: "Python 3.9 or later, standard library only, for scripts/check_text.py."
 metadata:
@@ -36,7 +36,7 @@ It exists to stop wording drift: one thing with three names, a retired name that
 - Docs pages and help articles
 - Naming a feature, renaming one, or retiring an old name
 - A message that's already said elsewhere, such as plan availability or an admin restriction
-- Auditing or repairing existing text against the glossary and patterns
+- Checking or repairing existing text against the glossary and patterns
 - Reviewing text in a pull request
 
 ## Don't load this skill for
@@ -120,7 +120,7 @@ Write to the contract, with the message first. Put each string on its own line, 
 python scripts/check_text.py draft.txt
 ```
 
-It prints `line:column: rule` for each problem and exits 1 if there are any. Fix each line and run it again until it exits 0. A flag on a code value, or on a word quoted from a screen as shown, needs a person to decide.
+It prints `line:column: rule` for each problem and exits 1 if there are any. Fix each line and run it again until it exits 0. A problem on a code value, or on a word quoted from a screen as shown, needs a person to decide.
 
 ### Step 6: QA report
 
@@ -178,7 +178,7 @@ When writing text, return:
 5. The script's output
 6. The QA report
 
-When auditing text, return:
+When checking text, return:
 
 1. A verdict
 2. The problems, each with the term, pattern or rule it breaks
@@ -212,6 +212,6 @@ Use these to test the skill. Most have an answer that the glossary or a pattern 
     check_text.py        checks a draft against the glossary
 ```
 
-`content skill` generates the whole folder from `glossary.csv`, `patterns.csv` and the config's exceptions in the tools repo, and copies the check's own matching rules into `check_text.py`. Don't edit it by hand. Change the audit data and generate it again, so the audit and the skill judge text the same way.
+`content skill` generates the whole folder from `glossary.csv`, `patterns.csv` and the config's exceptions in the tools repo, and copies the check's own matching rules into `check_text.py`. Don't edit it by hand. Change the glossary, the patterns or the exceptions and generate it again, so the check and the skill judge text the same way.
 
 The layout follows {{display_name}}'s public pplx-graph skill: rules first, a changelog, when to load it, routing, tracks, a blocking rule, a way of working, a QA report, critique language and test prompts. No text, fonts or assets from that package are included.

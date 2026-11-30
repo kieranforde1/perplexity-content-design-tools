@@ -1,0 +1,892 @@
+(function () {
+  "use strict";
+  var raw = document.getElementById("page-data").textContent.trim();
+  // Opened the template itself? Say what to open instead. The placeholder is split in two
+  // so `content view` doesn't replace this check when it fills in the data.
+  if (raw === "__PAGE" + "_DATA__") {
+    document.querySelector("main").textContent =
+      "This is the viewer template, with no data in it. Run `uv run content view --target perplexity` " +
+      "and open viewer/perplexity/index.html, or run `uv run content review --target perplexity`.";
+    return;
+  }
+  var data = JSON.parse(raw);
+  var company = data.display_name;
+  var patterns = data.patterns || [];
+  var PAGE = 100;
+  var shown = PAGE;
+  var idFilter = null;
+
+  function el(tag, props, children) {
+    var node = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (k) {
+      if (k === "text") node.textContent = props[k];
+      else if (k === "className") node.className = props[k];
+      else node.setAttribute(k, props[k]);
+    });
+    (children || []).forEach(function (c) { if (c) node.appendChild(c); });
+    return node;
+  }
+
+  // Only real web links become clickable. Everything else is shown as plain text.
+  function sourceLink(url) {
+    if (!/^https:\/\//.test(url)) return el("span", { text: url });
+    var label = url.replace(/^https:\/\/[^/]+/, "") || url;
+    return el("a", { href: url, target: "_blank", rel: "noopener noreferrer", text: label, title: url });
+  }
+
+  function formatNumber(n) { return Number(n).toLocaleString("en-GB"); }
+  function plural(n, one, many) { return formatNumber(n) + " " + (Number(n) === 1 ? one : many); }
+
+  // Plain names for the values in the data files. The files keep their own values.
+  var SURFACE_LABELS = {
+    docs: "Docs", help: "Help Center", pricing: "Pricing", blog: "Blog", brand: "Brand pages",
+    changelog: "Changelog", "web-app": "Web app", "ios-app": "iOS app", comet: "Comet", email: "Email"
+  };
+  var CATEGORY_LABELS = {
+    "capitalization": "Capital letters",
+    "spelling or spacing": "Spelling or spacing",
+    "deprecated name": "Retired names still in use",
+    "avoided term": "Words to avoid",
+    "other variant": "Other variants",
+    "same message, different words": "Same message, different words"
+  };
+  var STATUS_LABELS = { use: "Use", avoid: "Avoid", deprecated: "Retired" };
+  var TERM_STATUS_LABELS = { question: "Needs a decision", consistent: "Consistent", "too few to tell": "Too few to tell" };
+  function label(map, value) { return map[value] || value; }
+  // A recommendation is the reviewer's, so it's never shown as the company's own rule.
+  var BASIS_LABELS = {
+    published: "Published by " + company,
+    observed: "Seen in " + company + "'s public text",
+    recommendation: "Reviewer's suggestion"
+  };
+
+  if (data.notice) {
+    document.getElementById("notice").textContent = data.notice;
+    document.getElementById("notice").hidden = false;
+  }
+
+  // Review mode: served by `content review`, which saves edits to the files in data/.
+  function save(path, body) {
+    return fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Content-Review": "1" },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok) throw new Error(j.error || ("Save failed (" + r.status + ")"));
+        return j;
+      });
+    });
+  }
+  if (data.editable) {
+    document.getElementById("review-note").hidden = false;
+    document.getElementById("tab-app-strings").hidden = false;
+    document.getElementById("tab-proposals").hidden = false;
+    document.getElementById("tab-precision").hidden = false;
+    // The review column goes straight after the term, so it's on screen without scrolling.
+    var head = document.getElementById("term-head");
+    head.insertBefore(el("th", { scope: "col", text: "Your review" }), head.children[1]);
+  }
+
+  // Tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]:not([hidden])'));
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { selectTab(tab); });
+    tab.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") selectTab(tabs[(i + 1) % tabs.length]);
+      if (e.key === "ArrowLeft") selectTab(tabs[(i - 1 + tabs.length) % tabs.length]);
+    });
+  });
+
+  // Precision sample (review mode only). Each mark saves straight away.
+  function renderPrecision() {
+    var rows = data.precision_sample || [];
+    var body = document.getElementById("precision-rows");
+    body.textContent = "";
+    function counted() {
+      var marked = rows.filter(function (r) { return r.right === "yes" || r.right === "no"; }).length;
+      document.getElementById("precision-count").textContent = marked + " of " + plural(rows.length, "string", "strings") + " marked";
+    }
+    rows.forEach(function (r) {
+      var rule = r.standard_id.replace(/^glossary:/, "").replace(/^pattern:/, "Pattern: ");
+      var answer = choiceSelect("Real problem? " + rule, ["yes", "no"], r.right);
+      var note = el("input", { type: "text", "aria-label": "Note on " + rule, maxlength: "400" });
+      note.value = r.note || "";
+      var status = el("span", { className: "status", "aria-live": "polite" });
+      function store() {
+        status.textContent = "Saving…";
+        save("/api/precision", { standard_id: r.standard_id, string_id: r.string_id, right: answer.value, note: note.value })
+          .then(function (saved) { r.right = saved.right; r.note = saved.note; status.textContent = "Saved"; counted(); })
+          .catch(function (e) { status.className = "status error"; status.textContent = e.message; });
+      }
+      answer.addEventListener("change", store);
+      note.addEventListener("change", store);
+      body.appendChild(el("tr", {}, [
+        el("td", {}, [el("div", { text: rule }), el("div", { className: "meta", text: label(CATEGORY_LABELS, r.category) })]),
+        el("td", {}, [
+          el("div", { text: r.excerpt || "(text not in this copy)" }),
+          r.flagged ? el("div", { className: "meta", text: "Flagged: " + r.flagged }) : null,
+          r.source_url ? sourceLink(r.source_url) : null
+        ]),
+        el("td", { className: "proposal-field" }, [answer, status]),
+        el("td", { className: "proposal-field" }, [note])
+      ]));
+    });
+    document.getElementById("precision-empty").hidden = rows.length > 0;
+    counted();
+  }
+  if (data.editable) renderPrecision();
+
+  // Source data: Terms or Strings, one at a time.
+  var toggles = { terms: document.getElementById("show-terms"), strings: document.getElementById("show-strings") };
+  function showSource(which) {
+    Object.keys(toggles).forEach(function (k) {
+      toggles[k].setAttribute("aria-pressed", k === which ? "true" : "false");
+      document.getElementById("source-" + k).hidden = k !== which;
+    });
+  }
+  toggles.terms.addEventListener("click", function () { showSource("terms"); });
+  toggles.strings.addEventListener("click", function () { showSource("strings"); });
+
+  // Terms
+  var termSearch = document.getElementById("term-search");
+  var termStatus = document.getElementById("term-status");
+  var termReview = document.getElementById("term-review");
+
+  function renderTerms() {
+    var q = termSearch.value.trim().toLowerCase();
+    var status = termStatus.value;
+    var review = termReview.value;
+    var body = document.getElementById("term-rows");
+    body.textContent = "";
+    var rows = data.terms.filter(function (t) {
+      if (status && t.status !== status) return false;
+      if (review === "none" && t.review) return false;
+      if (review && review !== "none" && t.review !== review) return false;
+      if (!q) return true;
+      return (t.term + " " + t.variants + " " + t.question + " " + t.definition).toLowerCase().indexOf(q) !== -1;
+    });
+    rows.forEach(function (t) {
+      var variants = el("td", {}, t.variants.split("; ").filter(Boolean).map(function (v) {
+        return el("span", { className: "chip", text: v });
+      }));
+      var sources = el("td", { className: "sources" }, t.sources.split(" | ").filter(Boolean).map(sourceLink));
+      var ids = t.example_ids.split(" ").filter(Boolean);
+      var examples = el("td");
+      if (ids.length) {
+        var btn = el("button", { className: "linkish", type: "button", text: "Show " + ids.length });
+        btn.addEventListener("click", function () { showStrings(ids, t.term); });
+        examples.appendChild(btn);
+      }
+      var decided = { accept: "Accepted", reject: "Rejected" }[t.review];
+      var termCell = el("td", {}, [
+        el("div", { className: "term", text: t.term }),
+        t.definition ? el("div", { className: "definition", text: t.definition }) : null,
+        decided ? el("div", { className: "definition", text: decided }) : null
+      ]);
+      body.appendChild(el("tr", {}, [
+        termCell,
+        data.editable ? reviewCell(t) : null,
+        el("td", {}, [el("span", { className: "badge " + t.status, text: label(TERM_STATUS_LABELS, t.status) })]),
+        el("td", { className: "question-text", text: t.question }),
+        variants,
+        el("td", { className: "num", text: t.pages }),
+        sources,
+        examples
+      ]));
+    });
+    document.getElementById("term-empty").hidden = rows.length > 0;
+    document.getElementById("term-count").textContent = rows.length + " of " + plural(data.terms.length, "term", "terms");
+  }
+  [termSearch, termStatus, termReview].forEach(function (c) { c.addEventListener("input", renderTerms); });
+
+  function reviewCell(t) {
+    var label = "Review for " + t.term;
+    var select = el("select", { "aria-label": label });
+    [["", "Not reviewed"], ["accept", "Accept"], ["reject", "Reject"]].forEach(function (o) {
+      var option = el("option", { value: o[0], text: o[1] });
+      if (t.review === o[0]) option.selected = true;
+      select.appendChild(option);
+    });
+    var definition = el("textarea", { "aria-label": "Definition of " + t.term, placeholder: "Definition, in your own words", maxlength: "400" });
+    definition.value = t.definition || "";
+    var status = el("span", { className: "status", role: "status" });
+    var button = el("button", { className: "save", type: "button", text: "Save" });
+    button.addEventListener("click", function () {
+      status.className = "status";
+      status.textContent = "Saving…";
+      save("/api/term", { key: t.key, review: select.value, definition: definition.value })
+        .then(function (row) {
+          t.review = row.review;
+          t.definition = row.definition;
+          status.textContent = "Saved";
+        })
+        .catch(function (e) {
+          status.className = "status error";
+          status.textContent = e.message;
+        });
+    });
+    return el("td", { className: "review" }, [
+      select, definition, el("div", { className: "row-actions" }, [button, status])
+    ]);
+  }
+
+  // Glossary (read-only: a person edits glossary.csv by hand, or applies accepted proposals)
+  var glossarySearch = document.getElementById("glossary-search");
+  var glossaryStatus = document.getElementById("glossary-status");
+  var glossaryBasis = document.getElementById("glossary-basis");
+  data.allowed.glossary_basis.forEach(function (b) {
+    glossaryBasis.appendChild(el("option", { value: b, text: label(BASIS_LABELS, b) }));
+  });
+
+  function renderGlossary() {
+    var q = glossarySearch.value.trim().toLowerCase();
+    var status = glossaryStatus.value;
+    var basis = glossaryBasis.value;
+    var body = document.getElementById("glossary-rows");
+    body.textContent = "";
+    var rows = data.glossary.filter(function (g) {
+      if (status && g.status !== status) return false;
+      if (basis && g.basis !== basis) return false;
+      if (!q) return true;
+      return (g.term + " " + g.use_instead + " " + g.definition).toLowerCase().indexOf(q) !== -1;
+    });
+    rows.forEach(function (g) {
+      body.appendChild(el("tr", {}, [
+        el("td", { className: "term", text: g.term }),
+        el("td", {}, [el("span", { className: "chip", text: label(STATUS_LABELS, g.status) })]),
+        el("td", { text: g.use_instead }),
+        el("td", { className: "definition prose-cell", text: g.definition }),
+        el("td", { className: "sources" }, [
+          el("div", { text: label(BASIS_LABELS, g.basis) }),
+          g.source_url ? sourceLink(g.source_url) : null
+        ])
+      ]));
+    });
+    document.getElementById("glossary-empty").hidden = rows.length > 0;
+    document.getElementById("glossary-count").textContent = rows.length + " of " + plural(data.glossary.length, "term", "terms");
+  }
+  [glossarySearch, glossaryStatus, glossaryBasis].forEach(function (c) { c.addEventListener("input", renderGlossary); });
+
+  // Glossary proposals (review mode only). Each change saves straight away; only the
+  // Apply accepted button writes to glossary.csv.
+  var proposalSection = document.getElementById("proposal-section");
+  var proposalChange = document.getElementById("proposal-change");
+  var proposalDecision = document.getElementById("proposal-decision");
+  var applyButton = document.getElementById("proposal-apply");
+  var applyStatus = document.getElementById("proposal-apply-status");
+  // Sections keep the draft's order, not alphabetical order.
+  var sectionNames = [];
+  data.glossary_proposals.forEach(function (p) {
+    if (sectionNames.indexOf(p.section) === -1) sectionNames.push(p.section);
+  });
+  sectionNames.forEach(function (s) { proposalSection.appendChild(el("option", { value: s, text: s })); });
+
+  function acceptedCount() {
+    return data.glossary_proposals.filter(function (p) { return p.decision === "accept"; }).length;
+  }
+  function updateApplyButton() {
+    var n = acceptedCount();
+    applyButton.textContent = "Apply accepted (" + n + ")";
+    applyButton.disabled = n === 0;
+  }
+
+  // A value the file has but the list doesn't is still shown, so nothing is hidden.
+  function choiceSelect(label, values, chosen) {
+    var select = el("select", { "aria-label": label });
+    var list = values.indexOf(chosen) === -1 ? [chosen].concat(values) : values;
+    list.forEach(function (v) {
+      var option = el("option", { value: v, text: v || "(blank)" });
+      if (v === chosen) option.selected = true;
+      select.appendChild(option);
+    });
+    return select;
+  }
+
+  function proposalRow(p) {
+    var applied = p.decision === "applied";
+    var choices = applied ? [["applied", "Applied"]] : [["", "Not reviewed"], ["accept", "Accept"], ["reject", "Reject"]];
+    var decision = el("select", { "aria-label": "Review for " + p.term });
+    choices.forEach(function (o) {
+      var option = el("option", { value: o[0], text: o[1] });
+      if (p.decision === o[0]) option.selected = true;
+      decision.appendChild(option);
+    });
+    var status = choiceSelect("Rule for " + p.term, data.allowed.glossary_status, p.status);
+    var useInstead = el("input", { type: "text", "aria-label": "Use instead of " + p.term, maxlength: "400" });
+    useInstead.value = p.use_instead;
+    var definition = el("textarea", { "aria-label": "Definition of " + p.term, maxlength: "400" });
+    definition.value = p.definition;
+    var basis = choiceSelect("Based on, for " + p.term, data.allowed.glossary_basis, p.basis);
+    var saved = el("span", { className: "status", role: "status" });
+    var fields = [decision, status, useInstead, definition, basis];
+
+    function saveRow() {
+      saved.className = "status";
+      saved.textContent = "Saving…";
+      save("/api/proposal", {
+        term: p.term, decision: decision.value, status: status.value,
+        use_instead: useInstead.value, definition: definition.value, basis: basis.value
+      }).then(function (result) {
+        Object.keys(result.row).forEach(function (k) { p[k] = result.row[k]; });
+        if (result.problems.length) {
+          saved.className = "status error";
+          saved.textContent = "Saved, but it won't pass the glossary check: " + result.problems.join("; ");
+        } else {
+          saved.textContent = "Saved";
+        }
+        updateApplyButton();
+      }).catch(function (e) {
+        saved.className = "status error";
+        saved.textContent = e.message;
+      });
+    }
+    fields.forEach(function (f) {
+      f.disabled = applied;
+      f.addEventListener("change", saveRow);
+    });
+
+    var evidence = el("td");
+    if (p.evidence_id) {
+      var show = el("button", { className: "linkish", type: "button", text: p.evidence_id });
+      show.addEventListener("click", function () { showStrings([p.evidence_id], p.term); });
+      evidence.appendChild(show);
+    }
+    return el("tr", {}, [
+      el("td", {}, [
+        el("div", { className: "term", text: p.term }),
+        el("span", { className: "chip", text: p.change === "add" ? "new term" : "update" }),
+        p.source_url ? el("div", { className: "sources" }, [sourceLink(p.source_url)]) : null
+      ]),
+      el("td", { className: "proposal-field" }, [decision, saved]),
+      el("td", { className: "proposal-field" }, [status]),
+      el("td", { className: "proposal-field proposal-text" }, [useInstead]),
+      el("td", { className: "proposal-field proposal-text" }, [definition]),
+      el("td", { className: "proposal-field" }, [basis]),
+      el("td", { className: "definition question-text", text: p.note }),
+      evidence
+    ]);
+  }
+
+  function renderProposals() {
+    var section = proposalSection.value;
+    var change = proposalChange.value;
+    var decision = proposalDecision.value;
+    var body = document.getElementById("proposal-rows");
+    body.textContent = "";
+    var rows = data.glossary_proposals.filter(function (p) {
+      if (section && p.section !== section) return false;
+      if (change && p.change !== change) return false;
+      if (decision === "none") return !p.decision;
+      return !decision || p.decision === decision;
+    });
+    rows.forEach(function (p) { body.appendChild(proposalRow(p)); });
+    document.getElementById("proposal-empty").hidden = rows.length > 0;
+    document.getElementById("proposal-count").textContent =
+      rows.length + " of " + data.glossary_proposals.length + " proposals";
+    updateApplyButton();
+  }
+  [proposalSection, proposalChange, proposalDecision].forEach(function (c) { c.addEventListener("input", renderProposals); });
+
+  applyButton.addEventListener("click", function () {
+    var n = acceptedCount();
+    if (!window.confirm("Write " + n + " accepted " + (n === 1 ? "row" : "rows") + " into glossary.csv?")) return;
+    applyStatus.className = "status";
+    applyStatus.textContent = "Applying…";
+    save("/api/proposals/apply", {}).then(function (result) {
+      data.glossary_proposals.forEach(function (p) { if (p.decision === "accept") p.decision = "applied"; });
+      data.glossary = result.glossary;
+      renderGlossary();
+      renderProposals();
+      applyStatus.textContent = result.applied + (result.applied === 1 ? " row" : " rows") +
+        " applied to glossary.csv. Run `content check` to update the Check tab.";
+    }).catch(function (e) {
+      applyStatus.className = "status error";
+      applyStatus.textContent = e.message;
+    });
+  });
+
+  // Test a line of copy: the same rules as the pplx-content skill's check_text.py, run on pasted text.
+  var tryText = document.getElementById("try-text");
+  var tryStatus = document.getElementById("try-status");
+  var tryResult = document.getElementById("try-result");
+  var tryProblems = document.getElementById("try-problems");
+  function renderTry() {
+    tryResult.textContent = "";
+    tryProblems.textContent = "";
+    tryResult.hidden = true;
+    if (!tryText.value.trim()) { tryStatus.textContent = ""; return; }
+    var out = checkText(tryText.value, data.glossary, company, data.check_exceptions);
+    tryStatus.textContent = out.problems.length
+      ? plural(out.problems.length, "problem", "problems") + " found."
+      : "No problems found.";
+    if (!out.problems.length) return;
+    tryResult.hidden = false;
+    out.lines.forEach(function (line, i) {
+      var marks = out.problems.filter(function (p) { return p.line === i + 1; });
+      var at = 0;
+      marks.forEach(function (p) {
+        var start = p.column - 1;
+        if (start < at) return;
+        tryResult.appendChild(document.createTextNode(line.slice(at, start)));
+        tryResult.appendChild(el("mark", { text: line.substr(start, p.length) }));
+        at = start + p.length;
+      });
+      tryResult.appendChild(document.createTextNode(line.slice(at) + "\n"));
+    });
+    out.problems.forEach(function (p) {
+      tryProblems.appendChild(el("li", { text: "Line " + p.line + ", column " + p.column + ": " + p.rule }));
+    });
+  }
+  document.getElementById("try-run").addEventListener("click", renderTry);
+  // Results for the old text would be wrong for the new text, so they go until it's checked.
+  tryText.addEventListener("input", function () {
+    tryStatus.textContent = "";
+    tryResult.hidden = true;
+    tryProblems.textContent = "";
+  });
+  var samples = sampleLines(data.rules || [], data.glossary, company);
+  var samplesBox = document.getElementById("try-samples");
+  if (samples.length) {
+    document.getElementById("try-samples-label").textContent =
+      "Or try a string from " + company + "'s public pages:";
+    samples.forEach(function (text) {
+      var chip = el("button", { className: "chip", type: "button", text: text });
+      chip.addEventListener("click", function () {
+        tryText.value = text;
+        renderTry();
+      });
+      samplesBox.appendChild(chip);
+    });
+    samplesBox.hidden = false;
+  }
+
+  // How often the check is right, from strings a person marked by hand. Said once, above
+  // the rules, and only once some are marked.
+  var precisionKinds = Object.keys(data.precision || {});
+  if (precisionKinds.length) {
+    var right = 0, marked = 0;
+    var parts = precisionKinds.map(function (c) {
+      var v = data.precision[c]; right += v[0]; marked += v[1];
+      return label(CATEGORY_LABELS, c) + " " + v[0] + " of " + v[1];
+    });
+    var note = document.getElementById("precision-note");
+    note.textContent = "Checked by hand: " + right + " of " + plural(marked, "flagged string", "flagged strings") +
+      " are real problems (" + parts.join(", ") + ").";
+    note.hidden = false;
+  }
+
+  // Check: one row per rule, in the order `content view` sorts them.
+  var rules = data.rules || [];
+  var ruleSearch = document.getElementById("rule-search");
+  var ruleCategory = document.getElementById("rule-category");
+  var ruleSurface = document.getElementById("rule-surface");
+  var ruleSurfaces = {};
+  rules.forEach(function (r) { r.surfaces.forEach(function (s) { ruleSurfaces[s] = true; }); });
+  Object.keys(ruleSurfaces).sort().forEach(function (s) {
+    ruleSurface.appendChild(el("option", { value: s, text: label(SURFACE_LABELS, s) }));
+  });
+  // Only the kinds of rule that something breaks are offered, in reading order.
+  data.allowed.finding_category.filter(function (c) {
+    return rules.some(function (r) { return r.categories.indexOf(c) !== -1; });
+  }).forEach(function (c) { ruleCategory.appendChild(el("option", { value: c, text: label(CATEGORY_LABELS, c) })); });
+  // Said once, above the rows, not on every string without text.
+  document.getElementById("check-notice").hidden = !rules.some(function (r) { return r.more.strings > 0; });
+
+  function stringItem(e) {
+    return el("li", {}, [el("div", { text: e.excerpt }), e.source_url ? sourceLink(e.source_url) : null]);
+  }
+
+  function quoted(word) { return "'" + word + "'"; }
+  function listOf(words) {
+    if (words.length < 2) return words.join("");
+    return words.slice(0, -1).join(", ") + " or " + words[words.length - 1];
+  }
+
+  // The rule in a few words, built only from the glossary and the patterns table.
+  function ruleStatement(r) {
+    if (r.kind === "pattern") {
+      return el("span", { className: "rule-text" }, [
+        el("span", { text: "Use one string: " }),
+        el("span", { className: "rule-wording", text: r.wording })
+      ]);
+    }
+    if (r.kind === "write") {
+      return el("span", { className: "rule-text" }, [
+        el("span", { text: "Write " }),
+        el("span", { className: "rule-term", text: quoted(r.term) }),
+        r.forms.length ? el("span", { className: "rule-wrong", text: ", not " + listOf(r.forms.map(quoted)) }) : null
+      ]);
+    }
+    if (r.kind === "avoid") {
+      return el("span", { className: "rule-text" }, [
+        el("span", { text: "Avoid " }),
+        el("span", { className: "rule-term", text: quoted(r.term) })
+      ]);
+    }
+    // A word and what to use instead. The arrow is read out as words.
+    return el("span", { className: "rule-text" }, [
+      el("span", { className: "rule-term", text: r.term }),
+      el("span", { className: "rule-arrow", "aria-hidden": "true", text: " → " }),
+      el("span", { className: "sr-only", text: ": use " }),
+      el("span", { className: "rule-term", text: r.use_instead })
+    ]);
+  }
+
+  // A string with the words that break the rule marked.
+  function markedString(s) {
+    var text = el("div", {}, s.parts.map(function (part) {
+      return part[1] ? el("mark", { text: part[0] }) : document.createTextNode(part[0]);
+    }));
+    return el("li", {}, [text, s.source_url ? sourceLink(s.source_url) : null]);
+  }
+
+  function patternIdOf(r) {
+    return r.kind === "pattern" && patterns.some(function (p) { return p.pattern_id === r.term; }) ? r.term : null;
+  }
+
+  function ruleRow(r) {
+    var body = [];
+    if (r.strings.length) body.push(el("ul", { className: "rule-strings" }, r.strings.map(markedString)));
+    var more = r.more;
+    if (more.strings) {
+      var where = more.pages.length ? " on " + plural(more.pages.length, "page", "pages") : "";
+      var line = plural(more.strings, r.strings.length ? "more string" : "string", r.strings.length ? "more strings" : "strings") + where;
+      body.push(more.pages.length
+        ? el("details", { className: "more-pages" }, [
+            el("summary", { text: line }),
+            el("ul", {}, more.pages.map(function (url) { return el("li", {}, [sourceLink(url)]); }))
+          ])
+        : el("p", { className: "meta", text: line }));
+    }
+    var pattern = patternIdOf(r);
+    if (pattern) {
+      var see = el("button", { className: "linkish", type: "button", text: "See the pattern" });
+      see.addEventListener("click", function () { openPattern(pattern); });
+      body.push(el("div", { className: "pattern-actions" }, [see]));
+    }
+    return el("li", { className: "rule" }, [
+      el("details", {}, [
+        el("summary", {}, [
+          ruleStatement(r),
+          el("span", { className: "rule-count", text: plural(r.count, "string", "strings") }),
+          el("span", { className: "rule-where" }, r.surfaces.map(function (s) {
+            return el("span", { className: "chip", text: label(SURFACE_LABELS, s) });
+          }))
+        ]),
+        el("div", { className: "rule-body" }, body)
+      ])
+    ]);
+  }
+
+  function renderRules() {
+    var q = ruleSearch.value.trim().toLowerCase();
+    var category = ruleCategory.value;
+    var surface = ruleSurface.value;
+    var list = document.getElementById("rule-list");
+    list.textContent = "";
+    var rows = rules.filter(function (r) {
+      if (category && r.categories.indexOf(category) === -1) return false;
+      if (surface && r.surfaces.indexOf(surface) === -1) return false;
+      var haystack = [r.standard_id, r.use_instead, r.wording].concat(r.forms).join(" ").toLowerCase();
+      return !q || haystack.indexOf(q) !== -1;
+    });
+    rows.forEach(function (r) { list.appendChild(ruleRow(r)); });
+    document.getElementById("rule-empty").hidden = rows.length > 0;
+    document.getElementById("rule-count").textContent = rows.length + " of " + plural(rules.length, "rule", "rules");
+  }
+  [ruleSearch, ruleCategory, ruleSurface].forEach(function (c) { c.addEventListener("input", renderRules); });
+
+  function openCheck(term) {
+    ruleSearch.value = term;
+    ruleCategory.value = "";
+    ruleSurface.value = "";
+    renderRules();
+    selectTab(document.getElementById("tab-check"));
+  }
+
+  // Patterns
+  var patternFilter = null;
+  document.getElementById("pattern-clear").addEventListener("click", function () {
+    patternFilter = null;
+    renderPatterns();
+  });
+
+  function patternBlock(p) {
+    var hasRule = rules.some(function (r) { return r.standard_id === "pattern:" + p.pattern_id; });
+    var total = p.string_ids.split(" ").filter(Boolean).length;
+    var items = [
+      el("dt", { text: "Suggested string" }),
+      el("dd", { className: "suggested", text: p.shared_wording }),
+      el("dd", { className: "meta", text: plural(p.variants, "version", "versions") + " on " + plural(p.pages, "page", "pages") }),
+      el("dt", { text: "Question for the team" }),
+      el("dd", { text: p.question })
+    ];
+    if (p.how_to_use) {
+      items.push(el("dt", { text: "How to use it" }), el("dd", { text: p.how_to_use }));
+    }
+    var block = el("article", { className: "pattern", id: "pattern-" + p.pattern_id }, [
+      el("h3", { text: p.message }),
+      el("dl", {}, items)
+    ]);
+    if (p.strings.length) {
+      block.appendChild(el("details", {}, [
+        el("summary", { text: "Show " + plural(p.strings.length, "string", "strings") }),
+        p.strings.length < total
+          ? el("p", { className: "definition", text: "This copy holds " + p.strings.length + " of the " + total + " strings." })
+          : null,
+        el("ul", {}, p.strings.map(stringItem))
+      ]));
+    }
+    if (hasRule) {
+      var see = el("button", { className: "linkish", type: "button", text: "Open in Check" });
+      see.addEventListener("click", function () { openCheck("pattern:" + p.pattern_id); });
+      block.appendChild(el("div", { className: "pattern-actions" }, [see]));
+    }
+    return block;
+  }
+
+  function renderPatterns() {
+    var list = document.getElementById("pattern-list");
+    list.textContent = "";
+    var rows = patterns.filter(function (p) { return !patternFilter || p.pattern_id === patternFilter; });
+    rows.forEach(function (p) { list.appendChild(patternBlock(p)); });
+    document.getElementById("pattern-empty").hidden = patterns.length > 0;
+    document.getElementById("pattern-filter").hidden = !patternFilter;
+    document.getElementById("pattern-count").textContent = "Showing 1 of " + plural(patterns.length, "pattern", "patterns") + ".";
+    document.getElementById("pattern-clear").textContent = "Show all";
+  }
+
+  function openPattern(id) {
+    patternFilter = id;
+    renderPatterns();
+    selectTab(document.getElementById("tab-patterns"));
+  }
+
+  // App strings (review mode only)
+  function fillSelect(id, values, chosen) {
+    var select = document.getElementById(id);
+    values.forEach(function (v) {
+      var option = el("option", { value: v, text: v });
+      if (v === chosen) option.selected = true;
+      select.appendChild(option);
+    });
+  }
+  function wordCount(text) { return text.trim() ? text.trim().split(/\s+/).length : 0; }
+
+  function renderAppStrings() {
+    var body = document.getElementById("string-rows");
+    body.textContent = "";
+    data.typed_strings.forEach(function (s) {
+      var remove = el("button", { className: "linkish", type: "button", text: "Remove", "aria-label": "Remove " + s.text });
+      remove.addEventListener("click", function () {
+        save("/api/strings/remove", s).then(function () {
+          data.typed_strings = data.typed_strings.filter(function (x) { return x !== s; });
+          renderAppStrings();
+        }).catch(function (e) { alert(e.message); });
+      });
+      body.appendChild(el("tr", {}, [
+        el("td", { text: s.text }),
+        el("td", { text: s.kind }),
+        el("td", { text: s.surface }),
+        el("td", { text: s.stage }),
+        el("td", { className: "sources" }, [sourceLink(s.source_url)]),
+        el("td", { className: "nowrap", text: s.captured_on }),
+        el("td", {}, [remove])
+      ]));
+    });
+    document.getElementById("string-empty").hidden = data.typed_strings.length > 0;
+  }
+
+  if (data.editable) {
+    var appSurfaces = data.allowed.surface.filter(function (v) { return ["web-app", "ios-app", "comet", "email"].indexOf(v) !== -1; });
+    fillSelect("s-kind", data.allowed.kind.filter(function (v) { return v !== "parameter"; }), "button");
+    fillSelect("s-surface", appSurfaces, "web-app");
+    fillSelect("s-stage", data.allowed.stage, "other");
+    document.getElementById("s-date").value = data.today;
+    var text = document.getElementById("s-text");
+    var words = document.getElementById("s-words");
+    text.addEventListener("input", function () {
+      var n = wordCount(text.value);
+      words.textContent = n + " of 20 words";
+      words.className = n > 20 ? "status error" : "status";
+    });
+    document.getElementById("string-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var status = document.getElementById("s-status");
+      var entry = {
+        text: text.value,
+        kind: document.getElementById("s-kind").value,
+        surface: document.getElementById("s-surface").value,
+        stage: document.getElementById("s-stage").value,
+        captured_on: document.getElementById("s-date").value,
+        source_url: document.getElementById("s-url").value
+      };
+      status.className = "status";
+      status.textContent = "Adding…";
+      save("/api/strings/add", entry).then(function (row) {
+        data.typed_strings.push(row);
+        renderAppStrings();
+        text.value = "";
+        words.textContent = "0 of 20 words";
+        status.textContent = "Added. The rest of the form is kept for the next string.";
+        text.focus();
+      }).catch(function (err) {
+        status.className = "status error";
+        status.textContent = err.message;
+      });
+    });
+    renderAppStrings();
+    renderProposals();
+  }
+
+  // Strings: every collected string. The code calls them strings, after strings.csv.
+  var stringSearch = document.getElementById("strings-search");
+  var stringSurface = document.getElementById("strings-surface");
+  data.values.surface.forEach(function (v) {
+    stringSurface.appendChild(el("option", { value: v, text: label(SURFACE_LABELS, v) }));
+  });
+  stringSurface.addEventListener("input", function () { shown = PAGE; renderStrings(); });
+  stringSearch.addEventListener("input", function () { shown = PAGE; renderStrings(); });
+  document.getElementById("strings-more").addEventListener("click", function () { shown += PAGE; renderStrings(); });
+  document.getElementById("strings-clear").addEventListener("click", function () { idFilter = null; shown = PAGE; renderStrings(); });
+
+  function showStrings(ids, term) {
+    idFilter = { ids: ids, term: term };
+    shown = PAGE;
+    renderStrings();
+    showSource("strings");
+    selectTab(document.getElementById("tab-source"));
+  }
+
+  function renderStrings() {
+    var q = stringSearch.value.trim().toLowerCase();
+    var surface = stringSurface.value;
+    var rows = data.strings.filter(function (s) {
+      if (idFilter && idFilter.ids.indexOf(s.id) === -1) return false;
+      if (surface && s.surface !== surface) return false;
+      if (!q) return true;
+      return (s.excerpt + " " + s.source_url).toLowerCase().indexOf(q) !== -1;
+    });
+    var body = document.getElementById("strings-rows");
+    body.textContent = "";
+    rows.slice(0, shown).forEach(function (s) {
+      // Without the local cache, most strings have no text. The row still shows where it is.
+      var text = s.excerpt
+        ? el("td", { className: "prose-cell", text: s.excerpt })
+        : el("td", { className: "definition prose-cell", text: "Not on this computer. Open the source to read it." });
+      body.appendChild(el("tr", {}, [
+        text,
+        el("td", { className: "nowrap", text: label(SURFACE_LABELS, s.surface) }),
+        el("td", { className: "sources" }, [sourceLink(s.source_url)]),
+        el("td", { className: "nowrap", text: s.captured_on })
+      ]));
+    });
+    var clear = document.getElementById("strings-clear");
+    clear.hidden = !idFilter;
+    if (idFilter) clear.textContent = "Showing examples for " + idFilter.term + ". Show all";
+    document.getElementById("strings-empty").hidden = rows.length > 0;
+    document.getElementById("strings-more").hidden = rows.length <= shown;
+    var count = "Showing " + formatNumber(Math.min(shown, rows.length)) + " of " + plural(rows.length, "string", "strings");
+    if (rows.length !== data.strings.length) count += " (" + formatNumber(data.strings.length) + " in all)";
+    document.getElementById("strings-count").textContent = count;
+  }
+
+  // Overview
+  // A headline card opens its tab searched for the card's term, with the other filters reset,
+  // so the evidence is the first thing on screen.
+  var headlineTabs = {
+    glossary: { search: glossarySearch, reset: [glossaryStatus, glossaryBasis], render: renderGlossary },
+    terms: { search: termSearch, reset: [termStatus, termReview], render: renderTerms }
+  };
+  // headlines.csv keeps the value `findings` for the Check tab.
+  var tabNames = { findings: "Check", glossary: "Glossary", terms: "Source data", patterns: "Patterns" };
+  // The front page leads with this many cards. The rest wait behind "Show more".
+  var LEAD_CARDS = 4;
+
+  function openHeadline(h) {
+    if (h.tab === "findings") return openCheck(h.term);
+    if (h.tab === "patterns") return openPattern(h.term);
+    var target = headlineTabs[h.tab];
+    target.search.value = h.term;
+    target.reset.forEach(function (select) { select.value = ""; });
+    target.render();
+    if (h.tab === "terms") {
+      showSource("terms");
+      selectTab(document.getElementById("tab-source"));
+    } else {
+      selectTab(document.getElementById("tab-" + h.tab));
+    }
+  }
+
+  function card(h) {
+    var c = el("button", { className: "card", type: "button" }, [
+      el("span", { className: "card-title", text: h.title }),
+      el("span", { className: "card-line", text: h.line }),
+      el("span", { className: "card-link", text: "Open in " + tabNames[h.tab] })
+    ]);
+    c.addEventListener("click", function () { openHeadline(h); });
+    return c;
+  }
+
+  function step(lead, rest) {
+    return el("li", {}, [el("strong", { text: lead }), document.createTextNode(" " + rest)]);
+  }
+
+  function renderOverview() {
+    var o = data.overview;
+    // `content review` keeps the code it started with, so an older server sends no overview.
+    if (!o) {
+      document.getElementById("panel-overview").textContent = "Restart `content review` to see the overview.";
+      return;
+    }
+    var steps = document.getElementById("steps");
+    [
+      step("Collect.", plural(o.pages, "public page", "public pages") + " and " +
+        plural(o.app_strings, "app string", "app strings") + " typed in by hand: " +
+        plural(o.strings, "string", "strings") + " in all, each with a link to where it came from."),
+      step("Settle the terms.", "The tool lists the terms that vary. A person decided " +
+        formatNumber(o.glossary_terms) + " of them: which to use, which to avoid, and what they mean."),
+      step("Check.", "Every string is tested against those rules. " +
+        plural(o.breaking_strings, "string", "strings") + (o.breaking_strings === 1 ? " breaks" : " break") +
+        " at least one, and " + formatNumber(o.rules) + " of the " +
+        plural(o.glossary_terms + o.patterns, "rule", "rules") + " are broken somewhere."),
+      step("Find repeated messages.", "The same message said in different words on different pages. " +
+        plural(o.patterns, "pattern", "patterns") + ", each with one suggested string to reuse.")
+    ].forEach(function (li) { steps.appendChild(li); });
+
+    var headlines = data.headlines || [];
+    document.getElementById("headlines-heading").hidden = headlines.length === 0;
+    var lead = document.getElementById("headline-cards");
+    headlines.slice(0, LEAD_CARDS).forEach(function (h) { lead.appendChild(card(h)); });
+    var rest = headlines.slice(LEAD_CARDS);
+    if (rest.length) {
+      var more = document.getElementById("more-cards");
+      var button = document.getElementById("more-cards-button");
+      rest.forEach(function (h) { more.appendChild(card(h)); });
+      document.getElementById("more-cards-wrap").hidden = false;
+      button.addEventListener("click", function () {
+        var open = button.getAttribute("aria-expanded") !== "true";
+        button.setAttribute("aria-expanded", open ? "true" : "false");
+        button.textContent = open ? "Show fewer" : "Show more";
+        more.hidden = !open;
+      });
+    }
+  }
+
+  renderOverview();
+  renderTerms();
+  renderGlossary();
+  renderRules();
+  renderPatterns();
+  renderStrings();
+})();

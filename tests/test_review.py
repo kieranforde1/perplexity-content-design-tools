@@ -224,7 +224,7 @@ def test_a_draft_that_would_fail_the_check_is_saved_with_its_problems(
     status, result = call(base, "/api/proposal", body)
     assert status == 200
     assert isinstance(result, dict)
-    assert result["problems"] == ["a deprecated term needs use_instead: the name that replaced it"]
+    assert result["problems"] == ["a retired term needs use_instead: the name that replaced it"]
 
 
 @pytest.mark.parametrize(
@@ -271,7 +271,7 @@ def test_applying_accepted_rows_updates_and_adds(server: tuple[str, config.Targe
 @pytest.mark.parametrize(
     "bad, message",
     [
-        (proposal("Focus", "add", "accept", status="deprecated"), "deprecated term needs"),
+        (proposal("Focus", "add", "accept", status="deprecated"), "retired term needs"),
         (proposal("search api", "add", "accept"), "term repeats line 2"),
         (proposal("Collections", "update", "accept"), "no such term"),
     ],

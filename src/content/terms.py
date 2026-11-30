@@ -165,7 +165,7 @@ def load_texts(target: Target) -> list[Text]:
     if not target.local_strings.exists() or not target.full_text.exists():
         raise FileNotFoundError(
             f"The local strings table isn't there yet ({target.local_strings}). "
-            f"The committed copy only has evidence excerpts, so terms can't count from it. "
+            f"The committed copy only has evidence excerpts, which aren't enough to count from. "
             f"Run `content fetch --target {target.name}` and then "
             f"`content extract --target {target.name}` first."
         )
@@ -199,7 +199,7 @@ def find_candidates(texts: Iterable[Text], target: Target) -> dict[str, Cluster]
             if not labeled and not is_mid_sentence(t.text, match.start()):
                 continue
             cluster = add(match.group())
-            if t.string.kind in ("title", "nav"):
+            if labeled:
                 cluster.in_title_or_nav = True
     for seed in target.terms.seeds:
         add(seed).seed = True
@@ -468,11 +468,8 @@ def status_and_question(
     ), note
 
 
-def sources_for(cluster: Cluster, texts_by_url_surface: dict[str, str]) -> list[str]:
-    ranked = sorted(
-        cluster.pages,
-        key=lambda url: (AUTHORITY.index(texts_by_url_surface.get(url, "comet")), url),
-    )
+def sources_for(cluster: Cluster, surface_of: dict[str, str]) -> list[str]:
+    ranked = sorted(cluster.pages, key=lambda url: (AUTHORITY.index(surface_of[url]), url))
     return ranked[:3]
 
 

@@ -27,10 +27,16 @@ from content.config import Target
 from content.strings import String
 from content.terms import AUTHORITY
 
-TEMPLATE = Path(__file__).parent / "viewer.html"
+HERE = Path(__file__).parent
+TEMPLATE = HERE / "viewer.html"
 PLACEHOLDER = "__PAGE_DATA__"
-CHECK_SCRIPT = Path(__file__).parent / "viewer_check.js"
-CHECK_PLACEHOLDER = "__CHECK_TEXT_JS__"
+# The page's style and script are kept in their own files to be readable, and pasted in
+# at build time so the built page is still one file that works offline.
+PARTS = {
+    "__VIEWER_CSS__": HERE / "viewer.css",
+    "__VIEWER_JS__": HERE / "viewer.js",
+    "__CHECK_TEXT_JS__": HERE / "viewer_check.js",
+}
 # The company name is written into the title and lede at build time, so a reader that
 # doesn't run scripts, such as a link preview, still sees what the page is.
 COMPANY = "__COMPANY__"
@@ -147,6 +153,7 @@ def check_rules(
     wordings: dict[str, str],
     by_id: dict[str, String],
     company: str,
+    other_things: Mapping[str, tuple[str, ...]] | None = None,
 ) -> list[dict[str, object]]:
     """One row per rule for the Check tab. A rule can have several findings, one per
     surface or kind of variant, so they're put together and each string counted once.
@@ -174,7 +181,8 @@ def check_rules(
         for string_id in ids:
             s = by_id.get(string_id)
             if s and s.excerpt:
-                spans = check.marks(entry, s.excerpt, s.kind, company) if entry else []
+                phrases = (other_things or {}).get(entry["term"], ()) if entry else ()
+                spans = check.marks(entry, s.excerpt, s.kind, company, phrases) if entry else []
                 # An excerpt stops at 20 words, so the words that break a glossary rule
                 # can fall past its end. Strings that show them go first.
                 (marked if spans or not entry else unmarked).append({
@@ -250,7 +258,9 @@ def build_data(
     patterns = read_patterns(target, by_id)
     glossary_rows = glossary.read(target.glossary)
     wordings = {str(p["pattern_id"]): str(p["shared_wording"]) for p in patterns}
-    rules = check_rules(findings, glossary_rows, wordings, by_id, target.display_name)
+    rules = check_rules(
+        findings, glossary_rows, wordings, by_id, target.display_name, target.check.other_things
+    )
     numbers = overview(rows, glossary_rows, findings, patterns)
     if evidence_only:
         rows = [s for s in rows if s.excerpt]
@@ -321,8 +331,10 @@ def render(
     data = build_data(
         target, today or date.today(), editable=editable, evidence_only=evidence_only
     )
-    page = TEMPLATE.read_text(encoding="utf-8").replace(COMPANY, html.escape(target.display_name))
-    page = page.replace(CHECK_PLACEHOLDER, CHECK_SCRIPT.read_text(encoding="utf-8"))
+    page = TEMPLATE.read_text(encoding="utf-8")
+    for placeholder, path in PARTS.items():
+        page = page.replace(placeholder, path.read_text(encoding="utf-8").rstrip("\n"))
+    page = page.replace(COMPANY, html.escape(target.display_name))
     return page.replace(PLACEHOLDER, embed(data))
 
 

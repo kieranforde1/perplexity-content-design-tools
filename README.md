@@ -127,19 +127,21 @@ uv run content review --target perplexity    # opens http://127.0.0.1:8765
 
 This opens the viewer with editing switched on:
 
-- **Terms tab:** accept or reject each term and write its definition.
+- **Source data tab:** accept or reject each term and write its definition.
+- **Glossary proposals tab:** accept or reject drafted glossary rows, then apply the
+  accepted ones.
+- **Precision sample tab:** mark each flagged string as a real problem or not.
 - **App strings tab:** add text typed in from normal use of the app.
 
-Edits save straight into `data/<target>/terms.csv` and `typed_strings.csv` on your
-computer. The page only answers requests from your own machine. Nothing is hosted and
+Edits save straight into the matching file in `data/<target>/` on your computer. The page only answers requests from your own machine. Nothing is hosted and
 nothing is stored anywhere else.
 
 ### The glossary and the check
 
 `data/<target>/glossary.csv` holds the terms a person has settled on: each one's status
-(`use`, `avoid` or `deprecated`, shown as retired), what to use instead, a definition, and its basis (published by
-the company, observed in its text, or the reviewer's recommendation). Only a person edits
-it.
+(`use`, `avoid` or `deprecated`, shown as retired), what to use instead, a definition,
+and its basis (published by the company, observed in its text, or the reviewer's
+recommendation). Only a person edits it.
 
 ```bash
 uv run content glossary --check --target perplexity   # reports problems by line
@@ -199,26 +201,11 @@ spreadsheet.
 
 ## The strings table
 
-Each row is one string: a piece of text collected from a page or typed in from the app.
-
-| Column | What it holds |
-| --- | --- |
-| id | Short ID. Stays the same when the same text is re-crawled. |
-| excerpt | The text, cut to 20 words at most. |
-| kind | title, heading, nav, button, label, parameter, error or sentence |
-| source_url | Where the text was found |
-| surface | docs, help, pricing, blog, brand, changelog, web-app, ios-app, comet or email |
-| stage | sign-up, first-use, answering, error, upgrade, settings or other |
-| captured_on | Date fetched or typed |
-| method | crawl or typed |
-| hash | Fingerprint of the full text |
-
-The repo commits evidence, not a copy of the company's pages. `extract` writes the full
-table, with every excerpt, to `cache/<target>/strings.csv` on your computer. The
-committed `data/<target>/strings.csv` keeps every row, but only fills in the excerpt for
-evidence: strings the term map cites as examples, the first few strings of each
-finding from `content check` (`evidence_per_finding` in the config), the strings in the
-precision sample, and every typed string.
+Each row is one string: a piece of text from a page or typed in from the app, with where
+and when it was found. The repo commits evidence, not a copy of the company's pages: the
+full text stays in `cache/` on your computer, and the committed table fills in a 20-word
+excerpt only for strings cited as evidence. The columns and every other file's contract
+are in [AGENTS.md](AGENTS.md) under "Data contracts".
 
 ## License
 

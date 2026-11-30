@@ -472,12 +472,6 @@ def copied_row(group_id: str, copied: CopiedPages) -> dict[str, str]:
 
 def run(target: Target, *, log: Callable[[str], None] = print) -> list[dict[str, str]]:
     started = time.monotonic()
-    if not target.local_strings.exists() or not target.full_text.exists():
-        raise FileNotFoundError(
-            f"The local strings table isn't there yet ({target.local_strings}). Patterns "
-            f"need whole sentences, which only the local copy has. Run `content fetch "
-            f"--target {target.name}` and then `content extract --target {target.name}` first."
-        )
     sentences, labels = collect(terms.load_texts(target))
     groups, copied = find_groups(sentences, target, log)
     groups.sort(key=lambda g: (-g.rank, -len(g.pages), by_reach(g.sentences)[0].text))
