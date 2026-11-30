@@ -36,6 +36,14 @@ from pathlib import Path
 
 from audit import evidence, snippets
 from audit.config import Target
+from audit.matching import (
+    SENTENCE_BREAK,
+    form_pattern,
+    inside_identifier,
+    shape,
+    strip_company,
+    strip_possessive,
+)
 from audit.snippets import Snippet
 
 # When sources disagree, the higher one wins. The Brand Hub is the company's own published
@@ -49,8 +57,6 @@ AUTHORITY = (
 CAP_WORD = r"[A-Z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*"
 CAP_RUN = re.compile(rf"\b{CAP_WORD}(?:[ -]{CAP_WORD}){{0,3}}\b")
 TOKEN = re.compile(r"[a-z0-9]+")
-# A capital straight after one of these is a sentence start, not evidence of a name.
-SENTENCE_BREAK = re.compile(r"[.!?:;\"'“(\[]\s*$")
 
 # A name is capitalized at least this often when it appears mid-sentence.
 MIN_CAPITALIZED_SHARE = 0.5
@@ -92,27 +98,6 @@ def is_mid_sentence(text: str, start: int) -> bool:
     return start > 0 and not SENTENCE_BREAK.search(text[:start])
 
 
-def inside_identifier(text: str, start: int, end: int) -> bool:
-    """True for a match that's part of a file name, URL or code ID rather than prose.
-
-    Examples: the "SKILL" in "SKILL.md", the "deep-research" in "sonar-deep-research",
-    and "sonar-pro" on its own (a lowercase name joined by a hyphen is a model or tool ID).
-    """
-    matched = text[start:end]
-    before = text[start - 1] if start > 0 else ""
-    after = text[end] if end < len(text) else ""
-    after_next = text[end + 1] if end + 1 < len(text) else ""
-    if before and before in "-_/.":
-        return True
-    if after and after in "-_/":
-        return True
-    if after == "." and after_next.isalnum():
-        return True
-    if "-" in matched and matched == matched.lower():
-        return True
-    return False
-
-
 CANDIDATE_COLUMNS = (
     "key", "form", "type", "pages", "surfaces", "in_title_or_nav", "seed", "decision", "reason",
 )
@@ -122,16 +107,6 @@ TERM_COLUMNS = (
 )
 # Columns a person fills in. They survive every re-run.
 HUMAN_COLUMNS = ("review", "definition")
-
-
-def strip_company(words: list[str], company: str) -> list[str]:
-    if len(words) > 1 and words[0].lower() == company.lower():
-        return words[1:]
-    return words
-
-
-def strip_possessive(form: str) -> str:
-    return re.sub(r"['’]s$", "", form)
 
 
 def plural(n: int, word: str) -> str:
@@ -146,28 +121,6 @@ def term_key(form: str, company: str) -> str:
     if len(key) > 3 and key.endswith("s") and not key.endswith("ss"):
         key = key[:-1]
     return key
-
-
-def shape(form: str, company: str) -> str:
-    """The parts of a form that count as a real variant: case, spacing and hyphens.
-
-    A plural or a leading company name is a normal grammatical choice, so they're
-    ignored here. They still show up in the variant counts.
-    """
-    words = strip_company(form.split(), company)
-    text = " ".join(words)
-    if len(text) > 3 and text.endswith("s") and not text.endswith("ss"):
-        text = text[:-1]
-    return text
-
-
-def form_pattern(form: str, company: str) -> re.Pattern[str]:
-    """Matches a term in any case, with spaces or hyphens, plural or not, with or without
-    the company name in front."""
-    words = strip_company(form.replace("-", " ").split(), company)
-    words[-1] = words[-1].removesuffix("s") if len(words[-1]) > 3 else words[-1]
-    body = r"[\s-]?".join(re.escape(w) for w in words)
-    return re.compile(rf"\b(?:{re.escape(company)}\s+)?{body}(?:es|s)?\b", re.IGNORECASE)
 
 
 @dataclass

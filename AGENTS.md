@@ -97,9 +97,11 @@ being audited.
 | `src/audit/review.py` | The local review page, which saves a person's edits |
 | `src/audit/typed.py` | Rules for typed app strings, used by `audit typed`, extract and review |
 | `src/audit/glossary.py` | Rules for the glossary, used by `audit glossary --check` and by applying proposals |
+| `src/audit/matching.py` | The only copy of the matching rules (how a term is found and judged). Standard library only. `check` and `terms` import it, and `audit skill` pastes it into the skill's script |
 | `src/audit/check.py` | `audit check`: tests the public text against the glossary and the patterns table |
 | `src/audit/evidence.py` | Decides which excerpts are committed |
-| `src/audit/skill.py`, `skill_template.md`, `skill_check_text.py` | `audit skill`: builds the pplx-content skill from the template and the check script |
+| `src/audit/skill.py`, `skill_template.md`, `skill_check_text.py` | `audit skill`: builds the pplx-content skill from the template, the check script and matching.py's rules |
+| `src/audit/viewer_check.js` | The Try it box: a JavaScript copy of the rules, held to the Python answers by a test over every committed excerpt |
 | `data/<target>/` | Committed outputs: the public strings table, terms, term candidates, typed app strings, patterns, front-page headlines |
 | `pplx-content/` | The generated skill, named by the config's `skill.name`. Committed, never edited by hand |
 | `tests/` | One test file per step, plus checks on the committed data |

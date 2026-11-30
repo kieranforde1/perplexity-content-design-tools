@@ -5,7 +5,8 @@ import pytest
 
 from audit import config, snippets, terms
 from audit.cli import main
-from audit.terms import inside_identifier, term_key
+from audit.matching import inside_identifier
+from audit.terms import term_key
 
 SENTENCES = {
     "https://docs.example.com/a.md": [

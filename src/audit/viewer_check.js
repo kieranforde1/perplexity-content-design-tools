@@ -1,6 +1,6 @@
 // The "Test a line of copy" box on the Check tab. This is a JavaScript copy of the rules in
-// skill_check_text.py, which is what the pplx-content skill ships. A test runs both on the
-// same sentences and fails if they ever disagree, so change the two files together.
+// matching.py, which the audit uses and the pplx-content skill ships. A test runs both over
+// every committed excerpt and fails if they ever disagree, so change the two files together.
 // `audit view` pastes this file into the viewer, so it can't contain a closing script tag.
 function checkText(text, entries, company, exceptions) {
   "use strict";

@@ -80,7 +80,8 @@ fact.
 ### `audit skill` → `pplx-content/`
 
 The pplx-content skill applies the glossary and the patterns to new text. It's
-generated from the committed data, so the audit and the skill can't drift apart. Its
+generated from the committed data, and its check script carries the audit's own matching
+rules (`src/audit/matching.py`) word for word, so the two judge text the same way. Its
 layout follows Perplexity's public `pplx-graph` skill package (downloaded once from the
 Brand Hub, read for its structure and deleted): a `SKILL.md` with its rules first, a
 changelog, when to load it, routing, tracks, an operating flow, a QA report and

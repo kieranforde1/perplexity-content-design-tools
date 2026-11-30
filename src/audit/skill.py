@@ -33,6 +33,9 @@ from audit.config import Target
 VERSION = "0.3"
 TEMPLATE = Path(__file__).parent / "skill_template.md"
 SCRIPT = Path(__file__).parent / "skill_check_text.py"
+MATCHING = Path(__file__).parent / "matching.py"
+RULES_START = "# ---- RULES:"
+RULES_END = "# ---- END OF RULES ----"
 PATTERN_COLUMNS = ("pattern_id", "message", "shared_wording", "how_to_use", "question")
 EXCEPTION_COLUMNS = ("term", "phrase")
 HOW_TO_USE = "How to use it:"
@@ -237,10 +240,20 @@ def render(target: Target) -> dict[str, str]:
         "references/glossary.csv": to_csv(glossary.COLUMNS, entries),
         "references/patterns.csv": to_csv(PATTERN_COLUMNS, rows),
         "references/exceptions.csv": to_csv(EXCEPTION_COLUMNS, exception_rows(target)),
-        "scripts/check_text.py": SCRIPT.read_text(encoding="utf-8").replace(
-            "{{display_name}}", company
-        ),
+        "scripts/check_text.py": script_text(company),
     }
+
+
+def script_text(company: str) -> str:
+    """The skill's check script: skill_check_text.py with the company filled in and the
+    rules from matching.py pasted in place of its import, so it runs on its own."""
+    after_marker = MATCHING.read_text(encoding="utf-8").split(RULES_START, 1)[1]
+    rules = after_marker.split("\n", 1)[1].strip("\n")
+    script = SCRIPT.read_text(encoding="utf-8").replace("{{display_name}}", company)
+    head, rest = script.split(RULES_START, 1)
+    _, tail = rest.split(RULES_END, 1)
+    start = f"{RULES_START} from src/audit/matching.py in the audit repo. ----"
+    return f"{head}{start}\n\n{rules}\n\n{RULES_END}{tail}"
 
 
 def exception_rows(target: Target) -> list[dict[str, str]]:

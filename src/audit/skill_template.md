@@ -212,6 +212,6 @@ Use these to test the skill. Most have an answer that the glossary or a pattern 
     check_text.py        checks a draft against the glossary
 ```
 
-`audit skill` generates the whole folder from the audit's `glossary.csv` and `patterns.csv`. Don't edit it by hand. Change the audit data and generate it again, so the audit and the skill can't drift apart.
+`audit skill` generates the whole folder from the audit's `glossary.csv`, `patterns.csv` and exceptions, and copies the audit's own matching rules into `check_text.py`. Don't edit it by hand. Change the audit data and generate it again, so the audit and the skill judge text the same way.
 
 The layout follows {{display_name}}'s public pplx-graph skill: rules first, a changelog, when to load it, routing, tracks, a blocking rule, a way of working, a QA report, critique language and test prompts. No text, fonts or assets from that package are included.
