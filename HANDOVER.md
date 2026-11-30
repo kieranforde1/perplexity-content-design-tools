@@ -22,7 +22,7 @@ Last updated: 2026-11-30.
 - Numbers: 592 pages, 45,066 strings (516 typed in from the app), 106 glossary rows,
   9 patterns (115 rules in all), 62 terms for review, 106 findings across 76 of those
   rules, 1,325 strings that break at least one, 1,149 of 1,200 committed excerpts and
-  265 tests. The precision sample holds 102 strings, none marked yet.
+  266 tests. The precision sample holds 102 strings, none marked yet.
 - The viewer is published with GitHub Pages from `docs/` on `main`, at the repo's Pages
   address (the repo is `perplexity-content-design-tools`). It carries a noindex tag.
 
@@ -154,6 +154,10 @@ Checked on 2026-11-30. Done:
   counts its rows.
 - Viewer highlights and new precision draws now skip the config's `other_things`, as the
   check does. Before, "RTX PRO" could be highlighted as a use of "Pro".
+- The rule that a longer term claims its words ("portal" inside "API Portal") is now one
+  function, `matching.longer_spans`, used by the check and the skill's script. The Try it
+  box follows it. Before, the script and the box let a longer term claim words inside an
+  identifier or an exception phrase, which the check didn't.
 - Config entries that did nothing were removed: plurals already covered by the singular,
   and `macOS` (candidate terms start with a capital letter). `Slack thread` and
   `master the` stay: they match nothing on the site but protect drafts.
@@ -165,10 +169,6 @@ Left, for the owner to decide:
 - **"Deprecated name" or "retired name".** The category value `deprecated name` is shown
   in the script's output and the Try it box, but the viewer and docs say "retired". The
   value is also in `precision_sample.csv`, so renaming it means changing that file.
-- **A longer term claims the words.** `content check` doesn't count "portal" inside
-  "API Portal" for words to avoid. The skill's script and the Try it box apply the same
-  idea with simpler code (`skill_check_text.py`, `viewer_check.js`), and the two can
-  disagree in edge cases. Moving the rule into `matching.py` would make it one copy.
 - **The card "The audit key has two names"** is about Perplexity's Audit API key, but
   reads like the word the project avoids. "The Audit API key has two names" is clearer.
 - Smaller code changes, not made: `terms.best_of` repeats grouping that `spellings()`

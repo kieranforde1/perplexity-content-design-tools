@@ -37,6 +37,7 @@ from content.matching import (
     form_pattern,
     inside_identifier,
     is_inside,
+    longer_spans,
     replacement_fix,
     skips_lowercase,
     spans_of,
@@ -100,29 +101,6 @@ def uses_of(
             found.append(Use(t, match.group(), match.start()))
     return found
 
-
-
-def longer_uses(
-    entry: dict[str, str],
-    entries: list[dict[str, str]],
-    texts: list[Text],
-    target: Target,
-) -> dict[str, list[tuple[int, int]]]:
-    """Where longer glossary terms that contain this one appear, by string ID.
-
-    "API Portal" and "portal" are both in the glossary. A use of "portal" inside "API
-    Portal" is already counted under the longer term, so counting it again would report
-    the same words twice."""
-    own = entry["term"].lower()
-    spans: dict[str, list[tuple[int, int]]] = defaultdict(list)
-    for other in entries:
-        term = other["term"]
-        if len(term) <= len(own) or own not in term.lower():
-            continue
-        phrases = target.check.other_things.get(term, ())
-        for use in uses_of(term, texts, target.display_name, phrases):
-            spans[use.text.string.id].append((use.start, use.start + len(use.form)))
-    return spans
 
 
 
@@ -193,13 +171,15 @@ def avoid_findings(
     """Where a word to avoid, or a deprecated name, still appears. One finding per surface."""
     term = entry["term"]
     company = target.display_name
-    inside_longer = longer_uses(entry, entries, texts, target)
+    all_terms = [e["term"] for e in entries]
+    other_things = target.check.other_things
     by_surface: dict[str, list[Use]] = defaultdict(list)
     phrases = target.check.other_things.get(term, ())
     for use in uses_of(term, texts, company, phrases):
         if is_correct_in_context(entry, use.text, target):
             continue
-        if is_inside(use.start, use.start + len(use.form), inside_longer[use.text.string.id]):
+        longer = longer_spans(term, all_terms, use.text.text, company, other_things)
+        if is_inside(use.start, use.start + len(use.form), longer):
             continue
         if skips_lowercase(entry["status"], term, use.form):
             continue

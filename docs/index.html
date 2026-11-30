@@ -691,11 +691,17 @@ function checkText(text, entries, company, exceptions) {
       var term = entry.term;
       var status = entry.status;
       // A longer glossary term that contains this one ("API Portal" holds "portal")
-      // already reports those words, so they aren't reported twice.
+      // already reports those words, so they aren't reported twice. As in
+      // matching.longer_spans, it only claims words where it is itself a use.
       var longer = [];
       entries.forEach(function (other) {
         if (other.term.length > term.length && other.term.toLowerCase().indexOf(term.toLowerCase()) !== -1) {
-          matchesOf(other.term, t).forEach(function (m) { longer.push(m); });
+          var otherElsewhere = spansOf(exceptions[other.term], t);
+          matchesOf(other.term, t).forEach(function (m) {
+            if (insideIdentifier(t, m.start, m.end)) return;
+            if (otherElsewhere.some(function (e) { return e.start <= m.start && m.end <= e.end; })) return;
+            longer.push(m);
+          });
         }
       });
       var elsewhere = spansOf(exceptions[term], t);
