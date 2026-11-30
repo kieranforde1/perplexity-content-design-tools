@@ -11,9 +11,8 @@ Last updated: 2026-11-30.
 
 ## Where things stand
 
-- Pull requests 6 to 34 are merged into `main`. #35 (the renames, the wording pass and
-  the review tab for the precision sample) was open on 2026-11-30. Check with
-  `gh pr list`.
+- Pull requests 6 to 35 are merged into `main` (last: #35, the renames, the wording pass
+  and the review tab for the precision sample). Nothing else was open on 2026-11-30.
 - The command is `content` (for example `uv run content check --target perplexity`), and
   the package is `src/content/`.
 - Built: fetch, extract, typed, terms, review, glossary check, check (with `--baseline`),
@@ -134,7 +133,31 @@ cp viewer/perplexity/evidence.html docs/index.html
    the Precision sample tab and mark each string yes (a real problem) or no (the check is
    wrong), with a note where the answer isn't obvious. Then run `content sample --score`,
    `content view --evidence-only` and the Pages copy step. The Check tab shows the result.
-2. **Before the link is shared:** re-check every card (see "Decisions to keep").
+2. **A QA, simplification and tidying pass.** See "Candidates for the next tidy-up".
+3. **Before the link is shared:** re-check every card (see "Decisions to keep").
+
+## Candidates for the next tidy-up
+
+Found on 2026-11-30 and not yet looked at. Check each one before acting: some may not
+be worth the change.
+
+- `src/content/viewer.html` is 1,464 lines: CSS, HTML and the JavaScript for every tab in
+  one file. It has to stay one file when built (the viewer works offline), but the source
+  could be split, the way `viewer_check.js` already is.
+- `terms.py` (650 lines), `check.py` (513) and `patterns.py` (506) are the largest modules.
+  Look for functions that do two jobs and names a reader can't follow.
+- `targets/perplexity.yaml` is 440 lines. Check every exception and stage rule still
+  matches something, and remove any that don't.
+- `term_candidates.csv` (4,832 rows) is committed. Decide whether a reader needs it, or
+  whether `terms.csv` is enough.
+- The review page (`content review`) has only been tested through its API and a static
+  render. Click through each tab once with the server running.
+- The JavaScript copy of the rules (`viewer_check.js`) is the one remaining duplicate.
+  It's held to the Python rules by a test, so leave it unless there's a simpler way.
+- Read the README top to bottom as a design engineer would, and cut anything that repeats
+  AGENTS.md or HANDOVER.md.
+- On the old machine only: `cache/perplexity/snippets.csv` is unused since the rename and
+  can be deleted by hand.
 
 ## Open questions for the team
 
