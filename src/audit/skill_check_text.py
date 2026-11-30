@@ -9,7 +9,8 @@ a writer or a writing tool gets the same answer every time.
 
 Each line of the draft is read as one string, the way the audit reads each row of its
 table. A line that starts with # is a heading, where title case is allowed. Words in
-backticks are code and aren't checked.
+backticks are code and aren't checked. A line that contains "check-text: ignore" isn't
+checked at all, for the rare line that has to quote a word as it is.
 
 The rules follow `audit check` (src/audit/check.py in the audit repo):
 - Words to avoid count in any case. Retired (deprecated) names count when capitalized,
@@ -18,6 +19,8 @@ The rules follow `audit check` (src/audit/check.py in the audit repo):
   glossary. All-lowercase uses are left alone: they may be the general word ("a
   project"), which only a person can tell. ALL CAPS is styling, so it's left alone too.
 - Plurals and a leading company name count as the same term.
+- A term inside a phrase that names something else ("Slack thread", "admin portal") isn't
+  a use of it. Those phrases are the audit's own, in references/exceptions.csv.
 The audit's page-specific exceptions, such as changelog pages and rename guides, don't
 apply to a new draft, so they aren't here.
 
@@ -34,6 +37,8 @@ from pathlib import Path
 # Filled in by `audit skill`. A term can start with the company name or not.
 COMPANY = "{{display_name}}"
 GLOSSARY = Path(__file__).resolve().parent.parent / "references" / "glossary.csv"
+EXCEPTIONS = Path(__file__).resolve().parent.parent / "references" / "exceptions.csv"
+IGNORE = "check-text: ignore"
 
 # A capital straight after one of these starts a sentence, so it isn't a wrong capital.
 SENTENCE_BREAK = re.compile(r"[.!?:;\"'“(\[]\s*$")
@@ -119,11 +124,28 @@ def spelling_problem(term: str, form: str, text: str, start: int, heading: bool)
     return "other variant"
 
 
-def problems(lines: list[str], entries: list[dict[str, str]]) -> list[tuple[int, int, str, str]]:
-    """(line, column, term, rule) for every problem. Lines and columns count from 1."""
+def spans_of(phrases: list[str], text: str) -> list[tuple[int, int]]:
+    """Where each phrase appears in the text, in any case."""
+    found = []
+    for phrase in phrases:
+        for m in re.finditer(re.escape(phrase), text, re.IGNORECASE):
+            found.append((m.start(), m.end()))
+    return found
+
+
+def problems(
+    lines: list[str],
+    entries: list[dict[str, str]],
+    exceptions: dict[str, list[str]] | None = None,
+) -> list[tuple[int, int, str, str]]:
+    """(line, column, term, rule) for every problem. Lines and columns count from 1.
+    `exceptions` maps a term to phrases that contain it but name something else."""
+    exceptions = exceptions or {}
     patterns = {e["term"]: pattern_for(e["term"]) for e in entries}
     found = []
     for number, raw in enumerate(lines, start=1):
+        if IGNORE in raw:
+            continue
         marker = MARKER.match(raw)
         offset = marker.end() if marker else 0
         heading = raw.lstrip().startswith("#")
@@ -139,10 +161,13 @@ def problems(lines: list[str], entries: list[dict[str, str]]) -> list[tuple[int,
                 if len(other["term"]) > len(term) and term.lower() in other["term"].lower()
                 for m in patterns[other["term"]].finditer(text)
             ]
+            elsewhere = spans_of(exceptions.get(term, []), text)
             for match in patterns[term].finditer(text):
                 start, end = match.span()
                 form = match.group()
                 if inside_identifier(text, start, end):
+                    continue
+                if any(s <= start and end <= e for s, e in elsewhere):
                     continue
                 if status in ("avoid", "deprecated"):
                     if any(s <= start and end <= e for s, e in longer):
@@ -169,12 +194,22 @@ def read_glossary(path: Path = GLOSSARY) -> list[dict[str, str]]:
         return [row for row in csv.DictReader(f) if row["term"].strip()]
 
 
+def read_exceptions(path: Path = EXCEPTIONS) -> dict[str, list[str]]:
+    found: dict[str, list[str]] = {}
+    if not path.exists():
+        return found
+    with path.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            found.setdefault(row["term"], []).append(row["phrase"])
+    return found
+
+
 def main(argv: list[str]) -> int:
     if len(argv) > 1:
         print("Usage: python scripts/check_text.py [file]", file=sys.stderr)
         return 2
     text = Path(argv[0]).read_text(encoding="utf-8") if argv else sys.stdin.read()
-    found = problems(text.splitlines(), read_glossary())
+    found = problems(text.splitlines(), read_glossary(), read_exceptions())
     for line, column, _term, rule in found:
         print(f"{line}:{column}: {rule}")
     return 1 if found else 0

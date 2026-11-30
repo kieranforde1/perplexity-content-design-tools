@@ -10,11 +10,11 @@ to keep in mind while drafting (retired names and words to avoid). The full glos
 the pattern strings live only in references/, so they're read when needed, not every
 time the skill loads.
 
-Everything in it comes from committed data (glossary.csv, patterns.csv and the "How to
-use it:" start of each note in pattern_proposals.csv), so the audit and the skill can't
-drift apart. There's no build date: the only dates are the evidence range, taken from
-the strings table. So the same data always gives the same files, and a test can compare
-the committed copy with a fresh build.
+Everything in it comes from committed data (glossary.csv, patterns.csv, the "How to
+use it:" start of each note in pattern_proposals.csv, and the config's check exceptions),
+so the audit and the skill work from the same rules. There's no build date: the only
+dates are the evidence range, taken from the strings table. So the same data always
+gives the same files, and a test can compare the committed copy with a fresh build.
 
 The layout of SKILL.md is in skill_template.md. The check script is skill_check_text.py,
 copied with the company name filled in.
@@ -34,6 +34,7 @@ VERSION = "0.3"
 TEMPLATE = Path(__file__).parent / "skill_template.md"
 SCRIPT = Path(__file__).parent / "skill_check_text.py"
 PATTERN_COLUMNS = ("pattern_id", "message", "shared_wording", "how_to_use", "question")
+EXCEPTION_COLUMNS = ("term", "phrase")
 HOW_TO_USE = "How to use it:"
 # Benchmark prompts that don't depend on the data. The rest are built from it.
 GENERAL_PROMPTS = (
@@ -235,10 +236,21 @@ def render(target: Target) -> dict[str, str]:
         "SKILL.md": text,
         "references/glossary.csv": to_csv(glossary.COLUMNS, entries),
         "references/patterns.csv": to_csv(PATTERN_COLUMNS, rows),
+        "references/exceptions.csv": to_csv(EXCEPTION_COLUMNS, exception_rows(target)),
         "scripts/check_text.py": SCRIPT.read_text(encoding="utf-8").replace(
             "{{display_name}}", company
         ),
     }
+
+
+def exception_rows(target: Target) -> list[dict[str, str]]:
+    """The audit's phrases that contain a term but name something else (the config's
+    `check.other_things`), so the skill's script skips the same matches the audit does."""
+    return [
+        {"term": term, "phrase": phrase}
+        for term, phrases in sorted(target.check.other_things.items())
+        for phrase in phrases
+    ]
 
 
 def run(target: Target, *, log: Callable[[str], None] = print) -> dict[str, str]:

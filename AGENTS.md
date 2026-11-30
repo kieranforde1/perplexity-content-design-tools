@@ -169,10 +169,13 @@ at most. A test checks both.
 `pplx-content/` (the folder named by the config's `skill.name`) is written by `audit skill` and by nothing
 else: `SKILL.md`, `references/glossary.csv` (the glossary's columns, copied),
 `references/patterns.csv` (pattern_id, message, shared_wording, how_to_use, question,
-where how_to_use is the first sentence of the proposal's "How to use it:" note) and
-`scripts/check_text.py` (standard library only). It has no build date, so a test can
-compare the committed copy with a fresh build. To change it, change the glossary, the
-patterns or the template, then run `audit skill` again.
+where how_to_use is the first sentence of the proposal's "How to use it:" note),
+`references/exceptions.csv` (term, phrase: the config's `check.other_things`, so the
+script skips the same phrases `audit check` skips) and `scripts/check_text.py` (standard
+library only). It has no build date, so a test can compare the committed copy with a
+fresh build. To change it, change the glossary, the patterns, the config's exceptions or
+the template, then run `audit skill` again. The viewer's Try it box reads the same
+exceptions, and a test runs it and the script over every committed excerpt.
 
 ## How people take part
 
