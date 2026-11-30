@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from audit import config, patterns, snippets, terms
-from audit.cli import main
+from content import config, patterns, strings, terms
+from content.cli import main
 
 GLOSSARY_HEADER = "term,status,use_instead,definition,basis,source_url\n"
 
@@ -20,7 +20,7 @@ def make_target(
     glossary_rows: str = "",
     typed: Sequence[tuple[str, str, str, str]] = (),
 ) -> config.Target:
-    """A target with invented pages, written the way `audit extract` writes them.
+    """A target with invented pages, written the way `content extract` writes them.
 
     `typed` rows are (text, kind, surface, stage) for app strings typed in by hand.
     """
@@ -37,15 +37,15 @@ def make_target(
     rows, full = [], {}
     for url, pieces in pages.items():
         for kind, text in pieces:
-            s = snippets.build(text, kind, url, "help", "other", "2026-11-27", "crawl")
+            s = strings.build(text, kind, url, "help", "other", "2026-11-27", "crawl")
             rows.append(s)
             full[s.id] = text
     for text, kind, surface, stage in typed:
-        s = snippets.build(text, kind, f"{surface}, a screen", surface, stage, "2026-11-27",
+        s = strings.build(text, kind, f"{surface}, a screen", surface, stage, "2026-11-27",
                            "typed")
         rows.append(s)
         full[s.id] = text
-    snippets.write(target.local_snippets, rows)
+    strings.write(target.local_strings, rows)
     with target.full_text.open("w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["id", "text"])
@@ -365,4 +365,4 @@ def test_the_command_without_the_local_table_says_what_to_run(
     (tmp_path / "targets").mkdir()
     (tmp_path / "targets" / "example.yaml").write_text("name: example\n")
     assert main(["patterns", "--target", "example", "--root", str(tmp_path)]) == 2
-    assert "audit extract" in capsys.readouterr().err
+    assert "content extract" in capsys.readouterr().err

@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from audit import config, pattern_table, snippets
-from audit.cli import main
+from content import config, pattern_table, strings
+from content.cli import main
 
 KNOWN = {"aaa111", "bbb222", "ccc333"}
 
@@ -58,19 +58,19 @@ def test_there_cant_be_more_pages_than_strings() -> None:
 def test_string_ids_are_needed_and_must_be_known() -> None:
     assert "string_ids is empty" in problems(string_ids="")
     assert problems(string_ids="aaa111 zzz999") == [
-        "string ID 'zzz999' isn't in the snippets table"
+        "string ID 'zzz999' isn't in the strings table"
     ]
 
 
 def test_string_ids_are_separated_by_spaces_not_commas() -> None:
     found = problems(string_ids="aaa111,bbb222", pages="1")
-    assert found == ["string ID 'aaa111,bbb222' isn't in the snippets table"]
+    assert found == ["string ID 'aaa111,bbb222' isn't in the strings table"]
 
 
-def test_surfaces_are_ones_the_snippets_table_allows() -> None:
+def test_surfaces_are_ones_the_strings_table_allows() -> None:
     assert "surfaces is empty" in problems(surfaces="")
     found = problems(surfaces="help forum")
-    assert found == [f"surface 'forum' isn't one of: {', '.join(snippets.SURFACES)}"]
+    assert found == [f"surface 'forum' isn't one of: {', '.join(strings.SURFACES)}"]
 
 
 def test_message_is_one_sentence() -> None:
@@ -125,15 +125,15 @@ def make_target(root: Path) -> config.Target:
     )
     target = config.load("example", root)
     target.data_dir.mkdir(parents=True)
-    strings = [
-        snippets.build(text, "sentence", url, "help", "other", "2026-11-27", "crawl")
+    rows = [
+        strings.build(text, "sentence", url, "help", "other", "2026-11-27", "crawl")
         for text, url in (
             ("Check your inbox for the reset link.", "https://help.example.com/a"),
             ("We emailed you a reset link.", "https://help.example.com/b"),
         )
     ]
-    snippets.write(target.public_snippets, strings)
-    ids = " ".join(s.id for s in strings)
+    strings.write(target.public_strings, rows)
+    ids = " ".join(s.id for s in rows)
     write(target.pattern_table, pattern_table.COLUMNS, [row(string_ids=ids, surfaces="help")])
     write(
         target.pattern_proposals,

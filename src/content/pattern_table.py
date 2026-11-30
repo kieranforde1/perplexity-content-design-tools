@@ -2,11 +2,11 @@
 
 Two files, both written by a person:
 - patterns.csv: the patterns that are real. There's no status column, because a row is
-  only added once a person has accepted it, and `audit check` will read every row.
+  only added once a person has accepted it, and `content check` will read every row.
 - pattern_proposals.csv: drafted rows for a person to accept or reject. The same columns,
   plus a note on how the draft was made and the decision.
 
-No code writes either file. `audit patterns --check` tests both, line by line.
+No code writes either file. `content patterns --check` tests both, line by line.
 
 This is its own module, not part of patterns.py, because patterns.py finds candidates in
 the local cache, while this file checks what a person wrote in the committed data. The
@@ -19,8 +19,8 @@ import csv
 import re
 from pathlib import Path
 
-from audit import glossary, patterns
-from audit.snippets import EXCERPT_MAX_WORDS, SURFACES
+from content import glossary, patterns
+from content.strings import EXCERPT_MAX_WORDS, SURFACES
 
 COLUMNS = (
     "pattern_id", "message", "shared_wording", "basis", "variants", "pages", "surfaces",
@@ -44,9 +44,9 @@ def read(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
-def known_ids(snippets_path: Path) -> set[str]:
-    """Every string ID in the committed snippets table."""
-    with snippets_path.open(newline="", encoding="utf-8") as f:
+def known_ids(strings_path: Path) -> set[str]:
+    """Every string ID in the committed strings table."""
+    with strings_path.open(newline="", encoding="utf-8") as f:
         return {row["id"] for row in csv.DictReader(f)}
 
 
@@ -102,7 +102,7 @@ def problems(row: dict[str, str], known: set[str], *, proposal: bool = False) ->
         found.append("string_ids is empty")
     for string_id in ids:
         if string_id not in known:
-            found.append(f"string ID {string_id!r} isn't in the snippets table")
+            found.append(f"string ID {string_id!r} isn't in the strings table")
     # Each string is on one page, so there can't be more pages than strings.
     if pages is not None and ids and pages > len(ids):
         found.append(f"pages is {pages}, but there are only {len(ids)} string IDs")

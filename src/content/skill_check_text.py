@@ -14,13 +14,13 @@ A .json file is read as a strings file, the way product UI text is usually store
 string value is checked, and its key path takes the place of the line number
 (`en.json:settings.title:1: rule`).
 
-Each line of the draft is read as one string, the way the audit reads each row of its
-table. A line that starts with # is a heading, where title case is allowed. Words in
+Each line of the draft is read as one string, the way the check reads each row of its
+strings table. A line that starts with # is a heading, where title case is allowed. Words in
 backticks are code and aren't checked. A line that contains "check-text: ignore" isn't
 checked at all, for the rare line that has to quote a word as it is.
 
-The rules are the audit's own (src/audit/matching.py in the audit repo), pasted in below
-by `audit skill`, so a word the audit passes, this script passes too:
+The rules are the check's own (src/content/matching.py in the tools repo), pasted in below
+by `content skill`, so a word the check passes, this script passes too:
 - Words to avoid count in any case. Retired (deprecated) names count when capitalized,
   because a lowercase "space" is the general word, not the old product name.
 - Terms to use are flagged when their capitals, spaces or hyphens differ from the
@@ -28,8 +28,8 @@ by `audit skill`, so a word the audit passes, this script passes too:
   project"), which only a person can tell. ALL CAPS is styling, so it's left alone too.
 - Plurals and a leading company name count as the same term.
 - A term inside a phrase that names something else ("Slack thread", "admin portal") isn't
-  a use of it. Those phrases are the audit's own, in references/exceptions.csv.
-The audit's page-specific exceptions, such as changelog pages and rename guides, don't
+  a use of it. Those phrases are the check's own, in references/exceptions.csv.
+The check's page-specific exceptions, such as changelog pages and rename guides, don't
 apply to a new draft, so they aren't here.
 """
 
@@ -42,14 +42,14 @@ import re
 import sys
 from pathlib import Path
 
-# Filled in by `audit skill`. A term can start with the company name or not.
+# Filled in by `content skill`. A term can start with the company name or not.
 COMPANY = "{{display_name}}"
 GLOSSARY = Path(__file__).resolve().parent.parent / "references" / "glossary.csv"
 EXCEPTIONS = Path(__file__).resolve().parent.parent / "references" / "exceptions.csv"
 IGNORE = "check-text: ignore"
 
-# ---- RULES: `audit skill` pastes src/audit/matching.py's rules in place of this import. ----
-from audit.matching import (  # noqa: E402
+# ---- RULES: `content skill` pastes src/content/matching.py's rules in place of this import. ----
+from content.matching import (  # noqa: E402
     form_pattern,
     inside_identifier,
     is_inside,

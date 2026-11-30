@@ -1,4 +1,4 @@
-"""`audit review`: the viewer with editing switched on, served from your own computer.
+"""`content review`: the viewer with editing switched on, served from your own computer.
 
 A person owns three things in this project, and this is where they're edited:
 
@@ -25,14 +25,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import cast
 
-from audit import glossary, typed, view
-from audit.config import Target
+from content import glossary, typed, view
+from content.config import Target
 
 HOST = "127.0.0.1"
 DEFAULT_PORT = 8765
 # The page sends this header with every save. A page on another website can't send a
 # custom header to this server without the server agreeing to it first, which it never does.
-SAVE_HEADER = "X-Audit-Review"
+SAVE_HEADER = "X-Content-Review"
 REVIEW_VALUES = ("", "accept", "reject")
 # "applied" is set by the server after a row goes into glossary.csv, never by the page.
 PROPOSAL_DECISIONS = ("", "accept", "reject")
@@ -81,8 +81,28 @@ def save_term_edit(target: Target, key: str, review: str, definition: str) -> di
     raise EditError("That term isn't in terms.csv any more. Reload the page.")
 
 
+def save_precision_mark(
+    target: Target, standard_id: str, string_id: str, right: str, note: str
+) -> dict[str, str]:
+    """Mark one row of the precision sample: is the flagged string a real problem?"""
+    if right not in ("", "yes", "no"):
+        raise EditError("Mark yes, no or leave it blank.")
+    note = " ".join(note.split())
+    if len(note) > MAX_DEFINITION_CHARS:
+        raise EditError(f"Keep the note under {MAX_DEFINITION_CHARS} characters.")
+    path = target.precision_sample
+    columns, rows = read_rows(path)
+    for row in rows:
+        if row.get("standard_id") == standard_id and row.get("string_id") == string_id:
+            row["right"] = right
+            row["note"] = note
+            write_rows(path, columns, rows)
+            return row
+    raise EditError("That string isn't in the precision sample. Reload the page.")
+
+
 def clean_typed_string(entry: dict[str, str]) -> dict[str, str]:
-    """The same rules as `audit typed --check`, so the page and the check can't disagree."""
+    """The same rules as `content typed --check`, so the page and the check can't disagree."""
     row = {c: " ".join(str(entry.get(c, "")).split()) for c in typed.COLUMNS}
     wrong = typed.problems(row)
     if wrong:
@@ -143,7 +163,7 @@ def save_proposal_edit(target: Target, edit: dict[str, object]) -> dict[str, obj
 
 def apply_proposals(target: Target) -> dict[str, object]:
     """Write accepted proposals into glossary.csv, but only if the result passes the same
-    check as `audit glossary --check`. If it doesn't, neither file changes."""
+    check as `content glossary --check`. If it doesn't, neither file changes."""
     path = proposals_path(target)
     columns, rows = read_rows(path)
     accepted = [r for r in rows if r.get("decision") == "accept"]
@@ -226,6 +246,14 @@ class ReviewHandler(BaseHTTPRequestHandler):
             elif self.path == "/api/strings/remove":
                 remove_typed_string(self.target, body)
                 result = {"removed": True}
+            elif self.path == "/api/precision":
+                result = save_precision_mark(
+                    self.target,
+                    str(body.get("standard_id", "")),
+                    str(body.get("string_id", "")),
+                    str(body.get("right", "")),
+                    str(body.get("note", "")),
+                )
             elif self.path == "/api/proposal":
                 result = save_proposal_edit(self.target, body)
             elif self.path == "/api/proposals/apply":

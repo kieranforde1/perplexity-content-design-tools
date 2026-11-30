@@ -8,7 +8,7 @@ HANDOVER.md in the same pull request as any change it describes.
 
 ## What this project is for
 
-An outside-in audit of a company's published product language, built as a working tool
+Content rules for a company's published product language, built from the outside as working tools
 rather than a one-off report. Perplexity is the first target. The tool is meant to show
 a systematic way of solving content problems:
 
@@ -19,7 +19,7 @@ a systematic way of solving content problems:
    reuse.
 
 All four steps are built. A person settles the terms in a glossary and picks the real
-patterns, and `audit check` tests the public text against both. `audit skill` turns the
+patterns, and `content check` tests the public text against both. `content skill` turns the
 glossary and the patterns into the pplx-content skill that a writer, or an AI writing
 tool, uses on new text. Recommendations, tone and style are paused. Their designs are
 under "Later" in [ROADMAP.md](ROADMAP.md). Don't build them unless the owner asks.
@@ -34,8 +34,8 @@ These aren't preferences. Breaking one can cause real harm to the owner or the c
 being audited.
 
 **Sources**
-- The audit's data comes from first-party, public sources: pages the company publishes
-  itself, readable without signing in. Only these go into `snippets.csv`.
+- The tools' data comes from first-party, public sources: pages the company publishes
+  itself, readable without signing in. Only these go into `strings.csv`.
 - Third-party public pages (reviews, tutorials, forum posts, news, screenshots seen
   online) may be read as research, to find out what the signed-in app says and whether
   a name is still in use (rule changed by the owner on 2026-11-27). What they show is
@@ -48,13 +48,13 @@ being audited.
   could open it.
 - Never automate the company's apps. App text is typed in by hand, or transcribed from
   the owner's own screenshots (see below). Screenshots are never committed.
-- Fetch politely. `audit fetch` obeys robots.txt, waits at least a second between
+- Fetch politely. `content fetch` obeys robots.txt, waits at least a second between
   requests and names a contact in its user agent. Don't work around any of that, and
   don't crawl from CI.
 
 **What gets committed**
 - Committed data holds excerpts of 20 words at most. Full page text stays in `cache/`,
-  which is gitignored and can be rebuilt with `audit fetch`.
+  which is gitignored and can be rebuilt with `content fetch`.
 - Never commit `cache/`, `private/`, `viewer/`, `reports/`, `.env` or `uv.lock`. Tests
   check that `private/` stays untracked and that committed excerpts stay short.
 - No code reads `private/`. It's for the owner's own notes.
@@ -73,15 +73,25 @@ being audited.
   the team, because outside-in work can't know the reasons behind a choice.
 - A standard is only called a company rule if the company published it.
 
+**How everything is written** (the owner's style, for code comments, docs, the viewer,
+cards and commit messages)
+- Plain statements. Nothing that reads as AI-written: no em dashes, no "ensure",
+  "leverage", "seamless", "robust" or "comprehensive", and no clever or question titles.
+- Say a fact once, where it belongs. No label or boilerplate repeated on every row or card.
+- Keep the deterministic tools (glossary, check, patterns, skill) apart from the analysis
+  (the front-page cards and the Patterns tab).
+- This is a demo of a method for one reader, not a production system. Build what shows
+  the method; leave out what only production would need.
+
 **Ask the owner before you**
-- change the columns of `data/<target>/snippets.csv` (later steps and hand labels
+- change the columns of `data/<target>/strings.csv` (later steps and hand labels
   depend on them)
 - add a source, a surface or a stage
 - add a dependency
 - delete or overwrite anything a person has filled in (`review`, `definition`,
   `typed_strings.csv`, `glossary.csv`, `patterns.csv`, a proposal's `decision`, the
   `right` and `note` columns of `precision_sample.csv`)
-- run `audit terms` while the review page may be in use: it rewrites `terms.csv` and can
+- run `content terms` while the review page may be in use: it rewrites `terms.csv` and can
   overwrite edits saved during the run
 
 ## Where things live
@@ -89,47 +99,60 @@ being audited.
 | Path | What it is |
 | --- | --- |
 | `targets/<name>.yaml` | Everything company-specific: sources, stage rules, boilerplate, term settings |
-| `src/audit/cli.py` | The `audit` command and its subcommands |
-| `src/audit/fetch.py` | Polite crawler. Writes `cache/<target>/` |
-| `src/audit/extract.py` | Turns cached pages into the snippets table |
-| `src/audit/snippets.py` | The snippets table: columns, IDs, allowed values |
-| `src/audit/terms.py` | The term map: candidates, clusters, decisions, questions |
-| `src/audit/patterns.py` | `audit patterns`: groups look-alike sentences. Writes `cache/<target>/pattern_candidates.csv` |
-| `src/audit/pattern_table.py` | Rules for `patterns.csv` and `pattern_proposals.csv`, used by `audit patterns --check` |
-| `src/audit/view.py`, `viewer.html` | The offline viewer |
-| `src/audit/review.py` | The local review page, which saves a person's edits |
-| `src/audit/typed.py` | Rules for typed app strings, used by `audit typed`, extract and review |
-| `src/audit/glossary.py` | Rules for the glossary, used by `audit glossary --check` and by applying proposals |
-| `src/audit/matching.py` | The only copy of the matching rules (how a term is found and judged). Standard library only. `check` and `terms` import it, and `audit skill` pastes it into the skill's script |
-| `src/audit/check.py` | `audit check`: tests the public text against the glossary and the patterns table |
-| `src/audit/precision.py` | `audit sample`: draws flagged strings for a person to mark, and scores the marks |
-| `src/audit/evidence.py` | Decides which excerpts are committed |
-| `src/audit/skill.py`, `skill_template.md`, `skill_check_text.py` | `audit skill`: builds the pplx-content skill from the template, the check script and matching.py's rules |
-| `src/audit/viewer_check.js` | The Try it box: a JavaScript copy of the rules, held to the Python answers by a test over every committed excerpt |
+| `src/content/cli.py` | The `content` command and its subcommands |
+| `src/content/fetch.py` | Polite crawler. Writes `cache/<target>/` |
+| `src/content/extract.py` | Turns cached pages into the strings table |
+| `src/content/strings.py` | The strings table: columns, IDs, allowed values |
+| `src/content/terms.py` | The term map: candidates, clusters, decisions, questions |
+| `src/content/patterns.py` | `content patterns`: groups look-alike sentences. Writes `cache/<target>/pattern_candidates.csv` |
+| `src/content/pattern_table.py` | Rules for `patterns.csv` and `pattern_proposals.csv`, used by `content patterns --check` |
+| `src/content/view.py`, `viewer.html` | The offline viewer |
+| `src/content/review.py` | The local review page, which saves a person's edits |
+| `src/content/typed.py` | Rules for typed app strings, used by `content typed`, extract and review |
+| `src/content/glossary.py` | Rules for the glossary, used by `content glossary --check` and by applying proposals |
+| `src/content/matching.py` | The only copy of the matching rules (how a term is found and judged). Standard library only. `check` and `terms` import it, and `content skill` pastes it into the skill's script |
+| `src/content/check.py` | `content check`: tests the public text against the glossary and the patterns table |
+| `src/content/precision.py` | `content sample`: draws flagged strings for a person to mark, and scores the marks |
+| `src/content/evidence.py` | Decides which excerpts are committed |
+| `src/content/skill.py`, `skill_template.md`, `skill_check_text.py` | `content skill`: builds the pplx-content skill from the template, the check script and matching.py's rules |
+| `src/content/viewer_check.js` | The Try it box: a JavaScript copy of the rules, held to the Python answers by a test over every committed excerpt |
 | `data/<target>/` | Committed outputs: the public strings table, terms, term candidates, typed app strings, patterns, front-page headlines |
 | `pplx-content/` | The generated skill, named by the config's `skill.name`. Committed, never edited by hand |
 | `tests/` | One test file per step, plus checks on the committed data |
 
 ### Data contracts
 
-Readers see each row of the snippets table as a "string": the viewer, docs and finding
-text say "string". The file, its columns and the code keep the name "snippet".
+### Words this project uses
 
-`snippets.csv` columns (locked): id, excerpt, kind, source_url, surface, stage,
-captured_on, method, hash. Allowed values are in `src/audit/snippets.py`. There are two
+Use these words, and only these, in code, docs, the viewer and commit messages:
+
+- **string**: one row of the strings table, a piece of text from a page or the app.
+- **term**: a word or name in the glossary.
+- **rule**: a glossary row or a pattern. A string *breaks* a rule.
+- **problem**: one string breaking one rule, as the script, the test box and
+  `--baseline` report it.
+- **finding**: one row of `findings.csv`, which groups a rule's problems by surface.
+- **pattern**: a message said in more than one place, with one shared string to reuse.
+- **retired**: what the viewer and docs call a glossary row whose status is
+  `deprecated` (the data value stays `deprecated`).
+- **the check**: `content check` and the rules it runs. **The tools**: the whole repo.
+  Don't call either "the audit".
+
+`strings.csv` columns (locked): id, excerpt, kind, source_url, surface, stage,
+captured_on, method, hash. Allowed values are in `src/content/strings.py`. There are two
 copies of the table:
 
-- `cache/<target>/snippets.csv` (local, gitignored): every row with its excerpt. `terms`
+- `cache/<target>/strings.csv` (local, gitignored): every row with its excerpt. `terms`
   and `view` read this when it exists.
-- `data/<target>/snippets.csv` (committed): every row, but the excerpt is only filled in
-  for evidence, meaning snippets cited in `terms.csv`, the first `evidence_per_finding`
-  snippets of each row in `findings.csv`, and typed strings. The config's
+- `data/<target>/strings.csv` (committed): every row, but the excerpt is only filled in
+  for evidence, meaning strings cited in `terms.csv`, the first `evidence_per_finding`
+  strings of each row in `findings.csv`, and typed strings. The config's
   `max_committed_excerpts` caps how many, and a test enforces it. The repo commits
   evidence, not a copy of the company's pages.
 
-`cache/<target>/full_text.csv` holds each snippet's full text by ID, for counting.
+`cache/<target>/full_text.csv` holds each string's full text by ID, for counting.
 
-`terms.csv` is written by `audit terms`, but a person owns three columns: `term`,
+`terms.csv` is written by `content terms`, but a person owns three columns: `term`,
 `review` (accept, reject or blank) and `definition`. They're matched on the `key`
 column and kept on every re-run. Never write to them from code, except through the
 review page.
@@ -139,17 +162,17 @@ the review page, and never by other code: term, status (use, avoid or deprecated
 use_instead, definition, basis and source_url. `basis` says how sure we can be:
 `published` (Perplexity said it, and source_url points to where), `observed` (its public
 text uses the term this way) or `recommendation` (the reviewer's suggestion, never
-presented as Perplexity's rule). `audit glossary --check` checks the file.
+presented as Perplexity's rule). `content glossary --check` checks the file.
 
 `glossary_proposals.csv` holds drafted glossary rows for a person to review: section,
 the glossary columns, change (`update` an existing term or `add` a new one), evidence_id,
 note and decision (blank, accept, reject, or `applied` once "Apply accepted" has written
-it into `glossary.csv`, after the same check as `audit glossary --check`).
+it into `glossary.csv`, after the same check as `content glossary --check`).
 
 `patterns.csv` holds the patterns a person has accepted, and is never written by code:
 pattern_id, message (one sentence), shared_wording, basis (as in the glossary), variants
 and pages (counts from the string IDs), surfaces (space-separated), question and
-string_ids (space-separated IDs from `data/<target>/snippets.csv`). There's no status
+string_ids (space-separated IDs from `data/<target>/strings.csv`). There's no status
 column: every row is a real pattern, and every row asks the team a question. Shared
 wording uses the glossary's `use` terms, and it's a recommendation unless the company
 published it.
@@ -157,18 +180,18 @@ published it.
 `pattern_proposals.csv` holds drafted patterns for a person to decide: the same columns,
 plus note (how the draft was made, and where it was changed to match the glossary) and
 decision (blank, accept or reject). For now a person copies accepted rows into
-`patterns.csv`; a review tab will do it later. `audit patterns --check` checks both files,
+`patterns.csv`; a review tab will do it later. `content patterns --check` checks both files,
 including that quoted text is 20 words at most.
 
 `typed_strings.csv` holds app text from normal use of the product, typed in by hand or
 transcribed from the owner's screenshots and checked by the owner: text, kind, source_url,
 surface, stage, captured_on. 20 words at most per string. `source_url` is a web address,
-or a short description such as "web app, sign-up screen". `audit typed --check` checks
+or a short description such as "web app, sign-up screen". `content typed --check` checks
 the file. Never add strings that didn't come from a person's own use of the product, and
 leave out anything personal: usernames, account details and the person's own chats.
 
-`precision_sample.csv` is drawn once by `audit sample` and then belongs to a person:
-standard_id, category, snippet_id, flagged (the words the check marked), source_url,
+`precision_sample.csv` is drawn once by `content sample` and then belongs to a person:
+standard_id, category, string_id, flagged (the words the check marked), source_url,
 right (blank, yes or no) and note. Its strings are committed as evidence, so they count
 toward `max_committed_excerpts`.
 
@@ -177,29 +200,30 @@ words at most), tab (findings, glossary or terms) and term. A card opens that ta
 for the term, so the term must be in the glossary. Anything quoted in a line is 20 words
 at most. A test checks both.
 
-`pplx-content/` (the folder named by the config's `skill.name`) is written by `audit skill` and by nothing
+`pplx-content/` (the folder named by the config's `skill.name`) is written by `content skill` and by nothing
 else: `SKILL.md`, `references/glossary.csv` (the glossary's columns, copied),
 `references/patterns.csv` (pattern_id, message, shared_wording, how_to_use, question,
 where how_to_use is the first sentence of the proposal's "How to use it:" note),
 `references/exceptions.csv` (term, phrase: the config's `check.other_things`, so the
-script skips the same phrases `audit check` skips) and `scripts/check_text.py` (standard
+script skips the same phrases `content check` skips) and `scripts/check_text.py` (standard
 library only). It has no build date, so a test can compare the committed copy with a
 fresh build. To change it, change the glossary, the patterns, the config's exceptions or
-the template, then run `audit skill` again. The viewer's Try it box reads the same
+the template, then run `content skill` again. The viewer's Try it box reads the same
 exceptions, and a test runs it and the script over every committed excerpt.
 
 ## How people take part
 
-The tool proposes and a person decides. Two steps need a person:
+The tool proposes and a person decides. Three steps need a person:
 
 - **Reviewing terms:** accepting or rejecting each proposed term and writing definitions
   in their own words.
 - **Adding app strings** from normal use of the product.
+- **Marking the precision sample:** saying whether each flagged string is a real problem.
 
-Both are done in the local review page:
+All three are done in the local review page:
 
 ```bash
-uv run audit review --target perplexity
+uv run content review --target perplexity
 ```
 
 ## How to work on it
@@ -217,7 +241,7 @@ Run all three before committing. CI runs them on every pull request.
 - **Commit messages say why** the change was made. The diff already shows what changed.
 - **Check `git config user.email` before committing.** Commits must use the owner's
   personal identity for this repo.
-- **Fetch needs `AUDIT_CONTACT` set.** Most work doesn't need fetch at all: `extract`,
+- **Fetch needs `FETCH_CONTACT` set.** Most work doesn't need fetch at all: `extract`,
   `terms`, `view` and `review` all run from the cache and the committed data.
 - **New behavior gets a test.** Fixtures in `tests/fixtures/` are invented examples, not
   copies of the company's pages.

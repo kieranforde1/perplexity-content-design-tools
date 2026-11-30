@@ -1,6 +1,6 @@
 # Roadmap
 
-Every step reads the strings table (`snippets.csv`) and writes its own table. Adding a
+Every step reads the strings table (`strings.csv`) and writes its own table. Adding a
 step means adding a file, not rebuilding.
 
 The goal is to show that the tool spots terminology and pattern problems the same way
@@ -24,11 +24,11 @@ analysis is the front-page cards and the Patterns tab.
 
 ## Later
 
-- **Tone and style** (`audit tone`, `audit style`). Tone is the hardest step and isn't
+- **Tone and style** (`content tone`, `content style`). Tone is the hardest step and isn't
   needed to show the method.
 - **More checks** from a standards register: heading case by surface, error messages
   that say what happened and what to do, button labels, reading level by stage.
-- **Recommendations** (`audit recommend`): changes at the level of a string, a pattern or
+- **Recommendations** (`content recommend`): changes at the level of a string, a pattern or
   the system, each with reach, effort, confidence and a question for the team.
 - **A review tab for pattern proposals.** For now, a person copies accepted rows into `patterns.csv` by hand.
 - **An example target**, so someone new can run the tool on invented data.
@@ -70,18 +70,18 @@ Authority, strongest first: **published** (the company states it publicly), **pr
 own most common usage on a surface). A standard is never called a company rule unless
 the company published it.
 
-### `audit recommend` → `data/<target>/recommendations.csv`
+### `content recommend` → `data/<target>/recommendations.csv`
 
 rec_id, goal, level (`string`, `pattern` or `system`), change, finding_ids, reach, effort
 (`small`, `medium` or `large`), confidence (`high`, `medium` or `low`) and question. They
 state facts as facts and never present a guess about the reasons behind a choice as a
 fact.
 
-### `audit skill` → `pplx-content/`
+### `content skill` → `pplx-content/`
 
 The pplx-content skill applies the glossary and the patterns to new text. It's
-generated from the committed data, and its check script carries the audit's own matching
-rules (`src/audit/matching.py`) word for word, so the two judge text the same way. Its
+generated from the committed data, and its check script carries the check's own matching
+rules (`src/content/matching.py`) word for word, so the two judge text the same way. Its
 layout follows Perplexity's public `pplx-graph` skill package (downloaded once from the
 Brand Hub, read for its structure and deleted): a `SKILL.md` with its rules first, a
 changelog, when to load it, routing, tracks, an operating flow, a QA report and

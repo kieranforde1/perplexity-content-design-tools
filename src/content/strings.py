@@ -1,7 +1,7 @@
-"""The snippets table: one row per piece of public text.
+"""The strings table: one row per piece of public text.
 
 Every step reads this table, so its columns are fixed. Change them only on purpose:
-later steps (patterns, style, tone labels) refer to snippets by `id`.
+later steps (patterns, style, tone labels) refer to strings by `id`.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ EXCERPT_MAX_WORDS = 20
 
 
 @dataclass(frozen=True)
-class Snippet:
+class String:
     id: str
     excerpt: str
     kind: str
@@ -36,7 +36,7 @@ class Snippet:
     hash: str
 
 
-COLUMNS = tuple(f.name for f in fields(Snippet))
+COLUMNS = tuple(f.name for f in fields(String))
 
 
 def make_excerpt(text: str) -> str:
@@ -50,7 +50,7 @@ def make_id(source_url: str, kind: str, text: str) -> str:
     """A short ID that stays the same every time the same page is re-crawled.
 
     It changes only if the text, its kind or its URL changes. That keeps hand labels
-    attached to the snippet they were written for.
+    attached to the string they were written for.
     """
     key = f"{source_url}\n{kind}\n{text}"
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
@@ -69,7 +69,7 @@ def build(
     stage: str,
     captured_on: str,
     method: str,
-) -> Snippet:
+) -> String:
     text = " ".join(text.split())
     for value, allowed, name in (
         (kind, KINDS, "kind"),
@@ -79,7 +79,7 @@ def build(
     ):
         if value not in allowed:
             raise ValueError(f"Unknown {name} {value!r}. Use one of: {', '.join(allowed)}")
-    return Snippet(
+    return String(
         id=make_id(source_url, kind, text),
         excerpt=make_excerpt(text),
         kind=kind,
@@ -92,15 +92,15 @@ def build(
     )
 
 
-def write(path: Path, snippets: list[Snippet]) -> None:
+def write(path: Path, strings: list[String]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=COLUMNS)
         writer.writeheader()
-        for s in snippets:
+        for s in strings:
             writer.writerow(asdict(s))
 
 
-def read(path: Path) -> list[Snippet]:
+def read(path: Path) -> list[String]:
     with path.open(newline="", encoding="utf-8") as f:
-        return [Snippet(**row) for row in csv.DictReader(f)]
+        return [String(**row) for row in csv.DictReader(f)]

@@ -1,11 +1,11 @@
 import csv
 from pathlib import Path
 
-from audit import config, evidence, snippets
+from content import config, evidence, strings
 
 
-def make(text: str, method: str = "crawl") -> snippets.Snippet:
-    return snippets.build(
+def make(text: str, method: str = "crawl") -> strings.String:
+    return strings.build(
         text, "sentence", "https://docs.example.com/a", "docs", "other", "2026-11-25", method
     )
 
@@ -20,12 +20,12 @@ def target(root: Path, limit: int = 500, per_finding: int = 5) -> config.Target:
     return config.load("example", root)
 
 
-def write_findings(t: config.Target, *snippet_ids: list[str]) -> None:
+def write_findings(t: config.Target, *string_ids: list[str]) -> None:
     t.data_dir.mkdir(parents=True, exist_ok=True)
     with (t.data_dir / "findings.csv").open("w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["finding_id", "snippet_ids"])
-        writer.writerows([(f"f{n}", " ".join(ids)) for n, ids in enumerate(snippet_ids)])
+        writer.writerow(["finding_id", "string_ids"])
+        writer.writerows([(f"f{n}", " ".join(ids)) for n, ids in enumerate(string_ids)])
 
 
 def test_each_finding_keeps_only_its_first_few_excerpts(tmp_path: Path) -> None:
@@ -33,7 +33,7 @@ def test_each_finding_keeps_only_its_first_few_excerpts(tmp_path: Path) -> None:
     a, b, c, d = (make(f"Finding sentence {n}.") for n in "abcd")
     write_findings(t, [a.id, b.id, c.id], [d.id])
     evidence.write_public_copy(t, [a, b, c, d], log=lambda _: None)
-    committed = snippets.read(t.public_snippets)
+    committed = strings.read(t.public_strings)
     assert [s.excerpt for s in committed] == [a.excerpt, b.excerpt, "", d.excerpt]
 
 
@@ -68,10 +68,10 @@ def test_going_over_the_limit_is_reported(tmp_path: Path) -> None:
 def test_viewer_falls_back_to_the_committed_copy(tmp_path: Path) -> None:
     t = target(tmp_path)
     assert evidence.load_table(t) == ([], False)
-    snippets.write(t.public_snippets, [make("Committed row.")])
+    strings.write(t.public_strings, [make("Committed row.")])
     rows, full = evidence.load_table(t)
     assert len(rows) == 1 and not full
-    snippets.write(t.local_snippets, [make("Local row."), make("Another local row.")])
+    strings.write(t.local_strings, [make("Local row."), make("Another local row.")])
     rows, full = evidence.load_table(t)
     assert len(rows) == 2 and full
     # The evidence-only build skips the local copy even when it's there.

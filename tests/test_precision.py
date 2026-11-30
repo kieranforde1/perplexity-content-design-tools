@@ -1,11 +1,11 @@
-"""Tests for `audit sample`, the hand-marked accuracy check. Every snippet is invented."""
+"""Tests for `content sample`, the hand-marked accuracy check. Every string is invented."""
 
 from pathlib import Path
 
 import pytest
 from test_check import findings, write_target
 
-from audit import evidence, precision, snippets, terms
+from content import evidence, precision, strings, terms
 
 GLOSSARY = "Disabled,avoid,Turned off,,recommendation,\nHelp Panel,use,,,observed,\n"
 
@@ -30,9 +30,9 @@ def test_run_never_overwrites_a_persons_marks(tmp_path: Path) -> None:
     findings(target)
     rows = precision.run(target, log=lambda _: None)
     # Sampled strings are committed as evidence, so a person can read what they mark.
-    public = {s.id: s for s in snippets.read(target.public_snippets)}
-    assert all(public[r["snippet_id"]].excerpt for r in rows)
-    assert {r["snippet_id"] for r in rows} <= evidence.sample_ids(target)
+    public = {s.id: s for s in strings.read(target.public_strings)}
+    assert all(public[r["string_id"]].excerpt for r in rows)
+    assert {r["string_id"] for r in rows} <= evidence.sample_ids(target)
     with pytest.raises(FileExistsError):
         precision.run(target, log=lambda _: None)
 

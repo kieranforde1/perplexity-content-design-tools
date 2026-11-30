@@ -1,4 +1,4 @@
-standard_id,category,snippet_id,flagged,source_url,right,note
+standard_id,category,string_id,flagged,source_url,right,note
 glossary:Enabled,avoided term,fa4d4c0e1573,enabled,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,,
 glossary:Disabled,avoided term,f08a2527d782,disabled,https://www.perplexity.ai/help-center/en/articles/11187370-managing-users-and-access-control.md,,
 glossary:enable,avoided term,6e28e961403f,Enable,https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server.md,,

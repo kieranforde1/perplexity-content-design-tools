@@ -1,4 +1,4 @@
-"""`audit skill`: build a content skill from the glossary and the patterns.
+"""`content skill`: build a content skill from the glossary and the patterns.
 
 The skill is what a writer, or an AI writing tool, uses on new text: the settled terms,
 the strings to reuse, and a script that checks a draft the same way every time. It's
@@ -12,7 +12,7 @@ time the skill loads.
 
 Everything in it comes from committed data (glossary.csv, patterns.csv, the "How to
 use it:" start of each note in pattern_proposals.csv, and the config's check exceptions),
-so the audit and the skill work from the same rules. There's no build date: the only
+so the check and the skill work from the same rules. There's no build date: the only
 dates are the evidence range, taken from the strings table. So the same data always
 gives the same files, and a test can compare the committed copy with a fresh build.
 
@@ -27,8 +27,8 @@ import io
 from collections.abc import Callable
 from pathlib import Path
 
-from audit import glossary, pattern_table, patterns, snippets
-from audit.config import Target
+from content import glossary, pattern_table, patterns, strings
+from content.config import Target
 
 VERSION = "0.3"
 TEMPLATE = Path(__file__).parent / "skill_template.md"
@@ -78,10 +78,10 @@ def how_to_use(note: str) -> str:
 
 def evidence_dates(target: Target) -> tuple[str, str]:
     """The first and last capture dates in the committed strings table."""
-    with target.public_snippets.open(newline="", encoding="utf-8") as f:
+    with target.public_strings.open(newline="", encoding="utf-8") as f:
         dates = sorted({r["captured_on"] for r in csv.DictReader(f) if r["captured_on"]})
     if not dates:
-        raise ValueError(f"No capture dates in {target.public_snippets}")
+        raise ValueError(f"No capture dates in {target.public_strings}")
     return dates[0], dates[-1]
 
 
@@ -104,7 +104,7 @@ def terms_section(entries: list[dict[str, str]], company: str) -> str:
     lines = [
         f"`references/glossary.csv` has {len(entries)} terms. {bases['published']} come "
         f"from {company}'s own pages, {bases['observed']} from how its public text uses "
-        f"them, and {bases['recommendation']} are this audit's suggestions.",
+        f"them, and {bases['recommendation']} are the reviewer's suggestions.",
         "",
         "### Retired names",
         "",
@@ -137,7 +137,7 @@ def patterns_section(rows: list[dict[str, str]], company: str) -> str:
     the open questions are in references/patterns.csv."""
     lines = [
         f"These {len(rows)} messages each have one string to reuse, in "
-        f"`references/patterns.csv`. The strings are this audit's suggestions, not "
+        f"`references/patterns.csv`. The strings are the reviewer's suggestions, not "
         f"wording {company} has published.",
         "",
     ]
@@ -202,7 +202,7 @@ def render(target: Target) -> dict[str, str]:
     if problems:
         line, problem = problems[0]
         raise ValueError(f"Fix the glossary first (line {line}: {problem}).")
-    known = pattern_table.known_ids(target.public_snippets)
+    known = pattern_table.known_ids(target.public_strings)
     pattern_problems = pattern_table.check_file(target.pattern_table, known)
     if pattern_problems:
         line, problem = pattern_problems[0]
@@ -223,7 +223,7 @@ def render(target: Target) -> dict[str, str]:
         "captured_from": first,
         "captured_to": last,
         "brand_link": brand_link(target),
-        "stages": " | ".join(snippets.STAGES),
+        "stages": " | ".join(strings.STAGES),
         "terms": terms_section(entries, company),
         "patterns": patterns_section(rows, company),
         "benchmarks": "\n".join(f"- {p}" for p in benchmark_prompts(entries, rows, company)),
@@ -252,13 +252,13 @@ def script_text(company: str) -> str:
     script = SCRIPT.read_text(encoding="utf-8").replace("{{display_name}}", company)
     head, rest = script.split(RULES_START, 1)
     _, tail = rest.split(RULES_END, 1)
-    start = f"{RULES_START} from src/audit/matching.py in the audit repo. ----"
+    start = f"{RULES_START} from src/content/matching.py in the tools repo. ----"
     return f"{head}{start}\n\n{rules}\n\n{RULES_END}{tail}"
 
 
 def exception_rows(target: Target) -> list[dict[str, str]]:
-    """The audit's phrases that contain a term but name something else (the config's
-    `check.other_things`), so the skill's script skips the same matches the audit does."""
+    """The phrases that contain a term but name something else (the config's
+    `check.other_things`), so the skill's script skips the same matches the check does."""
     return [
         {"term": term, "phrase": phrase}
         for term, phrases in sorted(target.check.other_things.items())

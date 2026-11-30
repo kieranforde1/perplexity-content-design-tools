@@ -1,4 +1,4 @@
-"""`audit fetch`: download a target's public pages into cache/, politely.
+"""`content fetch`: download a target's public pages into cache/, politely.
 
 Polite means: read robots.txt first and obey it, wait between requests, and say who
 we are in the user agent so a site owner can get in touch. Plain HTTP GET only.
@@ -22,8 +22,8 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 from urllib.robotparser import RobotFileParser
 
-from audit import REPO_URL, __version__
-from audit.config import Target
+from content import REPO_URL, __version__
+from content.config import Target
 
 BOT_NAME = "perplexity-content-design-tools"
 MAX_BYTES = 5_000_000
@@ -76,11 +76,11 @@ def http_get(url: str, user_agent: str) -> Response:
 
 
 def contact_from_env() -> str:
-    contact = os.environ.get("AUDIT_CONTACT", "").strip()
+    contact = os.environ.get("FETCH_CONTACT", "").strip()
     if not contact:
         raise FetchError(
-            "Set AUDIT_CONTACT to an email address before fetching, for example:\n"
-            "  export AUDIT_CONTACT=you@example.com\n"
+            "Set FETCH_CONTACT to an email address before fetching, for example:\n"
+            "  export FETCH_CONTACT=you@example.com\n"
             "It goes in the user agent so site owners can reach you."
         )
     return contact

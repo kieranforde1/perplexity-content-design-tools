@@ -151,7 +151,7 @@ analysis_exclude:
 
 terms:
   # Names to look for even if they're never capitalized mid-sentence. A seed is only
-  # proposed if first-party snippets actually use it.
+  # proposed if first-party strings actually use it.
   seeds:
     - Agent API
     - Search API
@@ -305,7 +305,7 @@ terms:
     - Databricks
     - Microsoft Teams
   # Excerpts approved as boilerplate: each counts on one page only, not once per page.
-  # `audit terms` lists candidates (text on more than 10 pages) in
+  # `content terms` lists candidates (text on more than 10 pages) in
   # cache/perplexity/repeated_text.csv. Add the ones you approve here.
   repeated_text: []
   # Most terms to propose for review. The rest stay in term_candidates.csv.
@@ -313,7 +313,7 @@ terms:
   # A term on fewer pages than this is "too few to tell", not "consistent".
   consistent_min_pages: 3
 
-# Exceptions for `audit check`, where a match isn't a mistake.
+# Exceptions for `content check`, where a match isn't a mistake.
 check:
   # A changelog records the past, so an old name there was right when it was written.
   history_surfaces:
@@ -411,7 +411,7 @@ check:
       - /docs/resources/feature-roadmap
       - /decider-for-mac
 
-# Settings for `audit patterns`, which groups look-alike sentences.
+# Settings for `content patterns`, which groups look-alike sentences.
 patterns:
   # Look-alikes share at least this share of their words. Decided on 2026-11-27: groups
   # chain, so a looser setting such as 0.6 pulls unrelated sentences into one group.
@@ -423,17 +423,17 @@ patterns:
     - Enterprise Pro
     - Enterprise Max
 
-# The committed snippets table only fills in excerpts for evidence rows. A test fails if
+# The committed strings table only fills in excerpts for evidence rows. A test fails if
 # it holds more than this many.
 max_committed_excerpts: 1200
-# How many of each finding's snippets keep their excerpt, to illustrate it rather than
+# How many of each finding's strings keep their excerpt, to illustrate it rather than
 # list every one.
 evidence_per_finding: 5
 
 # Strings from my own use of the web and iOS apps, typed in by hand.
 typed_strings: data/perplexity/typed_strings.csv
 
-# The skill `audit skill` builds, in a folder of this name at the top of the repo. It
+# The skill `content skill` builds, in a folder of this name at the top of the repo. It
 # follows Perplexity's naming for its public skills, and SKILL.md says it's unofficial.
 skill:
   name: pplx-content

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from audit import check, config, glossary, pattern_table, snippets, view
+from content import check, config, glossary, pattern_table, strings, view
 
 
 def make_target(root: Path) -> config.Target:
@@ -17,15 +17,15 @@ def make_target(root: Path) -> config.Target:
         "sources:\n  - name: docs\n    surface: docs\n    urls: [https://docs.example.com/a]\n"
     )
     target = config.load("example", root)
-    hostile = snippets.build(
+    hostile = strings.build(
         "Close the tag </script><script>alert(1)</script> early",
         "sentence", "javascript:alert(1)", "docs", "other", "2026-11-25", "crawl",
     )
-    normal = snippets.build(
+    normal = strings.build(
         "Use the Search API.", "sentence", "https://docs.example.com/a", "docs", "first-use",
         "2026-11-25", "crawl",
     )
-    snippets.write(target.data_dir / "snippets.csv", [hostile, normal])
+    strings.write(target.data_dir / "strings.csv", [hostile, normal])
     return target
 
 
@@ -39,7 +39,7 @@ def test_viewer_is_offline_and_labeled(tmp_path: Path) -> None:
     assert not re.search(r'<(script|link|img)[^>]+(src|href)="https?://', html)
     assert "@font-face" not in html and "url(" not in html
     # The overview comes first and the source data last. The review tabs that follow are
-    # hidden unless the page is served by `audit review`.
+    # hidden unless the page is served by `content review`.
     tabs = re.findall(r'role="tab" id="tab-([a-z-]+)"[^>]*?(hidden)?>', html)
     assert [t for t, hidden in tabs if not hidden] == [
         "overview", "check", "patterns", "glossary", "source",
@@ -60,7 +60,7 @@ def test_page_text_cannot_break_out_of_the_data_block(tmp_path: Path) -> None:
     html = view.run(make_target(tmp_path), log=lambda _: None).read_text()
     block = html.split('type="application/json">', 1)[1].split("</script>", 1)[0]
     data = json.loads(block)
-    assert "</script><script>alert(1)" in data["snippets"][0]["excerpt"]
+    assert "</script><script>alert(1)" in data["strings"][0]["excerpt"]
     assert "<script>alert" not in block
 
 
@@ -71,7 +71,7 @@ def write_csv(path: Path, columns: tuple[str, ...], rows: list[dict[str, str]]) 
         writer.writerows(rows)
 
 
-def add_glossary_and_findings(target: config.Target, snippet_ids: str) -> None:
+def add_glossary_and_findings(target: config.Target, string_ids: str) -> None:
     write_csv(target.glossary, glossary.COLUMNS, [
         {"term": "Search API", "status": "use", "use_instead": "", "definition": "",
          "basis": "published", "source_url": "https://docs.example.com/a"},
@@ -79,7 +79,7 @@ def add_glossary_and_findings(target: config.Target, snippet_ids: str) -> None:
          "basis": "recommendation", "source_url": ""},
     ])
     write_csv(target.data_dir / "findings.csv", check.FINDING_COLUMNS, [
-        FINDING | {"snippet_ids": snippet_ids},
+        FINDING | {"string_ids": string_ids},
     ])
 
 
@@ -87,13 +87,13 @@ FINDING = {
     "finding_id": "abc", "standard_id": "glossary:Search API", "category": "capitalization",
     "term": "Search API", "written": "'search API' (2)", "count": "2", "surfaces": "docs",
     "issue": "In running text, 'Search API' is written 'search API' (2).",
-    "fix": "Write 'Search API'.", "question": "", "snippet_ids": "",
+    "fix": "Write 'Search API'.", "question": "", "string_ids": "",
 }
 
 
 def test_glossary_and_rules_are_included(tmp_path: Path) -> None:
     target = make_target(tmp_path)
-    normal = snippets.read(target.public_snippets)[1]
+    normal = strings.read(target.public_strings)[1]
     add_glossary_and_findings(target, f"{normal.id} notarealid")
     data = view.build_data(target, date(2026, 11, 26))
     assert data["glossary"] == glossary.read(target.glossary)
@@ -120,12 +120,12 @@ def test_glossary_and_rules_are_included(tmp_path: Path) -> None:
 def finding(standard_id: str, category: str, ids: list[str], **more: str) -> dict[str, str]:
     return FINDING | {
         "standard_id": standard_id, "category": category, "term": standard_id.split(":")[1],
-        "snippet_ids": " ".join(ids), "count": str(len(ids)),
+        "string_ids": " ".join(ids), "count": str(len(ids)),
     } | more
 
 
-def snippet(text: str, url: str, excerpt: bool = True) -> snippets.Snippet:
-    s = snippets.build(text, "sentence", url, "help", "other", "2026-11-25", "crawl")
+def string(text: str, url: str, excerpt: bool = True) -> strings.String:
+    s = strings.build(text, "sentence", url, "help", "other", "2026-11-25", "crawl")
     return s if excerpt else replace(s, excerpt="")
 
 
@@ -138,8 +138,8 @@ GLOSSARY = [
 
 
 def test_findings_for_one_rule_become_one_row() -> None:
-    a = snippet("Open the Widget here.", "https://e.com/a")
-    b = snippet("Widgets help.", "https://e.com/b")
+    a = string("Open the Widget here.", "https://e.com/a")
+    b = string("Widgets help.", "https://e.com/b")
     by_id = {s.id: s for s in (a, b)}
     findings = [
         # The same string on two surfaces' findings is still one string.
@@ -160,7 +160,7 @@ def test_findings_for_one_rule_become_one_row() -> None:
 
 
 def test_rules_are_stated_from_the_data_and_sorted_for_reading() -> None:
-    s = snippet("Copy the API Key, then the API-key.", "https://e.com/a")
+    s = string("Copy the API Key, then the API-key.", "https://e.com/a")
     by_id = {s.id: s}
     findings = [
         finding("glossary:API key", "capitalization", [s.id], written="'API Key' (1)"),
@@ -190,8 +190,8 @@ def test_rules_are_stated_from_the_data_and_sorted_for_reading() -> None:
 
 
 def test_strings_without_text_are_one_line_with_their_pages() -> None:
-    shown = snippet("Open the Widget here.", "https://e.com/a")
-    hidden = [snippet(f"Widget number {n}.", f"https://e.com/{n % 2}", excerpt=False)
+    shown = string("Open the Widget here.", "https://e.com/a")
+    hidden = [string(f"Widget number {n}.", f"https://e.com/{n % 2}", excerpt=False)
               for n in range(3)]
     by_id = {s.id: s for s in [shown, *hidden]}
     ids = [shown.id] + [s.id for s in hidden]
@@ -214,19 +214,19 @@ def test_check_tab_says_more_strings_once_not_per_string(tmp_path: Path) -> None
 
 def test_evidence_only_build_uses_committed_rows_with_excerpts(tmp_path: Path) -> None:
     target = make_target(tmp_path)
-    hostile, normal = snippets.read(target.public_snippets)
+    hostile, normal = strings.read(target.public_strings)
     # The committed copy keeps one excerpt. The local copy has a row the build must not see.
-    snippets.write(target.public_snippets, [hostile, replace(normal, excerpt="")])
-    local_only = snippets.build(
+    strings.write(target.public_strings, [hostile, replace(normal, excerpt="")])
+    local_only = strings.build(
         "Only on this computer.", "sentence", "https://docs.example.com/a", "docs", "other",
         "2026-11-25", "crawl",
     )
-    target.local_snippets.parent.mkdir(parents=True)
-    snippets.write(target.local_snippets, [hostile, normal, local_only])
+    target.local_strings.parent.mkdir(parents=True)
+    strings.write(target.local_strings, [hostile, normal, local_only])
     add_glossary_and_findings(target, normal.id)
 
     data = view.build_data(target, date(2026, 11, 26), evidence_only=True)
-    assert data["snippets"] == [asdict(hostile)]
+    assert data["strings"] == [asdict(hostile)]
     assert "only the strings cited as evidence" in str(data["notice"])
     # The numbers still count every committed row, not just the ones with an excerpt.
     assert data["overview"]["strings"] == 2  # type: ignore[index]
@@ -259,15 +259,15 @@ def test_glossary_proposals_are_only_in_review_mode(tmp_path: Path) -> None:
 
 def test_front_page_numbers(tmp_path: Path) -> None:
     target = make_target(tmp_path)
-    typed_row = snippets.build(
+    typed_row = strings.build(
         "Ask anything", "button", "web app, home screen", "web-app", "first-use",
         "2026-11-25", "typed",
     )
-    snippets.write(target.public_snippets, [*snippets.read(target.public_snippets), typed_row])
+    strings.write(target.public_strings, [*strings.read(target.public_strings), typed_row])
     write_csv(target.data_dir / "findings.csv", check.FINDING_COLUMNS, [
-        FINDING | {"snippet_ids": "a b"},
-        FINDING | {"finding_id": "def", "category": "avoided term", "snippet_ids": "b c"},
-        FINDING | {"finding_id": "ghi", "standard_id": "glossary:Widget", "snippet_ids": "d"},
+        FINDING | {"string_ids": "a b"},
+        FINDING | {"finding_id": "def", "category": "avoided term", "string_ids": "b c"},
+        FINDING | {"finding_id": "ghi", "standard_id": "glossary:Widget", "string_ids": "d"},
     ])
     data = view.build_data(target, date(2026, 11, 26))
     assert data["overview"] == {
@@ -278,7 +278,7 @@ def test_front_page_numbers(tmp_path: Path) -> None:
         "breaking_strings": 4, "rules": 2, "patterns": 0,
     }
     # No local cache here, so the page says most of the text is missing.
-    assert "audit extract" in str(data["notice"])
+    assert "content extract" in str(data["notice"])
     assert data["values"] == {"surface": ["docs", "web-app"]}
 
 
@@ -343,9 +343,9 @@ PATTERN = {
 
 def test_patterns_carry_their_advice_and_strings(tmp_path: Path) -> None:
     target = make_target(tmp_path)
-    hostile, normal = snippets.read(target.public_snippets)
+    hostile, normal = strings.read(target.public_strings)
     # One string without an excerpt, which the Patterns tab has no text to show for.
-    snippets.write(target.public_snippets, [replace(hostile, excerpt=""), normal])
+    strings.write(target.public_strings, [replace(hostile, excerpt=""), normal])
     ids = f"{normal.id} {hostile.id}"
     write_csv(target.pattern_table, pattern_table.COLUMNS, [PATTERN | {"string_ids": ids}])
     note = "How to use it: Put it first on the page. The drafts came from two pages."

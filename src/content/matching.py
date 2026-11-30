@@ -1,8 +1,8 @@
 """How a glossary term is found in text, and how one use of it is judged.
 
-This is the only copy of these rules in Python. `audit check` and `audit terms` import it,
-and `audit skill` pastes everything below the RULES line into the skill's
-scripts/check_text.py, so the audit and the skill can't judge the same words
+This is the only copy of these rules in Python. `content check` and `content terms` import it,
+and `content skill` pastes everything below the RULES line into the skill's
+scripts/check_text.py, so the check and the skill can't judge the same words
 differently. It uses the standard library only, because the skill's script must run
 anywhere. The viewer's Try it box is a JavaScript copy (viewer_check.js), held to the
 same answers by a test over every committed excerpt.
@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 
-# ---- RULES: `audit skill` copies from here to the end of the file. ----
+# ---- RULES: `content skill` copies from here to the end of the file. ----
 
 # A capital straight after one of these starts a sentence, so it isn't a wrong capital.
 SENTENCE_BREAK = re.compile(r"[.!?:;\"'“(\[]\s*$")

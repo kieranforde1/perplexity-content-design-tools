@@ -1,14 +1,14 @@
-"""`audit view`: build one offline HTML page to browse the audit.
+"""`content view`: build one offline HTML page to browse the rules and evidence.
 
 The page has all its data built in, so it opens from disk with no server and loads
 nothing from the web. Text from crawled pages is inserted as plain text, never as HTML.
-`audit review` serves the same page with editing switched on.
+`content review` serves the same page with editing switched on.
 
-`--evidence-only` builds from committed data alone and keeps only snippets with an
+`--evidence-only` builds from committed data alone and keeps only strings with an
 excerpt, so the page is small and holds nothing the repo doesn't.
 
-Readers see a snippet as a "string". The code keeps the name `snippet`, because the
-snippets.csv data contract is locked.
+Readers see a string as a "string". The code keeps the name `string`, because the
+strings.csv data contract is locked.
 """
 
 from __future__ import annotations
@@ -22,13 +22,13 @@ from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 
-from audit import check, evidence, glossary, pattern_table, precision, snippets, typed
-from audit.config import Target
-from audit.snippets import Snippet
-from audit.terms import AUTHORITY
+from content import check, evidence, glossary, pattern_table, precision, strings, typed
+from content.config import Target
+from content.strings import String
+from content.terms import AUTHORITY
 
 TEMPLATE = Path(__file__).parent / "viewer.html"
-PLACEHOLDER = "__AUDIT_DATA__"
+PLACEHOLDER = "__PAGE_DATA__"
 CHECK_SCRIPT = Path(__file__).parent / "viewer_check.js"
 CHECK_PLACEHOLDER = "__CHECK_TEXT_JS__"
 # The company name is written into the title and lede at build time, so a reader that
@@ -81,7 +81,7 @@ def read_headlines(path: Path, pattern_ids: set[str] | None = None) -> list[dict
 
 
 def overview(
-    rows: list[Snippet],
+    rows: list[String],
     glossary_rows: list[dict[str, str]],
     findings: Sequence[Mapping[str, str]],
     pattern_rows: Sequence[Mapping[str, object]],
@@ -95,7 +95,7 @@ def overview(
         "strings": len(rows),
         "glossary_terms": len(glossary_rows),
         # A string that breaks two rules is counted once.
-        "breaking_strings": len({i for f in findings for i in f["snippet_ids"].split()}),
+        "breaking_strings": len({i for f in findings for i in f["string_ids"].split()}),
         "rules": len({f["standard_id"] for f in findings}),
         "patterns": len(pattern_rows),
     }
@@ -145,7 +145,7 @@ def check_rules(
     findings: list[dict[str, str]],
     glossary_rows: list[dict[str, str]],
     wordings: dict[str, str],
-    by_id: dict[str, Snippet],
+    by_id: dict[str, String],
     company: str,
 ) -> list[dict[str, object]]:
     """One row per rule for the Check tab. A rule can have several findings, one per
@@ -164,21 +164,21 @@ def check_rules(
         entry = entries.get(name) if source == "glossary" else None
         kind = rule_kind(source, entry)
         categories = [c for c in READING_ORDER if any(f["category"] == c for f in group)]
-        ids = list(dict.fromkeys(i for f in group for i in f["snippet_ids"].split()))
+        ids = list(dict.fromkeys(i for f in group for i in f["string_ids"].split()))
         forms = list(dict.fromkeys(
             form for f in group for form in QUOTED_FORM.findall(f["written"])
         ))
         marked: list[dict[str, object]] = []
         unmarked: list[dict[str, object]] = []
         hidden: list[str] = []
-        for snippet_id in ids:
-            s = by_id.get(snippet_id)
+        for string_id in ids:
+            s = by_id.get(string_id)
             if s and s.excerpt:
                 spans = check.marks(entry, s.excerpt, s.kind, company) if entry else []
                 # An excerpt stops at 20 words, so the words that break a glossary rule
                 # can fall past its end. Strings that show them go first.
                 (marked if spans or not entry else unmarked).append({
-                    "id": snippet_id,
+                    "id": string_id,
                     "parts": string_parts(s.excerpt, spans),
                     "source_url": s.source_url,
                 })
@@ -217,17 +217,17 @@ def how_to_use(note: str) -> str:
     return re.split(r"(?<=\.)\s+(?=[A-Z])", rest, maxsplit=1)[0]
 
 
-def pattern_strings(pattern: dict[str, str], by_id: dict[str, Snippet]) -> list[dict[str, str]]:
+def pattern_strings(pattern: dict[str, str], by_id: dict[str, String]) -> list[dict[str, str]]:
     """The pattern's strings that have text in this build, so each version can be read."""
     found = []
-    for snippet_id in pattern.get("string_ids", "").split():
-        s = by_id.get(snippet_id)
+    for string_id in pattern.get("string_ids", "").split():
+        s = by_id.get(string_id)
         if s and s.excerpt:
-            found.append({"id": snippet_id, "excerpt": s.excerpt, "source_url": s.source_url})
+            found.append({"id": string_id, "excerpt": s.excerpt, "source_url": s.source_url})
     return found
 
 
-def read_patterns(target: Target, by_id: dict[str, Snippet]) -> list[dict[str, object]]:
+def read_patterns(target: Target, by_id: dict[str, String]) -> list[dict[str, object]]:
     """patterns.csv, each row with its how-to-use line from the proposal and its strings."""
     advice = {
         p["pattern_id"]: how_to_use(p.get("note", ""))
@@ -244,7 +244,7 @@ def build_data(
 ) -> dict[str, object]:
     rows, full = evidence.load_table(target, committed_only=evidence_only)
     # Rules are resolved before rows are dropped, so a rule still links to the page for a
-    # snippet whose excerpt isn't in this build.
+    # string whose excerpt isn't in this build.
     by_id = {s.id: s for s in rows}
     findings = read_csv(target.data_dir / "findings.csv")
     patterns = read_patterns(target, by_id)
@@ -262,7 +262,9 @@ def build_data(
             "The full table stays on the computer that built it."
         )
     elif not full:
-        notice = "Most of the strings' text isn't on this computer. Run `audit extract` to get it."
+        notice = (
+            "Most of the strings' text isn't on this computer. Run `content extract` to get it."
+        )
     else:
         notice = ""
     return {
@@ -276,9 +278,9 @@ def build_data(
         ),
         "values": {"surface": sorted({s.surface for s in rows})},
         "allowed": {
-            "kind": list(snippets.KINDS),
-            "surface": list(snippets.SURFACES),
-            "stage": list(snippets.STAGES),
+            "kind": list(strings.KINDS),
+            "surface": list(strings.SURFACES),
+            "stage": list(strings.STAGES),
             "glossary_status": list(glossary.STATUSES),
             "glossary_basis": list(glossary.BASES),
             # The Check tab offers categories in this order.
@@ -286,7 +288,7 @@ def build_data(
         },
         "terms": terms,
         "glossary": glossary_rows,
-        # The Try it box skips the same phrases the audit and the skill skip.
+        # The Try it box skips the same phrases the check and the skill skip.
         "check_exceptions": {
             term: list(phrases) for term, phrases in target.check.other_things.items()
         },
@@ -294,13 +296,18 @@ def build_data(
         "glossary_proposals": (
             read_csv(target.data_dir / "glossary_proposals.csv") if editable else []
         ),
+        # The rows a person marks in review mode, with each string's text to read.
+        "precision_sample": [
+            {**r, "excerpt": by_id[r["string_id"]].excerpt if r["string_id"] in by_id else ""}
+            for r in precision.read(target)
+        ] if editable else [],
         "rules": rules,
         # Hand-marked accuracy, by kind of rule: [right, marked]. Empty until a person marks
         # the precision sample.
         "precision": {c: list(v) for c, v in precision.score(precision.read(target)).items()},
         "patterns": patterns,
         "typed_strings": typed.read(target.typed_strings),
-        "snippets": [asdict(s) for s in rows],
+        "strings": [asdict(s) for s in rows],
     }
 
 

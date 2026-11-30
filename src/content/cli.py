@@ -1,4 +1,4 @@
-"""The `audit` command. Each subcommand is one step; every step reads the snippets table."""
+"""The `content` command. Each subcommand is one step; every step reads the strings table."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from audit import (
+from content import (
     check,
     config,
     extract,
@@ -33,8 +33,8 @@ def _add_target(p: argparse.ArgumentParser) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="audit",
-        description="Audit a company's public product text from the outside. Unofficial.",
+        prog="content",
+        description="Build and check content rules from a company's public text. Unofficial.",
         epilog="The numbers follow the method: 1 collect, 2 settle the words, 3 check, "
         "4 find repeated messages.",
     )
@@ -107,15 +107,15 @@ def build_parser() -> argparse.ArgumentParser:
     what.add_argument("--check", action="store_true", help="Check typed_strings.csv by line")
 
     # Paused steps (ROADMAP.md, "Later"). They answer "Not built yet" and exit 2, and have
-    # no help text, so `audit --help` only lists what works.
+    # no help text, so `content --help` only lists what works.
     for name in ("recommend", "style", "tone"):
         _add_target(sub.add_parser(name))
     return parser
 
 
 def check_patterns(target: config.Target) -> int:
-    """Check both pattern files, like `audit glossary --check`. 1 if either has problems."""
-    known = pattern_table.known_ids(target.public_snippets)
+    """Check both pattern files, like `content glossary --check`. 1 if either has problems."""
+    known = pattern_table.known_ids(target.public_strings)
     total = 0
     for path, proposal in ((target.pattern_table, False), (target.pattern_proposals, True)):
         found = pattern_table.check_file(path, known, proposal=proposal)
@@ -190,12 +190,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             review.run(target, port=args.port, open_browser=not args.no_browser)
             return 0
         # A paused step did nothing, so it mustn't look like a success to a script or CI.
-        print(f"audit {args.command}: {NOT_BUILT}", file=sys.stderr)
+        print(f"content {args.command}: {NOT_BUILT}", file=sys.stderr)
         return 2
     except (
         config.ConfigError, fetch.FetchError, FileExistsError, FileNotFoundError, ValueError
     ) as e:
-        print(f"audit {args.command}: {e}", file=sys.stderr)
+        print(f"content {args.command}: {e}", file=sys.stderr)
         return 2
 
 

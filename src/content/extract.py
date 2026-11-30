@@ -1,14 +1,14 @@
-"""`audit extract`: turn cached pages into rows in the snippets table.
+"""`content extract`: turn cached pages into rows in the strings table.
 
 From each page we keep the pieces of text a reader meets: the title, headings,
 navigation and button labels, parameter names, error messages and sentences.
 Code samples are skipped, except for error messages inside them.
 
 Three files come out:
-- cache/<target>/snippets.csv: the full table, every excerpt. Local only.
-- cache/<target>/full_text.csv: full text by snippet ID, so later steps (like counting
+- cache/<target>/strings.csv: the full table, every excerpt. Local only.
+- cache/<target>/full_text.csv: full text by string ID, so later steps (like counting
   term variants) see whole sentences, not cut-off excerpts. Local only.
-- data/<target>/snippets.csv: the committed copy, with excerpts only for evidence rows.
+- data/<target>/strings.csv: the committed copy, with excerpts only for evidence rows.
   See evidence.py.
 
 Typed app strings that break the rules in typed.py are skipped, with a message.
@@ -24,15 +24,15 @@ from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
 
-from audit import evidence, snippets, typed
-from audit.config import Target
-from audit.fetch import read_manifest
-from audit.snippets import Snippet
+from content import evidence, strings, typed
+from content.config import Target
+from content.fetch import read_manifest
+from content.strings import String
 
 
 @dataclass(frozen=True)
 class Piece:
-    """One bit of text found on a page, before it becomes a snippet."""
+    """One bit of text found on a page, before it becomes a string."""
 
     kind: str
     text: str
@@ -285,14 +285,14 @@ def is_markdown(url: str, content_type: str) -> bool:
     }
 
 
-def snippets_from_cache(target: Target) -> tuple[list[Snippet], dict[str, str]]:
-    found: list[Snippet] = []
+def strings_from_cache(target: Target) -> tuple[list[String], dict[str, str]]:
+    found: list[String] = []
     full_text: dict[str, str] = {}
     for url, row in sorted(read_manifest(target.cache_dir).items()):
         page = (target.cache_dir / row["file"]).read_text(encoding="utf-8")
         parse = extract_markdown if is_markdown(url, row["content_type"]) else extract_html
         for piece in parse(page, target.boilerplate):
-            s = snippets.build(
+            s = strings.build(
                 text=piece.text,
                 kind=piece.kind,
                 source_url=url,
@@ -308,12 +308,12 @@ def snippets_from_cache(target: Target) -> tuple[list[Snippet], dict[str, str]]:
     return found, full_text
 
 
-def snippets_from_typed(
+def strings_from_typed(
     path: Path | None, log: Callable[[str], None] = print
-) -> tuple[list[Snippet], dict[str, str]]:
+) -> tuple[list[String], dict[str, str]]:
     if path is None or not path.exists():
         return [], {}
-    found: list[Snippet] = []
+    found: list[String] = []
     full_text: dict[str, str] = {}
     with path.open(newline="", encoding="utf-8") as f:
         for line, row in enumerate(csv.DictReader(f), start=2):
@@ -321,7 +321,7 @@ def snippets_from_typed(
             if wrong:
                 log(f"Skipped typed string on line {line}: {'; '.join(wrong)}")
                 continue
-            s = snippets.build(
+            s = strings.build(
                 text=row["text"],
                 kind=row["kind"],
                 source_url=row["source_url"],
@@ -338,29 +338,29 @@ def snippets_from_typed(
 
 def run(
     target: Target, *, dry_run: bool = False, log: Callable[[str], None] = print
-) -> list[Snippet]:
-    crawled, crawled_text = snippets_from_cache(target)
-    typed_rows, typed_text = snippets_from_typed(target.typed_strings, log)
-    all_snippets = crawled + [s for s in typed_rows if s.id not in crawled_text]
+) -> list[String]:
+    crawled, crawled_text = strings_from_cache(target)
+    typed_rows, typed_text = strings_from_typed(target.typed_strings, log)
+    all_strings = crawled + [s for s in typed_rows if s.id not in crawled_text]
     full_text = {**typed_text, **crawled_text}
 
-    by_kind = Counter(s.kind for s in all_snippets)
-    by_surface = Counter(s.surface for s in all_snippets)
-    log(f"{len(all_snippets)} snippets ({len(crawled)} crawled, {len(typed_rows)} typed)")
+    by_kind = Counter(s.kind for s in all_strings)
+    by_surface = Counter(s.surface for s in all_strings)
+    log(f"{len(all_strings)} strings ({len(crawled)} crawled, {len(typed_rows)} typed)")
     log("  by surface: " + ", ".join(f"{k} {v}" for k, v in by_surface.most_common()))
     log("  by kind: " + ", ".join(f"{k} {v}" for k, v in by_kind.most_common()))
 
     if dry_run:
         log("Dry run: nothing written.")
-        return all_snippets
+        return all_strings
 
-    snippets.write(target.local_snippets, all_snippets)
+    strings.write(target.local_strings, all_strings)
     with target.full_text.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["id", "text"])
-        for s in all_snippets:
+        for s in all_strings:
             writer.writerow([s.id, full_text[s.id]])
-    filled = evidence.write_public_copy(target, all_snippets, log=log)
-    log(f"Wrote {target.local_snippets} and {target.full_text} (local only)")
-    log(f"Wrote {target.public_snippets} (committed, {filled} evidence excerpts)")
-    return all_snippets
+    filled = evidence.write_public_copy(target, all_strings, log=log)
+    log(f"Wrote {target.local_strings} and {target.full_text} (local only)")
+    log(f"Wrote {target.public_strings} (committed, {filled} evidence excerpts)")
+    return all_strings

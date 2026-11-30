@@ -6,11 +6,11 @@ compatibility: "Python 3.9 or later, standard library only, for scripts/check_te
 metadata:
   version: '{{version}}'
   target: '{{target}}'
-  generated_by: 'audit skill --target {{target}}'
+  generated_by: 'content skill --target {{target}}'
   evidence_captured: '{{captured_from}} to {{captured_to}}'
 ---
 
-> Unofficial: built from {{display_name}}'s public, first-party text by an outside-in audit, not by {{display_name}}.
+> Unofficial: built from {{display_name}}'s public, first-party text by an outside reviewer, not by {{display_name}}.
 
 ## Four rules for every draft
 
@@ -22,7 +22,7 @@ metadata:
 ## Changelog
 
 - **0.3** (evidence to {{captured_to}}): Renamed {{skill_name}}. The rules are rewritten in plain words. The full term list and the pattern strings moved to `references/`, so this file holds only what you need while drafting.
-- **0.2:** Terms and patterns generated from the audit. Added the check script, the content contract, the QA report and the test prompts.
+- **0.2:** Terms and patterns generated from the glossary and patterns tables. Added the check script, the content contract, the QA report and the test prompts.
 - **0.1:** Skeleton. Format only, no rules.
 
 # {{skill_title}}
@@ -43,7 +43,7 @@ It exists to stop wording drift: one thing with three names, a retired name that
 
 - Brand voice, visual identity, logos and color. Use {{display_name}}'s published Brand Hub{{brand_link}}.
 - Charts, graphs and data visuals. Use pplx-graph, {{display_name}}'s own chart skill.
-- Marketing campaigns, ads and social posts. This audit doesn't cover them.
+- Marketing campaigns, ads and social posts. These rules don't cover them.
 - Legal, privacy or policy wording.
 - The style of AI model answers.
 
@@ -65,7 +65,7 @@ The surface decides the track, and the track decides what matters most.
 
 - `references/glossary.csv`: every term, with whether to use it, avoid it or treat it as retired, what to write instead, what it means, and where the rule comes from. Read it when a draft names a product, feature, plan, role or setting, and when the script flags a word.
 - `references/patterns.csv`: every pattern, with its message, the string to reuse, how to use it, and a question the team hasn't answered yet. Read it when your message is in the list under Patterns.
-- `references/exceptions.csv`: phrases that contain a glossary word but name something else, such as "Slack thread". The script skips them. To add one, change the audit's config, not this file.
+- `references/exceptions.csv`: phrases that contain a glossary word but name something else, such as "Slack thread". The script skips them. To add one, change the config in the tools repo, not this file.
 - `scripts/check_text.py`: checks drafts against the glossary. Run it on every draft before the QA report. It takes several files, reads a `.json` strings file string by string, and prints `--json` for another tool. A line that has to quote a word as it is can carry `check-text: ignore`. Say why in the QA report.
 
 ## Terms
@@ -84,7 +84,7 @@ No wording is drafted until the content contract in step 1 is complete. If a fie
 
 ### Step 1: Content contract
 
-The contract decides every later choice. Its values match the audit's strings table, so new text and audited text can be compared.
+The contract decides every later choice. Its values match the strings table, so new text and checked text can be compared.
 
 ```json
 {
@@ -212,6 +212,6 @@ Use these to test the skill. Most have an answer that the glossary or a pattern 
     check_text.py        checks a draft against the glossary
 ```
 
-`audit skill` generates the whole folder from the audit's `glossary.csv`, `patterns.csv` and exceptions, and copies the audit's own matching rules into `check_text.py`. Don't edit it by hand. Change the audit data and generate it again, so the audit and the skill judge text the same way.
+`content skill` generates the whole folder from `glossary.csv`, `patterns.csv` and the config's exceptions in the tools repo, and copies the check's own matching rules into `check_text.py`. Don't edit it by hand. Change the audit data and generate it again, so the audit and the skill judge text the same way.
 
 The layout follows {{display_name}}'s public pplx-graph skill: rules first, a changelog, when to load it, routing, tracks, a blocking rule, a way of working, a QA report, critique language and test prompts. No text, fonts or assets from that package are included.

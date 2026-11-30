@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from audit import config, extract, snippets, terms, typed, view
-from audit.cli import main
+from content import config, extract, strings, terms, typed, view
+from content.cli import main
 
 GOOD = {
     "text": "Ask anything", "kind": "button", "source_url": "https://app.example.com/",
@@ -32,7 +32,7 @@ def test_a_description_can_stand_in_for_a_web_address() -> None:
 
 def test_text_from_an_email_is_accepted_and_ranked_with_app_text() -> None:
     assert typed.problems(GOOD | {"surface": "email", "source_url": "email, task complete"}) == []
-    assert "email" in snippets.SURFACES
+    assert "email" in strings.SURFACES
     assert terms.AUTHORITY.index("email") > terms.AUTHORITY.index("web-app")
 
 
@@ -98,7 +98,7 @@ def test_typed_rows_flow_through_extract_terms_and_view(tmp_path: Path) -> None:
     target.cache_dir.mkdir(parents=True)
 
     extract.run(target, log=lambda _: None)
-    local = snippets.read(target.local_snippets)
+    local = strings.read(target.local_strings)
     assert {s.method for s in local} == {"typed"}
     assert len(local) == 2
 
@@ -108,10 +108,10 @@ def test_typed_rows_flow_through_extract_terms_and_view(tmp_path: Path) -> None:
 
     html = view.render(target)
     data = json.loads(html.split('type="application/json">', 1)[1].split("</script>", 1)[0])
-    assert {s["method"] for s in data["snippets"]} == {"typed"}
+    assert {s["method"] for s in data["strings"]} == {"typed"}
 
     # Typed strings are always evidence, so their text is committed.
-    public = snippets.read(target.public_snippets)
+    public = strings.read(target.public_strings)
     assert all(s.excerpt for s in public)
 
 
