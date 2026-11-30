@@ -506,3 +506,38 @@ def test_a_broken_patterns_table_stops_the_check(tmp_path: Path) -> None:
     target, _ = write_pattern_target(tmp_path, RESET_PIECES, "")
     with pytest.raises(ValueError, match="Fix the patterns table first"):
         findings(target)
+
+
+def test_baseline_gate_fails_only_on_new_problems(tmp_path: Path) -> None:
+    target = write_target(tmp_path, "Disabled,avoid,Turned off,,recommendation,\n")
+    rows = findings(target)
+    baseline = tmp_path / "baseline.csv"
+    terms.write_csv(baseline, check.FINDING_COLUMNS, rows)
+    before = target.data_dir.joinpath("findings.csv").read_text()
+    assert check.gate(target, baseline, log=lambda _: None) == 0
+    # The gate writes nothing, so it can run anywhere without changing the evidence.
+    assert target.data_dir.joinpath("findings.csv").read_text() == before
+    # Drop one string from the baseline, as if it were new copy: now the gate fails.
+    first = dict(rows[0], snippet_ids=" ".join(rows[0]["snippet_ids"].split()[1:]))
+    terms.write_csv(baseline, check.FINDING_COLUMNS, [first, *rows[1:]])
+    messages: list[str] = []
+    assert check.gate(target, baseline, log=messages.append) == 1
+    assert messages[-1].startswith("1 new problem against")
+
+
+def test_new_problems_ignores_known_strings() -> None:
+    known = [{"standard_id": "glossary:Widget", "snippet_ids": "a b"}]
+    now = [{"standard_id": "glossary:Widget", "snippet_ids": "a b c"},
+           {"standard_id": "glossary:Gadget", "snippet_ids": "a"}]
+    assert check.new_problems(now, known) == [("glossary:Gadget", "a"), ("glossary:Widget", "c")]
+
+
+def test_other_meaning_pages_skip_a_word_that_names_something_else(tmp_path: Path) -> None:
+    pieces = [
+        ("sentence", "Reply in the thread to keep going.", "https://e.com/slack-app", "help"),
+        ("sentence", "Open the thread from your history.", "https://e.com/history", "help"),
+    ]
+    check_yaml = "check:\n  other_meaning_pages:\n    thread:\n      - /slack-app\n"
+    target = write_target(tmp_path, "thread,avoid,session,,recommendation,\n", pieces, check_yaml)
+    (row,) = findings(target)
+    assert row["count"] == "1"

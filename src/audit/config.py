@@ -72,6 +72,10 @@ class CheckSettings:
     # such as a policy table of Enabled and Disabled. The help text has to match the screen,
     # so the fix belongs in the product, not on these pages.
     screen_value_pages: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    # Glossary term -> pages (parts of the URL) where the word names something else all
+    # through the page, such as an API object or a thread in Slack, too often to list as
+    # phrases.
+    other_meaning_pages: dict[str, tuple[str, ...]] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -225,6 +229,10 @@ def load(name: str, root: Path = Path(".")) -> Target:
         screen_value_pages={
             term: tuple(pages)
             for term, pages in (raw_check.get("screen_value_pages", {}) or {}).items()
+        },
+        other_meaning_pages={
+            term: tuple(pages)
+            for term, pages in (raw_check.get("other_meaning_pages", {}) or {}).items()
         },
     )
 

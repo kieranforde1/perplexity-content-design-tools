@@ -10,7 +10,7 @@ anyone can read without signing in.
 | Tool | What it does | Where it is |
 | --- | --- | --- |
 | Glossary | The settled terms: what to use, what to avoid, what's retired and what each one means | [`data/perplexity/glossary.csv`](data/perplexity/glossary.csv) |
-| Check | Finds every public string that breaks a glossary rule or a pattern. The same text always gives the same result | `audit check` |
+| Check | Finds the public strings that break a glossary rule or a pattern, and can fail a build on new ones. The same text always gives the same result | `audit check` |
 | Pattern finder | Finds messages written several ways, so each can become one string | `audit patterns` and [`data/perplexity/patterns.csv`](data/perplexity/patterns.csv) |
 | pplx-content | A skill for writing new text with the glossary and the patterns, with a script that checks a draft | [`pplx-content/`](pplx-content/SKILL.md) |
 | Viewer | The results in one page: what the audit found, the check, the patterns and the glossary | Open [`docs/index.html`](docs/index.html) in a browser |
@@ -35,6 +35,27 @@ glossary and the patterns into the pplx-content skill, so the rules used to chec
 public text are the same ones used to write new text.
 
 Working on this with an AI tool, or contributing? Start with [AGENTS.md](AGENTS.md).
+
+## Stop bad copy from shipping
+
+The same rules run in three places, so a word the audit flags on the site is flagged in a
+draft, before it ships:
+
+- **On any file.** `python pplx-content/scripts/check_text.py draft.md en.json` checks
+  Markdown, text and JSON strings files (each string by its key) and exits 1 if a word
+  breaks the glossary. `--json` prints the problems for another tool to read. It needs
+  only Python 3.9 or later.
+- **Before a commit.** Another repo can add the `pplx-content` hook from
+  [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml).
+- **In CI.** This repo's CI runs the script on
+  [`tests/fixtures/sample_strings.json`](tests/fixtures/sample_strings.json), the way a
+  product repo would.
+
+For the public site, `audit check --baseline data/perplexity/findings.csv` writes nothing
+and exits 1 only if a string breaks a rule that the committed findings don't already
+list. So the check can be switched on before the backlog is fixed. Phrases that contain a
+glossary word but mean something else ("Slack thread") are listed once in the config, and
+the audit, the script and the viewer's test box all skip them.
 
 ## Limits
 

@@ -3,6 +3,7 @@ invented, not copied from a real page, except where a test reads the committed s
 
 import csv
 import importlib.util
+import json
 import re
 import subprocess
 import sys
@@ -140,7 +141,39 @@ def test_script_reports_line_and_column_and_exits_1(built: Path, tmp_path: Path)
         capture_output=True, text=True,
     )
     assert result.returncode == 1
-    assert result.stdout == "2:10: avoided term 'Admin Portal'. Use 'Admin Console' instead.\n"
+    assert result.stdout == (
+        f"{draft}:2:10: avoided term 'Admin Portal'. Use 'Admin Console' instead.\n"
+    )
+
+
+def test_script_checks_several_files_and_strings_files(built: Path, tmp_path: Path) -> None:
+    """Product copy usually lives in a strings file, so each value is checked on its own
+    and named by its key."""
+    draft = tmp_path / "draft.md"
+    draft.write_text("# Open the Admin Portal\n")
+    strings = tmp_path / "en.json"
+    strings.write_text('{"settings": {"title": "Settings", "note": ["Fine.", "It is disabled."]}}')
+    script = str(built / "scripts" / "check_text.py")
+    result = subprocess.run(
+        [sys.executable, script, "--json", str(draft), str(strings)],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 1
+    found = json.loads(result.stdout)
+    assert [(p["file"], p.get("line"), p.get("key"), p["term"]) for p in found] == [
+        (str(draft), 1, None, "Admin Portal"),
+        (str(strings), None, "settings.note[1]", "disabled"),
+    ]
+
+
+def test_script_exits_2_on_a_file_it_cannot_read(built: Path, tmp_path: Path) -> None:
+    broken = tmp_path / "en.json"
+    broken.write_text("{not json")
+    result = subprocess.run(
+        [sys.executable, str(built / "scripts" / "check_text.py"), str(broken)],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 2
 
 
 def test_script_passes_clean_text_from_stdin(built: Path) -> None:
@@ -288,3 +321,13 @@ def test_script_carries_the_audit_rules_word_for_word() -> None:
     rules = source.split(skill.RULES_START, 1)[1].split("\n", 1)[1].strip("\n")
     assert rules in script
     assert "from audit" not in script and "import audit" not in script
+
+
+def test_committed_skill_passes_the_ci_sample_strings() -> None:
+    """CI runs the script on this file as a product repo would, so it must stay clean."""
+    result = subprocess.run(
+        [sys.executable, str(COMMITTED / "scripts" / "check_text.py"),
+         str(REPO_ROOT / "tests" / "fixtures" / "sample_strings.json")],
+        capture_output=True, text=True,
+    )
+    assert (result.returncode, result.stdout) == (0, "")

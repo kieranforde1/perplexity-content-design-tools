@@ -1,0 +1,15 @@
+# Lets another repo run the pplx-content check on its copy before each commit:
+#
+#   repos:
+#     - repo: https://github.com/kieranforde1/perplexity-content-design-tools
+#       rev: main
+#       hooks:
+#         - id: pplx-content
+#
+# It checks Markdown, text and JSON strings files, and blocks the commit if a word breaks
+# the glossary. Python 3.9 or later, standard library only.
+- id: pplx-content
+  name: Check copy against the pplx-content glossary
+  entry: pplx-content/scripts/check_text.py
+  language: script
+  types_or: [markdown, json, text]
