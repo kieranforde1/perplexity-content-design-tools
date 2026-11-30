@@ -15,6 +15,7 @@ from audit import (
     glossary,
     pattern_table,
     patterns,
+    precision,
     review,
     skill,
     terms,
@@ -87,6 +88,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     _add_target(p)
 
+    p = sub.add_parser("sample", help="Draw flagged strings to mark right or wrong")
+    _add_target(p)
+    p.add_argument("--score", action="store_true", help="Count how many marked strings are right")
+
     p = sub.add_parser("view", help="Build the offline viewer to see the results")
     _add_target(p)
     p.add_argument(
@@ -150,6 +155,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return check.gate(target, args.baseline)
             check.run(target)
             return 0
+        if args.command == "sample":
+            target = config.load(args.target, args.root)
+            if args.score:
+                return precision.report(target)
+            precision.run(target)
+            return 0
         if args.command == "skill":
             skill.run(config.load(args.target, args.root))
             return 0
@@ -181,7 +192,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         # A paused step did nothing, so it mustn't look like a success to a script or CI.
         print(f"audit {args.command}: {NOT_BUILT}", file=sys.stderr)
         return 2
-    except (config.ConfigError, fetch.FetchError, FileNotFoundError, ValueError) as e:
+    except (
+        config.ConfigError, fetch.FetchError, FileExistsError, FileNotFoundError, ValueError
+    ) as e:
         print(f"audit {args.command}: {e}", file=sys.stderr)
         return 2
 

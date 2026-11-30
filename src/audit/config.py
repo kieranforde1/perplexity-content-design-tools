@@ -145,6 +145,11 @@ class Target:
         return self.data_dir / "glossary.csv"
 
     @property
+    def precision_sample(self) -> Path:
+        """Flagged strings drawn by `audit sample`. A person marks each one right or not."""
+        return self.data_dir / "precision_sample.csv"
+
+    @property
     def pattern_table(self) -> Path:
         """Patterns a person has accepted. Written by a person, never by code."""
         return self.data_dir / "patterns.csv"

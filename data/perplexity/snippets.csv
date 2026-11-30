@@ -1202,7 +1202,7 @@ f316418ba2a1,,parameter,https://docs.perplexity.ai/docs/admin/computer-analytics
 deea4244c660,,parameter,https://docs.perplexity.ai/docs/admin/computer-analytics-api.md,docs,other,2026-11-25,crawl,e9d83f01c9aff03a
 833c945e4ac4,,sentence,https://docs.perplexity.ai/docs/admin/computer-analytics-api.md,docs,other,2026-11-25,crawl,755a2927ef6d7ef7
 322445f86c93,,parameter,https://docs.perplexity.ai/docs/admin/computer-analytics-api.md,docs,other,2026-11-25,crawl,c75c7325fae6874f
-1b7d80d7ac63,,sentence,https://docs.perplexity.ai/docs/admin/computer-analytics-api.md,docs,other,2026-11-25,crawl,f8c22b9178cc105d
+1b7d80d7ac63,The Analytics API is not enabled for your organization.,sentence,https://docs.perplexity.ai/docs/admin/computer-analytics-api.md,docs,other,2026-11-25,crawl,f8c22b9178cc105d
 a2f4c99f3a54,,parameter,https://docs.perplexity.ai/docs/admin/computer-analytics-api.md,docs,other,2026-11-25,crawl,51eda4a270d99b4d
 6ea24f0d7fa4,,sentence,https://docs.perplexity.ai/docs/admin/computer-analytics-api.md,docs,other,2026-11-25,crawl,d7214f4ac120983c
 8ef801bb897c,,sentence,https://docs.perplexity.ai/docs/admin/computer-analytics-api.md,docs,other,2026-11-25,crawl,104ea841ae1fe232
@@ -1513,7 +1513,7 @@ c401966113d4,,sentence,https://docs.perplexity.ai/docs/admin/signing-in.md,docs,
 f1ec9322ecc4,,sentence,https://docs.perplexity.ai/docs/admin/signing-in.md,docs,other,2026-11-25,crawl,27b33d456d08f11f
 dbfdfbd3b634,,sentence,https://docs.perplexity.ai/docs/admin/signing-in.md,docs,other,2026-11-25,crawl,23db96636f71476a
 0174fad2819b,,sentence,https://docs.perplexity.ai/docs/admin/signing-in.md,docs,other,2026-11-25,crawl,de0af13d5dfe49cc
-47c9226c0844,,sentence,https://docs.perplexity.ai/docs/admin/signing-in.md,docs,other,2026-11-25,crawl,3c618fc856459fba
+47c9226c0844,Complete the sign-in there — including any MFA prompts — and you are returned to the API Portal.,sentence,https://docs.perplexity.ai/docs/admin/signing-in.md,docs,other,2026-11-25,crawl,3c618fc856459fba
 ab59abd7063a,,sentence,https://docs.perplexity.ai/docs/admin/signing-in.md,docs,other,2026-11-25,crawl,9c77409c11a44336
 4ffef406f24c,,sentence,https://docs.perplexity.ai/docs/admin/signing-in.md,docs,other,2026-11-25,crawl,c5c72d052e554f9c
 9eb4e27f988e,,heading,https://docs.perplexity.ai/docs/admin/signing-in.md,docs,other,2026-11-25,crawl,8515b9f413f53807
@@ -2076,7 +2076,7 @@ a36f769618d2,,heading,https://docs.perplexity.ai/docs/agent-api/building-agents/
 30eb1052517e,,sentence,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,cc8d9c08d48b8418
 6b0f97a47db5,,sentence,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,1b6372987d0c6326
 e6a8bc37c0aa,,sentence,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,3b4f2676713520c4
-8d602c1383ea,,sentence,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,1555f42d49b9d549
+8d602c1383ea,"It guides tool selection, and when retrieval is enabled, it is what the model searches on, so a more specific …",sentence,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,1555f42d49b9d549
 3340d5096334,,sentence,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,caa90cf4ad45268c
 610a20ad7294,,sentence,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,c10b922acb58b71f
 67f9cbb93191,,parameter,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,a4f12c3895258d0b
@@ -2086,7 +2086,7 @@ b37edf48a310,,sentence,https://docs.perplexity.ai/docs/agent-api/building-agents
 5ee47a0d15cb,,heading,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,1de08971be475aed
 025c7fff27c6,,sentence,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,3ac39b491d67cd2b
 c9feb278868f,,sentence,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,e4f79973061b2d99
-0afa4d91cfcf,,sentence,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,68d62da4d1ddf648
+0afa4d91cfcf,"When retrieval tools are enabled, the model searches based on input.",sentence,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,68d62da4d1ddf648
 8c454498a6af,,sentence,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,cdd62fad042d99f1
 67153c309514,,parameter,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,2a71962642386c35
 b9cdf5123670,,sentence,https://docs.perplexity.ai/docs/agent-api/building-agents/prompt-the-agent.md,docs,other,2026-11-25,crawl,3d42a22a972b97ab
@@ -2418,7 +2418,7 @@ b25cd8936f3d,,sentence,https://docs.perplexity.ai/docs/agent-api/effort.md,docs,
 fd8f918706be,,sentence,https://docs.perplexity.ai/docs/agent-api/effort.md,docs,other,2026-11-25,crawl,d0f3ac4eadb94e45
 231a3400f14e,,parameter,https://docs.perplexity.ai/docs/agent-api/effort.md,docs,other,2026-11-25,crawl,efd26caaf20436ca
 58469190e75e,,sentence,https://docs.perplexity.ai/docs/agent-api/effort.md,docs,other,2026-11-25,crawl,e69b88970595778d
-27f0cf1a8dd5,,sentence,https://docs.perplexity.ai/docs/agent-api/effort.md,docs,other,2026-11-25,crawl,be36320dec0bf242
+27f0cf1a8dd5,"With web_search also enabled, it adds a built-in search skill, and with finance_search also enabled, a built-in finance skill.",sentence,https://docs.perplexity.ai/docs/agent-api/effort.md,docs,other,2026-11-25,crawl,be36320dec0bf242
 df6023c8cded,,sentence,https://docs.perplexity.ai/docs/agent-api/effort.md,docs,other,2026-11-25,crawl,8c365d6b086bfc83
 dd666590c742,,sentence,https://docs.perplexity.ai/docs/agent-api/effort.md,docs,other,2026-11-25,crawl,2cb2885b2dd8edd4
 d268d4ee7505,,heading,https://docs.perplexity.ai/docs/agent-api/effort.md,docs,other,2026-11-25,crawl,7fa0ed95f893504a
@@ -4136,7 +4136,7 @@ a08fcbc6925c,,sentence,https://docs.perplexity.ai/docs/agent-api/tools/image-sea
 1d7aa2250114,,heading,https://docs.perplexity.ai/docs/agent-api/tools/image-search.md,docs,other,2026-11-25,crawl,4ac5e060ce277033
 8cd0b32c6e14,,sentence,https://docs.perplexity.ai/docs/agent-api/tools/image-search.md,docs,other,2026-11-25,crawl,73cba48f72542fad
 b69366969136,,heading,https://docs.perplexity.ai/docs/agent-api/tools/image-search.md,docs,other,2026-11-25,crawl,8b91c48c6a902cf4
-0ee3718a6030,,sentence,https://docs.perplexity.ai/docs/agent-api/tools/image-search.md,docs,other,2026-11-25,crawl,c775a61d7e653675
+0ee3718a6030,"This example allowlists NASA and Wikimedia, restricts results to JPEG and PNG images, and keeps safe search enabled.",sentence,https://docs.perplexity.ai/docs/agent-api/tools/image-search.md,docs,other,2026-11-25,crawl,c775a61d7e653675
 0d45fda0fab4,,sentence,https://docs.perplexity.ai/docs/agent-api/tools/image-search.md,docs,other,2026-11-25,crawl,2e264b70f5172be1
 ea376bf80201,,heading,https://docs.perplexity.ai/docs/agent-api/tools/image-search.md,docs,other,2026-11-25,crawl,4a67e5c343bb67f8
 d52e39af0542,,parameter,https://docs.perplexity.ai/docs/agent-api/tools/image-search.md,docs,other,2026-11-25,crawl,e0ee8bb50685e05f
@@ -13164,7 +13164,7 @@ aa6ab4850405,,sentence,https://docs.perplexity.ai/docs/getting-started/integrati
 012463c95d7e,,heading,https://docs.perplexity.ai/docs/getting-started/integrations/claude-code.md,docs,other,2026-11-25,crawl,e795e238d45c264d
 4490fc386063,,heading,https://docs.perplexity.ai/docs/getting-started/integrations/claude-code.md,docs,other,2026-11-25,crawl,848c9dfdd128a5e5
 7357aa896ba0,,parameter,https://docs.perplexity.ai/docs/getting-started/integrations/claude-code.md,docs,other,2026-11-25,crawl,2a71962642386c35
-13282887df40,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/claude-code.md,docs,other,2026-11-25,crawl,8e1688f8a2b02dd3
+13282887df40,Enable the web_search tool for explicit control over when search is used:,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/claude-code.md,docs,other,2026-11-25,crawl,8e1688f8a2b02dd3
 420fc2199eb6,,parameter,https://docs.perplexity.ai/docs/getting-started/integrations/claude-code.md,docs,other,2026-11-25,crawl,45e204ab8e0b0c56
 f39a54466f06,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/claude-code.md,docs,other,2026-11-25,crawl,ec16dfa943aeb51f
 560d5802cd7a,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/claude-code.md,docs,other,2026-11-25,crawl,522b3bd00c19b507
@@ -14123,7 +14123,7 @@ ca0b3b2e4b82,,parameter,https://docs.perplexity.ai/docs/getting-started/integrat
 4cc3a0f2c6e6,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,d375553fde73464c
 97ed4b3d8bf7,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,978b5a2221e94ff6
 2bd126fc9dac,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,4c8d81d125181047
-90c585141466,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,a2166bc74b233838
+90c585141466,Fast Search is the default search in Hermes Agent and is free for Hermes Agent users.,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,a2166bc74b233838
 d9c0df6a1c48,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,92e8f17e984bc580
 034e435cd25b,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,c58af51bbc26f3dc
 b0682984401d,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,5387878321605dd1
@@ -14224,7 +14224,7 @@ d6be284d1567,,sentence,https://docs.perplexity.ai/docs/getting-started/integrati
 40edf107e159,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,a3c2dd1f9803bf21
 ff6e4f33cfd0,,parameter,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,474c8c1d64738af4
 57a081ce1646,,parameter,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,d2b8097da8d3f0fe
-e6692ad08acb,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,16965d8de59b4b2c
+e6692ad08acb,Disable web.keyless_fallback and web.keyless_rescue while testing.,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,16965d8de59b4b2c
 fc0aa0971b16,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,cce829b0a1edc1f2
 8213379c0b4d,,parameter,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,50e72c7f15e9aac0
 8242e223bd2b,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,313dc50a4ff77234
@@ -14635,7 +14635,7 @@ b81d4c50136f,,heading,https://docs.perplexity.ai/docs/getting-started/integratio
 848f0f9a32bf,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server.md,docs,other,2026-11-25,crawl,e3671724c43c5c3d
 87dc40711f38,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server.md,docs,other,2026-11-25,crawl,fc1662444a396d4e
 9f88d0c0f5bb,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server.md,docs,other,2026-11-25,crawl,1634dca64edb266f
-6e28e961403f,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server.md,docs,other,2026-11-25,crawl,f002f77e5a1a94b8
+6e28e961403f,Enable or restart the server in Cursor's MCP settings.,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server.md,docs,other,2026-11-25,crawl,f002f77e5a1a94b8
 c2e34ccaf531,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server.md,docs,other,2026-11-25,crawl,15244a7387ed4697
 9fff7df39cfb,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server.md,docs,other,2026-11-25,crawl,883c1ff63451eab7
 84ed7c277a05,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server.md,docs,other,2026-11-25,crawl,3df07e7030693e6f
@@ -14929,7 +14929,7 @@ f46aa1a63b1b,,parameter,https://docs.perplexity.ai/docs/getting-started/integrat
 92947a3d351d,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/openclaw.md,docs,other,2026-11-25,crawl,09d6a679d90c8cd3
 c7d764e0c09f,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/openclaw.md,docs,other,2026-11-25,crawl,64f35683f3d55a84
 1a0f091a13ab,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/openclaw.md,docs,other,2026-11-25,crawl,c191a78d11bfcf2c
-040bc0d13e42,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/openclaw.md,docs,other,2026-11-25,crawl,ec5f1ec190f3ac09
+040bc0d13e42,"To remove any other reserved-name tool from the outbound tool catalog, disable it through its own config toggle, or use …",sentence,https://docs.perplexity.ai/docs/getting-started/integrations/openclaw.md,docs,other,2026-11-25,crawl,ec5f1ec190f3ac09
 cf5054a0a911,,heading,https://docs.perplexity.ai/docs/getting-started/integrations/openclaw.md,docs,other,2026-11-25,crawl,dd6e6cc62d17ddc5
 6903335b43cb,,parameter,https://docs.perplexity.ai/docs/getting-started/integrations/openclaw.md,docs,other,2026-11-25,crawl,b291ab9fa59b3428
 c5d6489fcb1d,,parameter,https://docs.perplexity.ai/docs/getting-started/integrations/openclaw.md,docs,other,2026-11-25,crawl,8f237a98c31f8a73
@@ -15493,7 +15493,7 @@ d61ab77bbaa6,,heading,https://docs.perplexity.ai/docs/getting-started/pricing.md
 a581f5745bd7,,parameter,https://docs.perplexity.ai/docs/getting-started/pricing.md,docs,upgrade,2026-11-25,crawl,2a71962642386c35
 a3f30bd8be53,,sentence,https://docs.perplexity.ai/docs/getting-started/pricing.md,docs,upgrade,2026-11-25,crawl,394afe3fbf489a73
 8f6834240a42,,sentence,https://docs.perplexity.ai/docs/getting-started/pricing.md,docs,upgrade,2026-11-25,crawl,30a77a5779301c78
-0a0c19358c48,,sentence,https://docs.perplexity.ai/docs/getting-started/pricing.md,docs,upgrade,2026-11-25,crawl,ba623c5b81830cdb
+0a0c19358c48,web_search (Fast Search),sentence,https://docs.perplexity.ai/docs/getting-started/pricing.md,docs,upgrade,2026-11-25,crawl,ba623c5b81830cdb
 5704af3a9fc7,,sentence,https://docs.perplexity.ai/docs/getting-started/pricing.md,docs,upgrade,2026-11-25,crawl,2ff5412d01f3c9d7
 240e9803e047,,sentence,https://docs.perplexity.ai/docs/getting-started/pricing.md,docs,upgrade,2026-11-25,crawl,5317e039c231bc01
 d4bf4bb002b6,,sentence,https://docs.perplexity.ai/docs/getting-started/pricing.md,docs,upgrade,2026-11-25,crawl,a712c9120a2e792e
@@ -16897,7 +16897,7 @@ fc7b67a193f4,,heading,https://docs.perplexity.ai/docs/orchestrator/models.md,doc
 063e22cf2f12,,parameter,https://docs.perplexity.ai/docs/orchestrator/models.md,docs,other,2026-11-25,crawl,86c0c8bf10aa4a0d
 06b2d33860c4,,parameter,https://docs.perplexity.ai/docs/orchestrator/models.md,docs,other,2026-11-25,crawl,98ee7005cf45b532
 afe7d9ea99f1,,parameter,https://docs.perplexity.ai/docs/orchestrator/models.md,docs,other,2026-11-25,crawl,38feef90553993ef
-ec3e5b51a229,,sentence,https://docs.perplexity.ai/docs/orchestrator/models.md,docs,other,2026-11-25,crawl,05ea48538d4c026a
+ec3e5b51a229,"anthropic/claude-fable-5, anthropic/claude-fable-5-1, and anthropic/claude-fable-5-2 are not available to organizations with zero data retention enabled.",sentence,https://docs.perplexity.ai/docs/orchestrator/models.md,docs,other,2026-11-25,crawl,05ea48538d4c026a
 ecf34f054544,,sentence,https://docs.perplexity.ai/docs/orchestrator/models.md,docs,other,2026-11-25,crawl,7d8cbbbaaa92c805
 2faf1758b064,,parameter,https://docs.perplexity.ai/docs/orchestrator/models.md,docs,other,2026-11-25,crawl,cfe0652e9d685783
 5cf86c7d542f,,parameter,https://docs.perplexity.ai/docs/orchestrator/models.md,docs,other,2026-11-25,crawl,568e0eb3a95b5113
@@ -19032,7 +19032,7 @@ c0e62baa0b2b,,sentence,https://docs.perplexity.ai/docs/sdk/performance.md,docs,o
 56b2cde49d71,,title,https://docs.perplexity.ai/docs/sdk/type-safety.md,docs,other,2026-11-25,crawl,945df932a0401b24
 12c91b4d36e0,Learn how to leverage full TypeScript definitions and Python type hints with the Perplexity SDKs for better development experience and …,sentence,https://docs.perplexity.ai/docs/sdk/type-safety.md,docs,other,2026-11-25,crawl,eed2ae578fffbb24
 9ebb307d7061,,heading,https://docs.perplexity.ai/docs/sdk/type-safety.md,docs,other,2026-11-25,crawl,d4b1ea5708dd5329
-670ba0c26680,,sentence,https://docs.perplexity.ai/docs/sdk/type-safety.md,docs,other,2026-11-25,crawl,52384fdc1e51e478
+670ba0c26680,Both Perplexity SDKs provide comprehensive type definitions to help you catch errors at development time and provide better IDE support.,sentence,https://docs.perplexity.ai/docs/sdk/type-safety.md,docs,other,2026-11-25,crawl,52384fdc1e51e478
 a8016b286ed3,,sentence,https://docs.perplexity.ai/docs/sdk/type-safety.md,docs,other,2026-11-25,crawl,b06fc22ffc7d859a
 c728e853f7bd,,heading,https://docs.perplexity.ai/docs/sdk/type-safety.md,docs,other,2026-11-25,crawl,ae870792f97b386f
 5090bc0b3654,,heading,https://docs.perplexity.ai/docs/sdk/type-safety.md,docs,other,2026-11-25,crawl,7eccb5cacf86b3a1
@@ -19421,7 +19421,7 @@ d75fd65735ec,,sentence,https://docs.perplexity.ai/docs/search/fast-search.md,doc
 b840a5d7c78b,,sentence,https://docs.perplexity.ai/docs/search/fast-search.md,docs,other,2026-11-25,crawl,787fb26314afc322
 16e584a458b0,,sentence,https://docs.perplexity.ai/docs/search/fast-search.md,docs,other,2026-11-25,crawl,efa25c0a85f7cef5
 9402e7d29e7e,,sentence,https://docs.perplexity.ai/docs/search/fast-search.md,docs,other,2026-11-25,crawl,38375b16644dd207
-483cb1275264,,heading,https://docs.perplexity.ai/docs/search/fast-search.md,docs,other,2026-11-25,crawl,5d59318864bf81b8
+483cb1275264,Use Fast Search in the MCP server,heading,https://docs.perplexity.ai/docs/search/fast-search.md,docs,other,2026-11-25,crawl,5d59318864bf81b8
 edd63a7bdee2,,sentence,https://docs.perplexity.ai/docs/search/fast-search.md,docs,other,2026-11-25,crawl,fab1ea2612d051fc
 f479fba31ae4,,sentence,https://docs.perplexity.ai/docs/search/fast-search.md,docs,other,2026-11-25,crawl,33f0d357e27875b1
 d37cd69e1a51,,sentence,https://docs.perplexity.ai/docs/search/fast-search.md,docs,other,2026-11-25,crawl,fbc7f2cb02afb677
@@ -19788,7 +19788,7 @@ e4ff27f354ab,,parameter,https://docs.perplexity.ai/docs/search/overview.md,docs,
 53126ed03b65,,nav,https://docs.perplexity.ai/docs/search/overview.md,docs,other,2026-11-25,crawl,546ebb8eb993ea56
 f2a280b7020c,,sentence,https://docs.perplexity.ai/docs/search/overview.md,docs,other,2026-11-25,crawl,6632ddf1e362ab07
 4ff7cae30cf2,,nav,https://docs.perplexity.ai/docs/search/overview.md,docs,other,2026-11-25,crawl,59fa917f835a4188
-8dbfedf92964,,sentence,https://docs.perplexity.ai/docs/search/overview.md,docs,other,2026-11-25,crawl,707bbf7010e33f7f
+8dbfedf92964,"Fast Search for lower latency, and People Search for professional profiles.",sentence,https://docs.perplexity.ai/docs/search/overview.md,docs,other,2026-11-25,crawl,707bbf7010e33f7f
 f7e334d5f55a,,nav,https://docs.perplexity.ai/docs/search/overview.md,docs,other,2026-11-25,crawl,46d9a34a79d27b38
 501989f5b38a,,sentence,https://docs.perplexity.ai/docs/search/overview.md,docs,other,2026-11-25,crawl,19bd97d496deb2d4
 5c3042cb186d,,nav,https://docs.perplexity.ai/docs/search/overview.md,docs,other,2026-11-25,crawl,0b40234a6136f15d
@@ -23120,7 +23120,7 @@ ce95a16ce4a1,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/1
 29ad1eed51a3,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583833-accessibility-on-comet.md,help,other,2026-11-26,crawl,d3637a3a68670207
 f428d109725e,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583833-accessibility-on-comet.md,help,other,2026-11-26,crawl,32406f8837d89fbc
 a0eb4a4f428d,,title,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,07dd130ff9846a33
-578ab5bec256,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,31added81a216036
+578ab5bec256,"You can personalize your Comet browser experience, making web navigation more accessible, comfortable, and suited to your workflow",sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,31added81a216036
 9790ee9a7550,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,1249f778c4327471
 ad46c27ae960,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,472c0591eafa3c18
 bca55515bac1,,heading,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,0e52749f82eb820d
@@ -23846,7 +23846,7 @@ e0d2ef4964c1,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/1
 be1afb05ef3c,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11740986-local-data-device-storage.md,help,other,2026-11-26,crawl,ef14815043b4c796
 ea4797b0ceda,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11740986-local-data-device-storage.md,help,other,2026-11-26,crawl,938b9e0aa3e5fffc
 4898194050b0,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11740986-local-data-device-storage.md,help,other,2026-11-26,crawl,7001453fba9a208a
-0338933fcc04,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11740986-local-data-device-storage.md,help,other,2026-11-26,crawl,03adf50b5b1bade3
+0338933fcc04,You can disable this at any time via:,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11740986-local-data-device-storage.md,help,other,2026-11-26,crawl,03adf50b5b1bade3
 1f5a76517aa8,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11740986-local-data-device-storage.md,help,other,2026-11-26,crawl,18df9a9fc778d168
 7909a33d1256,,heading,https://www.perplexity.ai/help-center/comet/en/articles/11740986-local-data-device-storage.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
 cbbd99cefb2a,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11740986-local-data-device-storage.md,help,other,2026-11-26,crawl,ade3e28bc6534fe7
@@ -26075,7 +26075,7 @@ d890f3a21b46,,title,https://www.perplexity.ai/help-center/en/articles/10354769-w
 d17979772242,,sentence,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,7f28583dbb86745a
 42a8dab4029d,,heading,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,95496478374404ec
 2fc3b1547d2f,,sentence,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,40c0c0eb46d547ce
-c7e744601cb6,,sentence,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,7fc1b5af7cb801b6
+c7e744601cb6,"Unlike traditional search queries that operate in isolation, sessions enable seamless, contextual conversations that build upon previous exchanges within the …",sentence,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,7fc1b5af7cb801b6
 03452540d796,,sentence,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,a91189a88d4c15a9
 99df66927b20,,heading,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,855e598f0f7e1d10
 32526109df6e,,heading,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,e026ee6173992dd0
@@ -26098,7 +26098,7 @@ c84ce31e0f60,,sentence,https://www.perplexity.ai/help-center/en/articles/1035476
 95d411fc3394,,sentence,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,df6a6ad0c2d98894
 389bee60e562,,sentence,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,140f55634bb69c30
 bf6875cab6ed,,heading,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,e8c03dee7a69f25c
-f85475cf04b9,,sentence,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,9c71326a83cd2c89
+f85475cf04b9,"Since sessions ensure that the conversation history is maintained, you can conduct research where each query builds upon previous findings, …",sentence,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,9c71326a83cd2c89
 960ccd62675f,,heading,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,6088e76e78e7c96a
 ec1ddaa1b528,,sentence,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,3398cb54e344af5b
 d5219e0840f9,,sentence,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md,help,other,2026-11-26,crawl,e6e3d5efbd7168d7
@@ -27203,7 +27203,7 @@ c4949e9ffda4,,sentence,https://www.perplexity.ai/help-center/en/articles/1051744
 f9f9bf1a8cd5,,sentence,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,db269e0a4ef8061c
 32054c2fc106,,sentence,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,d8f8df78cace763a
 aa0724ec970c,,sentence,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,f8336f8195597199
-d755cd21340e,,sentence,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,5e02641a26127047
+d755cd21340e,"When file downloads are disabled, users cannot download files from these locations.",sentence,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,5e02641a26127047
 ab58b2bc6b41,,heading,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,71f7f6993a05b93f
 1c3390c4ebca,,sentence,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,9eade7f8be4ff573
 33c9ff871611,Admins can enable incognito mode for all users from Organization Settings > Data and privacy > Data Retention by toggling …,sentence,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,e1e5d260c84fc4bb
@@ -27261,7 +27261,7 @@ dc463ce1dc8c,,sentence,https://www.perplexity.ai/help-center/en/articles/1067206
 549d4c1e1c88,,sentence,https://www.perplexity.ai/help-center/en/articles/10672063-introduction-to-file-connectors-for-enterprise-organizations.md,help,other,2026-11-26,crawl,051f491510c57149
 54b6a122e236,,heading,https://www.perplexity.ai/help-center/en/articles/10672063-introduction-to-file-connectors-for-enterprise-organizations.md,help,other,2026-11-26,crawl,bd55f622ae69da3b
 dae54f970125,,heading,https://www.perplexity.ai/help-center/en/articles/10672063-introduction-to-file-connectors-for-enterprise-organizations.md,help,other,2026-11-26,crawl,394b2544b6254f0e
-6f5434fef4e2,,sentence,https://www.perplexity.ai/help-center/en/articles/10672063-introduction-to-file-connectors-for-enterprise-organizations.md,help,other,2026-11-26,crawl,38b8ad44a777ea67
+6f5434fef4e2,These steps must be followed by each user in an organization to activate File Connectors enabled by organization admins.,sentence,https://www.perplexity.ai/help-center/en/articles/10672063-introduction-to-file-connectors-for-enterprise-organizations.md,help,other,2026-11-26,crawl,38b8ad44a777ea67
 ae4003792663,,nav,https://www.perplexity.ai/help-center/en/articles/10672063-introduction-to-file-connectors-for-enterprise-organizations.md,help,other,2026-11-26,crawl,9514b7ff4860ead7
 a1611b3dbe91,,sentence,https://www.perplexity.ai/help-center/en/articles/10672063-introduction-to-file-connectors-for-enterprise-organizations.md,help,other,2026-11-26,crawl,bda726f1d936f8a5
 9fea62d57ee7,,button,https://www.perplexity.ai/help-center/en/articles/10672063-introduction-to-file-connectors-for-enterprise-organizations.md,help,other,2026-11-26,crawl,1a2303ede07493ac
@@ -27364,7 +27364,7 @@ be5bd93775cd,,heading,https://www.perplexity.ai/help-center/en/articles/10673197
 6fcf61471cd8,,sentence,https://www.perplexity.ai/help-center/en/articles/10673197-perplexity-connectors-for-enterprise-frequently-asked-questions.md,help,other,2026-11-26,crawl,244e58624d71be2b
 d45890151b0c,,title,https://www.perplexity.ai/help-center/en/articles/10673201-enterprise-connector-troubleshooting-guide.md,help,other,2026-11-26,crawl,fefd9597df26c6b4
 ab26a9b24338,,sentence,https://www.perplexity.ai/help-center/en/articles/10673201-enterprise-connector-troubleshooting-guide.md,help,other,2026-11-26,crawl,760a75be3b790d0b
-55ad8e4c96eb,,sentence,https://www.perplexity.ai/help-center/en/articles/10673201-enterprise-connector-troubleshooting-guide.md,help,other,2026-11-26,crawl,d2f41d443296a14e
+55ad8e4c96eb,The following guide helps Enterprise users and organization administrators resolve common issues when connecting Perplexity to third-party apps and managing …,sentence,https://www.perplexity.ai/help-center/en/articles/10673201-enterprise-connector-troubleshooting-guide.md,help,other,2026-11-26,crawl,d2f41d443296a14e
 a03a813c515e,,heading,https://www.perplexity.ai/help-center/en/articles/10673201-enterprise-connector-troubleshooting-guide.md,help,other,2026-11-26,crawl,55bcad872a2ffc86
 b41fe91bdbb3,,heading,https://www.perplexity.ai/help-center/en/articles/10673201-enterprise-connector-troubleshooting-guide.md,help,other,2026-11-26,crawl,46d7e2db9e3da3ef
 7614ba78b075,,sentence,https://www.perplexity.ai/help-center/en/articles/10673201-enterprise-connector-troubleshooting-guide.md,help,other,2026-11-26,crawl,a7155d113c236baf
@@ -27434,7 +27434,7 @@ cee29430c9a3,,sentence,https://www.perplexity.ai/help-center/en/articles/1067320
 574bcd042896,,sentence,https://www.perplexity.ai/help-center/en/articles/10673201-enterprise-connector-troubleshooting-guide.md,help,other,2026-11-26,crawl,f39a8cd898e6f8db
 2ea94347e821,,button,https://www.perplexity.ai/help-center/en/articles/10673201-enterprise-connector-troubleshooting-guide.md,help,other,2026-11-26,crawl,85a39ab345d672ff
 9c3cc91cfd30,,sentence,https://www.perplexity.ai/help-center/en/articles/10673201-enterprise-connector-troubleshooting-guide.md,help,other,2026-11-26,crawl,ea9888ae7cb6add7
-8ce44561abb1,,sentence,https://www.perplexity.ai/help-center/en/articles/10673201-enterprise-connector-troubleshooting-guide.md,help,other,2026-11-26,crawl,4d9490c02d9dc896
+8ce44561abb1,"After an admin enables the consent workflow, changes may take a few minutes to take effect.",sentence,https://www.perplexity.ai/help-center/en/articles/10673201-enterprise-connector-troubleshooting-guide.md,help,other,2026-11-26,crawl,4d9490c02d9dc896
 378267e48f1c,,heading,https://www.perplexity.ai/help-center/en/articles/10673201-enterprise-connector-troubleshooting-guide.md,help,other,2026-11-26,crawl,79db22595e82d22f
 1e3347897276,,sentence,https://www.perplexity.ai/help-center/en/articles/10673201-enterprise-connector-troubleshooting-guide.md,help,other,2026-11-26,crawl,4a87b57fc49aae75
 60db8da35e79,,sentence,https://www.perplexity.ai/help-center/en/articles/10673201-enterprise-connector-troubleshooting-guide.md,help,other,2026-11-26,crawl,3ea2ac589d990e12
@@ -27664,7 +27664,7 @@ d3b248ac242e,,sentence,https://www.perplexity.ai/help-center/en/articles/1113245
 06c803cdfbf7,,sentence,https://www.perplexity.ai/help-center/en/articles/11132456-how-to-use-the-perplexity-voice-assistant-for-ios.md,help,other,2026-11-26,crawl,fdf03de621664e26
 c6e82f6d6257,,sentence,https://www.perplexity.ai/help-center/en/articles/11132456-how-to-use-the-perplexity-voice-assistant-for-ios.md,help,other,2026-11-26,crawl,abf7cbe3a35e910f
 2e3795ab141d,,sentence,https://www.perplexity.ai/help-center/en/articles/11132456-how-to-use-the-perplexity-voice-assistant-for-ios.md,help,other,2026-11-26,crawl,157c5c40ca3afa0d
-54aa85e5dbbc,,sentence,https://www.perplexity.ai/help-center/en/articles/11132456-how-to-use-the-perplexity-voice-assistant-for-ios.md,help,other,2026-11-26,crawl,4c78c28b010ecd15
+54aa85e5dbbc,Simply open the app,sentence,https://www.perplexity.ai/help-center/en/articles/11132456-how-to-use-the-perplexity-voice-assistant-for-ios.md,help,other,2026-11-26,crawl,4c78c28b010ecd15
 b77e44131199,,heading,https://www.perplexity.ai/help-center/en/articles/11132456-how-to-use-the-perplexity-voice-assistant-for-ios.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
 05de8d1560fa,,sentence,https://www.perplexity.ai/help-center/en/articles/11132456-how-to-use-the-perplexity-voice-assistant-for-ios.md,help,other,2026-11-26,crawl,063d4d4e372941b0
 8d2e166301a3,,sentence,https://www.perplexity.ai/help-center/en/articles/11132456-how-to-use-the-perplexity-voice-assistant-for-ios.md,help,other,2026-11-26,crawl,b6e0bd02b44e808e
@@ -27789,7 +27789,7 @@ a347c5826344,,sentence,https://www.perplexity.ai/help-center/en/articles/1118541
 f1a692dfacf6,,sentence,https://www.perplexity.ai/help-center/en/articles/11185411-faq-file-app-connectors-for-pro-subscribers.md,help,other,2026-11-26,crawl,3e04a0b80f503d91
 81b1a3640367,,heading,https://www.perplexity.ai/help-center/en/articles/11185411-faq-file-app-connectors-for-pro-subscribers.md,help,other,2026-11-26,crawl,d0f9ce836dc22ef9
 e432747a226e,,sentence,https://www.perplexity.ai/help-center/en/articles/11185411-faq-file-app-connectors-for-pro-subscribers.md,help,other,2026-11-26,crawl,3d3c269c352eff13
-e986de864a4e,,heading,https://www.perplexity.ai/help-center/en/articles/11185411-faq-file-app-connectors-for-pro-subscribers.md,help,other,2026-11-26,crawl,5873e2406efa5968
+e986de864a4e,Will my data be used to train AI models?,heading,https://www.perplexity.ai/help-center/en/articles/11185411-faq-file-app-connectors-for-pro-subscribers.md,help,other,2026-11-26,crawl,5873e2406efa5968
 26449f055cc2,,sentence,https://www.perplexity.ai/help-center/en/articles/11185411-faq-file-app-connectors-for-pro-subscribers.md,help,other,2026-11-26,crawl,269492e35d9a493c
 c07ca12e7353,,heading,https://www.perplexity.ai/help-center/en/articles/11185411-faq-file-app-connectors-for-pro-subscribers.md,help,other,2026-11-26,crawl,b032c60f47350046
 a0c9747ced80,,sentence,https://www.perplexity.ai/help-center/en/articles/11185411-faq-file-app-connectors-for-pro-subscribers.md,help,other,2026-11-26,crawl,e2bef3d721b49a57
@@ -27874,7 +27874,7 @@ c568a843accd,,sentence,https://www.perplexity.ai/help-center/en/articles/1118737
 31a29113a00e,,heading,https://www.perplexity.ai/help-center/en/articles/11187370-managing-users-and-access-control.md,help,other,2026-11-26,crawl,826c272260db2d1f
 9cdcca439bf3,,sentence,https://www.perplexity.ai/help-center/en/articles/11187370-managing-users-and-access-control.md,help,other,2026-11-26,crawl,02f3af56cb3fcb7e
 aefc832218e1,,sentence,https://www.perplexity.ai/help-center/en/articles/11187370-managing-users-and-access-control.md,help,other,2026-11-26,crawl,4354c061d7e9e1ad
-f08a2527d782,,sentence,https://www.perplexity.ai/help-center/en/articles/11187370-managing-users-and-access-control.md,help,other,2026-11-26,crawl,dcf2473056b69631
+f08a2527d782,This link can be regenerated or disabled as needed.,sentence,https://www.perplexity.ai/help-center/en/articles/11187370-managing-users-and-access-control.md,help,other,2026-11-26,crawl,dcf2473056b69631
 9686fa9b414c,,sentence,https://www.perplexity.ai/help-center/en/articles/11187370-managing-users-and-access-control.md,help,other,2026-11-26,crawl,496f3a8272897299
 e95a70e9c8ee,,sentence,https://www.perplexity.ai/help-center/en/articles/11187370-managing-users-and-access-control.md,help,other,2026-11-26,crawl,578cc3b7e6060639
 61058da7dc5f,,heading,https://www.perplexity.ai/help-center/en/articles/11187370-managing-users-and-access-control.md,help,other,2026-11-26,crawl,3cceeecc688178b8
@@ -27992,7 +27992,7 @@ d4ca23cdecce,,sentence,https://www.perplexity.ai/help-center/en/articles/1118741
 4d4a0501bb02,,sentence,https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.md,help,other,2026-11-26,crawl,346f8065b5501d95
 a52bdef903bb,,sentence,https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.md,help,other,2026-11-26,crawl,4902ce31d81c7ad0
 ba210f824f6f,Browser Agent (Comet Assistant) Queries Extended limits (80/month) Highest limits (800/month),sentence,https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.md,help,other,2026-11-26,crawl,260355e604701d19
-8923b42adc2c,,sentence,https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.md,help,other,2026-11-26,crawl,934073bd9133d5bf
+8923b42adc2c,Advanced AI Models Yes Yes,sentence,https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.md,help,other,2026-11-26,crawl,934073bd9133d5bf
 b138622fed7c,,sentence,https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.md,help,other,2026-11-26,crawl,a5cda02e961246cb
 d40f1d8ded93,,sentence,https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.md,help,other,2026-11-26,crawl,ff8ce5d5376edaad
 5bbdb55fb313,,sentence,https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.md,help,other,2026-11-26,crawl,7b14a03b506b113f
@@ -29352,7 +29352,7 @@ c489e69d5fff,,sentence,https://www.perplexity.ai/help-center/en/articles/1165260
 82b897ce01b4,,button,https://www.perplexity.ai/help-center/en/articles/11652604-scim-based-user-account-management.md,help,other,2026-11-26,crawl,31fbef162594de01
 8b58cb0cdfb4,,sentence,https://www.perplexity.ai/help-center/en/articles/11652604-scim-based-user-account-management.md,help,other,2026-11-26,crawl,4438ed092e90aa3f
 ee946e17de83,,heading,https://www.perplexity.ai/help-center/en/articles/11652604-scim-based-user-account-management.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
-69ec966c53f2,,sentence,https://www.perplexity.ai/help-center/en/articles/11652604-scim-based-user-account-management.md,help,other,2026-11-26,crawl,30e7b9421547ea8f
+69ec966c53f2,Enterprise admin hub,sentence,https://www.perplexity.ai/help-center/en/articles/11652604-scim-based-user-account-management.md,help,other,2026-11-26,crawl,30e7b9421547ea8f
 67c9a8748627,,sentence,https://www.perplexity.ai/help-center/en/articles/11652604-scim-based-user-account-management.md,help,other,2026-11-26,crawl,6d6b0440e8e27937
 4c30b9d58641,,sentence,https://www.perplexity.ai/help-center/en/articles/11652604-scim-based-user-account-management.md,help,other,2026-11-26,crawl,eb67f8a1239b3a11
 b980cd051a42,,title,https://www.perplexity.ai/help-center/en/articles/11652701-data-retention-for-enterprise.md,help,other,2026-11-26,crawl,a69fe65097a03f9d
@@ -29370,7 +29370,7 @@ ca96813005db,,sentence,https://www.perplexity.ai/help-center/en/articles/1165270
 f5c75ce5d984,,heading,https://www.perplexity.ai/help-center/en/articles/11652701-data-retention-for-enterprise.md,help,other,2026-11-26,crawl,2bda5ab791dce9d1
 0be111a18721,,nav,https://www.perplexity.ai/help-center/en/articles/11652701-data-retention-for-enterprise.md,help,other,2026-11-26,crawl,cc1d9e616539ee4b
 41eca4a52e85,Go to Organization Settings,sentence,https://www.perplexity.ai/help-center/en/articles/11652701-data-retention-for-enterprise.md,help,other,2026-11-26,crawl,85690aa27133f4ae
-28d7a9520763,,sentence,https://www.perplexity.ai/help-center/en/articles/11652701-data-retention-for-enterprise.md,help,other,2026-11-26,crawl,e7eeeb5e5af4f3a8
+28d7a9520763,Open the Data and privacy section from the left sidebar — you'll find Data Retention at the top (including Enforce …,sentence,https://www.perplexity.ai/help-center/en/articles/11652701-data-retention-for-enterprise.md,help,other,2026-11-26,crawl,e7eeeb5e5af4f3a8
 7770e310a100,,sentence,https://www.perplexity.ai/help-center/en/articles/11652701-data-retention-for-enterprise.md,help,other,2026-11-26,crawl,164cd4c430088d43
 ffde6ccf7427,,sentence,https://www.perplexity.ai/help-center/en/articles/11652701-data-retention-for-enterprise.md,help,other,2026-11-26,crawl,150e93f3d32093fd
 42bfaa4995f5,,sentence,https://www.perplexity.ai/help-center/en/articles/11652701-data-retention-for-enterprise.md,help,other,2026-11-26,crawl,476dd9a9e5a81403
@@ -29469,14 +29469,14 @@ eb9b2f0a31a5,,sentence,https://www.perplexity.ai/help-center/en/articles/1165274
 a68f3587cdef,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,bf8deaf0b40e9925
 146ac48fc524,Create an Audit API key,heading,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,304c4b86baca620a
 beb2f9c12320,,nav,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,70a61a58eb8f69f1
-75505c45cfad,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,eafb10de8a4f7711
+75505c45cfad,Go to Organization Settings > Enterprise APIs and find the Audit API section.,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,eafb10de8a4f7711
 e75153eb3154,,button,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,b6cde9030cefae03
 8712d4c4f97d,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,1f4c9312f7eb194d
 e525af7f0f41,"Audit API section showing Audit API keys, an enabled Create key button, and a masked demo key.",sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,0185eff2f223ed0c
 f24f2b6fe710,Figure 3: Audit API key controls in organization settings.,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,abe63f2418028ac5
 c2ef73758577,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,6ba8a930b9628a9e
 13eb1ad59338,Create Audit API key dialog with an empty Key name field and a disabled Create key button.,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,0f5fe7e32e7d8575
-5fa911108a01,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,98b9c592a5f2c48f
+5fa911108a01,Figure 4: Name an Audit API key before creating it.,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,98b9c592a5f2c48f
 ecb72f6a814b,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,7e0570785cdbfb23
 bd51a5350531,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,96873683f22e355e
 744d5fab171d,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,06b6aaf0b78c8671
@@ -29738,7 +29738,7 @@ f27d03557f24,,sentence,https://www.perplexity.ai/help-center/en/articles/1165274
 b0eff569f182,,heading,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,0bead3baee22c2e8
 4e28b92d870a,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,f94637edff0a3122
 fee1c3fafe9c,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,55f8eaaca2ef513b
-d53304ac6726,,heading,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,d68b8505ad716c6d
+d53304ac6726,What if I enabled Audit Logs by mistake and see an unexpected charge?,heading,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,d68b8505ad716c6d
 1a9544a606f2,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,3a9c187af26f66f5
 aa8308f544ef,See Refunds; disabling Audit Logs is not a promise of a billing reversal.,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,37210aca6fd2cae2
 d527d4949415,,heading,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,37693118486b56dd
@@ -30010,7 +30010,7 @@ b5e3c222705b,,heading,https://www.perplexity.ai/help-center/en/articles/11844346
 423923f8d88f,,sentence,https://www.perplexity.ai/help-center/en/articles/11844346-enterprise-usage-analytics.md,help,other,2026-11-26,crawl,6e07df829ef02b94
 72615fb78885,,sentence,https://www.perplexity.ai/help-center/en/articles/11844346-enterprise-usage-analytics.md,help,other,2026-11-26,crawl,291ea0ac0e365d64
 3cd78b298dd5,,heading,https://www.perplexity.ai/help-center/en/articles/11844346-enterprise-usage-analytics.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
-7bb1ef911fca,,sentence,https://www.perplexity.ai/help-center/en/articles/11844346-enterprise-usage-analytics.md,help,other,2026-11-26,crawl,30e7b9421547ea8f
+7bb1ef911fca,Enterprise admin hub,sentence,https://www.perplexity.ai/help-center/en/articles/11844346-enterprise-usage-analytics.md,help,other,2026-11-26,crawl,30e7b9421547ea8f
 1e0cadcce40a,,sentence,https://www.perplexity.ai/help-center/en/articles/11844346-enterprise-usage-analytics.md,help,other,2026-11-26,crawl,ae66ee9296bf356c
 c9123395d170,,sentence,https://www.perplexity.ai/help-center/en/articles/11844346-enterprise-usage-analytics.md,help,other,2026-11-26,crawl,6d6b0440e8e27937
 6f8d44cabb9a,,title,https://www.perplexity.ai/help-center/en/articles/11897890-comet-shortcuts.md,help,other,2026-11-26,crawl,e80735048ce394f3
@@ -30267,7 +30267,7 @@ e2bca3e569af,,heading,https://www.perplexity.ai/help-center/en/articles/12067853
 68124b78a64d,,sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,4a5c121b727c2dc9
 b83ae114b04e,,sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,4f2ce694878dc28d
 c39fda2cbee1,,sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,ffa38715f563245b
-84e00cbaf94b,,sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,9e8cfe464843accc
+84e00cbaf94b,"Connector management: Enable or disable connectors from Organization settings → Connectors, and limit each enabled connector to specific roles.",sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,9e8cfe464843accc
 088b92ea7138,,sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,757c3d3f1e219aa8
 0a5dc9662b16,,sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,15f01d21d7c82d3e
 cf989403d3c0,,sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,743e789310d68c63
@@ -31182,7 +31182,7 @@ bd76c99ea436,,sentence,https://www.perplexity.ai/help-center/en/articles/1256943
 d012c6238a72,,sentence,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,cd32f398c4eab34d
 4fb3a4a0b04d,,sentence,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,97b8b0db7e5b30f0
 8653a658928c,,sentence,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,8efc2f33130660e0
-9a239af71dc8,,sentence,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,009852d3e5d958a7
+9a239af71dc8,"Note: On Enterprise plans, your organization administrator can disable the connector for the whole organization.",sentence,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,009852d3e5d958a7
 34248d9e566e,,sentence,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,1ebc178464a481ac
 ca4f5d02bdfa,,heading,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,b3727056a28bae37
 65d1aefc775d,,sentence,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,3f4db308cb2015d9
@@ -31220,7 +31220,7 @@ a48306468c0b,,sentence,https://www.perplexity.ai/help-center/en/articles/1256943
 2ad23dafa281,,sentence,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,14bbde9ce1eb9fd2
 f6e1235fb676,,sentence,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,c6597218c379a4e5
 356c84987cf6,,sentence,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,887e4fc833124c90
-3ae8f0573a0e,,sentence,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,0a38fa8653f3b350
+3ae8f0573a0e,"Override individual tools within a group by setting their own control to Allow, Always ask, or Disable.",sentence,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,0a38fa8653f3b350
 35a41d8b632a,,sentence,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,18b57e68ecf21fe3
 9753af664828,,sentence,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,404f23a5a1750eca
 18c30e6d63a4,,sentence,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md,help,other,2026-11-26,crawl,5048e0e8ba6d8eb0
@@ -31667,7 +31667,7 @@ e3aea521f8c0,,sentence,https://www.perplexity.ai/help-center/en/articles/1276315
 3c83a50a80e7,,heading,https://www.perplexity.ai/help-center/en/articles/12763153-installing-comet-for-enterprise-windows.md,help,other,2026-11-26,crawl,831d0f72d242b7d1
 8e41ef49ba27,,sentence,https://www.perplexity.ai/help-center/en/articles/12763153-installing-comet-for-enterprise-windows.md,help,other,2026-11-26,crawl,60c1a827e4657de3
 b7a14bb78fb0,,sentence,https://www.perplexity.ai/help-center/en/articles/12763153-installing-comet-for-enterprise-windows.md,help,other,2026-11-26,crawl,bca84e4f678d0de5
-5db6f23aee23,,sentence,https://www.perplexity.ai/help-center/en/articles/12763153-installing-comet-for-enterprise-windows.md,help,other,2026-11-26,crawl,346bd18472a235f9
+5db6f23aee23,These files can be downloaded (as a .zip file) from Organization Settings > Comet configuration > Organization deployment > Download …,sentence,https://www.perplexity.ai/help-center/en/articles/12763153-installing-comet-for-enterprise-windows.md,help,other,2026-11-26,crawl,346bd18472a235f9
 3df69a609a0b,,sentence,https://www.perplexity.ai/help-center/en/articles/12763153-installing-comet-for-enterprise-windows.md,help,other,2026-11-26,crawl,f47bca4c91d42232
 118d361fa8ee,,sentence,https://www.perplexity.ai/help-center/en/articles/12763153-installing-comet-for-enterprise-windows.md,help,other,2026-11-26,crawl,9e317e70bebc2484
 e94335b090fd,,sentence,https://www.perplexity.ai/help-center/en/articles/12763153-installing-comet-for-enterprise-windows.md,help,other,2026-11-26,crawl,63615872ea183a43
@@ -32188,7 +32188,7 @@ b94bd3486a75,,sentence,https://www.perplexity.ai/help-center/en/articles/1286944
 b962c919f5a3,,sentence,https://www.perplexity.ai/help-center/en/articles/12869442-leveraging-pitchbook-data-with-perplexity.md,help,other,2026-11-26,crawl,9ee344dd002ed5c8
 1a072a884b37,,sentence,https://www.perplexity.ai/help-center/en/articles/12869442-leveraging-pitchbook-data-with-perplexity.md,help,other,2026-11-26,crawl,93eb777488c82caa
 55bf4b893f66,,heading,https://www.perplexity.ai/help-center/en/articles/12869442-leveraging-pitchbook-data-with-perplexity.md,help,other,2026-11-26,crawl,4a5370556eff6e0b
-fddf533eeb46,,sentence,https://www.perplexity.ai/help-center/en/articles/12869442-leveraging-pitchbook-data-with-perplexity.md,help,other,2026-11-26,crawl,1b524c71601a167b
+fddf533eeb46,"Instantly access comprehensive, manually validated coverage of private companies—Profiles on millions of private and public companies, with basic firmographics (location, …",sentence,https://www.perplexity.ai/help-center/en/articles/12869442-leveraging-pitchbook-data-with-perplexity.md,help,other,2026-11-26,crawl,1b524c71601a167b
 076d2a288588,"Perform true comparables analysis and deep due diligence, leveraging precise market, financial, and firmographic information.",sentence,https://www.perplexity.ai/help-center/en/articles/12869442-leveraging-pitchbook-data-with-perplexity.md,help,other,2026-11-26,crawl,b19327fb8a71ccf6
 731d9693d930,,sentence,https://www.perplexity.ai/help-center/en/articles/12869442-leveraging-pitchbook-data-with-perplexity.md,help,other,2026-11-26,crawl,bfe94598bfb16d01
 5caaf2f8e628,,heading,https://www.perplexity.ai/help-center/en/articles/12869442-leveraging-pitchbook-data-with-perplexity.md,help,other,2026-11-26,crawl,afd2f3c821d641f2
@@ -32353,7 +32353,7 @@ e37ae7332c38,,sentence,https://www.perplexity.ai/help-center/en/articles/1287062
 96230e6da37b,,sentence,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,8d086b35b7204648
 88bc76132ea3,,sentence,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,8a5a8e81d55fe444
 f505563e627b,,sentence,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,bb5b14ea4e9c4713
-0d602139ada8,,sentence,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,db00c33f488630be
+0d602139ada8,"To maintain control over how Perplexity interacts with Google Drive, organization admins can enable or disable the connector for their …",sentence,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,db00c33f488630be
 261812e66136,,heading,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,3de02021ccda2246
 1a29a5fa7496,,sentence,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,15b5a40b328f1659
 6360150c7efd,,nav,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,9514b7ff4860ead7
@@ -32394,7 +32394,7 @@ e7de98030398,,sentence,https://www.perplexity.ai/help-center/en/articles/1287062
 058420ed84ef,,heading,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,29a4c9e68b1ef2be
 b7539372fe5a,,sentence,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,54d26d10e0a31e0d
 3fbe6ebaf667,,sentence,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,467fcb25dd36035d
-fa4d4c0e1573,,sentence,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,a2c2030da67e5a16
+fa4d4c0e1573,"If it's enabled for your organization but you still experience issues, contact us.",sentence,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,a2c2030da67e5a16
 ac255e4e751f,,heading,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,12e7824464853c51
 35aa59c7a6d8,,sentence,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,4a87b57fc49aae75
 8e058a1dc980,,sentence,https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive.md,help,other,2026-11-26,crawl,382f666030ea8547
@@ -32560,7 +32560,7 @@ a19d54094c65,,heading,https://www.perplexity.ai/help-center/en/articles/13060839
 ab33bccb9329,,sentence,https://www.perplexity.ai/help-center/en/articles/13060839-using-the-dropbox-connector.md,help,other,2026-11-26,crawl,4762b1da4fa8cef3
 bb57e987e5d6,,sentence,https://www.perplexity.ai/help-center/en/articles/13060839-using-the-dropbox-connector.md,help,other,2026-11-26,crawl,6147e40bb4d8b534
 f398a06b31e7,,sentence,https://www.perplexity.ai/help-center/en/articles/13060839-using-the-dropbox-connector.md,help,other,2026-11-26,crawl,c156c734b0772547
-24f890548194,,heading,https://www.perplexity.ai/help-center/en/articles/13060839-using-the-dropbox-connector.md,help,other,2026-11-26,crawl,c198759070c0bb88
+24f890548194,Enterprise-grade security,heading,https://www.perplexity.ai/help-center/en/articles/13060839-using-the-dropbox-connector.md,help,other,2026-11-26,crawl,c198759070c0bb88
 31609c3d999c,"In addition to this, Perplexity offers enterprise-grade protections and compliance including SOC 2 Type II certification, end-to-end encryption, strict data …",sentence,https://www.perplexity.ai/help-center/en/articles/13060839-using-the-dropbox-connector.md,help,other,2026-11-26,crawl,74f9ba7080fb66ae
 62fa6eec622d,,sentence,https://www.perplexity.ai/help-center/en/articles/13060839-using-the-dropbox-connector.md,help,other,2026-11-26,crawl,30a7a92ac18f0955
 a20c690e4e5a,,sentence,https://www.perplexity.ai/help-center/en/articles/13060839-using-the-dropbox-connector.md,help,other,2026-11-26,crawl,37c48bd44559ca34
@@ -33108,7 +33108,7 @@ b3f747caa009,,sentence,https://www.perplexity.ai/help-center/en/articles/1352966
 a4ad4583565b,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,f2e3d95fce0ac72d
 33d8c5d2c034,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,5e509d0d1b36aa01
 25a4384d19c8,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,b79848b6a8d9fd81
-319ed2be7086,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,9052e260421bf147
+319ed2be7086,"If this policy is left not set, users will be allowed to add exceptions to allow blockable mixed content and …",sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,9052e260421bf147
 952c42aa19db,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,dc12bf3cc0a4389c
 276606c6b03e,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,632239034aa4bf37
 3e7d3e256723,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,59752673588be034
@@ -33674,7 +33674,7 @@ de760ab379c5,,sentence,https://www.perplexity.ai/help-center/en/articles/1352966
 a0b11f9cd3b4,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,2afae633213d0740
 db986e9a6bc1,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,2a3b2a94914f8b0c
 1587522e9a52,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,bab3703dbe9c1429
-873d50fa8033,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,2c6b3a7441989b70
+873d50fa8033,This policy is intended to give enterprises flexibility to disable the audio sandbox if they use security software setups that …,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,2c6b3a7441989b70
 bc6e73d3b49d,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,61271aa0354b2f9a
 836408438536,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,b10786832de8ab8c
 b2480355f08b,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,e1b9f5e5a59b743d
@@ -33713,7 +33713,7 @@ e637b7ddea1b,,sentence,https://www.perplexity.ai/help-center/en/articles/1352966
 195b335545ea,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,f83a39755ad44b56
 53d65121b3e2,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,34c472b2fb0857df
 6e1276206903,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,97a53fbdfb99726f
-21d2c17d9a04,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,d1d7f9fac6340c0e
+21d2c17d9a04,This policy enables or disables the Battery Saver Mode setting.,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,d1d7f9fac6340c0e
 56208ae27e3a,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,a04178a8b90a1d2d
 da6cff64905f,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,54cbffeb6214fd4e
 f12f76717a1c,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,bcb6da9bd8aa0fea
@@ -33827,7 +33827,7 @@ e9756e2080eb,,sentence,https://www.perplexity.ai/help-center/en/articles/1352966
 ca3f82a85ed5,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,22dabf16570b4dfd
 903cb57c6b58,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,e06a073611dfb859
 fd701751edfc,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,93e588b5c4e44234
-4982e9cc40ac,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,d8f3b3f89cf3a622
+4982e9cc40ac,Enable the Click to Call feature which allows users to send phone numbers from Chrome Desktops to an Android device …,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,d8f3b3f89cf3a622
 698319249bc7,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,0132272138194aaf
 1259924e028c,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,2262661e271aada0
 b7688d4d4d0f,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,a9e4b6d657f0dc2f
@@ -33958,7 +33958,7 @@ fdc7fdc59543,,sentence,https://www.perplexity.ai/help-center/en/articles/1352966
 cce26941ad90,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,0fbd70d75b51fec0
 1dcba4d7f9c0,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,1a9770824451e250
 0adfb6c1c3a5,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,9c3b52fe164f5049
-61a9891d9452,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,88cf3a4ef8706b25
+61a9891d9452,Disabling dynamic code improves the security of Comet by preventing potentially hostile dynamic code and third-party code from making changes …,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,88cf3a4ef8706b25
 c0126959c143,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,602415408b32907b
 0a4ecf7a2289,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,26719064a4e9f303
 72ad6eb91d64,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,ecb4a50428abc6b5
@@ -34127,7 +34127,7 @@ e0cfd5639ed0,,sentence,https://www.perplexity.ai/help-center/en/articles/1352966
 3759da591141,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,c08bb1d93f795369
 b8fa70a7dde5,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,f67fbf2eabc214bb
 df1cece3b640,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,48c20b28b1187a0b
-48c2b6abbf93,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,e3e113c14748e1b2
+48c2b6abbf93,"If this setting is not set or set to allowed, users will be allowed to enable HTTPS-Only Mode.",sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,e3e113c14748e1b2
 4ca58435cf22,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,5e110fc942151807
 6775d3150587,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,dd6d882c145e2ed5
 f0ff986108d9,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,1c2d091eaec51761
@@ -34521,7 +34521,7 @@ b90ade667d40,,sentence,https://www.perplexity.ai/help-center/en/articles/1352966
 5c582b80c06d,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,17f5d828ca47a27e
 44fc29e55109,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,b70a1d6db990da77
 1ebff0113d4b,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,33a89c35df218685
-65ae02362bf3,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,07db6440ab42fe6a
+65ae02362bf3,"If you enable or don't configure this policy, web page scrolling to specific text fragments via URL will be enabled.",sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,07db6440ab42fe6a
 85fe4f0b454e,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,0fd92bd959e2b8a7
 ab8a2a0d2ad8,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,8bd8fd682fbbfcb4
 8c23a88163f8,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,5feca65a7c8620ec
@@ -34588,7 +34588,7 @@ f71f806f0a56,,sentence,https://www.perplexity.ai/help-center/en/articles/1352966
 fcc77c6b5c72,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,f24df85418fa47b8
 0b54c3ad1582,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,abea13ff1eb63542
 bcff3dbe75c2,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,a91bd66c3c6e9193
-4a14de2553ef,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,916798f7e69c1c70
+4a14de2553ef,The setting to allow user override is only supported on M139 and later; earlier versions will default to disabling user …,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,916798f7e69c1c70
 17a5b823a1d2,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,01b55ca74073b2c5
 43fd4a9850c1,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,5953afca057a3c49
 531075125259,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,bf58ee1e65d78c80
@@ -34650,7 +34650,7 @@ ccd54858a91f,,sentence,https://www.perplexity.ai/help-center/en/articles/1352966
 3fbffcff649d,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,15c6175ff50e5b4a
 ae01313ee27c,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,28928a310e0ff495
 734ac43dd6f8,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,34fa84aa159fad40
-5ee299ade92f,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,07e182b5ace35c01
+5ee299ade92f,"If it is disabled, Comet will not enable TLS 1.3 Early Data.",sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,07e182b5ace35c01
 4010c39a4fa1,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,21d65d9f3ea37ffc
 66859d019a70,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,eb747f901cb8563d
 ffe69aeb06d8,,sentence,https://www.perplexity.ai/help-center/en/articles/13529668-comet-policies-and-controls.md,help,other,2026-11-26,crawl,1e885d67f36a1c11
@@ -35109,13 +35109,13 @@ e134a506b363,,sentence,https://www.perplexity.ai/help-center/en/articles/1353102
 263bd496fd2d,,sentence,https://www.perplexity.ai/help-center/en/articles/13531023-managing-comet-assistant-permissions.md,help,other,2026-11-26,crawl,5d751cb2fed56bbd
 3298f3f253d6,,sentence,https://www.perplexity.ai/help-center/en/articles/13531023-managing-comet-assistant-permissions.md,help,other,2026-11-26,crawl,ff88791b18bbe5f5
 0a7e787c681f,,heading,https://www.perplexity.ai/help-center/en/articles/13531023-managing-comet-assistant-permissions.md,help,other,2026-11-26,crawl,673cc4775ccf6d7c
-a87415191525,,sentence,https://www.perplexity.ai/help-center/en/articles/13531023-managing-comet-assistant-permissions.md,help,other,2026-11-26,crawl,e65858a1e71326a8
+a87415191525,"Organization admins can enable Comet Assistant to control Comet and perform actions on the user’s behalf, or disable this for …",sentence,https://www.perplexity.ai/help-center/en/articles/13531023-managing-comet-assistant-permissions.md,help,other,2026-11-26,crawl,e65858a1e71326a8
 74ac1351fcec,,sentence,https://www.perplexity.ai/help-center/en/articles/13531023-managing-comet-assistant-permissions.md,help,other,2026-11-26,crawl,b898fe0d0fa76078
 39e7758359ce,,sentence,https://www.perplexity.ai/help-center/en/articles/13531023-managing-comet-assistant-permissions.md,help,other,2026-11-26,crawl,0e14380946280921
 5722f6646dc7,,sentence,https://www.perplexity.ai/help-center/en/articles/13531023-managing-comet-assistant-permissions.md,help,other,2026-11-26,crawl,f0e099c39c880a2b
 c9431e2ae186,,sentence,https://www.perplexity.ai/help-center/en/articles/13531023-managing-comet-assistant-permissions.md,help,other,2026-11-26,crawl,f0efc97b9fe374e0
 cc8c3b750ca0,,sentence,https://www.perplexity.ai/help-center/en/articles/13531023-managing-comet-assistant-permissions.md,help,other,2026-11-26,crawl,6279ada71929d358
-7d46bb13c5fc,,sentence,https://www.perplexity.ai/help-center/en/articles/13531023-managing-comet-assistant-permissions.md,help,other,2026-11-26,crawl,fd81f9cd0ccf3056
+7d46bb13c5fc,Enable Comet to Control the Browser: Allows Comet to perform actions on the user’s behalf.,sentence,https://www.perplexity.ai/help-center/en/articles/13531023-managing-comet-assistant-permissions.md,help,other,2026-11-26,crawl,fd81f9cd0ccf3056
 c10f6366ff17,,sentence,https://www.perplexity.ai/help-center/en/articles/13531023-managing-comet-assistant-permissions.md,help,other,2026-11-26,crawl,7ef877db13546b0a
 dcb4e9699e53,,sentence,https://www.perplexity.ai/help-center/en/articles/13531023-managing-comet-assistant-permissions.md,help,other,2026-11-26,crawl,efa0de28d9cce3c5
 072100e95ca6,,heading,https://www.perplexity.ai/help-center/en/articles/13531023-managing-comet-assistant-permissions.md,help,other,2026-11-26,crawl,efb430f2651498cc
@@ -35151,7 +35151,7 @@ ad070e18086d,,sentence,https://www.perplexity.ai/help-center/en/articles/1353193
 9ddae1ae3244,,sentence,https://www.perplexity.ai/help-center/en/articles/13531931-my-organization-has-restricted-comet.md,help,other,2026-11-26,crawl,dd0ff482188fde16
 b577dfc2fd4e,,sentence,https://www.perplexity.ai/help-center/en/articles/13531931-my-organization-has-restricted-comet.md,help,other,2026-11-26,crawl,b56485062a1dd288
 ed9694336bcf,,sentence,https://www.perplexity.ai/help-center/en/articles/13531931-my-organization-has-restricted-comet.md,help,other,2026-11-26,crawl,d8fecf04e8372b26
-70a37fecb2f1,,sentence,https://www.perplexity.ai/help-center/en/articles/13531931-my-organization-has-restricted-comet.md,help,other,2026-11-26,crawl,81c44708fd8e6f5d
+70a37fecb2f1,"Enable Comet Assistant on a case-by-case basis: Organization admins can enable Comet Assistant for your organization, but disable the “Always …",sentence,https://www.perplexity.ai/help-center/en/articles/13531931-my-organization-has-restricted-comet.md,help,other,2026-11-26,crawl,81c44708fd8e6f5d
 ad7e27937ce7,,sentence,https://www.perplexity.ai/help-center/en/articles/13531931-my-organization-has-restricted-comet.md,help,other,2026-11-26,crawl,7aca60b4528840e2
 d0cdeb766826,,heading,https://www.perplexity.ai/help-center/en/articles/13531931-my-organization-has-restricted-comet.md,help,other,2026-11-26,crawl,12cd515aef0cb066
 b8601c894149,,sentence,https://www.perplexity.ai/help-center/en/articles/13531931-my-organization-has-restricted-comet.md,help,other,2026-11-26,crawl,ad3ece8fbe21f00a
@@ -35542,7 +35542,7 @@ c439c1db68ec,,sentence,https://www.perplexity.ai/help-center/en/articles/1371450
 f6a115740bf1,,heading,https://www.perplexity.ai/help-center/en/articles/13714508-google-drive-connector-file-upload-security.md,help,other,2026-11-26,crawl,803f53c4915684cd
 5e4e4682764b,,sentence,https://www.perplexity.ai/help-center/en/articles/13714508-google-drive-connector-file-upload-security.md,help,other,2026-11-26,crawl,cda40a7f3bbce020
 fb1a04476408,,sentence,https://www.perplexity.ai/help-center/en/articles/13714508-google-drive-connector-file-upload-security.md,help,other,2026-11-26,crawl,6d7bdc7743fe505c
-af92ae7d7841,,sentence,https://www.perplexity.ai/help-center/en/articles/13714508-google-drive-connector-file-upload-security.md,help,other,2026-11-26,crawl,bb8a1f5d1885bdeb
+af92ae7d7841,Enables deeper semantic analysis and more comprehensive answers,sentence,https://www.perplexity.ai/help-center/en/articles/13714508-google-drive-connector-file-upload-security.md,help,other,2026-11-26,crawl,bb8a1f5d1885bdeb
 c1d6a74c6211,,sentence,https://www.perplexity.ai/help-center/en/articles/13714508-google-drive-connector-file-upload-security.md,help,other,2026-11-26,crawl,b29e85ca8067b063
 5b61f29060d1,,sentence,https://www.perplexity.ai/help-center/en/articles/13714508-google-drive-connector-file-upload-security.md,help,other,2026-11-26,crawl,601630c808064d79
 471fc3b5922c,,sentence,https://www.perplexity.ai/help-center/en/articles/13714508-google-drive-connector-file-upload-security.md,help,other,2026-11-26,crawl,f1c03d2e70642b30
@@ -36428,7 +36428,7 @@ e561d1a7674b,,sentence,https://www.perplexity.ai/help-center/en/articles/1390121
 a1f735d7bc90,,heading,https://www.perplexity.ai/help-center/en/articles/13901210-computer-for-enterprise.md,help,other,2026-11-26,crawl,9636c9a17dce45ff
 49a01ff6b752,,sentence,https://www.perplexity.ai/help-center/en/articles/13901210-computer-for-enterprise.md,help,other,2026-11-26,crawl,df4553036e240a5a
 9b3bb5d1fcdf,,sentence,https://www.perplexity.ai/help-center/en/articles/13901210-computer-for-enterprise.md,help,other,2026-11-26,crawl,1ec24ba403cdacc0
-d55e2cac38e8,,sentence,https://www.perplexity.ai/help-center/en/articles/13901210-computer-for-enterprise.md,help,other,2026-11-26,crawl,819fdb0e82c8614a
+d55e2cac38e8,"When disabled, no members — regardless of seat type — can access Computer on any platform.",sentence,https://www.perplexity.ai/help-center/en/articles/13901210-computer-for-enterprise.md,help,other,2026-11-26,crawl,819fdb0e82c8614a
 e51276f47ed3,,sentence,https://www.perplexity.ai/help-center/en/articles/13901210-computer-for-enterprise.md,help,other,2026-11-26,crawl,503d3c2a1cd96fcf
 26d223758151,,sentence,https://www.perplexity.ai/help-center/en/articles/13901210-computer-for-enterprise.md,help,other,2026-11-26,crawl,f817363f0cc51ea1
 8c7a5dd4f72c,,sentence,https://www.perplexity.ai/help-center/en/articles/13901210-computer-for-enterprise.md,help,other,2026-11-26,crawl,da7a2e3b2f95772e
@@ -37478,7 +37478,7 @@ a92e997af479,,heading,https://www.perplexity.ai/help-center/en/articles/14035438
 745561e72a71,,sentence,https://www.perplexity.ai/help-center/en/articles/14035438-what-is-perplexity-health.md,help,other,2026-11-26,crawl,25ed97b0e6a408ca
 0c74a37349be,,sentence,https://www.perplexity.ai/help-center/en/articles/14035438-what-is-perplexity-health.md,help,other,2026-11-26,crawl,846bbacc8751e662
 eadd3a2f4dab,,sentence,https://www.perplexity.ai/help-center/en/articles/14035438-what-is-perplexity-health.md,help,other,2026-11-26,crawl,d278279c013ee433
-71c158a8834a,,sentence,https://www.perplexity.ai/help-center/en/articles/14035438-what-is-perplexity-health.md,help,other,2026-11-26,crawl,26701ec4ca2e6410
+71c158a8834a,Make sure the Perplexity app has Background App Refresh enabled (Settings > General > Background App Refresh).,sentence,https://www.perplexity.ai/help-center/en/articles/14035438-what-is-perplexity-health.md,help,other,2026-11-26,crawl,26701ec4ca2e6410
 963478547d87,,sentence,https://www.perplexity.ai/help-center/en/articles/14035438-what-is-perplexity-health.md,help,other,2026-11-26,crawl,09930577ba18c2a2
 aad2788cafbd,,sentence,https://www.perplexity.ai/help-center/en/articles/14035438-what-is-perplexity-health.md,help,other,2026-11-26,crawl,69ec1d86958139c5
 15012f14a073,,heading,https://www.perplexity.ai/help-center/en/articles/14035438-what-is-perplexity-health.md,help,other,2026-11-26,crawl,b5ab7ade06d45bd8
@@ -37554,7 +37554,7 @@ f6456e4f6d81,,sentence,https://www.perplexity.ai/help-center/en/articles/1409201
 8babacf44e4b,,heading,https://www.perplexity.ai/help-center/en/articles/14092010-configuring-network-firewall-policy-for-computer.md,help,other,2026-11-26,crawl,f8aeabe68200b1aa
 437fed6355fa,,sentence,https://www.perplexity.ai/help-center/en/articles/14092010-configuring-network-firewall-policy-for-computer.md,help,other,2026-11-26,crawl,d1d45d5e0b1f3c60
 68456f387b54,,sentence,https://www.perplexity.ai/help-center/en/articles/14092010-configuring-network-firewall-policy-for-computer.md,help,other,2026-11-26,crawl,fc4fc5447f957dd9
-12e63a6aad4a,,sentence,https://www.perplexity.ai/help-center/en/articles/14092010-configuring-network-firewall-policy-for-computer.md,help,other,2026-11-26,crawl,ac735a31d08443e2
+12e63a6aad4a,Use this to block specific IP ranges while keeping broader internet access enabled.,sentence,https://www.perplexity.ai/help-center/en/articles/14092010-configuring-network-firewall-policy-for-computer.md,help,other,2026-11-26,crawl,ac735a31d08443e2
 ac58fa85a07c,,heading,https://www.perplexity.ai/help-center/en/articles/14092010-configuring-network-firewall-policy-for-computer.md,help,other,2026-11-26,crawl,aba012857432c3dc
 c8bf1e686e45,,sentence,https://www.perplexity.ai/help-center/en/articles/14092010-configuring-network-firewall-policy-for-computer.md,help,other,2026-11-26,crawl,2583379d2e460cc4
 79643c49c10c,,sentence,https://www.perplexity.ai/help-center/en/articles/14092010-configuring-network-firewall-policy-for-computer.md,help,other,2026-11-26,crawl,69709588b2fa2443
@@ -37906,7 +37906,7 @@ f4ffd27e35c1,,heading,https://www.perplexity.ai/help-center/en/articles/14714627
 735a6ae9e8e9,,nav,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,32b82f0c1b91e945
 d4ceae778cb0,,sentence,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,011c7b0b6a3032b1
 9feb6d8db621,,heading,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,e7a5b27870cdf541
-7e223f91e82b,,sentence,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,e18425b01d63b615
+7e223f91e82b,Perplexity recommends keeping the standard Enterprise model provider configuration enabled unless your agency has a specific policy restriction.,sentence,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,e18425b01d63b615
 854c98c22c2f,,sentence,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,490b32ff3570b54f
 c3fa0ad8bb93,,sentence,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,b18e7f34703e408d
 1d51e490c2b5,,heading,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,e9e59dbf74bdd165
@@ -37922,7 +37922,7 @@ a4095a1d8c88,,sentence,https://www.perplexity.ai/help-center/en/articles/1471462
 78cbf8cc9abc,,sentence,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,0a6ac16794f3b6e1
 1efb26ce576b,,sentence,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,662aa769891f3217
 65a92f932f37,,button,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,a033d135386d6406
-0da84169e46d,,sentence,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,ccb67da2acbc26ce
+0da84169e46d,"Go to Organization Settings → Data and privacy, then under Audit Log Settings select Enable Audit Logging.",sentence,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,ccb67da2acbc26ce
 721594f59bfb,,heading,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,89b053166317417a
 e305591db641,,sentence,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,d3471876d852cfd6
 2d3e5cb0584e,,sentence,https://www.perplexity.ai/help-center/en/articles/14714627-getting-started-with-fedramp-20x-secure-configuration.md,help,other,2026-11-26,crawl,2f9838df4d1c7234
@@ -38357,7 +38357,7 @@ d3e3928040f4,,sentence,https://www.perplexity.ai/help-center/en/articles/1481816
 f8e6c337849d,,sentence,https://www.perplexity.ai/help-center/en/articles/14818160-connecting-perplexity-with-guidepoint.md,help,other,2026-11-26,crawl,3b8d6d6de5d22895
 e11315258a24,,sentence,https://www.perplexity.ai/help-center/en/articles/14818160-connecting-perplexity-with-guidepoint.md,help,other,2026-11-26,crawl,3a8fb7f5e21461d1
 fbc0a55969ca,,sentence,https://www.perplexity.ai/help-center/en/articles/14818160-connecting-perplexity-with-guidepoint.md,help,other,2026-11-26,crawl,eb397eba6db719ff
-e44a00e3f110,,sentence,https://www.perplexity.ai/help-center/en/articles/14818160-connecting-perplexity-with-guidepoint.md,help,other,2026-11-26,crawl,6ab4d0a78a3c2746
+e44a00e3f110,MCP access must be enabled by Guidepoint before you can use it.,sentence,https://www.perplexity.ai/help-center/en/articles/14818160-connecting-perplexity-with-guidepoint.md,help,other,2026-11-26,crawl,6ab4d0a78a3c2746
 349818c05593,,sentence,https://www.perplexity.ai/help-center/en/articles/14818160-connecting-perplexity-with-guidepoint.md,help,other,2026-11-26,crawl,e1a3d909a3c6517d
 2aa2216eb11b,,sentence,https://www.perplexity.ai/help-center/en/articles/14818160-connecting-perplexity-with-guidepoint.md,help,other,2026-11-26,crawl,86b34eca33583b77
 08ca538d6f7a,,sentence,https://www.perplexity.ai/help-center/en/articles/14818160-connecting-perplexity-with-guidepoint.md,help,other,2026-11-26,crawl,e7c4e4cd826f3755
@@ -38722,7 +38722,7 @@ a2fadb3ea4e3,,sentence,https://www.perplexity.ai/help-center/en/articles/1970000
 a45b0bcefbe3,,heading,https://www.perplexity.ai/help-center/en/articles/19700001-what-is-brain.md,help,other,2026-11-26,crawl,9a7b410da6589241
 19d8dc1aabd2,,sentence,https://www.perplexity.ai/help-center/en/articles/19700001-what-is-brain.md,help,other,2026-11-26,crawl,0747a70abbedaee0
 9dae401a8113,,sentence,https://www.perplexity.ai/help-center/en/articles/19700001-what-is-brain.md,help,other,2026-11-26,crawl,1663e114652adc3f
-f0b77a3c1df5,,sentence,https://www.perplexity.ai/help-center/en/articles/19700001-what-is-brain.md,help,other,2026-11-26,crawl,af8376d225797f5e
+f0b77a3c1df5,"For Enterprise organizations, organization admins can disable Brain for organization members in Organization settings → Memory → Enable Brain.",sentence,https://www.perplexity.ai/help-center/en/articles/19700001-what-is-brain.md,help,other,2026-11-26,crawl,af8376d225797f5e
 335190251b9d,,heading,https://www.perplexity.ai/help-center/en/articles/19700001-what-is-brain.md,help,other,2026-11-26,crawl,3bcf6f7682cab6c5
 ba6ee0e232d0,,sentence,https://www.perplexity.ai/help-center/en/articles/19700001-what-is-brain.md,help,other,2026-11-26,crawl,62cd03a379e45254
 0f4ca46a516a,,sentence,https://www.perplexity.ai/help-center/en/articles/19700001-what-is-brain.md,help,other,2026-11-26,crawl,218e6b0dea0e82a0
@@ -40203,7 +40203,7 @@ eee7e003e4bf,,heading,https://www.perplexity.ai/help-center/en/articles/20260917
 4058d1b57672,,sentence,https://www.perplexity.ai/help-center/en/articles/20260917-effort-mode-in-perplexity-computer.md,help,other,2026-11-26,crawl,6adfe51bb9c20e21
 46d6ae39e85a,,sentence,https://www.perplexity.ai/help-center/en/articles/20260917-effort-mode-in-perplexity-computer.md,help,other,2026-11-26,crawl,de5c1a977e6b0412
 db886c8646dc,,sentence,https://www.perplexity.ai/help-center/en/articles/20260917-effort-mode-in-perplexity-computer.md,help,other,2026-11-26,crawl,d0361f9747eb6e20
-75ac00ba625d,,sentence,https://www.perplexity.ai/help-center/en/articles/20260917-effort-mode-in-perplexity-computer.md,help,other,2026-11-26,crawl,4e0b521a6576e546
+75ac00ba625d,"For Perplexity Enterprise: if your organization has disabled a model, effort mode continues to respect that configuration.",sentence,https://www.perplexity.ai/help-center/en/articles/20260917-effort-mode-in-perplexity-computer.md,help,other,2026-11-26,crawl,4e0b521a6576e546
 4c235ded426e,,sentence,https://www.perplexity.ai/help-center/en/articles/20260917-effort-mode-in-perplexity-computer.md,help,other,2026-11-26,crawl,928260516d8c2848
 21cf7b147384,,sentence,https://www.perplexity.ai/help-center/en/articles/20260917-effort-mode-in-perplexity-computer.md,help,other,2026-11-26,crawl,5ee7b60c06e34755
 59ac50940135,,sentence,https://www.perplexity.ai/help-center/en/articles/20260917-effort-mode-in-perplexity-computer.md,help,other,2026-11-26,crawl,5f2c3d0ca521890c
@@ -40720,7 +40720,7 @@ e417342a6cb6,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100
 1aca7a2968cb,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,dd12a461e3653ba9
 ac04af490f28,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,8ce39b37065430f7
 31e06d3ea5fa,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,d5611b8ba5a819df
-b41dec00ddb1,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,1641b9c8728bd5d0
+b41dec00ddb1,"If you choose Selected roles when enabling, you need to specify the roles after enabling.",sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,1641b9c8728bd5d0
 e559f0f50025,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,bd78bbc6baef441f
 22aac7412bc3,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,163c5d416a17815e
 22a009e81c0f,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,bb1a1cac0d37f215
@@ -40750,7 +40750,7 @@ f825fcff8d79,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100
 4218e7750a22,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,e369d2e5772c6f25
 57a71c553d88,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,a72f9a3074198d75
 945a2f9dd6af,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,6cb3f994cd5637c9
-2b160daaa77b,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,d0faaf00f9c31595
+2b160daaa77b,"Administrators always retain latent access to configure any Enabled connector, even when the Admin role is not on its role …",sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,d0faaf00f9c31595
 9b290f732abf,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,b87f526232e2b445
 43871c7d4b72,,heading,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,b866acdd88d98917
 04249d6f65b5,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,495b7c0e52ea5c2e
@@ -40770,7 +40770,7 @@ c8c524ca0fac,,heading,https://www.perplexity.ai/help-center/en/articles/20261002
 f44a9f2dff02,,heading,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,0da76f2ce2848eff
 ae4fe9b5b52f,,nav,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,6ae24093d4bce980
 31531eaa01d4,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,b045108c276a04ca
-306ce4b2121e,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,dafaaa658a067724
+306ce4b2121e,Select the connector you want to enable.,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,dafaaa658a067724
 eda59aa4d8e6,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,3d7a1c98bf1d4cad
 4dd141b972c1,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,b1b70828147033da
 b60a936f939f,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,634ec1857c0f0cd5
@@ -40796,7 +40796,7 @@ b7702e97bed2,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100
 54c261a6e4e9,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,c0475398c5772750
 05118438e0d3,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,5efef844c064df2a
 d409341a0abf,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,c3966bf030612e67
-ce932bc66795,,heading,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,6ba16deb2211759e
+ce932bc66795,Disable a connector,heading,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,6ba16deb2211759e
 a959dfd3e0c3,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,515f6a174f31101a
 71052735246f,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,1bbc257655c7c22b
 0fa6e395c646,,button,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,b7e3e4aa4257b9a1
@@ -40859,7 +40859,7 @@ a254374f6add,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100
 0234f1b9d32d,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,d1d57d570603eebb
 d766a354f45c,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,ea7a8ae379ec3fb7
 fdf11bfcac4c,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,a6f13ec4b299e0c2
-8461c0719079,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,1fb991c3be9bf176
+8461c0719079,"If you disable a connector and later turn it back on, the roles that had access before get access again.",sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,1fb991c3be9bf176
 a86c03cc6e51,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,a64b5d5d0ce5fd52
 29802aaac2f7,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,69383a65fb802882
 264035c10abf,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100201-role-based-access-control-for-connectors.md,help,other,2026-11-26,crawl,cc21d432ed59d922
@@ -40960,7 +40960,7 @@ d009f3d45f19,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100
 43badcebc7c1,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100701-what-are-plugins.md,help,other,2026-11-26,crawl,3d13c82c676aac13
 97da2a17cb33,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100701-what-are-plugins.md,help,other,2026-11-26,crawl,ebbf1aea423d4fce
 ddd445889b89,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100701-what-are-plugins.md,help,other,2026-11-26,crawl,6436f38a102f68c0
-3f8d69d434ee,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100701-what-are-plugins.md,help,other,2026-11-26,crawl,550e117edde1134d
+3f8d69d434ee,Computer loads the plugin's enabled skills for that task.,sentence,https://www.perplexity.ai/help-center/en/articles/2026100701-what-are-plugins.md,help,other,2026-11-26,crawl,550e117edde1134d
 3f07ebe9b88a,,heading,https://www.perplexity.ai/help-center/en/articles/2026100701-what-are-plugins.md,help,other,2026-11-26,crawl,fe0ca4a378975079
 2511b78b33cb,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100701-what-are-plugins.md,help,other,2026-11-26,crawl,ee226c5891436de8
 1ea87f443a1f,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100701-what-are-plugins.md,help,other,2026-11-26,crawl,58308f101264805e
@@ -41149,7 +41149,7 @@ ef8741561a81,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100
 d1778999bcb5,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100801-manage-plugins-for-your-organization.md,help,other,2026-11-26,crawl,757c3d3f1e219aa8
 2dff67f24523,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100801-manage-plugins-for-your-organization.md,help,other,2026-11-26,crawl,f9e123dc16ff658f
 227a5c22d2d0,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100801-manage-plugins-for-your-organization.md,help,other,2026-11-26,crawl,2e911c01b8fc0bf6
-8f9d81d2f98b,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100801-manage-plugins-for-your-organization.md,help,other,2026-11-26,crawl,6662e038aa8ede8a
+8f9d81d2f98b,"To stop members from using a particular tool, disable the connector.",sentence,https://www.perplexity.ai/help-center/en/articles/2026100801-manage-plugins-for-your-organization.md,help,other,2026-11-26,crawl,6662e038aa8ede8a
 ed819478c18a,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100801-manage-plugins-for-your-organization.md,help,other,2026-11-26,crawl,e211607c748c8e86
 da91444dec9a,,sentence,https://www.perplexity.ai/help-center/en/articles/2026100801-manage-plugins-for-your-organization.md,help,other,2026-11-26,crawl,f8bfc2bd6ab9a4b3
 a4bce44965fc,,heading,https://www.perplexity.ai/help-center/en/articles/2026100801-manage-plugins-for-your-organization.md,help,other,2026-11-26,crawl,ed5d83ac4922458b
@@ -41471,7 +41471,7 @@ df5e3f440d6b,,parameter,https://www.perplexity.ai/help-center/en/articles/202610
 73a8fd9413dd,,sentence,https://www.perplexity.ai/help-center/en/articles/2026101201-connecting-perplexity-with-salesforce.md,help,other,2026-11-26,crawl,9977326cd4218fe7
 fd48b726bf49,,sentence,https://www.perplexity.ai/help-center/en/articles/2026101201-connecting-perplexity-with-salesforce.md,help,other,2026-11-26,crawl,18eede68ac7293df
 a0093bea6094,,nav,https://www.perplexity.ai/help-center/en/articles/2026101201-connecting-perplexity-with-salesforce.md,help,other,2026-11-26,crawl,dbfefdedf3146504
-f26dc50b6a18,,sentence,https://www.perplexity.ai/help-center/en/articles/2026101201-connecting-perplexity-with-salesforce.md,help,other,2026-11-26,crawl,b22b080352b2ea81
+f26dc50b6a18,"In Quick Find, enter MCP Servers, then open Integrations → API Catalog → MCP Servers.",sentence,https://www.perplexity.ai/help-center/en/articles/2026101201-connecting-perplexity-with-salesforce.md,help,other,2026-11-26,crawl,b22b080352b2ea81
 4d258dc6e2cc,,sentence,https://www.perplexity.ai/help-center/en/articles/2026101201-connecting-perplexity-with-salesforce.md,help,other,2026-11-26,crawl,ad38cb6657bc8255
 a18c24a1f5cf,,sentence,https://www.perplexity.ai/help-center/en/articles/2026101201-connecting-perplexity-with-salesforce.md,help,other,2026-11-26,crawl,40901b7abfefe40b
 52e8d7a1b32a,,sentence,https://www.perplexity.ai/help-center/en/articles/2026101201-connecting-perplexity-with-salesforce.md,help,other,2026-11-26,crawl,584eea5022261b4b
@@ -41793,7 +41793,7 @@ caf19ab7f500,,sentence,https://www.perplexity.ai/help-center/en/articles/2026101
 d5cb80b242b7,,sentence,https://www.perplexity.ai/help-center/en/articles/2026101401-setting-up-crowdstrike-falcon-for-computer.md,help,other,2026-11-26,crawl,62470ebe96f54b54
 809ea9fd9e7b,,sentence,https://www.perplexity.ai/help-center/en/articles/2026101401-setting-up-crowdstrike-falcon-for-computer.md,help,other,2026-11-26,crawl,9fe4d984689ba4d4
 8d7f9ab1c2ce,,heading,https://www.perplexity.ai/help-center/en/articles/2026101401-setting-up-crowdstrike-falcon-for-computer.md,help,other,2026-11-26,crawl,03fb6fbeed43222f
-6483a44446c4,,sentence,https://www.perplexity.ai/help-center/en/articles/2026101401-setting-up-crowdstrike-falcon-for-computer.md,help,other,2026-11-26,crawl,19d432023b0d6d8b
+6483a44446c4,Enabling or disabling the integration applies to new Computer sessions.,sentence,https://www.perplexity.ai/help-center/en/articles/2026101401-setting-up-crowdstrike-falcon-for-computer.md,help,other,2026-11-26,crawl,19d432023b0d6d8b
 ecd697396c8e,,sentence,https://www.perplexity.ai/help-center/en/articles/2026101401-setting-up-crowdstrike-falcon-for-computer.md,help,other,2026-11-26,crawl,311ff0ea116c04c7
 ffd879bc4be1,,sentence,https://www.perplexity.ai/help-center/en/articles/2026101401-setting-up-crowdstrike-falcon-for-computer.md,help,other,2026-11-26,crawl,e596eb715e4349f1
 a768cf3b2aad,,sentence,https://www.perplexity.ai/help-center/en/articles/2026101401-setting-up-crowdstrike-falcon-for-computer.md,help,other,2026-11-26,crawl,f78e7d0582cbd5d5

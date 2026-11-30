@@ -30,7 +30,7 @@ analysis is the front-page cards and the Patterns tab.
   that say what happened and what to do, button labels, reading level by stage.
 - **Recommendations** (`audit recommend`): changes at the level of a string, a pattern or
   the system, each with reach, effort, confidence and a question for the team.
-- **A review tab for pattern proposals.** The first 10 were decided in chat.
+- **A review tab for pattern proposals.** For now, a person copies accepted rows into `patterns.csv` by hand.
 - **An example target**, so someone new can run the tool on invented data.
 
 ## Design notes

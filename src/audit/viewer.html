@@ -348,6 +348,7 @@
     <h2 class="sr-only">Check</h2>
     <p class="intro">Each row is a rule from the glossary or the patterns, with the public strings
       that break it. Run on the same text, the check always gives the same result.</p>
+    <p class="notice" id="precision-note" hidden></p>
     <p class="notice" id="check-notice" hidden>Where a string's text isn't in this copy, its page is linked instead.</p>
     <div class="controls">
       <label for="rule-search" class="sr-only">Search rules</label>
@@ -978,6 +979,21 @@ __CHECK_TEXT_JS__
       samplesBox.appendChild(chip);
     });
     samplesBox.hidden = false;
+  }
+
+  // How often the check is right, from strings a person marked by hand. Said once, above
+  // the rules, and only once some are marked.
+  var precisionKinds = Object.keys(data.precision || {});
+  if (precisionKinds.length) {
+    var right = 0, marked = 0;
+    var parts = precisionKinds.map(function (c) {
+      var v = data.precision[c]; right += v[0]; marked += v[1];
+      return label(CATEGORY_LABELS, c) + " " + v[0] + " of " + v[1];
+    });
+    var note = document.getElementById("precision-note");
+    note.textContent = "Checked by hand: " + right + " of " + plural(marked, "flagged string", "flagged strings") +
+      " are real problems (" + parts.join(", ") + ").";
+    note.hidden = false;
   }
 
   // Check: one row per rule, in the order `audit view` sorts them.

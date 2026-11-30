@@ -11,16 +11,16 @@ Last updated: 2026-11-30.
 
 ## Where things stand
 
-- Pull requests 6 to 31 are merged into `main`. #32 (the gate, the thread decision and
-  this file) and #33 (stacked on it: the system-first Overview and the smaller review
-  fixes) were waiting for the owner's yes on 2026-11-30. Check with `gh pr list`, and
-  merge #32 before #33.
+- Pull requests 6 to 33 are merged into `main`. #34 (the precision sample, two card
+  rewrites and the README diagram) was waiting for the owner's yes on 2026-11-30. Check
+  with `gh pr list`.
 - Built: fetch, extract, typed, terms, review, glossary check, check (with `--baseline`),
-  patterns, view and skill. Paused: recommend, style and tone. Their designs are under
+  patterns, sample (with `--score`), view and skill. Paused: recommend, style and tone. Their designs are under
   "Later" in the roadmap.
 - Numbers: 592 pages, 45,066 strings (516 typed in from the app), 106 glossary rows,
   9 patterns (115 rules in all), 62 terms for review, 106 findings across 76 of those
-  rules, 1,325 strings that break at least one, 1,077 committed excerpts and 258 tests.
+  rules, 1,325 strings that break at least one, 1,149 of 1,200 committed excerpts and
+  263 tests. The precision sample holds 102 strings, none marked yet.
 - The viewer is published with GitHub Pages from `docs/` on `main`, at the repo's Pages
   address (the repo is `perplexity-content-design-tools`). It carries a noindex tag.
 
@@ -35,7 +35,14 @@ Each of these came from the owner. Don't undo one without asking.
   `docs/index.html` (see "Rebuild the Pages copy" below). `test_pages` enforces it.
 - **The front-page cards are hand-written** (`data/perplexity/headlines.csv`). Whenever
   the data changes, re-check every number and claim on each card, and list any that
-  moved for the owner to approve before the link is shared.
+  moved for the owner to approve before the link is shared. All 14 were checked on
+  2026-11-30. Two were rewritten with the owner's go-ahead: "Help still calls some
+  sessions threads" (32 help strings on 19 pages) and "One help article calls the Free
+  plan Standard" (the second article said "standard plan availability", which isn't
+  the Free plan).
+- **Precision sample (2026-11-30).** `data/perplexity/precision_sample.csv` was drawn
+  once (seed 20261130). It's the owner's to mark. Never redraw or overwrite it. Its
+  strings count toward the excerpt cap, which leaves 51 spare.
 - **Sources (2026-11-27).** Third-party public pages can be read as research. Only
   first-party pages go into the audit's data. See AGENTS.md.
 - **Sources added (2026-11-27).** The company's product changelog (49 entries plus the
@@ -112,19 +119,19 @@ cp viewer/perplexity/evidence.html docs/index.html
 
 ## Next steps, in order
 
-1. **Cards for the owner to approve.** The thread decision made one card out of date, and
-   another is loose. Neither has been changed, because the cards are the owner's words:
-   - "A saved conversation is a session in Help and a thread in the docs": the docs uses
-     are now API objects, which the owner allowed. The remaining "thread" findings are in
-     Help, the blog and one web-app setting ("long threads").
-   - "Two help articles call the Free plan Standard": one article says "Free (Standard)",
-     the other says "Standard plan", so the quoted wording covers only one of them.
-   The other cards were checked against the data on 2026-11-30 and still hold.
-2. **Measure precision.** Draw a fixed random sample of about 100 flagged strings, have
-   the owner mark each one right or wrong, and show how often each kind of rule is right.
-   This needs the owner's go-ahead: it adds a data file a person fills in, and its
-   excerpts count toward `max_committed_excerpts` (1,077 of 1,200 used).
-3. **Before the link is shared:** re-check every card again (see "Decisions to keep").
+1. **Mark the precision sample.** Open `data/perplexity/precision_sample.csv` in a
+   spreadsheet and put `yes` or `no` in the `right` column of each row, with a note where
+   the answer isn't obvious. Then run `audit sample --score`, `audit view
+   --evidence-only` and the Pages copy step. The Check tab shows the result.
+2. **Before the link is shared:** re-check every card (see "Decisions to keep").
+3. **Optional, larger tidy-ups** a design-engineer reader might still notice. Each one
+   touches a lot of files, so ask first:
+   - The command and package are called `audit`, though the project is now tools. Renaming
+     to something like `pplx` changes every command in the docs.
+   - The code says "snippet" where the docs and viewer say "string". The
+     `snippets.csv` columns are locked, so a rename needs the owner's decision.
+   - The review page can't mark the precision sample yet, so marking happens in a
+     spreadsheet.
 
 ## Open questions for the team
 
