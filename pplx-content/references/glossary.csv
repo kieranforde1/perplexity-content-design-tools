@@ -31,7 +31,7 @@ Pro Search,use,,"A deeper search for complex questions that Perplexity applies a
 File Uploads,use,,"Files you attach to a question, with the attach button or by drag and drop, so Perplexity can read them. Each plan limits how many you can attach.",observed,https://www.perplexity.ai/hub/pricing
 Teammate,use,,"An AI agent that takes on ongoing work, such as a project with many steps or regular monitoring.",observed,https://www.perplexity.ai/hub/brand
 Comet Assistant,use,,"The AI helper in a side panel next to the main Comet window. It summarizes pages, finds information and carries out tasks.",observed,https://www.perplexity.ai/hub/pricing
-Space,deprecated,Project,The old name for a Project. Spaces were renamed Projects.,published,https://www.perplexity.ai/hub/blog/spaces-are-now-projects
+Space,deprecated,Project,"The old name for a Project. Spaces were renamed Projects, and the changelog says every existing Space moved over automatically.",published,https://www.perplexity.ai/hub/blog/spaces-are-now-projects
 AI-powered,use,,Describes a feature that uses AI models to do its work.,observed,https://www.perplexity.ai/help-center/comet/en/articles/11583745-getting-started-with-comet-set-up.md
 Perplexity API Platform,use,,"Perplexity's set of developer APIs (seven of them), which share one API key and one web address, api.perplexity.ai.",observed,https://www.perplexity.ai/hub/brand
 API Portal,avoid,API Console,"Another name for the API Console: both point to console.perplexity.ai. This glossary uses ""API Console"".",recommendation,

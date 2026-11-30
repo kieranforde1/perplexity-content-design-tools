@@ -8,7 +8,7 @@ How it works, step by step:
 2. **Cluster.** Forms that differ only by case, hyphens, spaces, a plural "s", a
    possessive "'s" or a leading company name share one key. "Perplexity Search APIs" and
    "search API's" are both forms of "Search API".
-3. **Count** every form in every analysed snippet, using the full text, not the excerpt.
+3. **Count** every form in every analyzed snippet, using the full text, not the excerpt.
    Each form counts once per page and excerpt. Matches inside file names, URLs and code
    IDs (like "sonar-pro") don't count. Approved boilerplate counts on one page only.
 4. **Propose** a term if it's in a title or nav label, or on 2 or more pages, or on 2 or
@@ -208,7 +208,7 @@ class Text:
 
 
 def load_texts(target: Target) -> list[Text]:
-    """Every analysed snippet with its full text, from the local tables extract writes."""
+    """Every analyzed snippet with its full text, from the local tables extract writes."""
     if not target.local_snippets.exists() or not target.full_text.exists():
         raise FileNotFoundError(
             f"The local snippets table isn't there yet ({target.local_snippets}). "
@@ -222,7 +222,7 @@ def load_texts(target: Target) -> list[Text]:
     return [
         Text(s, full[s.id], frozenset(TOKEN.findall(full[s.id].lower())))
         for s in rows
-        if target.analysed(s.source_url) and s.id in full
+        if target.analyzed(s.source_url) and s.id in full
     ]
 
 
@@ -683,7 +683,7 @@ def run(target: Target, *, log: Callable[[str], None] = print) -> list[dict[str,
     decisions = Counter(r["decision"] for r in candidate_rows)
     statuses = Counter(r["status"] for r in term_rows)
     log(
-        f"{len(texts)} snippets analysed. Candidates: "
+        f"{len(texts)} snippets analyzed. Candidates: "
         + ", ".join(f"{k} {v}" for k, v in decisions.most_common())
     )
     log(f"{len(term_rows)} terms for review: " + ", ".join(f"{k} {v}" for k, v in statuses.items()))

@@ -113,7 +113,7 @@ class Target:
                 return rule.stage
         return "other"
 
-    def analysed(self, url: str) -> bool:
+    def analyzed(self, url: str) -> bool:
         """False for pages that are collected but left out of analysis."""
         return not any(pattern in url for pattern in self.analysis_exclude)
 
