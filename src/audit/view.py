@@ -282,6 +282,10 @@ def build_data(
         },
         "terms": terms,
         "glossary": glossary_rows,
+        # The Try it box skips the same phrases the audit and the skill skip.
+        "check_exceptions": {
+            term: list(phrases) for term, phrases in target.check.other_things.items()
+        },
         # Drafts for the reviewer only, so the plain and evidence-only pages leave them out.
         "glossary_proposals": (
             read_csv(target.data_dir / "glossary_proposals.csv") if editable else []

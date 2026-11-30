@@ -87,8 +87,8 @@ def built(tmp_path: Path) -> Path:
 def test_skill_writes_its_files(built: Path) -> None:
     files = sorted(str(p.relative_to(built)) for p in built.rglob("*") if p.is_file())
     assert files == [
-        "SKILL.md", "references/glossary.csv", "references/patterns.csv",
-        "scripts/check_text.py",
+        "SKILL.md", "references/exceptions.csv", "references/glossary.csv",
+        "references/patterns.csv", "scripts/check_text.py",
     ]
     text = (built / "SKILL.md").read_text()
     assert text.startswith("---\nname: content-standards\n")
@@ -154,6 +154,19 @@ def test_script_passes_clean_text_from_stdin(built: Path) -> None:
 def test_script_skips_code_in_backticks(built: Path) -> None:
     script = load_script(built / "scripts" / "check_text.py")
     assert script.problems(["Set `disabled` to true."], script.read_glossary()) == []
+
+
+def test_script_skips_phrases_that_name_something_else(built: Path) -> None:
+    script = load_script(built / "scripts" / "check_text.py")
+    lines = ["Sign in to the billing portal.", "Open the portal."]
+    found = script.problems(lines, script.read_glossary(), {"portal": ["billing portal"]})
+    assert [line for line, *_ in found] == [2]
+
+
+def test_script_skips_a_line_marked_ignore(built: Path) -> None:
+    script = load_script(built / "scripts" / "check_text.py")
+    lines = ["The status reads Disabled. check-text: ignore", "This is disabled."]
+    assert [line for line, *_ in script.problems(lines, script.read_glossary())] == [2]
 
 
 def test_script_and_audit_check_agree(built: Path, tmp_path: Path) -> None:
@@ -247,3 +260,21 @@ def test_committed_skill_has_no_long_excerpt_from_the_cache() -> None:
     with full_text.open(newline="", encoding="utf-8") as f:
         copied = [r["id"] for r in csv.DictReader(f) if runs(r["text"]) & in_skill]
     assert not copied, f"the skill copies more than 20 words from: {copied[:5]}"
+
+
+# Ordinary sentences a writer might send. Each word here is in the glossary, but means
+# something else in this sentence, so the committed skill must pass all of them.
+ORDINARY = [
+    "Focus on the sources you trust.",
+    "This enables you to save time.",
+    "Reply in the Slack thread.",
+    "Sign in to the admin portal.",
+    "Master the basics first.",
+    "Turn on Incognito mode.",
+]
+
+
+@pytest.mark.parametrize("sentence", ORDINARY)
+def test_committed_skill_passes_ordinary_sentences(sentence: str) -> None:
+    script = load_script(COMMITTED / "scripts" / "check_text.py")
+    assert script.problems([sentence], script.read_glossary(), script.read_exceptions()) == []

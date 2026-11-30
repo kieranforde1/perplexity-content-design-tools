@@ -919,7 +919,7 @@ __CHECK_TEXT_JS__
     tryProblems.textContent = "";
     tryResult.hidden = true;
     if (!tryText.value.trim()) { tryStatus.textContent = ""; return; }
-    var out = checkText(tryText.value, data.glossary, company);
+    var out = checkText(tryText.value, data.glossary, company, data.check_exceptions);
     tryStatus.textContent = out.problems.length
       ? plural(out.problems.length, "problem", "problems") + " found."
       : "No problems found.";

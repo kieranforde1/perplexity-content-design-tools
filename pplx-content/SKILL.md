@@ -65,7 +65,8 @@ The surface decides the track, and the track decides what matters most.
 
 - `references/glossary.csv`: every term, with whether to use it, avoid it or treat it as retired, what to write instead, what it means, and where the rule comes from. Read it when a draft names a product, feature, plan, role or setting, and when the script flags a word.
 - `references/patterns.csv`: every pattern, with its message, the string to reuse, how to use it, and a question the team hasn't answered yet. Read it when your message is in the list under Patterns.
-- `scripts/check_text.py`: checks a draft against the glossary. Run it on every draft before the QA report.
+- `references/exceptions.csv`: phrases that contain a glossary word but name something else, such as "Slack thread". The script skips them. To add one, change the audit's config, not this file.
+- `scripts/check_text.py`: checks a draft against the glossary. Run it on every draft before the QA report. A line that has to quote a word as it is can carry `check-text: ignore`. Say why in the QA report.
 
 ## Terms
 
@@ -269,6 +270,7 @@ pplx-content/
   SKILL.md               this file
   references/
     glossary.csv         106 settled terms, words to avoid and retired names
+    exceptions.csv       phrases that contain a term but name something else
     patterns.csv         9 patterns, each with a string to reuse
   scripts/
     check_text.py        checks a draft against the glossary

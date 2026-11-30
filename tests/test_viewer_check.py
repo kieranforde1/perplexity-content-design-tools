@@ -1,6 +1,8 @@
 """The viewer's "Test a line of copy" box (viewer_check.js) must give the same answers as
-the skill's check script (skill_check_text.py). Every sentence here is invented."""
+the skill's check script (skill_check_text.py). The sample sentences are invented; one
+test also runs both on the committed excerpts."""
 
+import csv
 import importlib.util
 import json
 import shutil
@@ -10,7 +12,10 @@ from types import ModuleType
 
 import pytest
 
-SRC = Path(__file__).resolve().parent.parent / "src" / "audit"
+from audit import config, glossary
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SRC = REPO_ROOT / "src" / "audit"
 COMPANY = "Example"
 ENTRIES = [
     {"term": "Help Panel", "status": "use", "use_instead": ""},
@@ -40,38 +45,70 @@ Use `Help panel` in code, then the help Panel.
 """
 
 
-def load_python_checker() -> ModuleType:
+def load_python_checker(company: str = COMPANY) -> ModuleType:
     path = SRC / "skill_check_text.py"
     spec = importlib.util.spec_from_file_location("check_text", path)
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    vars(module)["COMPANY"] = COMPANY
+    vars(module)["COMPANY"] = company
     return module
 
 
-@pytest.mark.skipif(shutil.which("node") is None, reason="node isn't installed")
-def test_javascript_matches_the_skill_script() -> None:
-    python = load_python_checker()
+def both_checkers(
+    text: str,
+    entries: list[dict[str, str]],
+    company: str,
+    exceptions: dict[str, list[str]] | None = None,
+) -> tuple[list[list[object]], list[list[object]]]:
+    """What the Python script and the JavaScript copy each report for the same text."""
+    python = load_python_checker(company)
     expected = [
         [line, column, rule]
-        for line, column, _term, rule in python.problems(TEXT.splitlines(), ENTRIES)
+        for line, column, _term, rule in python.problems(text.splitlines(), entries, exceptions)
     ]
-    assert expected, "the sample text should break some rules"
     script = (
         "const {checkText} = require(process.argv[1]);"
         "const input = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
-        "const out = checkText(input.text, input.entries, input.company);"
+        "const out = checkText(input.text, input.entries, input.company, input.exceptions);"
         "console.log(JSON.stringify(out.problems.map(p => [p.line, p.column, p.rule])));"
     )
+    payload = {"text": text, "entries": entries, "company": company, "exceptions": exceptions}
     result = subprocess.run(
         ["node", "-e", script, str(SRC / "viewer_check.js")],
-        input=json.dumps({"text": TEXT, "entries": ENTRIES, "company": COMPANY}),
+        input=json.dumps(payload),
         capture_output=True,
         text=True,
         check=True,
     )
-    assert json.loads(result.stdout) == expected
+    return expected, json.loads(result.stdout)
+
+
+NODE = pytest.mark.skipif(shutil.which("node") is None, reason="node isn't installed")
+
+
+@NODE
+def test_javascript_matches_the_skill_script() -> None:
+    exceptions = {"portal": ["admin portal"]}
+    text = TEXT + "Sign in to the admin portal.\n"
+    expected, got = both_checkers(text, ENTRIES, COMPANY, exceptions)
+    assert expected, "the sample text should break some rules"
+    assert got == expected
+
+
+@NODE
+def test_javascript_matches_the_skill_script_on_the_real_rules() -> None:
+    """The real glossary and exceptions, run over every committed excerpt, so a rule
+    that only shows up in real text can't make the two checkers disagree."""
+    target = config.load("perplexity", REPO_ROOT)
+    entries = glossary.read(target.glossary)
+    exceptions = {t: list(p) for t, p in target.check.other_things.items()}
+    with (target.data_dir / "snippets.csv").open(newline="", encoding="utf-8") as f:
+        excerpts = [r["excerpt"] for r in csv.DictReader(f) if r["excerpt"].strip()]
+    text = "\n".join(" ".join(e.split()) for e in excerpts)
+    expected, got = both_checkers(text, entries, target.display_name, exceptions)
+    assert len(expected) > 100, "real excerpts should break plenty of rules"
+    assert got == expected
 
 
 def rule(kind: str, term: str, texts: list[str]) -> dict[str, object]:

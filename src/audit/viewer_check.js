@@ -2,7 +2,7 @@
 // skill_check_text.py, which is what the pplx-content skill ships. A test runs both on the
 // same sentences and fails if they ever disagree, so change the two files together.
 // `audit view` pastes this file into the viewer, so it can't contain a closing script tag.
-function checkText(text, entries, company) {
+function checkText(text, entries, company, exceptions) {
   "use strict";
 
   // A capital straight after one of these starts a sentence, so it isn't a wrong capital.
@@ -10,6 +10,8 @@ function checkText(text, entries, company) {
   // Markdown list markers and headings come before the string itself.
   var MARKER = /^\s*(?:#+|[-*>]|\d+[.)])\s+/;
   var CODE = /`[^`]*`/g;
+  var IGNORE = "check-text: ignore";
+  exceptions = exceptions || {};
 
   function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   function words(s) { return s.split(/\s+/).filter(Boolean); }
@@ -54,6 +56,16 @@ function checkText(text, entries, company) {
     var list = words(form.replace(/['’]s$/, ""));
     var last = list.length ? list[list.length - 1] : "";
     return last.length > 3 && last.slice(-1) === "s" && last.slice(-2) !== "ss";
+  }
+
+  function spansOf(phrases, t) {
+    var found = [];
+    (phrases || []).forEach(function (phrase) {
+      var re = new RegExp(escapeRegex(phrase), "gi");
+      var m;
+      while ((m = re.exec(t)) !== null) found.push({ start: m.index, end: m.index + m[0].length });
+    });
+    return found;
   }
 
   function squash(s) { return s.replace(/[\s-]/g, "").toLowerCase(); }
@@ -101,6 +113,7 @@ function checkText(text, entries, company) {
 
   var found = [];
   lines.forEach(function (raw, index) {
+    if (raw.indexOf(IGNORE) !== -1) return;
     var marker = MARKER.exec(raw);
     var offset = marker ? marker[0].length : 0;
     var heading = raw.replace(/^\s+/, "").charAt(0) === "#";
@@ -117,9 +130,11 @@ function checkText(text, entries, company) {
           matchesOf(other.term, t).forEach(function (m) { longer.push(m); });
         }
       });
+      var elsewhere = spansOf(exceptions[term], t);
       matchesOf(term, t).forEach(function (m) {
         var form = m.form;
         if (insideIdentifier(t, m.start, m.end)) return;
+        if (elsewhere.some(function (e) { return e.start <= m.start && m.end <= e.end; })) return;
         var kind;
         var fix;
         if (status === "avoid" || status === "deprecated") {
