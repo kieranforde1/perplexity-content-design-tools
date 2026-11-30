@@ -1,12 +1,12 @@
 """Which excerpts get committed.
 
 The repo commits evidence, not a copy of the company's pages. There are two copies of
-the snippets table:
+the strings table:
 
-- cache/<target>/snippets.csv, on your computer only: every row, every excerpt.
-- data/<target>/snippets.csv, committed: every row, so IDs, kinds and source links are
-  all there, but the excerpt is only filled in for evidence. Evidence means the snippets
-  the term map cites as examples, the first few snippets each finding lists, the strings
+- cache/<target>/strings.csv, on your computer only: every row, every excerpt.
+- data/<target>/strings.csv, committed: every row, so IDs, kinds and source links are
+  all there, but the excerpt is only filled in for evidence. Evidence means the strings
+  the term map cites as examples, the first few strings each finding lists, the strings
   drawn for the precision sample (so a person can read what they're marking), and every
   typed app string.
 
@@ -20,13 +20,13 @@ import csv
 from collections.abc import Callable
 from dataclasses import replace
 
-from audit import snippets
-from audit.config import Target
-from audit.snippets import Snippet
+from content import strings
+from content.config import Target
+from content.strings import String
 
 
 def cited_ids(target: Target) -> set[str]:
-    """Snippet IDs that terms.csv cites as examples."""
+    """String IDs that terms.csv cites as examples."""
     path = target.data_dir / "terms.csv"
     if not path.exists():
         return set()
@@ -35,9 +35,9 @@ def cited_ids(target: Target) -> set[str]:
 
 
 def finding_ids(target: Target) -> set[str]:
-    """The first few snippet IDs of each finding in findings.csv.
+    """The first few string IDs of each finding in findings.csv.
 
-    A finding can list hundreds of snippets. A few are enough to show what it points at.
+    A finding can list hundreds of strings. A few are enough to show what it points at.
     """
     path = target.data_dir / "findings.csv"
     if not path.exists():
@@ -45,20 +45,20 @@ def finding_ids(target: Target) -> set[str]:
     keep = target.evidence_per_finding
     with path.open(newline="", encoding="utf-8") as f:
         return {
-            i for row in csv.DictReader(f) for i in (row.get("snippet_ids") or "").split()[:keep]
+            i for row in csv.DictReader(f) for i in (row.get("string_ids") or "").split()[:keep]
         }
 
 
 def sample_ids(target: Target) -> set[str]:
-    """Snippet IDs in the precision sample, if one has been drawn."""
+    """String IDs in the precision sample, if one has been drawn."""
     path = target.precision_sample
     if not path.exists():
         return set()
     with path.open(newline="", encoding="utf-8") as f:
-        return {row["snippet_id"] for row in csv.DictReader(f)}
+        return {row["string_id"] for row in csv.DictReader(f)}
 
 
-def public_copy(rows: list[Snippet], cited: set[str]) -> list[Snippet]:
+def public_copy(rows: list[String], cited: set[str]) -> list[String]:
     return [
         s if s.method == "typed" or s.id in cited else replace(s, excerpt="")
         for s in rows
@@ -66,11 +66,11 @@ def public_copy(rows: list[Snippet], cited: set[str]) -> list[Snippet]:
 
 
 def write_public_copy(
-    target: Target, rows: list[Snippet], *, log: Callable[[str], None] = print
+    target: Target, rows: list[String], *, log: Callable[[str], None] = print
 ) -> int:
     """Write the committed table and return how many excerpts it fills in."""
     public = public_copy(rows, cited_ids(target) | finding_ids(target) | sample_ids(target))
-    snippets.write(target.public_snippets, public)
+    strings.write(target.public_strings, public)
     filled = sum(1 for s in public if s.excerpt)
     if filled > target.max_committed_excerpts:
         log(
@@ -80,14 +80,14 @@ def write_public_copy(
     return filled
 
 
-def load_table(target: Target, *, committed_only: bool = False) -> tuple[list[Snippet], bool]:
+def load_table(target: Target, *, committed_only: bool = False) -> tuple[list[String], bool]:
     """The fullest table available, and whether it's the full local one.
 
     On a fresh clone only the committed copy exists, so the viewer still works.
     `committed_only` skips the local copy, for a build that holds only what's committed.
     """
-    if target.local_snippets.exists() and not committed_only:
-        return snippets.read(target.local_snippets), True
-    if target.public_snippets.exists():
-        return snippets.read(target.public_snippets), False
+    if target.local_strings.exists() and not committed_only:
+        return strings.read(target.local_strings), True
+    if target.public_strings.exists():
+        return strings.read(target.public_strings), False
     return [], False

@@ -1,4 +1,4 @@
-"""`audit patterns`: find the same message said in different words.
+"""`content patterns`: find the same message said in different words.
 
 A pattern is a message said in more than one place that should read the same each time,
 such as an instruction, a notice or a plan description. This step lists candidates for a
@@ -15,7 +15,7 @@ The five rules (ROADMAP.md, agreed by the owner on 2026-11-27):
    differs in more than one place).
 4. **Rank** by pages times variants. `fact_clash` says where the variants disagree on a
    number, a time period or a plan name. Groups whose only difference is a glossary word to
-   avoid are dropped, because `audit check` already reports those.
+   avoid are dropped, because `content check` already reports those.
 5. **Copied pages**: two pages that share ten or more groups are reported once, as one
    `copied_page` row, instead of as every group between them. Short app labels are too
    short for word overlap, so they're grouped by surface and stage, as `app_labels` rows.
@@ -32,10 +32,10 @@ from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 
-from audit import glossary, terms
-from audit.config import Target
+from content import glossary, terms
+from content.config import Target
 
-# Splits a snippet that holds more than one sentence.
+# Splits a string that holds more than one sentence.
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 # Code names (max_results, maxResults) and slots ({name}) aren't wording a person chose.
 PARAMETER = re.compile(r"\{[^}]*\}|\S*_\S*|\b[a-z]+[A-Z][A-Za-z0-9]*\b")
@@ -124,22 +124,22 @@ def collect(
     sentences: dict[tuple[str, ...], Sentence] = {}
     labels: dict[tuple[str, str, tuple[str, ...]], Sentence] = {}
     for t in texts:
-        if t.snippet.kind == "parameter":
+        if t.string.kind == "parameter":
             continue
         for raw in SENTENCE_END.split(t.text):
             words = clean(raw)
             if len(words) >= MIN_WORDS:
                 found = sentences.setdefault(words, Sentence(words, raw))
-            elif words and t.snippet.method == "typed":
-                key = (t.snippet.surface, t.snippet.stage, words)
+            elif words and t.string.method == "typed":
+                key = (t.string.surface, t.string.stage, words)
                 found = labels.setdefault(key, Sentence(words, raw))
             else:
                 continue
-            found.string_ids.add(t.snippet.id)
-            found.pages.add(t.snippet.source_url)
-            found.surfaces.add(t.snippet.surface)
-            found.stages.add(t.snippet.stage)
-            found.kinds.add(t.snippet.kind)
+            found.string_ids.add(t.string.id)
+            found.pages.add(t.string.source_url)
+            found.surfaces.add(t.string.surface)
+            found.stages.add(t.string.stage)
+            found.kinds.add(t.string.kind)
     by_screen: dict[tuple[str, str], list[Sentence]] = defaultdict(list)
     for (surface, stage, _), label in labels.items():
         by_screen[(surface, stage)].append(label)
@@ -472,11 +472,11 @@ def copied_row(group_id: str, copied: CopiedPages) -> dict[str, str]:
 
 def run(target: Target, *, log: Callable[[str], None] = print) -> list[dict[str, str]]:
     started = time.monotonic()
-    if not target.local_snippets.exists() or not target.full_text.exists():
+    if not target.local_strings.exists() or not target.full_text.exists():
         raise FileNotFoundError(
-            f"The local snippets table isn't there yet ({target.local_snippets}). Patterns "
-            f"need whole sentences, which only the local copy has. Run `audit fetch "
-            f"--target {target.name}` and then `audit extract --target {target.name}` first."
+            f"The local strings table isn't there yet ({target.local_strings}). Patterns "
+            f"need whole sentences, which only the local copy has. Run `content fetch "
+            f"--target {target.name}` and then `content extract --target {target.name}` first."
         )
     sentences, labels = collect(terms.load_texts(target))
     groups, copied = find_groups(sentences, target, log)

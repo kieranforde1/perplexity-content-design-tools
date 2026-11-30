@@ -13,7 +13,7 @@ from typing import Any
 
 import yaml
 
-from audit.snippets import STAGES, SURFACES
+from content.strings import STAGES, SURFACES
 
 # Never fetch faster than this, whatever a config says.
 MIN_DELAY_SECONDS = 1.0
@@ -58,7 +58,7 @@ class TermSettings:
 
 @dataclass(frozen=True)
 class CheckSettings:
-    """Company-specific exceptions for `audit check`."""
+    """Company-specific exceptions for `content check`."""
 
     # Surfaces that record the past, such as a changelog. A retired or avoided name
     # there was correct on the day it was written, so it isn't reported.
@@ -80,7 +80,7 @@ class CheckSettings:
 
 @dataclass(frozen=True)
 class PatternSettings:
-    """Settings for `audit patterns`."""
+    """Settings for `content patterns`."""
 
     # Two sentences are look-alikes when they share at least this share of their words.
     # Groups chain, so a looser setting pulls unrelated sentences into one group. The owner
@@ -130,14 +130,14 @@ class Target:
         return self.root / "data" / self.name
 
     @property
-    def local_snippets(self) -> Path:
-        """The full snippets table, every excerpt filled in. Gitignored."""
-        return self.cache_dir / "snippets.csv"
+    def local_strings(self) -> Path:
+        """The full strings table, every excerpt filled in. Gitignored."""
+        return self.cache_dir / "strings.csv"
 
     @property
-    def public_snippets(self) -> Path:
-        """The committed snippets table. Excerpts only for evidence rows."""
-        return self.data_dir / "snippets.csv"
+    def public_strings(self) -> Path:
+        """The committed strings table. Excerpts only for evidence rows."""
+        return self.data_dir / "strings.csv"
 
     @property
     def glossary(self) -> Path:
@@ -146,7 +146,7 @@ class Target:
 
     @property
     def precision_sample(self) -> Path:
-        """Flagged strings drawn by `audit sample`. A person marks each one right or not."""
+        """Flagged strings drawn by `content sample`. A person marks each one right or not."""
         return self.data_dir / "precision_sample.csv"
 
     @property
@@ -161,7 +161,7 @@ class Target:
 
     @property
     def full_text(self) -> Path:
-        """Each snippet's full text by ID, for counting. Gitignored."""
+        """Each string's full text by ID, for counting. Gitignored."""
         return self.cache_dir / "full_text.csv"
 
 

@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from audit import config
-from audit.cli import NOT_BUILT, main
+from content import config
+from content.cli import NOT_BUILT, main
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 

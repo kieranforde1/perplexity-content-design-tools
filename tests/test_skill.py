@@ -1,4 +1,4 @@
-"""Tests for `audit skill` and the check script it ships. Every term and sentence here is
+"""Tests for `content skill` and the check script it ships. Every term and sentence here is
 invented, not copied from a real page, except where a test reads the committed skill."""
 
 import csv
@@ -12,7 +12,7 @@ from types import ModuleType
 
 import pytest
 
-from audit import check, config, pattern_table, skill, snippets
+from content import check, config, pattern_table, skill, strings
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 GLOSSARY_HEADER = "term,status,use_instead,definition,basis,source_url\n"
@@ -51,12 +51,12 @@ def write_target(root: Path) -> config.Target:
     )
     target = config.load("example", root)
     rows = [
-        snippets.build("Ask your admin to turn it on.", "sentence", "https://e.com/h1", "help",
+        strings.build("Ask your admin to turn it on.", "sentence", "https://e.com/h1", "help",
                        "other", "2026-11-20", "crawl"),
-        snippets.build("Ask an admin for access.", "sentence", "https://e.com/h2", "help",
+        strings.build("Ask an admin for access.", "sentence", "https://e.com/h2", "help",
                        "other", "2026-11-22", "crawl"),
     ]
-    snippets.write(target.public_snippets, rows)
+    strings.write(target.public_strings, rows)
     target.glossary.write_text(GLOSSARY_HEADER + GLOSSARY)
     ids = " ".join(r.id for r in rows)
     pattern = (
@@ -203,7 +203,7 @@ def test_script_skips_a_line_marked_ignore(built: Path) -> None:
 
 
 def test_script_and_audit_check_agree(built: Path, tmp_path: Path) -> None:
-    """The same invented sentences, run through `audit check` and through the script,
+    """The same invented sentences, run through `content check` and through the script,
     give the same (sentence, category, term) problems."""
     root = tmp_path / "check"
     (root / "targets").mkdir(parents=True)
@@ -217,8 +217,8 @@ def test_script_and_audit_check_agree(built: Path, tmp_path: Path) -> None:
         heading = line.startswith("# ")
         text = line.removeprefix("# ")
         pieces.append((text, "heading" if heading else "sentence", f"https://e.com/p{i}"))
-    rows = [snippets.build(t, k, u, "help", "other", "2026-11-26", "crawl") for t, k, u in pieces]
-    snippets.write(target.local_snippets, rows)
+    rows = [strings.build(t, k, u, "help", "other", "2026-11-26", "crawl") for t, k, u in pieces]
+    strings.write(target.local_strings, rows)
     with target.full_text.open("w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["id", "text"])
@@ -229,7 +229,7 @@ def test_script_and_audit_check_agree(built: Path, tmp_path: Path) -> None:
     from_check = {
         (text_of[i], f["category"], f["term"])
         for f in check.run(target, log=lambda _: None)
-        for i in f["snippet_ids"].split()
+        for i in f["string_ids"].split()
     }
 
     script = load_script(built / "scripts" / "check_text.py")
@@ -249,7 +249,7 @@ COMMITTED = REPO_ROOT / config.load("perplexity", REPO_ROOT).skill_name
 
 
 def test_committed_skill_matches_a_fresh_build() -> None:
-    """If this fails, run `uv run audit skill --target perplexity` and commit the result."""
+    """If this fails, run `uv run content skill --target perplexity` and commit the result."""
     fresh = skill.render(config.load("perplexity", REPO_ROOT))
     on_disk = {
         str(p.relative_to(COMMITTED)): p.read_text(encoding="utf-8")
@@ -282,7 +282,7 @@ def test_committed_skill_has_no_long_excerpt_from_the_cache() -> None:
     full_text = config.load("perplexity", REPO_ROOT).full_text
     if not full_text.exists():
         pytest.skip("no local cache")
-    size = snippets.EXCERPT_MAX_WORDS + 1
+    size = strings.EXCERPT_MAX_WORDS + 1
     word = re.compile(r"[a-z0-9]+")
 
     def runs(text: str) -> set[str]:
@@ -315,12 +315,12 @@ def test_committed_skill_passes_ordinary_sentences(sentence: str) -> None:
 
 def test_script_carries_the_audit_rules_word_for_word() -> None:
     """The skill's script has no matcher of its own: its rules are matching.py's, pasted
-    in, so the audit and the script can't judge the same words differently."""
+    in, so the check and the script can't judge the same words differently."""
     script = (COMMITTED / "scripts" / "check_text.py").read_text(encoding="utf-8")
-    source = (REPO_ROOT / "src" / "audit" / "matching.py").read_text(encoding="utf-8")
+    source = (REPO_ROOT / "src" / "content" / "matching.py").read_text(encoding="utf-8")
     rules = source.split(skill.RULES_START, 1)[1].split("\n", 1)[1].strip("\n")
     assert rules in script
-    assert "from audit" not in script and "import audit" not in script
+    assert "from content" not in script and "import content" not in script
 
 
 def test_committed_skill_passes_the_ci_sample_strings() -> None:

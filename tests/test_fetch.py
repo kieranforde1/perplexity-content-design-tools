@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from audit import REPO_URL, config, fetch
-from audit.fetch import Response
+from content import REPO_URL, config, fetch
+from content.fetch import Response
 
 ROBOTS = "User-agent: *\nDisallow: /private/\n"
 INDEX = (
@@ -204,8 +204,8 @@ def test_robots_crawl_delay_raises_the_wait(tmp_path: Path) -> None:
 
 
 def test_contact_is_required(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("AUDIT_CONTACT", raising=False)
-    with pytest.raises(fetch.FetchError, match="AUDIT_CONTACT"):
+    monkeypatch.delenv("FETCH_CONTACT", raising=False)
+    with pytest.raises(fetch.FetchError, match="FETCH_CONTACT"):
         fetch.contact_from_env()
 
 

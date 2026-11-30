@@ -1,4 +1,4 @@
-"""`audit check`: test the public text against the glossary and the patterns table.
+"""`content check`: test the public text against the glossary and the patterns table.
 
 Three kinds of finding come out, one row each in data/<target>/findings.csv:
 
@@ -17,7 +17,7 @@ them as columns. The wording is a content designer's note to the team: what's wr
 fix, and a question only where the answer isn't in the text. Whether a rule was
 published or is a recommendation is shown once, in the glossary, not repeated on every
 fix. Every finding lists the
-IDs of every snippet it counts, so each one can be traced. Readers see a snippet as a
+IDs of every string it counts, so each one can be traced. Readers see a string as a
 "string", so the wording the viewer shows says "string".
 """
 
@@ -31,9 +31,9 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from audit import evidence, glossary, pattern_table, patterns, snippets, terms
-from audit.config import Target
-from audit.matching import (
+from content import evidence, glossary, pattern_table, patterns, strings, terms
+from content.config import Target
+from content.matching import (
     form_pattern,
     inside_identifier,
     is_inside,
@@ -43,11 +43,11 @@ from audit.matching import (
     spelling_problem,
     strip_company,
 )
-from audit.terms import Text
+from content.terms import Text
 
 FINDING_COLUMNS = (
     "finding_id", "standard_id", "category", "term", "written", "count", "surfaces",
-    "issue", "fix", "question", "snippet_ids",
+    "issue", "fix", "question", "string_ids",
 )
 
 # The kinds of mismatch, in the order the viewer groups them. There's no separate
@@ -58,7 +58,7 @@ CATEGORIES = (
     "other variant", PATTERN_CATEGORY,
 )
 # A [slot] in a shared wording stands for one to four words, the same short gap that
-# `audit patterns` allows in a template.
+# `content patterns` allows in a template.
 SLOT = re.compile(r"\[[^\]]*\]")
 SLOT_WORDS = rf"\S+(?: \S+){{0,{patterns.MAX_SLOT_WORDS - 1}}}"
 STATUS_CATEGORIES = {"deprecated": "deprecated name", "avoid": "avoided term"}
@@ -87,7 +87,7 @@ def uses_of(
     stem = first.removesuffix("s")
     found = []
     for t in texts:
-        if t.snippet.kind == "parameter":
+        if t.string.kind == "parameter":
             continue
         if not {first, stem, stem + "s", stem + "es"} & t.tokens:
             continue
@@ -108,7 +108,7 @@ def longer_uses(
     texts: list[Text],
     target: Target,
 ) -> dict[str, list[tuple[int, int]]]:
-    """Where longer glossary terms that contain this one appear, by snippet ID.
+    """Where longer glossary terms that contain this one appear, by string ID.
 
     "API Portal" and "portal" are both in the glossary. A use of "portal" inside "API
     Portal" is already counted under the longer term, so counting it again would report
@@ -121,7 +121,7 @@ def longer_uses(
             continue
         phrases = target.check.other_things.get(term, ())
         for use in uses_of(term, texts, target.display_name, phrases):
-            spans[use.text.snippet.id].append((use.start, use.start + len(use.form)))
+            spans[use.text.string.id].append((use.start, use.start + len(use.form)))
     return spans
 
 
@@ -140,7 +140,7 @@ class Finding:
     issue: str
     fix: str
     question: str = ""
-    snippet_ids: list[str] = field(default_factory=list)
+    string_ids: list[str] = field(default_factory=list)
     surfaces: set[str] = field(default_factory=set)
 
     def row(self) -> dict[str, str]:
@@ -151,12 +151,12 @@ class Finding:
             "category": self.category,
             "term": self.term,
             "written": self.written,
-            "count": str(len(self.snippet_ids)),
+            "count": str(len(self.string_ids)),
             "surfaces": " ".join(s for s in terms.AUTHORITY if s in self.surfaces),
             "issue": self.issue,
             "fix": self.fix,
             "question": self.question,
-            "snippet_ids": " ".join(self.snippet_ids),
+            "string_ids": " ".join(self.string_ids),
         }
 
 
@@ -169,19 +169,19 @@ def is_correct_in_context(entry: dict[str, str], text: Text, target: Target) -> 
     - on pages that list the word as a value shown on screen (`screen_value_pages`)
     - on pages where the word names something else throughout (`other_meaning_pages`)
     """
-    snippet = text.snippet
-    if snippet.surface in target.check.history_surfaces:
+    string = text.string
+    if string.surface in target.check.history_surfaces:
         return True
     pages = target.check.screen_value_pages.get(entry["term"], ()) + (
         target.check.other_meaning_pages.get(entry["term"], ())
     )
-    if any(fragment in snippet.source_url for fragment in pages):
+    if any(fragment in string.source_url for fragment in pages):
         return True
     if entry["status"] != "deprecated":
         return False
-    if entry["source_url"] and snippet.source_url == entry["source_url"]:
+    if entry["source_url"] and string.source_url == entry["source_url"]:
         return True
-    return any(fragment in snippet.source_url for fragment in target.check.rename_pages)
+    return any(fragment in string.source_url for fragment in target.check.rename_pages)
 
 
 def avoid_findings(
@@ -199,11 +199,11 @@ def avoid_findings(
     for use in uses_of(term, texts, company, phrases):
         if is_correct_in_context(entry, use.text, target):
             continue
-        if is_inside(use.start, use.start + len(use.form), inside_longer[use.text.snippet.id]):
+        if is_inside(use.start, use.start + len(use.form), inside_longer[use.text.string.id]):
             continue
         if skips_lowercase(entry["status"], term, use.form):
             continue
-        by_surface[use.text.snippet.surface].append(use)
+        by_surface[use.text.string.surface].append(use)
     category = STATUS_CATEGORIES[entry["status"]]
     replacement = entry["use_instead"].strip()
     findings = []
@@ -211,8 +211,8 @@ def avoid_findings(
         found = by_surface.get(surface)
         if not found:
             continue
-        ids = list(dict.fromkeys(u.text.snippet.id for u in found))
-        pages = {u.text.snippet.source_url for u in found}
+        ids = list(dict.fromkeys(u.text.string.id for u in found))
+        pages = {u.text.string.source_url for u in found}
         forms = Counter(u.form for u in found)
         written = ", ".join(f"'{f}' ({n})" for f, n in forms.most_common(3))
         what = "a deprecated name" if entry["status"] == "deprecated" else "a word to avoid"
@@ -241,7 +241,7 @@ def avoid_findings(
             ),
             fix=fix,
             question=question,
-            snippet_ids=ids,
+            string_ids=ids,
             surfaces={surface},
         ))
     return findings
@@ -284,7 +284,7 @@ def spelling_findings(entry: dict[str, str], texts: list[Text], target: Target) 
     by_group: dict[tuple[str, str], list[Use]] = defaultdict(list)
     as_glossary: Counter[str] = Counter()
     for use in uses_of(term, texts, company, target.check.other_things.get(term, ())):
-        kind = use.text.snippet.kind
+        kind = use.text.string.kind
         category = spelling_of(term, use.form, use.text.text, use.start, kind, company)
         if category is None:
             continue
@@ -300,8 +300,8 @@ def spelling_findings(entry: dict[str, str], texts: list[Text], target: Target) 
             found = by_group.get((group, category))
             if not found:
                 continue
-            ids = list(dict.fromkeys(u.text.snippet.id for u in found))
-            pages = {u.text.snippet.source_url for u in found}
+            ids = list(dict.fromkeys(u.text.string.id for u in found))
+            pages = {u.text.string.source_url for u in found}
             # Quote each spelling's most common real form, so a finding never quotes a
             # spelling that doesn't appear in the text.
             spellings = terms.spellings(Counter(u.form for u in found), company)
@@ -319,8 +319,8 @@ def spelling_findings(entry: dict[str, str], texts: list[Text], target: Target) 
                     f"{terms.plural(as_glossary[group], 'time')}."
                 ),
                 fix=f"Write '{term}'.",
-                snippet_ids=ids,
-                surfaces={u.text.snippet.surface for u in found},
+                string_ids=ids,
+                surfaces={u.text.string.surface for u in found},
             ))
     return findings
 
@@ -328,7 +328,7 @@ def spelling_findings(entry: dict[str, str], texts: list[Text], target: Target) 
 def wording_patterns(shared_wording: str) -> list[re.Pattern[str]]:
     """Each sentence of a shared wording, as a pattern to match against cleaned words.
 
-    Words are cleaned as `audit patterns` cleans them: lower-cased, with punctuation and
+    Words are cleaned as `content patterns` cleans them: lower-cased, with punctuation and
     parameters removed. Each [slot] matches one to four words.
     """
     found = []
@@ -373,12 +373,12 @@ def pattern_finding(row: dict[str, str], by_id: dict[str, Text]) -> Finding | No
     for t in variants:
         by_wording[" ".join(patterns.clean(t.text))].append(t)
     wordings = sorted(by_wording.values(), key=len, reverse=True)
-    firsts = [w[0].snippet.id for w in wordings]
-    ids = firsts + [t.snippet.id for w in wordings for t in w[1:]]
-    written = ", ".join(f"'{w[0].snippet.excerpt}' ({len(w)})" for w in wordings[:3])
+    firsts = [w[0].string.id for w in wordings]
+    ids = firsts + [t.string.id for w in wordings for t in w[1:]]
+    written = ", ".join(f"'{w[0].string.excerpt}' ({len(w)})" for w in wordings[:3])
 
-    pages = {t.snippet.source_url for t in variants if t.snippet.method == "crawl"}
-    in_app = sum(1 for t in variants if t.snippet.method == "typed")
+    pages = {t.string.source_url for t in variants if t.string.method == "crawl"}
+    in_app = sum(1 for t in variants if t.string.method == "typed")
     if pages and in_app:
         where = f"on {terms.plural(len(pages), 'page')} and in the app"
     elif pages:
@@ -414,27 +414,27 @@ def pattern_finding(row: dict[str, str], by_id: dict[str, Text]) -> Finding | No
         issue=issue,
         fix=fix,
         question=row["question"],
-        snippet_ids=ids,
-        surfaces={t.snippet.surface for t in variants},
+        string_ids=ids,
+        surfaces={t.string.surface for t in variants},
     )
 
 
 def new_problems(
     rows: list[dict[str, str]], baseline: list[dict[str, str]]
 ) -> list[tuple[str, str]]:
-    """(standard_id, snippet ID) for each string that breaks a rule now but didn't in the
+    """(standard_id, string ID) for each string that breaks a rule now but didn't in the
     baseline. Old problems still count against the site, but only new ones fail a gate,
     so the check can be switched on before the backlog is fixed."""
     known = {
-        (r["standard_id"], sid) for r in baseline for sid in r["snippet_ids"].split()
+        (r["standard_id"], sid) for r in baseline for sid in r["string_ids"].split()
     }
     return sorted(
-        {(r["standard_id"], sid) for r in rows for sid in r["snippet_ids"].split()} - known
+        {(r["standard_id"], sid) for r in rows for sid in r["string_ids"].split()} - known
     )
 
 
 def gate(target: Target, baseline: Path, *, log: Callable[[str], None] = print) -> int:
-    """`audit check --baseline`: run the check without writing anything, and fail (1) if
+    """`content check --baseline`: run the check without writing anything, and fail (1) if
     any string breaks a rule that the baseline findings file doesn't already list."""
     with baseline.open(newline="", encoding="utf-8") as f:
         known = list(csv.DictReader(f))
@@ -455,8 +455,8 @@ class Result:
     rows: list[dict[str, str]]
     glossary_rows: int
     pattern_rows: int
-    strings: int
-    table: list[snippets.Snippet]
+    string_count: int
+    table: list[strings.String]
 
 
 def findings_for(target: Target) -> Result:
@@ -466,19 +466,19 @@ def findings_for(target: Target) -> Result:
         line, problem = problems[0]
         raise ValueError(
             f"Fix the glossary first (line {line}: {problem}). "
-            f"See `audit glossary --check --target {target.name}`."
+            f"See `content glossary --check --target {target.name}`."
         )
     entries = glossary.read(target.glossary)
     if not entries:
         raise FileNotFoundError(f"No glossary rows in {target.glossary}")
     texts = terms.load_texts(target)
-    table = snippets.read(target.local_snippets)
+    table = strings.read(target.local_strings)
     pattern_problems = pattern_table.check_file(target.pattern_table, {s.id for s in table})
     if pattern_problems:
         line, problem = pattern_problems[0]
         raise ValueError(
             f"Fix the patterns table first (line {line}: {problem}). "
-            f"See `audit patterns --check --target {target.name}`."
+            f"See `content patterns --check --target {target.name}`."
         )
     pattern_rows = pattern_table.read(target.pattern_table)
 
@@ -488,7 +488,7 @@ def findings_for(target: Target) -> Result:
             findings += avoid_findings(entry, texts, target, entries)
         else:
             findings += spelling_findings(entry, texts, target)
-    by_id = {t.snippet.id: t for t in texts}
+    by_id = {t.string.id: t for t in texts}
     for pattern in pattern_rows:
         found = pattern_finding(pattern, by_id)
         if found:
@@ -504,10 +504,10 @@ def run(target: Target, *, log: Callable[[str], None] = print) -> list[dict[str,
     # Findings decide part of the evidence, so the committed copy is redone.
     filled = evidence.write_public_copy(target, result.table, log=log)
     per_category = Counter(r["category"] for r in rows)
-    log(f"{result.glossary_rows} glossary rows checked against {result.strings} strings.")
+    log(f"{result.glossary_rows} glossary rows checked against {result.string_count} strings.")
     log(f"{result.pattern_rows} patterns checked.")
     breakdown = ", ".join(f"{per_category[c]} {c}" for c in CATEGORIES if per_category[c])
     log(f"{len(rows)} findings" + (f": {breakdown}." if breakdown else "."))
     log(f"Wrote {path}")
-    log(f"Wrote {target.public_snippets} (committed, {filled} evidence excerpts)")
+    log(f"Wrote {target.public_strings} (committed, {filled} evidence excerpts)")
     return rows

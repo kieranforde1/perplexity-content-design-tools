@@ -2,11 +2,11 @@ from pathlib import Path
 
 import pytest
 
-from audit import snippets
+from content import strings
 
 
-def make(text: str = "Click Save to keep your changes.") -> snippets.Snippet:
-    return snippets.build(
+def make(text: str = "Click Save to keep your changes.") -> strings.String:
+    return strings.build(
         text=text,
         kind="sentence",
         source_url="https://docs.example.com/a",
@@ -29,17 +29,17 @@ def test_whitespace_does_not_change_id() -> None:
 def test_excerpt_is_capped() -> None:
     long_text = " ".join(f"word{i}" for i in range(40))
     s = make(long_text)
-    assert s.excerpt.split()[: snippets.EXCERPT_MAX_WORDS] == long_text.split()[:20]
+    assert s.excerpt.split()[: strings.EXCERPT_MAX_WORDS] == long_text.split()[:20]
     assert s.excerpt.endswith("…")
-    assert s.hash == snippets.make_hash(long_text)
+    assert s.hash == strings.make_hash(long_text)
 
 
 def test_unknown_values_are_rejected() -> None:
     with pytest.raises(ValueError, match="surface"):
-        snippets.build("Hello there friend", "sentence", "u", "twitter", "other", "d", "crawl")
+        strings.build("Hello there friend", "sentence", "u", "twitter", "other", "d", "crawl")
 
 
 def test_round_trip(tmp_path: Path) -> None:
-    path = tmp_path / "snippets.csv"
-    snippets.write(path, [make()])
-    assert snippets.read(path) == [make()]
+    path = tmp_path / "strings.csv"
+    strings.write(path, [make()])
+    assert strings.read(path) == [make()]

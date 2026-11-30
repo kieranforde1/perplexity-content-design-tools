@@ -1,11 +1,11 @@
-"""Tests for `audit check`. Every snippet here is invented, not copied from a real page."""
+"""Tests for `content check`. Every string here is invented, not copied from a real page."""
 
 import csv
 from pathlib import Path
 
 import pytest
 
-from audit import check, config, matching, pattern_table, snippets, terms
+from content import check, config, matching, pattern_table, strings, terms
 
 HEADER = "term,status,use_instead,definition,basis,source_url\n"
 
@@ -35,8 +35,8 @@ def write_target(
         "    urls: [https://e.com/d1]\n" + check_yaml
     )
     target = config.load("example", root)
-    rows = [snippets.build(t, k, u, s, "other", "2026-11-26", "crawl") for k, t, u, s in pieces]
-    snippets.write(target.local_snippets, rows)
+    rows = [strings.build(t, k, u, s, "other", "2026-11-26", "crawl") for k, t, u, s in pieces]
+    strings.write(target.local_strings, rows)
     with target.full_text.open("w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["id", "text"])
@@ -181,10 +181,10 @@ def test_spelling_findings_quote_real_forms_and_count_the_glossary_form(
 
 def test_finding_evidence_is_committed_and_kept_by_terms(tmp_path: Path) -> None:
     target = write_target(tmp_path, "Disabled,avoid,Turned off,,recommendation,\n")
-    cited = {i for r in findings(target) for i in r["snippet_ids"].split()}
+    cited = {i for r in findings(target) for i in r["string_ids"].split()}
 
     def committed() -> set[str]:
-        return {s.id for s in snippets.read(target.public_snippets) if s.excerpt}
+        return {s.id for s in strings.read(target.public_strings) if s.excerpt}
 
     assert cited and cited <= committed()
     # `terms` rewrites the committed copy too, and must not drop the findings evidence.
@@ -309,7 +309,7 @@ def test_a_longer_glossary_term_is_not_counted_again_by_the_shorter_one(
     # The first sentence is reported once, under the longer name.
     assert by_term["glossary:Admin Gate"]["count"] == "1"
     assert by_term["glossary:Gate"]["count"] == "1"
-    assert by_term["glossary:Gate"]["snippet_ids"] != by_term["glossary:Admin Gate"]["snippet_ids"]
+    assert by_term["glossary:Gate"]["string_ids"] != by_term["glossary:Admin Gate"]["string_ids"]
 
 
 RETIRED = "Widgets,deprecated,Gadgets,,published,https://e.com/news\n"
@@ -360,11 +360,11 @@ def write_pattern_target(
     root: Path,
     pieces: list[tuple[str, str, str, str, str]],
     shared_wording: str,
-) -> tuple[config.Target, list[snippets.Snippet]]:
+) -> tuple[config.Target, list[strings.String]]:
     """A target whose patterns.csv has one row covering every piece."""
     target = write_target(root, QUIET_GLOSSARY, [])
-    rows = [snippets.build(t, k, u, s, "other", "2026-11-26", m) for k, t, u, s, m in pieces]
-    snippets.write(target.local_snippets, rows)
+    rows = [strings.build(t, k, u, s, "other", "2026-11-26", m) for k, t, u, s, m in pieces]
+    strings.write(target.local_strings, rows)
     with target.full_text.open("w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["id", "text"])
@@ -391,7 +391,7 @@ def test_strings_in_another_wording_are_one_finding_per_pattern(tmp_path: Path) 
     assert row["term"] == "reset-link"
     # The first string already uses the shared wording, so it isn't counted.
     assert row["count"] == "3"
-    assert rows[0].id not in row["snippet_ids"]
+    assert rows[0].id not in row["string_ids"]
     assert row["issue"] == (
         "We sent a link to reset the password. 3 strings on 3 pages say it 2 different "
         "ways. 1 string already uses the shared wording."
@@ -411,7 +411,7 @@ def test_the_first_string_of_each_wording_comes_first(tmp_path: Path) -> None:
     target, rows = write_pattern_target(tmp_path, RESET_PIECES, "Reset links are sent by email.")
     (row,) = findings(target)
     # One of each wording first, so the few strings committed as evidence show them all.
-    assert row["snippet_ids"].split() == [rows[1].id, rows[0].id, rows[3].id, rows[2].id]
+    assert row["string_ids"].split() == [rows[1].id, rows[0].id, rows[3].id, rows[2].id]
 
 
 def test_case_and_punctuation_alone_are_not_another_wording(tmp_path: Path) -> None:
@@ -436,7 +436,7 @@ def test_a_slot_matches_a_short_run_of_words(tmp_path: Path) -> None:
     ]
     target, rows = write_pattern_target(tmp_path, pieces, "Ask your admin to turn on [the app].")
     (row,) = findings(target)
-    assert row["snippet_ids"].split() == [rows[2].id, rows[3].id]
+    assert row["string_ids"].split() == [rows[2].id, rows[3].id]
     assert "Fill in the parts in [brackets] each time." in row["fix"]
 
 
@@ -455,7 +455,7 @@ def test_a_string_needs_to_match_only_one_sentence_of_a_long_shared_wording(
     (row,) = findings(target)
     # The heading matches the first sentence, and the second string has a sentence that
     # matches the second. Only the third says it another way.
-    assert row["snippet_ids"] == rows[2].id
+    assert row["string_ids"] == rows[2].id
     assert "1 string on 1 page says it another way. 2 strings already use" in row["issue"]
 
 
@@ -498,8 +498,8 @@ def test_no_patterns_means_no_pattern_findings(tmp_path: Path, contents: str | N
 def test_pattern_evidence_is_committed(tmp_path: Path) -> None:
     target, _ = write_pattern_target(tmp_path, RESET_PIECES, "Reset links are sent by email.")
     (row,) = findings(target)
-    committed = {s.id for s in snippets.read(target.public_snippets) if s.excerpt}
-    assert set(row["snippet_ids"].split()) <= committed
+    committed = {s.id for s in strings.read(target.public_strings) if s.excerpt}
+    assert set(row["string_ids"].split()) <= committed
 
 
 def test_a_broken_patterns_table_stops_the_check(tmp_path: Path) -> None:
@@ -518,7 +518,7 @@ def test_baseline_gate_fails_only_on_new_problems(tmp_path: Path) -> None:
     # The gate writes nothing, so it can run anywhere without changing the evidence.
     assert target.data_dir.joinpath("findings.csv").read_text() == before
     # Drop one string from the baseline, as if it were new copy: now the gate fails.
-    first = dict(rows[0], snippet_ids=" ".join(rows[0]["snippet_ids"].split()[1:]))
+    first = dict(rows[0], string_ids=" ".join(rows[0]["string_ids"].split()[1:]))
     terms.write_csv(baseline, check.FINDING_COLUMNS, [first, *rows[1:]])
     messages: list[str] = []
     assert check.gate(target, baseline, log=messages.append) == 1
@@ -526,9 +526,9 @@ def test_baseline_gate_fails_only_on_new_problems(tmp_path: Path) -> None:
 
 
 def test_new_problems_ignores_known_strings() -> None:
-    known = [{"standard_id": "glossary:Widget", "snippet_ids": "a b"}]
-    now = [{"standard_id": "glossary:Widget", "snippet_ids": "a b c"},
-           {"standard_id": "glossary:Gadget", "snippet_ids": "a"}]
+    known = [{"standard_id": "glossary:Widget", "string_ids": "a b"}]
+    now = [{"standard_id": "glossary:Widget", "string_ids": "a b c"},
+           {"standard_id": "glossary:Gadget", "string_ids": "a"}]
     assert check.new_problems(now, known) == [("glossary:Gadget", "a"), ("glossary:Widget", "c")]
 
 

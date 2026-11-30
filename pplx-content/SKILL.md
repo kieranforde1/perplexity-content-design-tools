@@ -6,11 +6,11 @@ compatibility: "Python 3.9 or later, standard library only, for scripts/check_te
 metadata:
   version: '0.3'
   target: 'perplexity'
-  generated_by: 'audit skill --target perplexity'
+  generated_by: 'content skill --target perplexity'
   evidence_captured: '2026-11-25 to 2026-11-27'
 ---
 
-> Unofficial: built from Perplexity's public, first-party text by an outside-in audit, not by Perplexity.
+> Unofficial: built from Perplexity's public, first-party text by an outside reviewer, not by Perplexity.
 
 ## Four rules for every draft
 
@@ -22,7 +22,7 @@ metadata:
 ## Changelog
 
 - **0.3** (evidence to 2026-11-27): Renamed pplx-content. The rules are rewritten in plain words. The full term list and the pattern strings moved to `references/`, so this file holds only what you need while drafting.
-- **0.2:** Terms and patterns generated from the audit. Added the check script, the content contract, the QA report and the test prompts.
+- **0.2:** Terms and patterns generated from the glossary and patterns tables. Added the check script, the content contract, the QA report and the test prompts.
 - **0.1:** Skeleton. Format only, no rules.
 
 # PPLX Content
@@ -43,7 +43,7 @@ It exists to stop wording drift: one thing with three names, a retired name that
 
 - Brand voice, visual identity, logos and color. Use Perplexity's published Brand Hub (https://www.perplexity.ai/hub/brand).
 - Charts, graphs and data visuals. Use pplx-graph, Perplexity's own chart skill.
-- Marketing campaigns, ads and social posts. This audit doesn't cover them.
+- Marketing campaigns, ads and social posts. These rules don't cover them.
 - Legal, privacy or policy wording.
 - The style of AI model answers.
 
@@ -65,12 +65,12 @@ The surface decides the track, and the track decides what matters most.
 
 - `references/glossary.csv`: every term, with whether to use it, avoid it or treat it as retired, what to write instead, what it means, and where the rule comes from. Read it when a draft names a product, feature, plan, role or setting, and when the script flags a word.
 - `references/patterns.csv`: every pattern, with its message, the string to reuse, how to use it, and a question the team hasn't answered yet. Read it when your message is in the list under Patterns.
-- `references/exceptions.csv`: phrases that contain a glossary word but name something else, such as "Slack thread". The script skips them. To add one, change the audit's config, not this file.
+- `references/exceptions.csv`: phrases that contain a glossary word but name something else, such as "Slack thread". The script skips them. To add one, change the config in the tools repo, not this file.
 - `scripts/check_text.py`: checks drafts against the glossary. Run it on every draft before the QA report. It takes several files, reads a `.json` strings file string by string, and prints `--json` for another tool. A line that has to quote a word as it is can carry `check-text: ignore`. Say why in the QA report.
 
 ## Terms
 
-`references/glossary.csv` has 106 terms. 9 come from Perplexity's own pages, 64 from how its public text uses them, and 33 are this audit's suggestions.
+`references/glossary.csv` has 106 terms. 9 come from Perplexity's own pages, 64 from how its public text uses them, and 33 are the reviewer's suggestions.
 
 ### Retired names
 
@@ -118,7 +118,7 @@ The surface decides the track, and the track decides what matters most.
 
 ## Patterns
 
-These 9 messages each have one string to reuse, in `references/patterns.csv`. The strings are this audit's suggestions, not wording Perplexity has published.
+These 9 messages each have one string to reuse, in `references/patterns.csv`. The strings are the reviewer's suggestions, not wording Perplexity has published.
 
 - `api-key-setup`: To call the API, create an API key in the API Console and set it as an environment variable.
 - `turned-off-by-organization`: An organization admin has turned this off for you, so you can't use it.
@@ -138,7 +138,7 @@ No wording is drafted until the content contract in step 1 is complete. If a fie
 
 ### Step 1: Content contract
 
-The contract decides every later choice. Its values match the audit's strings table, so new text and audited text can be compared.
+The contract decides every later choice. Its values match the strings table, so new text and checked text can be compared.
 
 ```json
 {
@@ -276,6 +276,6 @@ pplx-content/
     check_text.py        checks a draft against the glossary
 ```
 
-`audit skill` generates the whole folder from the audit's `glossary.csv`, `patterns.csv` and exceptions, and copies the audit's own matching rules into `check_text.py`. Don't edit it by hand. Change the audit data and generate it again, so the audit and the skill judge text the same way.
+`content skill` generates the whole folder from `glossary.csv`, `patterns.csv` and the config's exceptions in the tools repo, and copies the check's own matching rules into `check_text.py`. Don't edit it by hand. Change the audit data and generate it again, so the audit and the skill judge text the same way.
 
 The layout follows Perplexity's public pplx-graph skill: rules first, a changelog, when to load it, routing, tracks, a blocking rule, a way of working, a QA report, critique language and test prompts. No text, fonts or assets from that package are included.

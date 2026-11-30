@@ -12,10 +12,10 @@ from types import ModuleType
 
 import pytest
 
-from audit import config, glossary
+from content import config, glossary
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SRC = REPO_ROOT / "src" / "audit"
+SRC = REPO_ROOT / "src" / "content"
 COMPANY = "Example"
 ENTRIES = [
     {"term": "Help Panel", "status": "use", "use_instead": ""},
@@ -103,7 +103,7 @@ def test_javascript_matches_the_skill_script_on_the_real_rules() -> None:
     target = config.load("perplexity", REPO_ROOT)
     entries = glossary.read(target.glossary)
     exceptions = {t: list(p) for t, p in target.check.other_things.items()}
-    with (target.data_dir / "snippets.csv").open(newline="", encoding="utf-8") as f:
+    with (target.data_dir / "strings.csv").open(newline="", encoding="utf-8") as f:
         excerpts = [r["excerpt"] for r in csv.DictReader(f) if r["excerpt"].strip()]
     text = "\n".join(" ".join(e.split()) for e in excerpts)
     expected, got = both_checkers(text, entries, target.display_name, exceptions)
@@ -112,7 +112,7 @@ def test_javascript_matches_the_skill_script_on_the_real_rules() -> None:
 
 
 def rule(kind: str, term: str, texts: list[str]) -> dict[str, object]:
-    """A Check tab rule row, shaped the way `audit view` builds it."""
+    """A Check tab rule row, shaped the way `content view` builds it."""
     return {
         "standard_id": f"glossary:{term}",
         "kind": kind,

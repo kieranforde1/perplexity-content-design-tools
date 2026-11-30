@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from audit import config, extract, snippets
-from audit.extract import Piece, extract_html, extract_markdown
+from content import config, extract, strings
+from content.extract import Piece, extract_html, extract_markdown
 
 FIXTURES = Path(__file__).parent / "fixtures"
 BOILERPLATE = ("Documentation Index", "Fetch the complete documentation index")
@@ -198,9 +198,9 @@ def test_run_writes_the_local_table_and_a_committed_copy(tmp_path: Path) -> None
     target = config.load("example", tmp_path)
     extract.run(target, log=lambda _: None)
 
-    local = snippets.read(target.local_snippets)
-    header = target.public_snippets.read_text().splitlines()[0]
-    assert header == ",".join(snippets.COLUMNS)
+    local = strings.read(target.local_strings)
+    header = target.public_strings.read_text().splitlines()[0]
+    assert header == ",".join(strings.COLUMNS)
     assert {r.method for r in local} == {"crawl", "typed"}
     crawled = [r for r in local if r.method == "crawl"]
     assert {r.stage for r in crawled} == {"first-use"}
@@ -208,7 +208,7 @@ def test_run_writes_the_local_table_and_a_committed_copy(tmp_path: Path) -> None
 
     # The committed copy keeps every row, but with no terms.csv yet only typed strings
     # are evidence, so only they keep their excerpt.
-    public = snippets.read(target.public_snippets)
+    public = strings.read(target.public_strings)
     assert [r.id for r in public] == [r.id for r in local]
     assert {r.method for r in public if r.excerpt} == {"typed"}
 
@@ -231,8 +231,8 @@ def test_run_dry_run_writes_nothing(tmp_path: Path) -> None:
     target = config.load("example", tmp_path)
     found = extract.run(target, dry_run=True, log=lambda _: None)
     assert found
-    assert not target.public_snippets.exists()
-    assert not target.local_snippets.exists()
+    assert not target.public_strings.exists()
+    assert not target.local_strings.exists()
 
 
 def test_html_skips_the_footer() -> None:

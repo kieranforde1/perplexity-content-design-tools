@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from audit import config, glossary, review, snippets, terms
+from content import config, glossary, review, strings, terms
 
 TERM_ROW = {c: "" for c in terms.TERM_COLUMNS} | {
     "term": "Search API", "key": "searchapi", "status": "question",
@@ -24,9 +24,9 @@ def server(tmp_path: Path) -> Iterator[tuple[str, config.Target]]:
         "typed_strings: data/example/typed_strings.csv\n"
     )
     target = config.load("example", tmp_path)
-    s = snippets.build("Use the Search API.", "sentence", "https://docs.example.com/a",
+    s = strings.build("Use the Search API.", "sentence", "https://docs.example.com/a",
                        "docs", "other", "2026-11-25", "crawl")
-    snippets.write(target.data_dir / "snippets.csv", [s])
+    strings.write(target.data_dir / "strings.csv", [s])
     with (target.data_dir / "terms.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=terms.TERM_COLUMNS)
         writer.writeheader()
@@ -43,7 +43,7 @@ def server(tmp_path: Path) -> Iterator[tuple[str, config.Target]]:
 def call(
     base: str, path: str, body: object | None = None, headers: dict[str, str] | None = None
 ) -> tuple[int, dict[str, object] | str]:
-    sent = {"X-Audit-Review": "1", "Origin": base, "Content-Type": "application/json"}
+    sent = {"X-Content-Review": "1", "Origin": base, "Content-Type": "application/json"}
     if headers is not None:
         sent = headers
     data = json.dumps(body).encode() if body is not None else None
@@ -113,7 +113,7 @@ def test_saves_without_the_page_header_are_refused(server: tuple[str, config.Tar
     body = {"key": "searchapi", "review": "accept"}
     status, _ = call(base, "/api/term", body, headers={"Content-Type": "application/json"})
     assert status == 403
-    other_site = {"X-Audit-Review": "1", "Origin": "https://evil.example"}
+    other_site = {"X-Content-Review": "1", "Origin": "https://evil.example"}
     status, _ = call(base, "/api/term", body, headers=other_site)
     assert status == 403
     assert term_row(target)["review"] == ""
@@ -327,3 +327,29 @@ def test_a_description_is_accepted_where_there_is_no_web_address(
     status, _ = call(base, "/api/strings/add", STRING | {"source_url": "iOS app, settings screen"})
     assert status == 200
     assert typed(target)[0]["source_url"] == "iOS app, settings screen"
+
+
+def test_marking_the_precision_sample_saves_right_and_note(
+    server: tuple[str, config.Target],
+) -> None:
+    from content import precision
+
+    base, target = server
+    row = {c: "" for c in precision.COLUMNS} | {
+        "standard_id": "glossary:Search API", "category": "capitalization",
+        "string_id": "abc123", "flagged": "search API",
+    }
+    terms.write_csv(target.precision_sample, precision.COLUMNS, [row])
+    body = {"standard_id": "glossary:Search API", "string_id": "abc123",
+            "right": "no", "note": "  The API's own   name.  "}
+    status, saved = call(base, "/api/precision", body)
+    assert status == 200
+    with target.precision_sample.open() as f:
+        (stored,) = list(csv.DictReader(f))
+    assert (stored["right"], stored["note"], stored["flagged"]) == (
+        "no", "The API's own name.", "search API"
+    )
+    status, error = call(base, "/api/precision", body | {"right": "maybe"})
+    assert status == 400
+    status, error = call(base, "/api/precision", body | {"string_id": "gone"})
+    assert status == 400

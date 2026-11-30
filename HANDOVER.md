@@ -11,12 +11,14 @@ Last updated: 2026-11-30.
 
 ## Where things stand
 
-- Pull requests 6 to 33 are merged into `main`. #34 (the precision sample, two card
-  rewrites and the README diagram) was waiting for the owner's yes on 2026-11-30. Check
-  with `gh pr list`.
+- Pull requests 6 to 34 are merged into `main`. #35 (the renames, the wording pass and
+  the review tab for the precision sample) was open on 2026-11-30. Check with
+  `gh pr list`.
+- The command is `content` (for example `uv run content check --target perplexity`), and
+  the package is `src/content/`.
 - Built: fetch, extract, typed, terms, review, glossary check, check (with `--baseline`),
-  patterns, sample (with `--score`), view and skill. Paused: recommend, style and tone. Their designs are under
-  "Later" in the roadmap.
+  patterns, sample (with `--score`), view and skill. Paused: recommend, style and tone.
+  Their designs are under "Later" in the roadmap.
 - Numbers: 592 pages, 45,066 strings (516 typed in from the app), 106 glossary rows,
   9 patterns (115 rules in all), 62 terms for review, 106 findings across 76 of those
   rules, 1,325 strings that break at least one, 1,149 of 1,200 committed excerpts and
@@ -44,7 +46,7 @@ Each of these came from the owner. Don't undo one without asking.
   once (seed 20261130). It's the owner's to mark. Never redraw or overwrite it. Its
   strings count toward the excerpt cap, which leaves 51 spare.
 - **Sources (2026-11-27).** Third-party public pages can be read as research. Only
-  first-party pages go into the audit's data. See AGENTS.md.
+  first-party pages go into the data. See AGENTS.md.
 - **Sources added (2026-11-27).** The company's product changelog (49 entries plus the
   index) and 21 hub guides. Page footers are skipped by the extractor, because the same
   footer links counted once per page swamped the real uses.
@@ -72,11 +74,17 @@ Each of these came from the owner. Don't undo one without asking.
   draft, pre-commit and CI), then the site findings under "Evidence from the public site".
 - **Paused commands fail (2026-11-30).** `recommend`, `style` and `tone` print "Not built
   yet" and exit 2, so a script can't mistake them for a success.
-- **One set of rules (2026-11-30).** `src/audit/matching.py` is the only Python copy of
+- **Plain names (2026-11-30).** The command and package are `content`, not `audit`. A
+  row of the strings table is a "string" everywhere, in code too: `strings.csv`,
+  `strings.py`, the `string_ids` column of `findings.csv` and `string_id` in the
+  precision sample. `FETCH_CONTACT` replaced `AUDIT_CONTACT`. The words the project uses
+  are listed in AGENTS.md under "Words this project uses". Don't call the tools "the
+  audit".
+- **One set of rules (2026-11-30).** `src/content/matching.py` is the only Python copy of
   the matching rules. The skill's script carries it word for word. The viewer's
   JavaScript copy is held to it by a test over every committed excerpt. Phrases that
   contain a glossary word but mean something else live once, in the config's
-  `check.other_things`, and the audit, the skill and the viewer all read them.
+  `check.other_things`, and the check, the skill and the viewer all read them.
 
 ## Working rules git doesn't show
 
@@ -87,7 +95,7 @@ Each of these came from the owner. Don't undo one without asking.
 - CI doesn't start on its own for pull requests. Run
   `gh workflow run ci.yml --ref <branch>`.
 - Merge pull requests with merge commits, only after the owner says yes.
-- Never run `audit terms` while `audit review` may be open: terms rewrites `terms.csv` and
+- Never run `content terms` while `content review` may be open: terms rewrites `terms.csv` and
   can overwrite edits saved during the run. Stop any review page first.
 
 ## Setting up another computer
@@ -98,40 +106,35 @@ Each of these came from the owner. Don't undo one without asking.
    `env -u UV_CONSTRAINT -u UV_BUILD_CONSTRAINT UV_DEFAULT_INDEX=https://pypi.org/simple uv sync`.
 2. Install Node. The test that holds the viewer's JavaScript to the Python rules needs
    it, and is skipped without it.
-3. Get the cache. `cache/` holds the full page text and isn't in git (about 30 MB). Copy
-   it from the old machine, which is best because it keeps the capture dates
-   (2026-11-25 to 2026-11-27). Otherwise rebuild it with `audit fetch` and `audit
-   extract`, which captures today's pages, so the numbers and the cards will move.
-4. Fetching needs `AUDIT_CONTACT` set. It goes in the user agent. The owner used the
+3. The cache is optional. `cache/` holds the full text of every page, so it stays out of
+   git: the repo commits evidence (20 words at most per string), not a copy of the
+   company's pages. Everything except `fetch`, `extract`, `terms` and `patterns` runs from
+   the committed data. To rebuild it, run `content fetch` and `content extract`. That
+   captures today's pages, so the numbers and the cards may move a little. Copying
+   `cache/` from the old machine keeps the 2026-11-25 to 2026-11-27 capture instead.
+4. Fetching needs `FETCH_CONTACT` set. It goes in the user agent. The owner used the
    repo's GitHub noreply address. If fetch fails with `CERTIFICATE_VERIFY_FAILED`
    behind a network proxy, build a bundle from the system's trusted certificates and
    point `SSL_CERT_FILE` at it. Never turn verification off.
-5. Copy `private/` by hand as well, if you want the owner's notes. Nothing reads it, and
-   it's not in git.
+5. Nothing else is needed. The owner's working style is in AGENTS.md ("How everything is
+   written"). `private/` holds only the owner's own notes, such as who the work is for,
+   and nothing reads it.
 6. Run `uv run pytest -q`, `uv run ruff check .` and `uv run mypy`. All should pass.
 
 ### Rebuild the Pages copy
 
 ```bash
-uv run audit view --target perplexity --evidence-only
+uv run content view --target perplexity --evidence-only
 cp viewer/perplexity/evidence.html docs/index.html
 ```
 
 ## Next steps, in order
 
-1. **Mark the precision sample.** Open `data/perplexity/precision_sample.csv` in a
-   spreadsheet and put `yes` or `no` in the `right` column of each row, with a note where
-   the answer isn't obvious. Then run `audit sample --score`, `audit view
-   --evidence-only` and the Pages copy step. The Check tab shows the result.
+1. **Mark the precision sample.** Run `uv run content review --target perplexity`, open
+   the Precision sample tab and mark each string yes (a real problem) or no (the check is
+   wrong), with a note where the answer isn't obvious. Then run `content sample --score`,
+   `content view --evidence-only` and the Pages copy step. The Check tab shows the result.
 2. **Before the link is shared:** re-check every card (see "Decisions to keep").
-3. **Optional, larger tidy-ups** a design-engineer reader might still notice. Each one
-   touches a lot of files, so ask first:
-   - The command and package are called `audit`, though the project is now tools. Renaming
-     to something like `pplx` changes every command in the docs.
-   - The code says "snippet" where the docs and viewer say "string". The
-     `snippets.csv` columns are locked, so a rename needs the owner's decision.
-   - The review page can't mark the precision sample yet, so marking happens in a
-     spreadsheet.
 
 ## Open questions for the team
 

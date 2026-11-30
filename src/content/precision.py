@@ -1,9 +1,9 @@
-"""`audit sample`: measure how often the check is right.
+"""`content sample`: measure how often the check is right.
 
 A check that flags the wrong words gets switched off, so its accuracy has to be shown,
 not claimed. This draws a fixed sample of flagged strings into
 `data/<target>/precision_sample.csv`. A person marks each one in the `right` column:
-`yes` if the string really breaks the rule, `no` if the check is wrong. `audit sample
+`yes` if the string really breaks the rule, `no` if the check is wrong. `content sample
 --score` then counts, for each kind of rule, how many of the marked strings were right.
 The viewer shows the same counts on the Check tab.
 
@@ -18,10 +18,10 @@ import random
 from collections import Counter, defaultdict
 from collections.abc import Callable
 
-from audit import check, evidence, glossary, snippets, terms
-from audit.config import Target
+from content import check, evidence, glossary, strings, terms
+from content.config import Target
 
-COLUMNS = ("standard_id", "category", "snippet_id", "flagged", "source_url", "right", "note")
+COLUMNS = ("standard_id", "category", "string_id", "flagged", "source_url", "right", "note")
 ANSWERS = ("yes", "no")
 SIZE = 100
 # Every kind of rule gets at least this many strings, so a small kind still gets a score.
@@ -30,11 +30,11 @@ SEED = 20261130
 
 
 def flagged_pairs(target: Target) -> dict[str, list[tuple[str, str]]]:
-    """(standard_id, snippet ID) for every flagged string, by category, in file order."""
+    """(standard_id, string ID) for every flagged string, by category, in file order."""
     by_category: dict[str, list[tuple[str, str]]] = defaultdict(list)
     with (target.data_dir / "findings.csv").open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
-            for sid in row["snippet_ids"].split():
+            for sid in row["string_ids"].split():
                 by_category[row["category"]].append((row["standard_id"], sid))
     return by_category
 
@@ -55,21 +55,21 @@ def draw(target: Target, size: int = SIZE) -> list[dict[str, str]]:
     for category, n in sorted(shares({c: len(p) for c, p in pairs.items()}, size).items()):
         picked += [(category, *pair) for pair in rng.sample(sorted(set(pairs[category])), n)]
     entries = {f"glossary:{g['term']}": g for g in glossary.read(target.glossary)}
-    by_id = {t.snippet.id: t for t in terms.load_texts(target)}
+    by_id = {t.string.id: t for t in terms.load_texts(target)}
     rows = []
     for category, standard_id, sid in picked:
         text = by_id[sid] if sid in by_id else None
         entry = entries.get(standard_id)
         flagged = ""
         if text and entry:
-            spans = check.marks(entry, text.text, text.snippet.kind, target.display_name)
+            spans = check.marks(entry, text.text, text.string.kind, target.display_name)
             flagged = ", ".join(dict.fromkeys(text.text[s:e] for s, e in spans))
         rows.append({
             "standard_id": standard_id,
             "category": category,
-            "snippet_id": sid,
+            "string_id": sid,
             "flagged": flagged,
-            "source_url": text.snippet.source_url if text else "",
+            "source_url": text.string.source_url if text else "",
             "right": "",
             "note": "",
         })
@@ -104,16 +104,16 @@ def run(target: Target, *, log: Callable[[str], None] = print) -> list[dict[str,
         )
     rows = draw(target)
     terms.write_csv(path, COLUMNS, rows)
-    filled = evidence.write_public_copy(target, snippets.read(target.local_snippets), log=log)
+    filled = evidence.write_public_copy(target, strings.read(target.local_strings), log=log)
     log(f"Wrote {path} ({len(rows)} strings). Mark each one yes or no in the right column.")
-    log(f"Wrote {target.public_snippets} (committed, {filled} evidence excerpts)")
+    log(f"Wrote {target.public_strings} (committed, {filled} evidence excerpts)")
     return rows
 
 
 def report(target: Target, *, log: Callable[[str], None] = print) -> int:
     rows = read(target)
     if not rows:
-        log(f"No sample yet. Run `audit sample --target {target.name}` first.")
+        log(f"No sample yet. Run `content sample --target {target.name}` first.")
         return 1
     scores = score(rows)
     marked = sum(m for _, m in scores.values())

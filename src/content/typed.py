@@ -1,7 +1,7 @@
 """Typed app strings: text a person saw while using the product and typed in by hand.
 
-These rules are used in three places, so they can't disagree: `audit typed --check`,
-`audit extract` (which skips rows that break them) and the review page.
+These rules are used in three places, so they can't disagree: `content typed --check`,
+`content extract` (which skips rows that break them) and the review page.
 """
 
 from __future__ import annotations
@@ -11,12 +11,12 @@ import re
 from datetime import date
 from pathlib import Path
 
-from audit import snippets
+from content import strings
 
 COLUMNS = ("text", "kind", "source_url", "surface", "stage", "captured_on")
 APP_SURFACES = ("web-app", "ios-app", "comet", "email")
 # Parameters come from API docs, not from using the app.
-APP_KINDS = tuple(k for k in snippets.KINDS if k != "parameter")
+APP_KINDS = tuple(k for k in strings.KINDS if k != "parameter")
 # A description of where the text was seen, for screens with no web address.
 MAX_DESCRIPTION_CHARS = 80
 # Anything shaped like a web address ("javascript:", "http://") must be a real https link.
@@ -46,9 +46,9 @@ def problems(row: dict[str, str]) -> list[str]:
     source = (row.get("source_url") or "").strip()
     if not text:
         found.append("text is empty")
-    elif len(text.split()) > snippets.EXCERPT_MAX_WORDS:
+    elif len(text.split()) > strings.EXCERPT_MAX_WORDS:
         found.append(
-            f"text is {len(text.split())} words; keep it to {snippets.EXCERPT_MAX_WORDS}"
+            f"text is {len(text.split())} words; keep it to {strings.EXCERPT_MAX_WORDS}"
         )
     if row.get("kind") not in APP_KINDS:
         found.append(f"kind {row.get('kind')!r} isn't one of: {', '.join(APP_KINDS)}")
@@ -63,8 +63,8 @@ def problems(row: dict[str, str]) -> list[str]:
         found.append(f"source_url description is over {MAX_DESCRIPTION_CHARS} characters")
     if row.get("surface") not in APP_SURFACES:
         found.append(f"surface {row.get('surface')!r} isn't one of: {', '.join(APP_SURFACES)}")
-    if row.get("stage") not in snippets.STAGES:
-        found.append(f"stage {row.get('stage')!r} isn't one of: {', '.join(snippets.STAGES)}")
+    if row.get("stage") not in strings.STAGES:
+        found.append(f"stage {row.get('stage')!r} isn't one of: {', '.join(strings.STAGES)}")
     captured = (row.get("captured_on") or "").strip()
     if not captured:
         found.append("captured_on is missing. Use a date like 2026-11-26")

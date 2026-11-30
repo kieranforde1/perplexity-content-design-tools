@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from audit import config, glossary
-from audit.cli import main
+from content import config, glossary
+from content.cli import main
 
 HEADER = "term,status,use_instead,definition,basis,source_url\n"
 

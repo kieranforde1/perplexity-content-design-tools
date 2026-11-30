@@ -3,10 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from audit import config, snippets, terms
-from audit.cli import main
-from audit.matching import inside_identifier
-from audit.terms import term_key
+from content import config, strings, terms
+from content.cli import main
+from content.matching import inside_identifier
+from content.terms import term_key
 
 SENTENCES = {
     "https://docs.example.com/a.md": [
@@ -18,7 +18,7 @@ SENTENCES = {
     ],
     "https://docs.example.com/b.md": [
         ("sentence", "Call the Search API with a filter."),
-        ("sentence", "The search API returns ranked results with snippets."),
+        ("sentence", "The search API returns ranked results with strings."),
         ("sentence", "Every Agent API run can call tools with a budget."),
         ("sentence", "Check twice, With care, then test results with a script."),
         ("sentence", "Code in Python calls the Agent API with one request."),
@@ -52,10 +52,10 @@ def write_target(root: Path) -> config.Target:
     rows, full = [], {}
     for url, pieces in SENTENCES.items():
         for kind, text in pieces:
-            s = snippets.build(text, kind, url, "docs", "other", "2026-11-25", "crawl")
+            s = strings.build(text, kind, url, "docs", "other", "2026-11-25", "crawl")
             rows.append(s)
             full[s.id] = text
-    snippets.write(target.local_snippets, rows)
+    strings.write(target.local_strings, rows)
     with target.full_text.open("w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["id", "text"])
@@ -123,7 +123,7 @@ def test_general_words_and_not_terms_are_rejected_with_a_reason(tmp_path: Path) 
     assert found["with"]["decision"] == "rejected"
     assert "general word" in found["with"]["reason"]
     assert found["python"]["reason"] == "on the not_terms list"
-    assert found["space"]["reason"] == "seed not found in first-party snippets"
+    assert found["space"]["reason"] == "seed not found in first-party strings"
     assert "skill" not in found or found["skill"]["decision"] != "proposed"
 
 
@@ -199,10 +199,10 @@ def test_questions_quote_forms_that_appear(tmp_path: Path) -> None:
 
 
 def add_rows(target: config.Target, pieces: list[tuple[str, str, str]]) -> None:
-    """Add (kind, text, url) snippets to the local tables."""
-    rows = snippets.read(target.local_snippets)
-    extra = [snippets.build(t, k, u, "docs", "other", "2026-11-25", "crawl") for k, t, u in pieces]
-    snippets.write(target.local_snippets, rows + extra)
+    """Add (kind, text, url) strings to the local tables."""
+    rows = strings.read(target.local_strings)
+    extra = [strings.build(t, k, u, "docs", "other", "2026-11-25", "crawl") for k, t, u in pieces]
+    strings.write(target.local_strings, rows + extra)
     with target.full_text.open("a", newline="") as f:
         csv.writer(f).writerows([(s.id, s.excerpt) for s in extra])
 
@@ -281,21 +281,21 @@ def test_terms_without_the_local_table_says_what_to_run(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     target = write_target(tmp_path)
-    target.local_snippets.unlink()
+    target.local_strings.unlink()
     assert main(["terms", "--target", "example", "--root", str(tmp_path)]) == 2
     err = capsys.readouterr().err
-    assert "Run `audit fetch --target example` and then `audit extract" in err
+    assert "Run `content fetch --target example` and then `content extract" in err
     assert "Traceback" not in err
 
 
 def test_title_only_labels_are_not_terms(tmp_path: Path) -> None:
     target = write_target(tmp_path)
-    rows = snippets.read(target.local_snippets)
+    rows = strings.read(target.local_strings)
     extra = [
-        snippets.build("Use Search", "title", url, "docs", "other", "2026-11-25", "crawl")
+        strings.build("Use Search", "title", url, "docs", "other", "2026-11-25", "crawl")
         for url in ("https://docs.example.com/c.md", "https://docs.example.com/d.md")
     ]
-    snippets.write(target.local_snippets, rows + extra)
+    strings.write(target.local_strings, rows + extra)
     with target.full_text.open("a", newline="") as f:
         csv.writer(f).writerows([(s.id, "Use Search") for s in extra])
     terms.run(target, log=lambda _: None)
@@ -305,7 +305,7 @@ def test_title_only_labels_are_not_terms(tmp_path: Path) -> None:
 
 
 def test_every_surface_has_a_place_in_the_authority_order() -> None:
-    assert sorted(terms.AUTHORITY) == sorted(snippets.SURFACES)
+    assert sorted(terms.AUTHORITY) == sorted(strings.SURFACES)
 
 
 def test_a_rejected_page_title_still_counts_the_term_inside_it(tmp_path: Path) -> None:

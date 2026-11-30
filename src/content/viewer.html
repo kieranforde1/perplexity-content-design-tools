@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- An outside-in audit of another company's text: keep it out of search results and AI training sets. -->
+<!-- Built from another company's text: keep it out of search results and AI training sets. -->
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <title>__COMPANY__ content standards</title>
 <style>
@@ -291,14 +291,15 @@
   <p class="notice" id="review-note" hidden>Review mode: edits save to this computer.</p>
 </header>
 <main>
-  <noscript><p class="intro">This page needs JavaScript to show the audit.</p></noscript>
-  <div role="tablist" aria-label="Audit views">
+  <noscript><p class="intro">This page needs JavaScript to show the rules and evidence.</p></noscript>
+  <div role="tablist" aria-label="Views">
     <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
     <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Check</button>
     <button role="tab" id="tab-patterns" aria-controls="panel-patterns" aria-selected="false" tabindex="-1">Patterns</button>
     <button role="tab" id="tab-glossary" aria-controls="panel-glossary" aria-selected="false" tabindex="-1">Glossary</button>
     <button role="tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source data</button>
     <button role="tab" id="tab-proposals" aria-controls="panel-proposals" aria-selected="false" tabindex="-1" hidden>Glossary proposals</button>
+    <button role="tab" id="tab-precision" aria-controls="panel-precision" aria-selected="false" tabindex="-1" hidden>Precision sample</button>
     <button role="tab" id="tab-app-strings" aria-controls="panel-app-strings" aria-selected="false" tabindex="-1" hidden>App strings</button>
   </div>
 
@@ -321,12 +322,12 @@
       <ul class="try-problems" id="try-problems"></ul>
     </div>
     <h2>Where the rules run</h2>
-    <p class="prose">One set of rules, from the glossary and the patterns, runs in three places. A word
+    <p class="prose">One set of rules, from the glossary and the patterns, runs in three places. A term
       flagged on the site is flagged in a draft too.</p>
     <dl class="places">
       <dt>On the public site</dt>
-      <dd><code>audit check</code> tests every collected string. With <code>--baseline</code>, it
-        fails only on problems the committed findings don't already list, so it can run before
+      <dd><code>content check</code> tests every collected string. With <code>--baseline</code>, it
+        fails only on strings that break a rule the committed findings don't already list, so it can run before
         the backlog is fixed.</dd>
       <dt>In a draft</dt>
       <dd>The <a href="https://github.com/kieranforde1/perplexity-content-design-tools/tree/main/pplx-content" target="_blank" rel="noopener noreferrer">pplx-content skill</a> gives a writer, or an AI writing tool, the glossary, the strings
@@ -406,7 +407,7 @@
 
   <section role="tabpanel" id="panel-source" aria-labelledby="tab-source" hidden>
     <h2 class="sr-only">Source data</h2>
-    <p class="intro">What the audit is built from.</p>
+    <p class="intro">What the rules are built from.</p>
     <p class="notice" id="notice" hidden></p>
     <div class="toggle" role="group" aria-label="Table to show">
       <button type="button" id="show-terms" aria-pressed="true" aria-controls="source-terms">Terms</button>
@@ -450,14 +451,14 @@
 
     <div id="source-strings" hidden>
       <h3 class="sr-only">Strings</h3>
-      <p class="intro">Every string the audit read, with its source.</p>
+      <p class="intro">Every string the tools read, with its source.</p>
       <div class="controls">
-        <label for="snippet-search" class="sr-only">Search strings</label>
-        <input type="search" id="snippet-search" placeholder="Search text or web address">
-        <label for="snippet-surface" class="sr-only">Where</label>
-        <select id="snippet-surface"><option value="">Everywhere</option></select>
-        <button class="linkish" type="button" id="snippet-clear" hidden>Clear term filter</button>
-        <span class="count" id="snippet-count" aria-live="polite"></span>
+        <label for="strings-search" class="sr-only">Search strings</label>
+        <input type="search" id="strings-search" placeholder="Search text or web address">
+        <label for="strings-surface" class="sr-only">Where</label>
+        <select id="strings-surface"><option value="">Everywhere</option></select>
+        <button class="linkish" type="button" id="strings-clear" hidden>Clear term filter</button>
+        <span class="count" id="strings-count" aria-live="polite"></span>
       </div>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Strings table">
         <table>
@@ -465,11 +466,28 @@
             <th scope="col">Text</th><th scope="col">Where</th>
             <th scope="col">Source</th><th scope="col">Collected</th>
           </tr></thead>
-          <tbody id="snippet-rows"></tbody>
+          <tbody id="strings-rows"></tbody>
         </table>
-        <p class="empty" id="snippet-empty" hidden>No strings match.</p>
+        <p class="empty" id="strings-empty" hidden>No strings match.</p>
       </div>
-      <div class="more"><button class="secondary" type="button" id="snippet-more" hidden>Show more</button></div>
+      <div class="more"><button class="secondary" type="button" id="strings-more" hidden>Show more</button></div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-precision" aria-labelledby="tab-precision" hidden>
+    <h2 class="sr-only">Precision sample</h2>
+    <p class="intro">Strings the check flagged, drawn at random. Mark each one: is it a real
+      problem? Each mark saves straight away, and the Check tab counts them.</p>
+    <p class="count" id="precision-count" aria-live="polite"></p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Precision sample table">
+      <table>
+        <thead><tr>
+          <th scope="col">Rule</th><th scope="col">String</th><th scope="col">Real problem?</th>
+          <th scope="col">Note</th>
+        </tr></thead>
+        <tbody id="precision-rows"></tbody>
+      </table>
+      <p class="empty" id="precision-empty" hidden>No sample yet. Run <code>content sample</code>.</p>
     </div>
   </section>
 
@@ -512,7 +530,7 @@
   </section>
 
   <section role="tabpanel" id="panel-app-strings" aria-labelledby="tab-app-strings" hidden>
-    <p class="hint">Run <code>audit extract</code> and <code>audit terms</code> afterwards to include new strings.</p>
+    <p class="hint">Run <code>content extract</code> and <code>content terms</code> afterwards to include new strings.</p>
     <form class="string-form" id="string-form" novalidate>
       <label class="wide">Text, exactly as shown
         <textarea id="s-text" rows="2" required></textarea>
@@ -544,20 +562,20 @@
   </section>
 </main>
 
-<script id="audit-data" type="application/json">__AUDIT_DATA__</script>
+<script id="page-data" type="application/json">__PAGE_DATA__</script>
 <script>
 __CHECK_TEXT_JS__
 </script>
 <script>
 (function () {
   "use strict";
-  var raw = document.getElementById("audit-data").textContent.trim();
+  var raw = document.getElementById("page-data").textContent.trim();
   // Opened the template itself? Say what to open instead. The placeholder is split in two
-  // so `audit view` doesn't replace this check when it fills in the data.
-  if (raw === "__AUDIT" + "_DATA__") {
+  // so `content view` doesn't replace this check when it fills in the data.
+  if (raw === "__PAGE" + "_DATA__") {
     document.querySelector("main").textContent =
-      "This is the viewer template, with no data in it. Run `uv run audit view --target perplexity` " +
-      "and open viewer/perplexity/index.html, or run `uv run audit review --target perplexity`.";
+      "This is the viewer template, with no data in it. Run `uv run content view --target perplexity` " +
+      "and open viewer/perplexity/index.html, or run `uv run content review --target perplexity`.";
     return;
   }
   var data = JSON.parse(raw);
@@ -595,10 +613,10 @@ __CHECK_TEXT_JS__
   };
   var CATEGORY_LABELS = {
     "capitalization": "Capital letters",
-    "spelling or spacing": "Spelling",
-    "deprecated name": "Old names still in use",
+    "spelling or spacing": "Spelling or spacing",
+    "deprecated name": "Retired names still in use",
     "avoided term": "Words to avoid",
-    "other variant": "Other spellings",
+    "other variant": "Other variants",
     "same message, different words": "Same message, different words"
   };
   var STATUS_LABELS = { use: "Use", avoid: "Avoid", deprecated: "Retired" };
@@ -616,11 +634,11 @@ __CHECK_TEXT_JS__
     document.getElementById("notice").hidden = false;
   }
 
-  // Review mode: served by `audit review`, which saves edits to the files in data/.
+  // Review mode: served by `content review`, which saves edits to the files in data/.
   function save(path, body) {
     return fetch(path, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-Audit-Review": "1" },
+      headers: { "Content-Type": "application/json", "X-Content-Review": "1" },
       body: JSON.stringify(body)
     }).then(function (r) {
       return r.json().then(function (j) {
@@ -633,6 +651,7 @@ __CHECK_TEXT_JS__
     document.getElementById("review-note").hidden = false;
     document.getElementById("tab-app-strings").hidden = false;
     document.getElementById("tab-proposals").hidden = false;
+    document.getElementById("tab-precision").hidden = false;
     // The review column goes straight after the term, so it's on screen without scrolling.
     var head = document.getElementById("term-head");
     head.insertBefore(el("th", { scope: "col", text: "Your review" }), head.children[1]);
@@ -656,6 +675,45 @@ __CHECK_TEXT_JS__
       if (e.key === "ArrowLeft") selectTab(tabs[(i - 1 + tabs.length) % tabs.length]);
     });
   });
+
+  // Precision sample (review mode only). Each mark saves straight away.
+  function renderPrecision() {
+    var rows = data.precision_sample || [];
+    var body = document.getElementById("precision-rows");
+    body.textContent = "";
+    function counted() {
+      var marked = rows.filter(function (r) { return r.right === "yes" || r.right === "no"; }).length;
+      document.getElementById("precision-count").textContent = marked + " of " + plural(rows.length, "string", "strings") + " marked";
+    }
+    rows.forEach(function (r) {
+      var rule = r.standard_id.replace(/^glossary:/, "").replace(/^pattern:/, "Pattern: ");
+      var answer = choiceSelect("Real problem? " + rule, ["yes", "no"], r.right);
+      var note = el("input", { type: "text", "aria-label": "Note on " + rule, maxlength: "400" });
+      note.value = r.note || "";
+      var status = el("span", { className: "status", "aria-live": "polite" });
+      function store() {
+        status.textContent = "Saving…";
+        save("/api/precision", { standard_id: r.standard_id, string_id: r.string_id, right: answer.value, note: note.value })
+          .then(function (saved) { r.right = saved.right; r.note = saved.note; status.textContent = "Saved"; counted(); })
+          .catch(function (e) { status.className = "status error"; status.textContent = e.message; });
+      }
+      answer.addEventListener("change", store);
+      note.addEventListener("change", store);
+      body.appendChild(el("tr", {}, [
+        el("td", {}, [el("div", { text: rule }), el("div", { className: "meta", text: label(CATEGORY_LABELS, r.category) })]),
+        el("td", {}, [
+          el("div", { text: r.excerpt || "(text not in this copy)" }),
+          r.flagged ? el("div", { className: "meta", text: "Flagged: " + r.flagged }) : null,
+          r.source_url ? sourceLink(r.source_url) : null
+        ]),
+        el("td", { className: "proposal-field" }, [answer, status]),
+        el("td", { className: "proposal-field" }, [note])
+      ]));
+    });
+    document.getElementById("precision-empty").hidden = rows.length > 0;
+    counted();
+  }
+  if (data.editable) renderPrecision();
 
   // Source data: Terms or Strings, one at a time.
   var toggles = { terms: document.getElementById("show-terms"), strings: document.getElementById("show-strings") };
@@ -695,7 +753,7 @@ __CHECK_TEXT_JS__
       var examples = el("td");
       if (ids.length) {
         var btn = el("button", { className: "linkish", type: "button", text: "Show " + ids.length });
-        btn.addEventListener("click", function () { showSnippets(ids, t.term); });
+        btn.addEventListener("click", function () { showStrings(ids, t.term); });
         examples.appendChild(btn);
       }
       var decided = { accept: "Accepted", reject: "Rejected" }[t.review];
@@ -869,7 +927,7 @@ __CHECK_TEXT_JS__
     var evidence = el("td");
     if (p.evidence_id) {
       var show = el("button", { className: "linkish", type: "button", text: p.evidence_id });
-      show.addEventListener("click", function () { showSnippets([p.evidence_id], p.term); });
+      show.addEventListener("click", function () { showStrings([p.evidence_id], p.term); });
       evidence.appendChild(show);
     }
     return el("tr", {}, [
@@ -919,7 +977,7 @@ __CHECK_TEXT_JS__
       renderGlossary();
       renderProposals();
       applyStatus.textContent = result.applied + (result.applied === 1 ? " row" : " rows") +
-        " applied to glossary.csv. Run `audit check` to update the Check tab.";
+        " applied to glossary.csv. Run `content check` to update the Check tab.";
     }).catch(function (e) {
       applyStatus.className = "status error";
       applyStatus.textContent = e.message;
@@ -996,7 +1054,7 @@ __CHECK_TEXT_JS__
     note.hidden = false;
   }
 
-  // Check: one row per rule, in the order `audit view` sorts them.
+  // Check: one row per rule, in the order `content view` sorts them.
   var rules = data.rules || [];
   var ruleSearch = document.getElementById("rule-search");
   var ruleCategory = document.getElementById("rule-category");
@@ -1194,7 +1252,7 @@ __CHECK_TEXT_JS__
   }
   function wordCount(text) { return text.trim() ? text.trim().split(/\s+/).length : 0; }
 
-  function renderStrings() {
+  function renderAppStrings() {
     var body = document.getElementById("string-rows");
     body.textContent = "";
     data.typed_strings.forEach(function (s) {
@@ -1202,7 +1260,7 @@ __CHECK_TEXT_JS__
       remove.addEventListener("click", function () {
         save("/api/strings/remove", s).then(function () {
           data.typed_strings = data.typed_strings.filter(function (x) { return x !== s; });
-          renderStrings();
+          renderAppStrings();
         }).catch(function (e) { alert(e.message); });
       });
       body.appendChild(el("tr", {}, [
@@ -1246,7 +1304,7 @@ __CHECK_TEXT_JS__
       status.textContent = "Adding…";
       save("/api/strings/add", entry).then(function (row) {
         data.typed_strings.push(row);
-        renderStrings();
+        renderAppStrings();
         text.value = "";
         words.textContent = "0 of 20 words";
         status.textContent = "Added. The rest of the form is kept for the next string.";
@@ -1256,39 +1314,39 @@ __CHECK_TEXT_JS__
         status.textContent = err.message;
       });
     });
-    renderStrings();
+    renderAppStrings();
     renderProposals();
   }
 
-  // Strings: every collected string. The code calls them snippets, after snippets.csv.
-  var snippetSearch = document.getElementById("snippet-search");
-  var snippetSurface = document.getElementById("snippet-surface");
+  // Strings: every collected string. The code calls them strings, after strings.csv.
+  var stringSearch = document.getElementById("strings-search");
+  var stringSurface = document.getElementById("strings-surface");
   data.values.surface.forEach(function (v) {
-    snippetSurface.appendChild(el("option", { value: v, text: label(SURFACE_LABELS, v) }));
+    stringSurface.appendChild(el("option", { value: v, text: label(SURFACE_LABELS, v) }));
   });
-  snippetSurface.addEventListener("input", function () { shown = PAGE; renderSnippets(); });
-  snippetSearch.addEventListener("input", function () { shown = PAGE; renderSnippets(); });
-  document.getElementById("snippet-more").addEventListener("click", function () { shown += PAGE; renderSnippets(); });
-  document.getElementById("snippet-clear").addEventListener("click", function () { idFilter = null; shown = PAGE; renderSnippets(); });
+  stringSurface.addEventListener("input", function () { shown = PAGE; renderStrings(); });
+  stringSearch.addEventListener("input", function () { shown = PAGE; renderStrings(); });
+  document.getElementById("strings-more").addEventListener("click", function () { shown += PAGE; renderStrings(); });
+  document.getElementById("strings-clear").addEventListener("click", function () { idFilter = null; shown = PAGE; renderStrings(); });
 
-  function showSnippets(ids, term) {
+  function showStrings(ids, term) {
     idFilter = { ids: ids, term: term };
     shown = PAGE;
-    renderSnippets();
+    renderStrings();
     showSource("strings");
     selectTab(document.getElementById("tab-source"));
   }
 
-  function renderSnippets() {
-    var q = snippetSearch.value.trim().toLowerCase();
-    var surface = snippetSurface.value;
-    var rows = data.snippets.filter(function (s) {
+  function renderStrings() {
+    var q = stringSearch.value.trim().toLowerCase();
+    var surface = stringSurface.value;
+    var rows = data.strings.filter(function (s) {
       if (idFilter && idFilter.ids.indexOf(s.id) === -1) return false;
       if (surface && s.surface !== surface) return false;
       if (!q) return true;
       return (s.excerpt + " " + s.source_url).toLowerCase().indexOf(q) !== -1;
     });
-    var body = document.getElementById("snippet-rows");
+    var body = document.getElementById("strings-rows");
     body.textContent = "";
     rows.slice(0, shown).forEach(function (s) {
       // Without the local cache, most strings have no text. The row still shows where it is.
@@ -1302,14 +1360,14 @@ __CHECK_TEXT_JS__
         el("td", { className: "nowrap", text: s.captured_on })
       ]));
     });
-    var clear = document.getElementById("snippet-clear");
+    var clear = document.getElementById("strings-clear");
     clear.hidden = !idFilter;
     if (idFilter) clear.textContent = "Showing examples for " + idFilter.term + ". Show all";
-    document.getElementById("snippet-empty").hidden = rows.length > 0;
-    document.getElementById("snippet-more").hidden = rows.length <= shown;
+    document.getElementById("strings-empty").hidden = rows.length > 0;
+    document.getElementById("strings-more").hidden = rows.length <= shown;
     var count = "Showing " + formatNumber(Math.min(shown, rows.length)) + " of " + plural(rows.length, "string", "strings");
-    if (rows.length !== data.snippets.length) count += " (" + formatNumber(data.snippets.length) + " in all)";
-    document.getElementById("snippet-count").textContent = count;
+    if (rows.length !== data.strings.length) count += " (" + formatNumber(data.strings.length) + " in all)";
+    document.getElementById("strings-count").textContent = count;
   }
 
   // Overview
@@ -1355,9 +1413,9 @@ __CHECK_TEXT_JS__
 
   function renderOverview() {
     var o = data.overview;
-    // `audit review` keeps the code it started with, so an older server sends no overview.
+    // `content review` keeps the code it started with, so an older server sends no overview.
     if (!o) {
-      document.getElementById("panel-overview").textContent = "Restart `audit review` to see the overview.";
+      document.getElementById("panel-overview").textContent = "Restart `content review` to see the overview.";
       return;
     }
     var steps = document.getElementById("steps");
@@ -1399,7 +1457,7 @@ __CHECK_TEXT_JS__
   renderGlossary();
   renderRules();
   renderPatterns();
-  renderSnippets();
+  renderStrings();
 })();
 </script>
 </body>

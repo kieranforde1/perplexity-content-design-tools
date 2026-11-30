@@ -1,4 +1,4 @@
-"""`audit terms`: find the names a company uses, and show where the wording varies.
+"""`content terms`: find the names a company uses, and show where the wording varies.
 
 How it works, step by step:
 
@@ -8,7 +8,7 @@ How it works, step by step:
 2. **Cluster.** Forms that differ only by case, hyphens, spaces, a plural "s", a
    possessive "'s" or a leading company name share one key. "Perplexity Search APIs" and
    "search API's" are both forms of "Search API".
-3. **Count** every form in every analyzed snippet, using the full text, not the excerpt.
+3. **Count** every form in every analyzed string, using the full text, not the excerpt.
    Each form counts once per page and excerpt. Matches inside file names, URLs and code
    IDs (like "sonar-pro") don't count. Approved boilerplate counts on one page only.
 4. **Propose** a term if it's in a title or nav label, or on 2 or more pages, or on 2 or
@@ -34,9 +34,9 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from audit import evidence, snippets
-from audit.config import Target
-from audit.matching import (
+from content import evidence, strings
+from content.config import Target
+from content.matching import (
     SENTENCE_BREAK,
     form_pattern,
     inside_identifier,
@@ -44,7 +44,7 @@ from audit.matching import (
     strip_company,
     strip_possessive,
 )
-from audit.snippets import Snippet
+from content.strings import String
 
 # When sources disagree, the higher one wins. The Brand Hub is the company's own published
 # guidance, so it comes first. Changelog sits with the blog.
@@ -155,21 +155,21 @@ class Cluster:
 
 @dataclass(frozen=True)
 class Text:
-    snippet: Snippet
+    string: String
     text: str
     tokens: frozenset[str]
 
 
 def load_texts(target: Target) -> list[Text]:
-    """Every analyzed snippet with its full text, from the local tables extract writes."""
-    if not target.local_snippets.exists() or not target.full_text.exists():
+    """Every analyzed string with its full text, from the local tables extract writes."""
+    if not target.local_strings.exists() or not target.full_text.exists():
         raise FileNotFoundError(
-            f"The local snippets table isn't there yet ({target.local_snippets}). "
+            f"The local strings table isn't there yet ({target.local_strings}). "
             f"The committed copy only has evidence excerpts, so terms can't count from it. "
-            f"Run `audit fetch --target {target.name}` and then "
-            f"`audit extract --target {target.name}` first."
+            f"Run `content fetch --target {target.name}` and then "
+            f"`content extract --target {target.name}` first."
         )
-    rows = snippets.read(target.local_snippets)
+    rows = strings.read(target.local_strings)
     with target.full_text.open(newline="", encoding="utf-8") as f:
         full = {row["id"]: row["text"] for row in csv.DictReader(f)}
     return [
@@ -190,16 +190,16 @@ def find_candidates(texts: Iterable[Text], target: Target) -> dict[str, Cluster]
         return cluster
 
     for t in texts:
-        if t.snippet.kind == "parameter":
+        if t.string.kind == "parameter":
             continue
         for match in CAP_RUN.finditer(t.text):
             if len(match.group()) < 2:
                 continue
-            labeled = t.snippet.kind in ("title", "nav")
+            labeled = t.string.kind in ("title", "nav")
             if not labeled and not is_mid_sentence(t.text, match.start()):
                 continue
             cluster = add(match.group())
-            if t.snippet.kind in ("title", "nav"):
+            if t.string.kind in ("title", "nav"):
                 cluster.in_title_or_nav = True
     for seed in target.terms.seeds:
         add(seed).seed = True
@@ -240,7 +240,7 @@ def count_uses(
     for cluster in longest_first:
         words = strip_company(cluster.label.replace("-", " ").split(), company)
         first_word = words[0].lower()
-        # Only look in snippets that contain the first word, singular or plural.
+        # Only look in strings that contain the first word, singular or plural.
         stem = first_word.removesuffix("s")
         forms = (first_word, stem, stem + "s", stem + "es")
         pool = {id(t): t for w in forms for t in by_token.get(w, [])}
@@ -263,7 +263,7 @@ def count_uses(
                     and all(w[:1].isupper() for w in name_part.split())
                 ):
                     claimed[id(t)].append((start, end))
-                once = (t.snippet.source_url, t.text, form)
+                once = (t.string.source_url, t.text, form)
                 if once in cluster.counted:
                     continue
                 if t.text in approved and t.text in cluster.repeated_counted:
@@ -271,21 +271,21 @@ def count_uses(
                 cluster.counted.add(once)
                 if t.text in approved:
                     cluster.repeated_counted.add(t.text)
-                mid = t.snippet.kind == "sentence" and is_mid_sentence(t.text, start)
+                mid = t.string.kind == "sentence" and is_mid_sentence(t.text, start)
                 if mid:
                     if name_part[:1].isupper():
                         cluster.mid_capitalized += 1
                     else:
                         cluster.mid_lowercase += 1
                 cluster.uses[form] += 1
-                cluster.pages.add(t.snippet.source_url)
-                cluster.surfaces[t.snippet.surface] += 1
-                cluster.form_by_surface[t.snippet.surface][form] += 1
-                group = group_of(t.snippet.kind)
+                cluster.pages.add(t.string.source_url)
+                cluster.surfaces[t.string.surface] += 1
+                cluster.form_by_surface[t.string.surface][form] += 1
+                group = group_of(t.string.kind)
                 if group:
                     cluster.form_by_group[group][form] += 1
-                if len(cluster.example_ids) < 5 and t.snippet.id not in cluster.example_ids:
-                    cluster.example_ids.append(t.snippet.id)
+                if len(cluster.example_ids) < 5 and t.string.id not in cluster.example_ids:
+                    cluster.example_ids.append(t.string.id)
 
 
 def general_word(cluster: Cluster, target: Target) -> str:
@@ -319,7 +319,7 @@ def decide(cluster: Cluster, target: Target) -> tuple[str, str]:
     if general:
         return "rejected", general
     if not cluster.uses:
-        return "rejected", "seed not found in first-party snippets" if cluster.seed else "no uses"
+        return "rejected", "seed not found in first-party strings" if cluster.seed else "no uses"
     mid_uses = cluster.mid_capitalized + cluster.mid_lowercase
     if (
         not cluster.seed
@@ -481,10 +481,10 @@ def parameter_candidates(texts: list[Text], company: str) -> list[dict[str, str]
     by_key: dict[str, Counter[str]] = defaultdict(Counter)
     pages: dict[str, set[str]] = defaultdict(set)
     for t in texts:
-        if t.snippet.kind == "parameter":
+        if t.string.kind == "parameter":
             key = re.sub(r"[_\-.]", "", t.text).lower()
             by_key[key][t.text] += 1
-            pages[key].add(t.snippet.source_url)
+            pages[key].add(t.string.source_url)
     rows = []
     for key, forms in by_key.items():
         rows.append({
@@ -531,9 +531,9 @@ def repeated_text(texts: list[Text], target: Target) -> list[dict[str, str]]:
     pages: dict[str, set[str]] = defaultdict(set)
     kinds: dict[str, set[str]] = defaultdict(set)
     for t in texts:
-        if t.snippet.kind != "parameter":
-            pages[t.text].add(t.snippet.source_url)
-            kinds[t.text].add(t.snippet.kind)
+        if t.string.kind != "parameter":
+            pages[t.text].add(t.string.source_url)
+            kinds[t.text].add(t.string.kind)
     approved = set(target.terms.repeated_text)
     return [
         {
@@ -550,7 +550,7 @@ def repeated_text(texts: list[Text], target: Target) -> list[dict[str, str]]:
 def run(target: Target, *, log: Callable[[str], None] = print) -> list[dict[str, str]]:
     company = target.display_name
     texts = load_texts(target)
-    surface_of = {t.snippet.source_url: t.snippet.surface for t in texts}
+    surface_of = {t.string.source_url: t.string.surface for t in texts}
     clusters = find_candidates(texts, target)
     not_names = {term_key(n, company) for n in target.terms.not_terms}
     count_uses(clusters, texts, company, target.terms.repeated_text, not_names)
@@ -612,7 +612,7 @@ def run(target: Target, *, log: Callable[[str], None] = print) -> list[dict[str,
     for key, human in edits.items():
         if key in shown:
             continue
-        reason = reasons.get(key, "not found in this run's snippets")
+        reason = reasons.get(key, "not found in this run's strings")
         term_rows.append({
             **{c: "" for c in TERM_COLUMNS},
             **{c: human.get(c, "") for c in ("term", *HUMAN_COLUMNS)},
@@ -630,13 +630,13 @@ def run(target: Target, *, log: Callable[[str], None] = print) -> list[dict[str,
     write_csv(target.cache_dir / "repeated_text.csv", ("text", "pages", "kinds", "approved"),
               repeats)
 
-    # The term map decides which snippets are evidence, so the committed copy is redone.
-    filled = evidence.write_public_copy(target, snippets.read(target.local_snippets), log=log)
+    # The term map decides which strings are evidence, so the committed copy is redone.
+    filled = evidence.write_public_copy(target, strings.read(target.local_strings), log=log)
 
     decisions = Counter(r["decision"] for r in candidate_rows)
     statuses = Counter(r["status"] for r in term_rows)
     log(
-        f"{len(texts)} snippets analyzed. Candidates: "
+        f"{len(texts)} strings analyzed. Candidates: "
         + ", ".join(f"{k} {v}" for k, v in decisions.most_common())
     )
     log(f"{len(term_rows)} terms for review: " + ", ".join(f"{k} {v}" for k, v in statuses.items()))
@@ -646,5 +646,5 @@ def run(target: Target, *, log: Callable[[str], None] = print) -> list[dict[str,
         f"yet approved as boilerplate). See {target.cache_dir / 'repeated_text.csv'}."
     )
     log(f"Wrote {target.data_dir / 'terms.csv'} and {target.data_dir / 'term_candidates.csv'}")
-    log(f"Wrote {target.public_snippets} (committed, {filled} evidence excerpts)")
+    log(f"Wrote {target.public_strings} (committed, {filled} evidence excerpts)")
     return term_rows
