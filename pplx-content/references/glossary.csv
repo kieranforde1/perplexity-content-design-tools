@@ -78,7 +78,7 @@ robust,avoid,,Name the safeguard or behavior.,recommendation,
 simply,avoid,,Delete the word.,recommendation,
 Session,use,,A saved conversation with Perplexity that keeps context across follow-up questions and saves its sources.,observed,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md
 Sessions page,use,,The page on the web where your saved sessions are stored. Only you can see it.,observed,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md
-thread,avoid,session,"Another word for a saved conversation, which this glossary calls a session.",recommendation,
+thread,avoid,session,"Another word for a saved conversation, which people see as a session. Thread is right for the API's thread objects (thread_id) and for threads in other apps, such as Slack or email.",recommendation,
 organization admin,use,,"A member with the Admin role in an Enterprise organization, which gives full administrative control of the organization.",observed,https://www.perplexity.ai/help-center/en/articles/10352988-creating-an-enterprise-organization.md
 Enterprise admin,avoid,organization admin,Another name for an organization admin.,recommendation,
 Enterprise administrator,avoid,organization admin,Another name for an organization admin.,recommendation,

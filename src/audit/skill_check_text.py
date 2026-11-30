@@ -1,11 +1,18 @@
-"""Check a draft against the glossary. Python 3 standard library only.
+#!/usr/bin/env python3
+"""Check copy against the glossary. Python 3 standard library only.
 
 Usage:
-    python scripts/check_text.py draft.txt
+    python scripts/check_text.py draft.md other.txt en.json
     python scripts/check_text.py < draft.txt
+    python scripts/check_text.py --json en.json
 
-It prints one line per problem, as `line:column: rule`, and exits 1 if there are any, so
-a writer or a writing tool gets the same answer every time.
+It prints one line per problem, as `file:line:column: rule`, and exits 1 if there are
+any, so a writer, a writing tool, a pre-commit hook or CI gets the same answer every time.
+`--json` prints the problems as a JSON list instead. It exits 2 if a file can't be read.
+
+A .json file is read as a strings file, the way product UI text is usually stored: every
+string value is checked, and its key path takes the place of the line number
+(`en.json:settings.title:1: rule`).
 
 Each line of the draft is read as one string, the way the audit reads each row of its
 table. A line that starts with # is a heading, where title case is allowed. Words in
@@ -28,7 +35,9 @@ apply to a new draft, so they aren't here.
 
 from __future__ import annotations
 
+import argparse
 import csv
+import json
 import re
 import sys
 from pathlib import Path
@@ -125,14 +134,65 @@ def read_exceptions(path: Path = EXCEPTIONS) -> dict[str, list[str]]:
     return found
 
 
+def json_strings(data: object, path: str = "") -> list[tuple[str, str]]:
+    """(key path, text) for every string in a strings file, in file order."""
+    if isinstance(data, str):
+        return [(path or "(root)", data)]
+    if isinstance(data, dict):
+        found = []
+        for key, value in data.items():
+            found += json_strings(value, f"{path}.{key}" if path else str(key))
+        return found
+    if isinstance(data, list):
+        found = []
+        for n, value in enumerate(data):
+            found += json_strings(value, f"{path}[{n}]")
+        return found
+    return []
+
+
+def check_source(
+    name: str,
+    text: str,
+    entries: list[dict[str, str]],
+    exceptions: dict[str, list[str]],
+) -> list[dict[str, object]]:
+    """Problems in one file's text. A .json file is checked string by string."""
+    found = []
+    if name.endswith(".json"):
+        for key, value in json_strings(json.loads(text)):
+            for _, column, term, rule in problems(value.splitlines(), entries, exceptions):
+                found.append(
+                    {"file": name, "key": key, "column": column, "term": term, "rule": rule}
+                )
+        return found
+    for line, column, term, rule in problems(text.splitlines(), entries, exceptions):
+        found.append({"file": name, "line": line, "column": column, "term": term, "rule": rule})
+    return found
+
+
 def main(argv: list[str]) -> int:
-    if len(argv) > 1:
-        print("Usage: python scripts/check_text.py [file]", file=sys.stderr)
+    parser = argparse.ArgumentParser(description="Check copy against the glossary.")
+    parser.add_argument("files", nargs="*", help="Files to check. None reads standard input.")
+    parser.add_argument("--json", action="store_true", help="Print the problems as JSON.")
+    args = parser.parse_args(argv)
+    entries, exceptions = read_glossary(), read_exceptions()
+    found: list[dict[str, object]] = []
+    try:
+        if not args.files:
+            found = check_source("<stdin>", sys.stdin.read(), entries, exceptions)
+        for name in args.files:
+            text = Path(name).read_text(encoding="utf-8")
+            found += check_source(name, text, entries, exceptions)
+    except (OSError, UnicodeDecodeError, ValueError) as error:
+        print(f"check_text.py: {error}", file=sys.stderr)
         return 2
-    text = Path(argv[0]).read_text(encoding="utf-8") if argv else sys.stdin.read()
-    found = problems(text.splitlines(), read_glossary(), read_exceptions())
-    for line, column, _term, rule in found:
-        print(f"{line}:{column}: {rule}")
+    if args.json:
+        print(json.dumps(found, ensure_ascii=False, indent=2))
+    else:
+        for p in found:
+            where = p["key"] if "key" in p else p["line"]
+            print(f"{p['file']}:{where}:{p['column']}: {p['rule']}")
     return 1 if found else 0
 
 

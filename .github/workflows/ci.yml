@@ -16,3 +16,6 @@ jobs:
       - run: uv run ruff check .
       - run: uv run mypy
       - run: uv run pytest
+      # The gate a product repo would run: the skill's script on a strings file. It must
+      # pass clean copy, and pytest checks that it fails copy that breaks the glossary.
+      - run: python3 pplx-content/scripts/check_text.py tests/fixtures/sample_strings.json

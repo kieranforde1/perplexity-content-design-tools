@@ -273,5 +273,8 @@ def run(target: Target, *, log: Callable[[str], None] = print) -> dict[str, str]
         path = folder / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
+        # A pre-commit hook runs the script directly, so it has to be executable.
+        if name.startswith("scripts/"):
+            path.chmod(0o755)
     log(f"Wrote {len(files)} files to {folder}")
     return files

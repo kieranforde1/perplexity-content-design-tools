@@ -389,6 +389,27 @@ check:
       - comet-policies-and-controls
     Disabled:
       - comet-policies-and-controls
+  # Glossary term -> pages where the word names something else all the way through. The
+  # owner decided on 2026-11-30 that "session" is the word people see for a saved
+  # conversation, and "thread" is right for the API's thread objects and for threads in
+  # other apps. These pages are about one of those.
+  other_meaning_pages:
+    thread:
+      # The API: a thread is an object with a thread_id.
+      - /computer-mcp-server
+      - /conversation-state
+      - /computer-analytics-usage-get
+      - /sdk/performance
+      # Threads in other apps: Slack, Teams, email, Jira, forums and chat.
+      - 14016915-using-perplexity-in-slack
+      - 14855210-using-perplexity-in-microsoft-teams
+      - 20260715-computer-in-email
+      - 12524825-connecting-perplexity-with-jira
+      - 11732243-advice-and-use-cases
+      - 13533742-inline-assistant
+      - /docs/resources/faq
+      - /docs/resources/feature-roadmap
+      - /decider-for-mac
 
 # Settings for `audit patterns`, which groups look-alike sentences.
 patterns:

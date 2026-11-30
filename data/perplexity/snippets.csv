@@ -2217,7 +2217,7 @@ f2e82f2d67ba,,sentence,https://docs.perplexity.ai/docs/agent-api/conversation-st
 1a8e9a60c27c,,sentence,https://docs.perplexity.ai/docs/agent-api/conversation-state.md,docs,other,2026-11-25,crawl,1ec8401fe3e68c13
 8de3621a57a1,,heading,https://docs.perplexity.ai/docs/agent-api/conversation-state.md,docs,other,2026-11-25,crawl,dc7b271544b9bca2
 751a5070a8f5,,sentence,https://docs.perplexity.ai/docs/agent-api/conversation-state.md,docs,other,2026-11-25,crawl,d5d9fe78c0a0499f
-8b02dca178ab,"That state includes the prior chain, so you can continue from the latest response in a multi-turn thread instead of …",sentence,https://docs.perplexity.ai/docs/agent-api/conversation-state.md,docs,other,2026-11-25,crawl,3614ce04325e460f
+8b02dca178ab,,sentence,https://docs.perplexity.ai/docs/agent-api/conversation-state.md,docs,other,2026-11-25,crawl,3614ce04325e460f
 10b74efd5b54,,sentence,https://docs.perplexity.ai/docs/agent-api/conversation-state.md,docs,other,2026-11-25,crawl,40614834aa03c7f2
 06b59e87c0de,,sentence,https://docs.perplexity.ai/docs/agent-api/conversation-state.md,docs,other,2026-11-25,crawl,614cbb2a49f672e9
 ab456dbaddac,,heading,https://docs.perplexity.ai/docs/agent-api/conversation-state.md,docs,other,2026-11-25,crawl,bbca03500d1b4e76
@@ -12473,7 +12473,7 @@ ab4e715f35ed,,sentence,https://docs.perplexity.ai/docs/decisions/decider-for-mac
 8f320169ad4d,,sentence,https://docs.perplexity.ai/docs/decisions/decider-for-mac.md,docs,other,2026-11-25,crawl,84c9664a3a837f72
 a1f6fdbf7450,,sentence,https://docs.perplexity.ai/docs/decisions/decider-for-mac.md,docs,other,2026-11-25,crawl,bd70526c1a290291
 9ec888fbaade,,heading,https://docs.perplexity.ai/docs/decisions/decider-for-mac.md,docs,other,2026-11-25,crawl,6790169012b8aea3
-8619d6233cad,"Screenshots pile up: receipts, error dialogs, chat threads, code.",sentence,https://docs.perplexity.ai/docs/decisions/decider-for-mac.md,docs,other,2026-11-25,crawl,21736b8c743d7d8a
+8619d6233cad,,sentence,https://docs.perplexity.ai/docs/decisions/decider-for-mac.md,docs,other,2026-11-25,crawl,21736b8c743d7d8a
 44a5569b77d7,,sentence,https://docs.perplexity.ai/docs/decisions/decider-for-mac.md,docs,other,2026-11-25,crawl,45e09b01b170e9c3
 c013018eaca2,,sentence,https://docs.perplexity.ai/docs/decisions/decider-for-mac.md,docs,other,2026-11-25,crawl,9c2477017a1fe7d9
 2a3646df8f27,,parameter,https://docs.perplexity.ai/docs/decisions/decider-for-mac.md,docs,other,2026-11-25,crawl,46d89de6b38d8643
@@ -13315,13 +13315,13 @@ c3c8bb000bd8,,heading,https://docs.perplexity.ai/docs/getting-started/integratio
 c58d601f5311,,parameter,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md,docs,other,2026-11-25,crawl,8f9074fa94e84bab
 2ab8980cdd3b,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md,docs,other,2026-11-25,crawl,0f0bb45acff189e3
 7f51d69c668d,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md,docs,other,2026-11-25,crawl,e46416ea9b338f92
-ce47febb8954,The first call creates a new thread and returns a thread_id.,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md,docs,other,2026-11-25,crawl,d9339f69057703ee
+ce47febb8954,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md,docs,other,2026-11-25,crawl,d9339f69057703ee
 c21a47a66b7c,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md,docs,other,2026-11-25,crawl,e440027888a7e865
 ed76039bde96,,parameter,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md,docs,other,2026-11-25,crawl,c22b742e6d36184a
 3e9abe46edd6,,parameter,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md,docs,other,2026-11-25,crawl,79a70e86ce8259fa
 7737cb45c4eb,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md,docs,other,2026-11-25,crawl,35b4dea623746f15
 975544d1ba41,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md,docs,other,2026-11-25,crawl,a428d238cda47e48
-2048a2416707,"After you sign in, notify_connected tells Computer, and the same request continues on the same thread:",sentence,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md,docs,other,2026-11-25,crawl,81b3772d4f784c12
+2048a2416707,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md,docs,other,2026-11-25,crawl,81b3772d4f784c12
 ec19f3c27e88,Incognito conversations,heading,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md,docs,other,2026-11-25,crawl,b63fb34923569714
 47018ef2cc9d,incognito,parameter,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md,docs,other,2026-11-25,crawl,3c7f75ed7842eae7
 bffb26e731e7,,parameter,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md,docs,other,2026-11-25,crawl,b5bea41b6c623f7c
@@ -23470,7 +23470,7 @@ c175a82bb33f,,heading,https://www.perplexity.ai/help-center/comet/en/articles/11
 062686b9a0eb,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,116d70e2222c9943
 015479326be3,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,57e8d8016a4d56b4
 717940b1bd3f,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,7437b579e2e7c0b3
-fe01e298147d,"Email & calendar assistance — Ask Comet to draft replies, summarize threads, or brief you on upcoming meetings",sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,4a0259151d24912c
+fe01e298147d,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,4a0259151d24912c
 dca31da227e7,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,1a89909b6a059313
 072ea41b02bb,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,34e1aa8ec7740d0f
 31036f3953f7,,heading,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,3597ee07a64b44b0
@@ -23497,7 +23497,7 @@ e4ccfaa88492,,heading,https://www.perplexity.ai/help-center/comet/en/articles/11
 3620dac40cb6,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,870e08c84ab5f586
 24c0b0466782,,heading,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,3ccd2e6bd35d0392
 ed680d5cf013,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,bab038b0eeeb28d3
-74e114748495,Summarize your inbox or recent threads,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,4446cee50d79d673
+74e114748495,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,4446cee50d79d673
 7fc541aa8c00,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,99646cc6a952548f
 b53a1d3b3acc,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,c438cd9e63736bbf
 ba4760b55d99,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,bba705c2dec60cfa
@@ -24350,7 +24350,7 @@ b471425c85d7,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/1
 397327e4e9d4,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/13533742-inline-assistant.md,help,other,2026-11-26,crawl,d50785d928269158
 886052a5944a,,heading,https://www.perplexity.ai/help-center/comet/en/articles/13533742-inline-assistant.md,help,other,2026-11-26,crawl,446e9bb63d8f3475
 0989bf0b5fa6,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/13533742-inline-assistant.md,help,other,2026-11-26,crawl,f71c9aa255ad32a6
-6d0cd039c7ce,Reply to a thread - On some websites Assistant will offer help with writing a reply based on thread and …,sentence,https://www.perplexity.ai/help-center/comet/en/articles/13533742-inline-assistant.md,help,other,2026-11-26,crawl,846d89353ae57504
+6d0cd039c7ce,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/13533742-inline-assistant.md,help,other,2026-11-26,crawl,846d89353ae57504
 7d4b1d258775,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/13533742-inline-assistant.md,help,other,2026-11-26,crawl,3aa2fae395084dc7
 a5f4659baaec,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/13533742-inline-assistant.md,help,other,2026-11-26,crawl,3b403f4df98fd0bb
 eaaafd83157c,,heading,https://www.perplexity.ai/help-center/comet/en/articles/13533742-inline-assistant.md,help,other,2026-11-26,crawl,0238a64dd1f927ca
@@ -26529,9 +26529,9 @@ d4a600549912,,sentence,https://www.perplexity.ai/help-center/en/articles/1035487
 5d2158a65de5,,heading,https://www.perplexity.ai/help-center/en/articles/10354879-account-deletion.md,help,other,2026-11-26,crawl,2d7f4686083cd9b2
 c127b06b9d5c,,sentence,https://www.perplexity.ai/help-center/en/articles/10354879-account-deletion.md,help,other,2026-11-26,crawl,4e088f11d36f9db9
 9d977377694d,,sentence,https://www.perplexity.ai/help-center/en/articles/10354879-account-deletion.md,help,other,2026-11-26,crawl,1893aa1fcebb07dc
-d15b1ce77870,,sentence,https://www.perplexity.ai/help-center/en/articles/10354879-account-deletion.md,help,other,2026-11-26,crawl,13088bf878ba2335
+d15b1ce77870,"Individual threads, files, projects or any other content generated with Perplexity.",sentence,https://www.perplexity.ai/help-center/en/articles/10354879-account-deletion.md,help,other,2026-11-26,crawl,13088bf878ba2335
 b3af5bbc9367,,sentence,https://www.perplexity.ai/help-center/en/articles/10354879-account-deletion.md,help,other,2026-11-26,crawl,f422277a25e7dcbb
-499e15727a4a,,sentence,https://www.perplexity.ai/help-center/en/articles/10354879-account-deletion.md,help,other,2026-11-26,crawl,d69612b387d353b4
+499e15727a4a,Specific data from specific time periods (I want all threads from x to y date deleted),sentence,https://www.perplexity.ai/help-center/en/articles/10354879-account-deletion.md,help,other,2026-11-26,crawl,d69612b387d353b4
 bb2991b4336a,,heading,https://www.perplexity.ai/help-center/en/articles/10354879-account-deletion.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
 c70c75934897,,sentence,https://www.perplexity.ai/help-center/en/articles/10354879-account-deletion.md,help,other,2026-11-26,crawl,c0d7e5169e1ebae2
 bb1043a300d9,,sentence,https://www.perplexity.ai/help-center/en/articles/10354879-account-deletion.md,help,other,2026-11-26,crawl,1c750183fbe2b65c
@@ -27208,7 +27208,7 @@ ab58b2bc6b41,,heading,https://www.perplexity.ai/help-center/en/articles/10517443
 1c3390c4ebca,,sentence,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,9eade7f8be4ff573
 33c9ff871611,Admins can enable incognito mode for all users from Organization Settings > Data and privacy > Data Retention by toggling …,sentence,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,e1e5d260c84fc4bb
 42c480ec8ec5,,sentence,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,48733f9056114228
-2f0a7ef87f9a,,sentence,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,c29bce834a1564f0
+2f0a7ef87f9a,"During those 24 hours, threads can't be shared and are not accessible through your history.",sentence,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,c29bce834a1564f0
 3e584bbbcc47,,sentence,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,c9f4557c99d3e000
 f2c8104dabf8,,heading,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
 120d21130a64,Enterprise admin hub,sentence,https://www.perplexity.ai/help-center/en/articles/10517443-enterprise-security-hub-settings.md,help,other,2026-11-26,crawl,30e7b9421547ea8f

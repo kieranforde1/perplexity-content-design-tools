@@ -2,7 +2,9 @@
 
 Read this before changing anything. It covers what the project is for, the rules it
 follows, where things live and how to work on it. [README.md](README.md) explains how to
-run it, and [ROADMAP.md](ROADMAP.md) explains what's next.
+run it, [ROADMAP.md](ROADMAP.md) explains what's next, and [HANDOVER.md](HANDOVER.md) has
+the current state, the owner's decisions and how to set up a new computer. Update
+HANDOVER.md in the same pull request as any change it describes.
 
 ## What this project is for
 

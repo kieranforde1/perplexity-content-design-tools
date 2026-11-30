@@ -1,0 +1,19 @@
+{
+  "_comment": "Invented UI strings for the CI gate. Every string here follows the pplx-content glossary, so check_text.py must pass this file.",
+  "sessions": {
+    "title": "Sessions",
+    "empty": "No sessions yet. Ask a question to start one.",
+    "share": "Share this session with your team."
+  },
+  "projects": {
+    "title": "Projects",
+    "intro": "A project keeps related sessions, files and instructions together."
+  },
+  "settings": {
+    "incognito": "Turn on Incognito mode to keep this search out of your history.",
+    "admin": "An organization admin has turned this off."
+  },
+  "integrations": {
+    "slack": "Reply in the Slack thread to continue the same session."
+  }
+}

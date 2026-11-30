@@ -23,11 +23,13 @@ IDs of every snippet it counts, so each one can be traced. Readers see a snippet
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import re
 from collections import Counter, defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from audit import evidence, glossary, pattern_table, patterns, snippets, terms
 from audit.config import Target
@@ -164,12 +166,15 @@ def is_correct_in_context(entry: dict[str, str], text: Text, target: Target) -> 
     - on the page that announces the rename (the glossary row's source_url)
     - on pages about moving off the old name (the config's `rename_pages`)
     - on pages that list the word as a value shown on screen (`screen_value_pages`)
+    - on pages where the word names something else throughout (`other_meaning_pages`)
     """
     snippet = text.snippet
     if snippet.surface in target.check.history_surfaces:
         return True
-    value_pages = target.check.screen_value_pages.get(entry["term"], ())
-    if any(fragment in snippet.source_url for fragment in value_pages):
+    pages = target.check.screen_value_pages.get(entry["term"], ()) + (
+        target.check.other_meaning_pages.get(entry["term"], ())
+    )
+    if any(fragment in snippet.source_url for fragment in pages):
         return True
     if entry["status"] != "deprecated":
         return False
@@ -414,7 +419,48 @@ def pattern_finding(row: dict[str, str], by_id: dict[str, Text]) -> Finding | No
     )
 
 
-def run(target: Target, *, log: Callable[[str], None] = print) -> list[dict[str, str]]:
+def new_problems(
+    rows: list[dict[str, str]], baseline: list[dict[str, str]]
+) -> list[tuple[str, str]]:
+    """(standard_id, snippet ID) for each string that breaks a rule now but didn't in the
+    baseline. Old problems still count against the site, but only new ones fail a gate,
+    so the check can be switched on before the backlog is fixed."""
+    known = {
+        (r["standard_id"], sid) for r in baseline for sid in r["snippet_ids"].split()
+    }
+    return sorted(
+        {(r["standard_id"], sid) for r in rows for sid in r["snippet_ids"].split()} - known
+    )
+
+
+def gate(target: Target, baseline: Path, *, log: Callable[[str], None] = print) -> int:
+    """`audit check --baseline`: run the check without writing anything, and fail (1) if
+    any string breaks a rule that the baseline findings file doesn't already list."""
+    with baseline.open(newline="", encoding="utf-8") as f:
+        known = list(csv.DictReader(f))
+    result = findings_for(target)
+    fresh = new_problems(result.rows, known)
+    by_id = {s.id: s for s in result.table}
+    for standard_id, sid in fresh:
+        page = by_id[sid].source_url if sid in by_id else ""
+        log(f"new: {standard_id} in {sid} {page}".rstrip())
+    log(f"{terms.plural(len(fresh), 'new problem')} against {baseline}.")
+    return 1 if fresh else 0
+
+
+@dataclass
+class Result:
+    """What one run of the check found, and what it ran over."""
+
+    rows: list[dict[str, str]]
+    glossary_rows: int
+    pattern_rows: int
+    strings: int
+    table: list[snippets.Snippet]
+
+
+def findings_for(target: Target) -> Result:
+    """Every finding, without writing anything."""
     problems = glossary.check_file(target.glossary)
     if problems:
         line, problem = problems[0]
@@ -447,15 +493,19 @@ def run(target: Target, *, log: Callable[[str], None] = print) -> list[dict[str,
         found = pattern_finding(pattern, by_id)
         if found:
             findings.append(found)
+    return Result([f.row() for f in findings], len(entries), len(pattern_rows), len(texts), table)
 
-    rows = [f.row() for f in findings]
+
+def run(target: Target, *, log: Callable[[str], None] = print) -> list[dict[str, str]]:
+    result = findings_for(target)
+    rows = result.rows
     path = target.data_dir / "findings.csv"
     terms.write_csv(path, FINDING_COLUMNS, rows)
     # Findings decide part of the evidence, so the committed copy is redone.
-    filled = evidence.write_public_copy(target, table, log=log)
-    per_category = Counter(f.category for f in findings)
-    log(f"{len(entries)} glossary rows checked against {len(texts)} strings.")
-    log(f"{len(pattern_rows)} patterns checked.")
+    filled = evidence.write_public_copy(target, result.table, log=log)
+    per_category = Counter(r["category"] for r in rows)
+    log(f"{result.glossary_rows} glossary rows checked against {result.strings} strings.")
+    log(f"{result.pattern_rows} patterns checked.")
     breakdown = ", ".join(f"{per_category[c]} {c}" for c in CATEGORIES if per_category[c])
     log(f"{len(rows)} findings" + (f": {breakdown}." if breakdown else "."))
     log(f"Wrote {path}")

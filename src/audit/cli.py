@@ -68,6 +68,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("check", help="3. Test the text against the glossary and patterns")
     _add_target(p)
+    p.add_argument(
+        "--baseline",
+        type=Path,
+        help="Write nothing; exit 1 if any string breaks a rule this findings file doesn't list",
+    )
 
     p = sub.add_parser("patterns", help="4. Find sentences that say the same thing differently")
     _add_target(p)
@@ -140,7 +145,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             patterns.run(target)
             return 0
         if args.command == "check":
-            check.run(config.load(args.target, args.root))
+            target = config.load(args.target, args.root)
+            if args.baseline:
+                return check.gate(target, args.baseline)
+            check.run(target)
             return 0
         if args.command == "skill":
             skill.run(config.load(args.target, args.root))
