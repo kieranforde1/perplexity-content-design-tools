@@ -134,6 +134,15 @@ def skips_lowercase(status: str, term: str, form: str) -> bool:
     return status == "deprecated" and form == form.lower() and term != term.lower()
 
 
+def replacement_fix(term: str, use_instead: str) -> str:
+    """What to do instead of a word to avoid or a retired name. A glossary row can offer
+    more than one word ("stop, end"), and each is quoted on its own."""
+    options = [o.strip() for o in use_instead.split(",") if o.strip()]
+    if not options:
+        return f"Reword without '{term}'."
+    return "Use " + " or ".join(f"'{o}'" for o in options) + " instead."
+
+
 def spelling_problem(
     term: str, form: str, text: str, start: int, *, labels: bool, company: str
 ) -> str | None:
@@ -215,10 +224,7 @@ def problems(
                     if is_inside(start, end, longer) or skips_lowercase(status, term, form):
                         continue
                     kind = "deprecated name" if status == "deprecated" else "avoided term"
-                    replacement = entry["use_instead"].strip()
-                    fix = f"Use '{replacement}' instead." if replacement else (
-                        f"Reword without '{term}'."
-                    )
+                    fix = replacement_fix(term, entry["use_instead"])
                 else:
                     kind = spelling_problem(
                         term, form, text, start, labels=heading, company=COMPANY

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- An outside-in audit of another company's text: keep it out of search results and AI training sets. -->
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
-<title>Content audit</title>
+<title>Content standards</title>
 <style>
   /* Colors are Perplexity's published Brand Hub values. The typefaces are licensed, so the
      page uses system fonts in their place and loads nothing. Flat on purpose: the brand
@@ -139,6 +139,10 @@
   .secondary:hover { border-color: var(--accent); }
   .more-cards { margin-top: 24px; }
   #more-cards { margin-top: 16px; }
+  .places { max-width: 70ch; margin: 0; }
+  .places dt { font-weight: 600; margin-top: 16px; }
+  .places dd { margin: 4px 0 0; }
+  .places code { white-space: nowrap; }
   .footnote { color: var(--muted); font-size: 14px; margin-top: 48px; }
 
   /* Patterns */
@@ -183,7 +187,7 @@
   .rule-strings li a, .more-pages li a { display: block; font-size: 14px; overflow-wrap: anywhere; }
   .more-pages summary { color: var(--link); cursor: pointer; }
   .more-pages ul { margin: 8px 0 0; padding-left: 18px; }
-  .try { margin: 0 0 32px; max-width: 80ch; }
+  .try { margin: 32px 0; max-width: 80ch; }
   .try label { display: block; font-weight: 600; margin-bottom: 6px; }
   .try textarea {
     width: 100%; font: inherit; padding: 8px; border: 1px solid var(--control-line);
@@ -301,20 +305,7 @@
     <h2>How it works</h2>
     <ol class="steps" id="steps"></ol>
     <p class="method">Everything comes from public pages, so the tool can't know why a choice was made.
-      Where only the team can answer, the audit asks.</p>
-    <h2 id="headlines-heading">What it found</h2>
-    <div class="cards" id="headline-cards"></div>
-    <div class="more-cards" id="more-cards-wrap" hidden>
-      <button class="secondary" type="button" id="more-cards-button" aria-expanded="false" aria-controls="more-cards">More findings</button>
-      <div class="cards" id="more-cards" hidden></div>
-    </div>
-    <p class="footnote"><a href="https://github.com/kieranforde1/perplexity-content-design-tools#readme" target="_blank" rel="noopener noreferrer">How the tool is built</a></p>
-  </section>
-
-  <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
-    <h2 class="sr-only">Check</h2>
-    <p class="intro">Each row is a rule from the glossary or the patterns, with the strings that
-      break it. Run on the same text, the check always gives the same result.</p>
+      Where only the team can answer, it asks.</p>
     <div class="try">
       <label for="try-text">Test a line of copy</label>
       <textarea id="try-text" rows="2" placeholder="Paste a UI string or sentence…"></textarea>
@@ -328,6 +319,34 @@
       <div class="try-result" id="try-result" hidden></div>
       <ul class="try-problems" id="try-problems"></ul>
     </div>
+    <h2>Where the rules run</h2>
+    <p class="prose">One set of rules, from the glossary and the patterns, runs in three places. A word
+      flagged on the site is flagged in a draft too.</p>
+    <dl class="places">
+      <dt>On the public site</dt>
+      <dd><code>audit check</code> tests every collected string. With <code>--baseline</code>, it
+        fails only on problems the committed findings don't already list, so it can run before
+        the backlog is fixed.</dd>
+      <dt>In a draft</dt>
+      <dd>The pplx-content skill gives a writer, or an AI writing tool, the glossary, the strings
+        to reuse and <code>check_text.py</code>, which checks Markdown, text and JSON strings files.</dd>
+      <dt>Before a commit and in CI</dt>
+      <dd>A pre-commit hook runs the same script on a product repo's copy and blocks a commit that
+        breaks a rule. This repo's CI runs it on a sample strings file.</dd>
+    </dl>
+    <h2 id="headlines-heading">Evidence from the public site</h2>
+    <div class="cards" id="headline-cards"></div>
+    <div class="more-cards" id="more-cards-wrap" hidden>
+      <button class="secondary" type="button" id="more-cards-button" aria-expanded="false" aria-controls="more-cards">More findings</button>
+      <div class="cards" id="more-cards" hidden></div>
+    </div>
+    <p class="footnote"><a href="https://github.com/kieranforde1/perplexity-content-design-tools#readme" target="_blank" rel="noopener noreferrer">How the tool is built</a></p>
+  </section>
+
+  <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
+    <h2 class="sr-only">Check</h2>
+    <p class="intro">Each row is a rule from the glossary or the patterns, with the public strings
+      that break it. Run on the same text, the check always gives the same result.</p>
     <p class="notice" id="check-notice" hidden>Where a string's text isn't in this copy, its page is linked instead.</p>
     <div class="controls">
       <label for="rule-search" class="sr-only">Search rules</label>
@@ -590,10 +609,11 @@ __CHECK_TEXT_JS__
     recommendation: "Reviewer's suggestion"
   };
 
-  document.getElementById("title").textContent = company + " content audit";
-  document.title = company + " content audit";
+  document.getElementById("title").textContent = company + " content standards";
+  document.title = company + " content standards";
   document.getElementById("lede").textContent =
-    "An unofficial audit of the words " + company + " uses on its public pages, and the places they don't agree.";
+    "Unofficial content rules built from " + company + "'s public pages: a glossary, strings to reuse, " +
+    "and a check that runs the same way on the site, in a draft and in CI.";
   if (data.notice) {
     document.getElementById("notice").textContent = data.notice;
     document.getElementById("notice").hidden = false;
@@ -1337,7 +1357,8 @@ __CHECK_TEXT_JS__
         formatNumber(o.glossary_terms) + " of them: which to use, which to avoid, and what they mean."),
       step("Check.", "Every string is tested against those rules. " +
         plural(o.breaking_strings, "string", "strings") + (o.breaking_strings === 1 ? " breaks" : " break") +
-        " one of " + plural(o.rules, "rule", "rules") + "."),
+        " at least one, and " + formatNumber(o.rules) + " of the " +
+        plural(o.glossary_terms + o.patterns, "rule", "rules") + " are broken somewhere."),
       step("Find repeated messages.", "The same message said in different words on different pages. " +
         plural(o.patterns, "pattern", "patterns") + ", each with one suggested string to reuse.")
     ].forEach(function (li) { steps.appendChild(li); });

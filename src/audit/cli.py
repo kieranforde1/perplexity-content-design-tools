@@ -101,8 +101,8 @@ def build_parser() -> argparse.ArgumentParser:
     what.add_argument("--template", action="store_true", help="Print the header and examples")
     what.add_argument("--check", action="store_true", help="Check typed_strings.csv by line")
 
-    # Paused steps (ROADMAP.md, "Later"). They still answer "Not built yet", but have no
-    # help text, so `audit --help` only lists what works.
+    # Paused steps (ROADMAP.md, "Later"). They answer "Not built yet" and exit 2, and have
+    # no help text, so `audit --help` only lists what works.
     for name in ("recommend", "style", "tone"):
         _add_target(sub.add_parser(name))
     return parser
@@ -178,8 +178,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             target = config.load(args.target, args.root)
             review.run(target, port=args.port, open_browser=not args.no_browser)
             return 0
-        print(NOT_BUILT)
-        return 0
+        # A paused step did nothing, so it mustn't look like a success to a script or CI.
+        print(f"audit {args.command}: {NOT_BUILT}", file=sys.stderr)
+        return 2
     except (config.ConfigError, fetch.FetchError, FileNotFoundError, ValueError) as e:
         print(f"audit {args.command}: {e}", file=sys.stderr)
         return 2

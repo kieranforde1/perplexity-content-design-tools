@@ -155,8 +155,9 @@ accepted ones in `data/<target>/patterns.csv`.
 ### Typed app strings
 
 A typed string is a short piece of text you saw while using the product normally, such
-as a button label, an error or an empty state, copied in by hand. Screenshots don't
-count, and nothing is collected automatically. Each one is 20 words at most and says
+as a button label, an error or an empty state, copied in by hand or transcribed from your
+own screenshot. The screenshot itself is never committed, and nothing is collected
+automatically. Each one is 20 words at most and says
 where you saw it: a web address, or a short description like "web app, sign-up screen".
 
 ```bash

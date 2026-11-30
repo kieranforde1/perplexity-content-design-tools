@@ -11,14 +11,16 @@ Last updated: 2026-11-30.
 
 ## Where things stand
 
-- `main` holds everything. Pull requests 6 to 31 are merged, and the gate work (#32) is
-  open or merged. Check with `gh pr list`.
+- Pull requests 6 to 31 are merged into `main`. #32 (the gate, the thread decision and
+  this file) and #33 (stacked on it: the system-first Overview and the smaller review
+  fixes) were waiting for the owner's yes on 2026-11-30. Check with `gh pr list`, and
+  merge #32 before #33.
 - Built: fetch, extract, typed, terms, review, glossary check, check (with `--baseline`),
   patterns, view and skill. Paused: recommend, style and tone. Their designs are under
   "Later" in the roadmap.
 - Numbers: 592 pages, 45,066 strings (516 typed in from the app), 106 glossary rows,
-  9 patterns, 62 terms for review, 106 findings across 76 rules, 1,077 committed
-  excerpts and 258 tests.
+  9 patterns (115 rules in all), 62 terms for review, 106 findings across 76 of those
+  rules, 1,325 strings that break at least one, 1,077 committed excerpts and 258 tests.
 - The viewer is published with GitHub Pages from `docs/` on `main`, at the repo's Pages
   address (the repo is `perplexity-content-design-tools`). It carries a noindex tag.
 
@@ -58,6 +60,11 @@ Each of these came from the owner. Don't undo one without asking.
   apps (Slack, Teams, email, Jira). Those pages are listed under
   `check.other_meaning_pages` in the config. A question for the team is still open:
   whether "Ask thread", used in one 2026 Help article, is a deliberate sub-type.
+- **The viewer leads with the system (2026-11-30).** It's titled "Perplexity content
+  standards". The Overview shows how it works, the test box and where the rules run (site,
+  draft, pre-commit and CI), then the site findings under "Evidence from the public site".
+- **Paused commands fail (2026-11-30).** `recommend`, `style` and `tone` print "Not built
+  yet" and exit 2, so a script can't mistake them for a success.
 - **One set of rules (2026-11-30).** `src/audit/matching.py` is the only Python copy of
   the matching rules. The skill's script carries it word for word. The viewer's
   JavaScript copy is held to it by a test over every committed excerpt. Phrases that
@@ -105,20 +112,19 @@ cp viewer/perplexity/evidence.html docs/index.html
 
 ## Next steps, in order
 
-1. **Lead the viewer with the system.** The first view should show the loop (glossary →
-   check → skill, pre-commit and CI) with the test box on it, not a list of findings.
-   Findings sit under evidence.
-2. **Measure precision.** Hand-label about 100 flagged strings and publish how often each
-   kind of rule is right.
-3. **Smaller fixes from the design-systems review:**
-   - The front page says "break one of 76 rules", but 76 is the number of rules broken
-     (there are 115).
-   - The README is inconsistent about screenshots.
-   - The paused commands exit 0.
-   - One card cites a cookbook page that the check leaves out on purpose.
-   - Fixes read badly where `use_instead` holds several options, such as "Use 'stop,
-     end' instead".
-4. **Before the link is shared:** re-check every card (see above).
+1. **Cards for the owner to approve.** The thread decision made one card out of date, and
+   another is loose. Neither has been changed, because the cards are the owner's words:
+   - "A saved conversation is a session in Help and a thread in the docs": the docs uses
+     are now API objects, which the owner allowed. The remaining "thread" findings are in
+     Help, the blog and one web-app setting ("long threads").
+   - "Two help articles call the Free plan Standard": one article says "Free (Standard)",
+     the other says "Standard plan", so the quoted wording covers only one of them.
+   The other cards were checked against the data on 2026-11-30 and still hold.
+2. **Measure precision.** Draw a fixed random sample of about 100 flagged strings, have
+   the owner mark each one right or wrong, and show how often each kind of rule is right.
+   This needs the owner's go-ahead: it adds a data file a person fills in, and its
+   excerpts count toward `max_committed_excerpts` (1,077 of 1,200 used).
+3. **Before the link is shared:** re-check every card again (see "Decisions to keep").
 
 ## Open questions for the team
 
