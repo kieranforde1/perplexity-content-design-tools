@@ -3359,7 +3359,7 @@ d00151be8260,,heading,https://docs.perplexity.ai/docs/agent-api/prompt-guide.md,
 b64f3a721954,,sentence,https://docs.perplexity.ai/docs/agent-api/prompt-guide.md,docs,other,2026-11-25,crawl,0249f8146c841fdb
 8b7c98240125,,sentence,https://docs.perplexity.ai/docs/agent-api/prompt-guide.md,docs,other,2026-11-25,crawl,8f8a4fb327e40eaf
 512c7c943018,,sentence,https://docs.perplexity.ai/docs/agent-api/prompt-guide.md,docs,other,2026-11-25,crawl,5d95cd45929808b4
-05850daf543f,"Poor Example: ""Tell me which home heating is better""",sentence,https://docs.perplexity.ai/docs/agent-api/prompt-guide.md,docs,other,2026-11-25,crawl,89fd3bdf772f1595
+05850daf543f,,sentence,https://docs.perplexity.ai/docs/agent-api/prompt-guide.md,docs,other,2026-11-25,crawl,89fd3bdf772f1595
 2f9e1d4d2672,,sentence,https://docs.perplexity.ai/docs/agent-api/prompt-guide.md,docs,other,2026-11-25,crawl,7367e5acdf8091f8
 78e8ad7ea7ef,,sentence,https://docs.perplexity.ai/docs/agent-api/prompt-guide.md,docs,other,2026-11-25,crawl,2ef7606b8d82b095
 10c2ca4fa134,,sentence,https://docs.perplexity.ai/docs/agent-api/prompt-guide.md,docs,other,2026-11-25,crawl,d8999a0cded68a02
@@ -14165,7 +14165,7 @@ a557b7d1530a,,sentence,https://docs.perplexity.ai/docs/getting-started/integrati
 4487517040ea,,parameter,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,931c057e06a04430
 4e06dc70b0b2,,parameter,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,cb9bc8748b517984
 3460ba584f1e,,parameter,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,09890013dcf6a772
-4e99cacfd87e,"If you use a custom Hermes home or profile, Hermes writes the files in that profile's data directory.",sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,afa0bdf6ebf02935
+4e99cacfd87e,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,afa0bdf6ebf02935
 05dc74c01d3e,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,d1dac22cda06e678
 51d8b8abee41,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,85ffeabd198996c6
 77351fadde56,,sentence,https://docs.perplexity.ai/docs/getting-started/integrations/hermes.md,docs,other,2026-11-25,crawl,eb04414cf8ac78e4
@@ -18931,7 +18931,7 @@ af11389d0d28,,heading,https://docs.perplexity.ai/docs/sdk/error-handling.md,docs
 e1dc1dab2d2a,,sentence,https://docs.perplexity.ai/docs/sdk/error-handling.md,docs,error,2026-11-25,crawl,66d9ae74b3b51333
 42c9b19a352b,,sentence,https://docs.perplexity.ai/docs/sdk/error-handling.md,docs,error,2026-11-25,crawl,880c6d2efd26abec
 cbca5f5d87ba,,sentence,https://docs.perplexity.ai/docs/sdk/error-handling.md,docs,error,2026-11-25,crawl,67b1ef162651dcb2
-d851f4cfd2d1,Include proper logging to track error patterns and API health.,sentence,https://docs.perplexity.ai/docs/sdk/error-handling.md,docs,error,2026-11-25,crawl,be0397c08bb04330
+d851f4cfd2d1,,sentence,https://docs.perplexity.ai/docs/sdk/error-handling.md,docs,error,2026-11-25,crawl,be0397c08bb04330
 c991ed2334ce,,sentence,https://docs.perplexity.ai/docs/sdk/error-handling.md,docs,error,2026-11-25,crawl,a3d605b73f781918
 18bb1706103d,,sentence,https://docs.perplexity.ai/docs/sdk/error-handling.md,docs,error,2026-11-25,crawl,be9fce0161bc1647
 7096edbb18bc,,sentence,https://docs.perplexity.ai/docs/sdk/error-handling.md,docs,error,2026-11-25,crawl,3a9a0a72293fda6f
@@ -19937,10 +19937,10 @@ ba206babad72,,nav,https://www.perplexity.ai/changelog,changelog,other,2026-11-27
 5c4dc8523872,,label,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,752d8b94fbef704f
 d3a3ee7cc806,,heading,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,89f072019db07f3d
 bdfcbf9b2efd,,sentence,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,1447738517dbf187
-51ea614d5258,,heading,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,55d417fbb70a10e2
-df55db67f3b3,,sentence,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,e9d2c190b27b823e
+51ea614d5258,"Multiagent in Computer, teammates on mobile, and the Perplexity Chrome extension",heading,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,55d417fbb70a10e2
+df55db67f3b3,"Run a team of up to 16 frontier models in parallel with Multiagent, call teammates from your phone, CarPlay, or …",sentence,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,e9d2c190b27b823e
 efac276295e8,,sentence,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,8544654e3fcdc423
-3e04df22661e,,heading,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,5e7a05535b6c023e
+3e04df22661e,"Teammates, fully local Computer on Mac, and Voice mode",heading,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,5e7a05535b6c023e
 b58d69456855,,sentence,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,8108454c5b1d2706
 aa6c3acdcc79,,sentence,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,c47ffa89b3f065e4
 9720623fd080,,heading,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,aa8dcf7425b1c97c
@@ -19955,8 +19955,8 @@ fd9fc9a0119c,,heading,https://www.perplexity.ai/changelog,changelog,other,2026-1
 a4501da1b3c3,,heading,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,08b3ad3d95c550fd
 6e0cbd66c61c,,sentence,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,660272f109aa336d
 ed6dd1b154bb,,sentence,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,e2a6e6ac0c28ebdb
-a18f496a12af,,heading,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,1602577c74bb2158
-991150ecb044,,sentence,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,5663ad54c9f3bc74
+a18f496a12af,"Shared workspaces, Personal Computer for Windows, and Model Council",heading,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,1602577c74bb2158
+991150ecb044,"Computer now has Projects with shared files and Brain, Personal Computer for Windows, Model Council mode, Kimi K3, and voice …",sentence,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,5663ad54c9f3bc74
 aa57dee9f055,,sentence,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,90d6a7aa9d3b2832
 3124590b6511,,button,https://www.perplexity.ai/changelog,changelog,other,2026-11-27,crawl,ac8991ef01019cf5
 6ef132ae1036,,title,https://www.perplexity.ai/changelog/april-11th-2025-product-update,changelog,other,2026-11-27,crawl,4f3a2e3b4f813b79
@@ -19992,7 +19992,7 @@ dbca0bda8efb,,sentence,https://www.perplexity.ai/changelog/april-11th-2025-produ
 16ca26ee4744,,heading,https://www.perplexity.ai/changelog/april-11th-2025-product-update,changelog,other,2026-11-27,crawl,37f1ac6f7bcd3c66
 ee59656baf80,,sentence,https://www.perplexity.ai/changelog/april-11th-2025-product-update,changelog,other,2026-11-27,crawl,921c3df245ae295d
 b5788016c60b,,heading,https://www.perplexity.ai/changelog/april-11th-2025-product-update,changelog,other,2026-11-27,crawl,b51034a0a2336171
-0c56e346899b,,sentence,https://www.perplexity.ai/changelog/april-11th-2025-product-update,changelog,other,2026-11-27,crawl,a4c8a917e23eac1e
+0c56e346899b,You can now search your Box and Dropbox files and folders with Perplexity Enterprise Pro.,sentence,https://www.perplexity.ai/changelog/april-11th-2025-product-update,changelog,other,2026-11-27,crawl,a4c8a917e23eac1e
 cf39becaf74b,,sentence,https://www.perplexity.ai/changelog/april-11th-2025-product-update,changelog,other,2026-11-27,crawl,5a60e16addfcf6c4
 c0dae3f9dfaa,,heading,https://www.perplexity.ai/changelog/april-11th-2025-product-update,changelog,other,2026-11-27,crawl,295b7a57f93cc3c1
 b9aed95769fb,,sentence,https://www.perplexity.ai/changelog/april-11th-2025-product-update,changelog,other,2026-11-27,crawl,b004736a01f3e743
@@ -20115,7 +20115,7 @@ dffcd0d22a96,,sentence,https://www.perplexity.ai/changelog/automations-inline-vi
 65de6dd3d3c4,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,6db4ae59e29091cd
 362f7adc9fe3,,heading,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,508d10151da22852
 4fe5feef5212,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,37a23a53272dfac1
-d7ab58d83d6e,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,193136b1c9ac972f
+d7ab58d83d6e,Pro and Max subscribers on personal accounts can produce finished videos alongside copy and creative in the same thread.,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,193136b1c9ac972f
 ae6053a3787a,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,702c34ee702c05bd
 9166a7a9b17d,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,3226c59be521f02e
 2fbf58640031,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,46528ae08504b952
@@ -20123,7 +20123,7 @@ ae6053a3787a,,sentence,https://www.perplexity.ai/changelog/automations-inline-vi
 b0be4744b8eb,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,61ebacc0eed222e2
 3278f66c633f,,heading,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,d2d51c25887c5268
 9fc1ceebe2b7,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,4808ab7cb22a1483
-a69475d09a97,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,02883c5ea6720a59
+a69475d09a97,American Express Small Business Card Members with Enterprise Pro or Enterprise Max can unlock the library by connecting their Card …,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,02883c5ea6720a59
 8e593ae1ad5d,"Corporate Cards are excluded, and running Skills uses Computer Credits.",sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,14f2cc722858e88d
 584729976436,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,11775a30d0684416
 6888a4756151,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,d2be0625c05d0429
@@ -20138,16 +20138,16 @@ c36dca23a9a3,,sentence,https://www.perplexity.ai/changelog/automations-inline-vi
 84fd5da988d6,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,2c6896b5b56207f9
 f77bd95b91d3,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,2cc6ca17f03f82b3
 8334476afbce,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,fb1b7ac5dd8f3d6a
-2b286492936f,,heading,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,ee5349b6e6c0b6ea
+2b286492936f,Portable Computer: run Computer locally on AMD Ryzen AI Max PCs,heading,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,ee5349b6e6c0b6ea
 2b2f2e2a6e78,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,53a9c260e28c2e5d
 fecd5f031629,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,d4476c2807b5e1b5
-ee62f1fc52c8,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,70237e022a77cb1f
-f82b83b3572b,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,4767500c2969f60c
+ee62f1fc52c8,"Available on Pro, Max, Enterprise Pro, and Enterprise Max; recurring tasks run while the app is open and the PC …",sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,70237e022a77cb1f
+f82b83b3572b,Try Portable Computer on AMD to:,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,4767500c2969f60c
 379cfa772270,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,d10ae3c9a63a68b8
 15a2b71b048f,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,0939e1d736bfb1a2
 0071641e223e,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,4cfe80abe401be40
-1dd2e316725b,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,c3fa87e53a0f5962
-627e9f927cbb,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,eff451e8e1046852
+1dd2e316725b,Learn more: Portable Computer on AMD: requirements and setup,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,c3fa87e53a0f5962
+627e9f927cbb,Local and cloud model selection in Portable Computer.,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,eff451e8e1046852
 cff56b0e062d,,heading,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,8e27c74d00eb4596
 36bd2ad03be6,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,1cdb5c1dfac7f8a2
 f255cf794306,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,da26853bc135eb9d
@@ -20178,7 +20178,7 @@ a3797a5c2f6b,,sentence,https://www.perplexity.ai/changelog/automations-inline-vi
 9c62eed806bd,,heading,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,3a38331508def65e
 17537268711f,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,eaa549e9967aeaab
 5a6b2502da60,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,7f9c78e50c0c6100
-16512cc66e11,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,fa7d23f6ad1865cf
+16512cc66e11,"Available on Pro, Max, Enterprise Pro, and Enterprise Max.",sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,fa7d23f6ad1865cf
 a740833b379b,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,6f028bbb0011469b
 9d2e6acb0a50,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,fe1141886bfa525f
 bb8622e199b8,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,2af6717697702602
@@ -20205,7 +20205,7 @@ f7d33a311021,,sentence,https://www.perplexity.ai/changelog/automations-inline-vi
 6d5a6ac23071,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,e590d1de8cfb9124
 a2f099d530c6,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,a9ea597043f61a5f
 e2108fa0b478,,heading,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,8a069bb9b1acd376
-93236421ccc8,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,069f384a75ac71c6
+93236421ccc8,Pro and Max subscribers can choose Claude Fable 5.1 for demanding Computer tasks.,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,069f384a75ac71c6
 e191e27873a1,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,0633c9223e45a0d3
 90a2c2de380d,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,f170415cd488a3ad
 d5b5d33d739a,,sentence,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,64acabf184f9eeef
@@ -20241,7 +20241,7 @@ db8edcf77a82,,sentence,https://www.perplexity.ai/changelog/automations-inline-vi
 ddb6f7ff9cc1,,nav,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,74187577c4977e68
 9ff5f067d4b6,,nav,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,c3a1b49a59a41e84
 170035e61e7b,,label,https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol,changelog,other,2026-11-27,crawl,636f6f8774ea95df
-614f42e37225,,title,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,23cb90332ba76396
+614f42e37225,"Brain, faster Computer models, and website publishing",title,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,23cb90332ba76396
 10831a1657be,,button,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,4edc8bfafc6bd936
 a6339a73dff1,,button,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,76f68a75f01ed76f
 2a51c4b5504e,,nav,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,aabe76f1f4ec532b
@@ -20249,7 +20249,7 @@ a6339a73dff1,,button,https://www.perplexity.ai/changelog/brain-faster-computer-m
 109b126d4c0f,,nav,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,dfe95783edfef791
 5ae284a7fd5c,,label,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,752d8b94fbef704f
 726415b55835,,heading,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,23cb90332ba76396
-94219fa72f60,,heading,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,00e061d4de28d1d4
+94219fa72f60,Brain: self-improving memory in Computer,heading,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,00e061d4de28d1d4
 bc77d0aed19d,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,ffafa46945a711b3
 615aea1bd182,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,c8f29d25b717a8e5
 0f34049e8b03,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,373a554c08db0e1b
@@ -20268,7 +20268,7 @@ a259509d4dd2,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer
 f641160dcc11,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,3a7f9bcce1aec807
 6c5a32247de6,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,286c612fd37bda83
 40e435c283c5,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,af6dd6e341aae6fe
-5c25044e2900,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,17775eb521688dcf
+5c25044e2900,Learn more: AI models in Perplexity,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,17775eb521688dcf
 9fd24afb493f,,heading,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,009b5ec94d3b0733
 b073f312ca6a,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,3f24bf62155f0360
 4c2319c874a5,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,16a126f7b0e7e38f
@@ -20292,7 +20292,7 @@ d6c05760443f,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer
 6ca135f17740,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,9cbaa355d3a521b7
 207d1f9bc0a0,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,0836ab17c31e7fd5
 f463c4cce1fc,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,4637cec3b5a4be40
-449a43fef13b,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,df0380a08d04d714
+449a43fef13b,Share an internal dashboard: “Build an internal dashboard and publish it for my organization only.”,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,df0380a08d04d714
 bd63143f8f4c,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,9ab85da1f3485a2e
 59e5a6cc71c2,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,9cda1c71e0f2ec3a
 18b45d3c06d4,,heading,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,5aab949f95d910f1
@@ -20303,7 +20303,7 @@ a82199ad5b4b,,heading,https://www.perplexity.ai/changelog/brain-faster-computer-
 44c3258c69a0,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,2e8c6ecccff5318f
 724709fac4ba,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,2ec776712b7805e5
 6b265cd1a0c9,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,7ac933cfef48cedd
-81a14cb3a83d,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,dc1a3900aace33a3
+81a14cb3a83d,Review model spend: Review how your organization’s Computer credits are distributed across models over the last 90 days.,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,dc1a3900aace33a3
 bf1abc927e5c,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,ea2125f6f766ed42
 a1f5997be5f4,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,b0ec8d66e4bd81d0
 60a3f91c2ecc,,sentence,https://www.perplexity.ai/changelog/brain-faster-computer-models-website-publishing,changelog,other,2026-11-27,crawl,3f74fefa436c934f
@@ -20376,7 +20376,7 @@ cf2059b29f00,,sentence,https://www.perplexity.ai/changelog/computer-in-email-gpt
 366e8f7759c1,,sentence,https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6,changelog,other,2026-11-27,crawl,834c33e85d00ce7e
 0a34187dd8fb,,sentence,https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6,changelog,other,2026-11-27,crawl,b18a20012d2bc9d6
 76892729d19a,,heading,https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6,changelog,other,2026-11-27,crawl,b5f7525b8fe18898
-ad31acc334e0,,sentence,https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6,changelog,other,2026-11-27,crawl,b383681cfdfe4e42
+ad31acc334e0,Grok 4.6 is available to all Pro and Max subscribers in Perplexity and Perplexity Computer.,sentence,https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6,changelog,other,2026-11-27,crawl,b383681cfdfe4e42
 5a0a784a9aff,,sentence,https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6,changelog,other,2026-11-27,crawl,fc0bdaefd25a5763
 1f2bf6166a2c,,sentence,https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6,changelog,other,2026-11-27,crawl,9d5ca3c405bab56d
 f596f060479f,,sentence,https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6,changelog,other,2026-11-27,crawl,0eab936c4ed2c7b7
@@ -20446,7 +20446,7 @@ d090d2671d3a,,sentence,https://www.perplexity.ai/changelog/computer-in-email-gpt
 701783d9a05a,,sentence,https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6,changelog,other,2026-11-27,crawl,a732d652a67c7d73
 56599d3cca80,,sentence,https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6,changelog,other,2026-11-27,crawl,8b8c1f64cf3d4824
 37152f6c3bf1,,nav,https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6,changelog,other,2026-11-27,crawl,74187577c4977e68
-209ca1321e6b,,nav,https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6,changelog,other,2026-11-27,crawl,766a8bb7e4a5206b
+209ca1321e6b,"next update Shared workspaces, Personal Computer for Windows, and Model Council",nav,https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6,changelog,other,2026-11-27,crawl,766a8bb7e4a5206b
 0d84c3785b11,,label,https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6,changelog,other,2026-11-27,crawl,e107417cddeef7c1
 4f47ff200ffa,,title,https://www.perplexity.ai/changelog/computer-in-microsoft-365-improved-context-visibility-and-new-analytics,changelog,other,2026-11-27,crawl,50a68f011d83dde4
 082e51ecce69,,button,https://www.perplexity.ai/changelog/computer-in-microsoft-365-improved-context-visibility-and-new-analytics,changelog,other,2026-11-27,crawl,4edc8bfafc6bd936
@@ -20464,7 +20464,7 @@ ee5ac239e119,,sentence,https://www.perplexity.ai/changelog/computer-in-microsoft
 341c73788e88,,sentence,https://www.perplexity.ai/changelog/computer-in-microsoft-365-improved-context-visibility-and-new-analytics,changelog,other,2026-11-27,crawl,e1d8ee9d24c56ab3
 a735afd02266,,sentence,https://www.perplexity.ai/changelog/computer-in-microsoft-365-improved-context-visibility-and-new-analytics,changelog,other,2026-11-27,crawl,c6d29229dec70636
 a56192778223,,sentence,https://www.perplexity.ai/changelog/computer-in-microsoft-365-improved-context-visibility-and-new-analytics,changelog,other,2026-11-27,crawl,3e1aa4a12dbefae0
-c595e3deb884,,sentence,https://www.perplexity.ai/changelog/computer-in-microsoft-365-improved-context-visibility-and-new-analytics,changelog,other,2026-11-27,crawl,88da07832aafb83e
+c595e3deb884,"Computer in Microsoft 365 is available for all Pro , Max, Enterprise Pro , and Enterprise Max plans.",sentence,https://www.perplexity.ai/changelog/computer-in-microsoft-365-improved-context-visibility-and-new-analytics,changelog,other,2026-11-27,crawl,88da07832aafb83e
 c0a9ca9a2b49,,sentence,https://www.perplexity.ai/changelog/computer-in-microsoft-365-improved-context-visibility-and-new-analytics,changelog,other,2026-11-27,crawl,7c9691153327bde2
 f7fa1371a0dc,,heading,https://www.perplexity.ai/changelog/computer-in-microsoft-365-improved-context-visibility-and-new-analytics,changelog,other,2026-11-27,crawl,7f785cf9d5e6b5b4
 807731c223b1,,sentence,https://www.perplexity.ai/changelog/computer-in-microsoft-365-improved-context-visibility-and-new-analytics,changelog,other,2026-11-27,crawl,06910172d8c80ada
@@ -20518,7 +20518,7 @@ e963e78adc8c,,heading,https://www.perplexity.ai/changelog/deep-research-command-
 711c23dc277d,,sentence,https://www.perplexity.ai/changelog/deep-research-command-panel-forking-inline-actions-and-enterprise-controls,changelog,other,2026-11-27,crawl,e03e0aa2964f8cbb
 17b33a241b35,,sentence,https://www.perplexity.ai/changelog/deep-research-command-panel-forking-inline-actions-and-enterprise-controls,changelog,other,2026-11-27,crawl,fd4b1af8d6c008f1
 169e9f762ac5,,sentence,https://www.perplexity.ai/changelog/deep-research-command-panel-forking-inline-actions-and-enterprise-controls,changelog,other,2026-11-27,crawl,4bd2c2cc5555d78d
-d5fd6b0049c1,,sentence,https://www.perplexity.ai/changelog/deep-research-command-panel-forking-inline-actions-and-enterprise-controls,changelog,other,2026-11-27,crawl,7bb0f08a9107676d
+d5fd6b0049c1,"Build an internal usage dashboard: “Pull daily Computer credits, top connectors, and task duration into our BI dashboard.”",sentence,https://www.perplexity.ai/changelog/deep-research-command-panel-forking-inline-actions-and-enterprise-controls,changelog,other,2026-11-27,crawl,7bb0f08a9107676d
 c18b22520bef,,sentence,https://www.perplexity.ai/changelog/deep-research-command-panel-forking-inline-actions-and-enterprise-controls,changelog,other,2026-11-27,crawl,5b6258f5813fd813
 e88aab93dc2c,,sentence,https://www.perplexity.ai/changelog/deep-research-command-panel-forking-inline-actions-and-enterprise-controls,changelog,other,2026-11-27,crawl,bc8525b73923bf79
 c07d8cfac6fd,,sentence,https://www.perplexity.ai/changelog/deep-research-command-panel-forking-inline-actions-and-enterprise-controls,changelog,other,2026-11-27,crawl,edd64efffd73c358
@@ -20551,7 +20551,7 @@ c2a86cb81566,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-ast
 ba5ecc3e390c,,button,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,07548c2c6511d4d1
 39ddbbc7c1a6,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,935c919075b08aa1
 d1fd5c2dbf6f,,heading,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,4fc4ad99f12c7e9f
-168308148bfa,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,8688cb57630c6c0f
+168308148bfa,Eligible Pro and Max subscribers can use GPT-6 Astra for Computer tasks and supporting agents.,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,8688cb57630c6c0f
 fabfa7831cf0,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,bda162575728ddc1
 25661f7ed5f1,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,b2d9fca4287769db
 e0fd6ddeea22,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,3e1e8d7f2ff7d845
@@ -20559,9 +20559,9 @@ e0fd6ddeea22,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-ast
 f99a86ca3b46,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,e2035132bff91851
 baa76d99cb7a,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,0678f223c9f493d2
 2db68bfbf636,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,7373e22cb653ee4f
-34eda9a1f2f5,,heading,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,ca39c99639dbd6d5
+34eda9a1f2f5,Portable Computer: local-first Computer on NVIDIA DGX Spark and supported Windows or Linux PCs,heading,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,ca39c99639dbd6d5
 dada49c94abf,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,47484762ddecfa9a
-887b81e75a95,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,c3fc49cdcdcdac8c
+887b81e75a95,Portable Computer is available to Pro and Max subscribers on NVIDIA DGX Spark and Windows or Linux PCs with NVIDIA …,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,c3fc49cdcdcdac8c
 4988862b7a56,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,605a14007ee9d5bf
 4cee5b94e0a5,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,86a31f65b402df82
 53056a4879e4,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,ec5df5d2fbff88e0
@@ -20599,11 +20599,11 @@ e7a61243f03c,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-ast
 8bd121980ba9,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,73ada3818e8d769d
 bb58f7789b1a,,heading,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,af8565521f721a55
 50d6cc05b99d,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,c0ceaa97eb593fb8
-8b1ccfe58bc3,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,a02aeca799ce4a7b
+8b1ccfe58bc3,"Press Cmd+K on Mac or Ctrl+K on Windows, or choose Search in the sidebar, then search by title or phrase.",sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,a02aeca799ce4a7b
 12488837a590,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,b22c2595b9051bf8
 590cf7ab5c8f,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,18e87773430c4dcf
 8f4e31bbe5c6,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,cd04ca6f8bf7a90f
-66564d1ca150,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,2c5585942b9b7294
+66564d1ca150,Stay on your current page: Open history search with Cmd+K on Mac or Ctrl+K on Windows.,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,2c5585942b9b7294
 606955199be6,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,ec218b3381a50847
 5249076b5207,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,ec8b4e4bc5e5c25c
 67f5b359e366,,heading,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,aff452a24db59abb
@@ -20612,7 +20612,7 @@ bb58f7789b1a,,heading,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astr
 e6c2b62716ea,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,b2297e9e93a274c9
 bdc84fb34dda,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,fe861d544c8d1e2e
 857caa6ce9a7,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,d076bf9e2b5ffa9f
-bfbdde35e115,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,6ab8c79ded1ca540
+bfbdde35e115,Learn more: How Computer credits and usage work,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,6ab8c79ded1ca540
 7216449ffc1d,,heading,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,c3d05bacd56308a3
 3a0412228447,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,21a1d57df38ae918
 edd88a5eaabc,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,685075e6dc8898ef
@@ -20642,7 +20642,7 @@ b772d375fb6c,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-ast
 81c5ad6662ba,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,d79277880e8cda4f
 bac8a4200db4,,heading,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,e8cba26e8144733a
 e5816b085b77,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,5304bc35a9037b54
-a39bf3684f59,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,d7e4594d78736b82
+a39bf3684f59,"Pro, Max, Enterprise Pro, and Enterprise Max subscribers can use the connector by mentioning @Microsoft 365 in Ask.",sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,d7e4594d78736b82
 3c8ec01a918f,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,d34476dd01ee3058
 3a0dcec52f9a,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,088a88e684940ed7
 ed745b8a3ba7,,sentence,https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace,changelog,other,2026-11-27,crawl,2b942ca7b2f1d805
@@ -20764,7 +20764,7 @@ ec05eb1fa04f,,heading,https://www.perplexity.ai/changelog/multiagent-teammates-o
 ba98459c9ef4,,sentence,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,59998bc8ad3d9864
 b81f4940578c,,sentence,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,92e0b01ce406c917
 1f5d959f514a,,sentence,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,208808079bf7d8d4
-dbbf19be23ac,,sentence,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,d540d5ebdbce946b
+dbbf19be23ac,"Available to Perplexity Max and Enterprise Max subscribers on the web, iOS, Android, and Mac; Enterprise admins can enable Multiagent …",sentence,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,d540d5ebdbce946b
 54432920559d,,sentence,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,301509b403e5f3f2
 a4c71b5418af,,sentence,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,91f3046aa24a395e
 af3c1a475ae5,,sentence,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,c5bbbb3a2473874a
@@ -20812,7 +20812,7 @@ cb87b840ea0c,,sentence,https://www.perplexity.ai/changelog/multiagent-teammates-
 38aae9a71be4,,sentence,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,736b36c72be8b5d6
 788a8cbde4f8,,sentence,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,2a2a8e2ba8bc6ad9
 13e3ccbda809,,sentence,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,da3c1302efe946ea
-e0e6083d8718,,sentence,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,dbf8e1abde9a27d6
+e0e6083d8718,Learn more: Advanced AI models included in your subscription · How to change to your preferred AI model,sentence,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,dbf8e1abde9a27d6
 ab081bd2ade9,,sentence,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,2c70fa19e478b53c
 bc498c316348,,heading,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,d2d2f2ac8331d613
 328e12c0976e,,sentence,https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension,changelog,other,2026-11-27,crawl,74bb5547a3b8eb4c
@@ -21022,14 +21022,14 @@ cf2e5a1aeabe,,sentence,https://www.perplexity.ai/changelog/personal-computer-on-
 6c4b1baf5c80,,nav,https://www.perplexity.ai/changelog/personal-computer-on-mac-launch-and-computer-updates---april-17-2026,changelog,other,2026-11-27,crawl,74187577c4977e68
 15ca80220c59,,nav,https://www.perplexity.ai/changelog/personal-computer-on-mac-launch-and-computer-updates---april-17-2026,changelog,other,2026-11-27,crawl,532e6ec7cc44ae54
 e175e78a0f7a,,label,https://www.perplexity.ai/changelog/personal-computer-on-mac-launch-and-computer-updates---april-17-2026,changelog,other,2026-11-27,crawl,2dad7fb74bad91d7
-b172599c4c13,,title,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,a9cc608be187ca2e
+b172599c4c13,"Role-based access controls, API credentials, Brain for Max",title,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,a9cc608be187ca2e
 8350703d2d0f,,button,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,4edc8bfafc6bd936
 f70e26a98fc4,,button,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,76f68a75f01ed76f
 d7f706836791,,nav,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,aabe76f1f4ec532b
 4431c6e24fc8,,button,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,e89b30aa1dc30a6a
 71166fa74be3,,nav,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,dfe95783edfef791
 a76a160a861a,,label,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,752d8b94fbef704f
-46acf9f73c81,,heading,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,99a8355297e65341
+46acf9f73c81,"Role-based access controls, API credentials, and Brain for Max",heading,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,99a8355297e65341
 f7a36e6c4ba1,,heading,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,ec17b59a1a900c70
 d89d66b3fdd8,,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,47b0c6cea4671263
 4da2c2b787ef,,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,994f6c8867e9f883
@@ -21073,14 +21073,14 @@ a3fc43d43ed9,,sentence,https://www.perplexity.ai/changelog/role-based-access-con
 3450d70ccf09,,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,7c74ac3e8754a116
 961817facc09,,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,fcd843d56d9e879b
 626133a65ff7,,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,7cbb5f2d202a70e2
-7e50dbe1f216,,heading,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,9e4615c50d7df088
-dcefee014773,,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,5e67068c8cc9db2d
+7e50dbe1f216,Task Computer from the Comet Assistant,heading,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,9e4615c50d7df088
+dcefee014773,"Computer is now available directly inside the Comet Assistant, so you can hand off research, multi-step workflows, and build without …",sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,5e67068c8cc9db2d
 9f8de083887e,,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,5d97d3df5c163ba8
-1efaa2a325b6,,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,3ff44463defd50f6
+1efaa2a325b6,Try Computer in Comet Assistant to:,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,3ff44463defd50f6
 399dcc45e17b,,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,3657159115552365
 cea2e93a2c36,,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,4259d95c2274228f
 3eebf58bd17e,,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,1732e073cbdedfff
-64427d3899fe,,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,91ff45d243ddf0f5
+64427d3899fe,Learn more: The Comet Assistant panel · What is Computer,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,91ff45d243ddf0f5
 d357c1bf4480,,heading,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,a895d9b3d9a0cd72
 ded668e1433b,,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,42d8ed31edeeb71f
 63913d17f1a5,,sentence,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,11b39784d30b71e6
@@ -21110,14 +21110,14 @@ ee0a579e63e5,,sentence,https://www.perplexity.ai/changelog/role-based-access-con
 4d23bc635326,,nav,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,74187577c4977e68
 ab72ca1eb35d,,nav,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,f37ebc151fc2afc5
 07fb7479df1e,,label,https://www.perplexity.ai/changelog/role-based-access-controls-api-credentials-and-brain-for-max,changelog,other,2026-11-27,crawl,f04b0491ebdd8aa7
-698b971cd693,,title,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,a6b625900428c372
+698b971cd693,"Shared workspaces, Personal Computer, and Model Council",title,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,a6b625900428c372
 cc13359cb84e,,button,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,4edc8bfafc6bd936
 390f2e6d503f,,button,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,76f68a75f01ed76f
 bef98a3588db,,nav,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,aabe76f1f4ec532b
 12b5b5d454b5,,button,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,e89b30aa1dc30a6a
 9566cb0d38fd,,nav,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,dfe95783edfef791
 cb6969a6efad,,label,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,752d8b94fbef704f
-7ec881993946,,heading,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,1602577c74bb2158
+7ec881993946,"Shared workspaces, Personal Computer for Windows, and Model Council",heading,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,1602577c74bb2158
 959859ef1d5b,,heading,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,853e806c63f94716
 2fbdba6def21,,sentence,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,1612b6cfa59ec70b
 291c5cfc031c,,sentence,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,9689b7a9ca31e4a9
@@ -21172,7 +21172,7 @@ e2496ee9bbd0,,sentence,https://www.perplexity.ai/changelog/shared-workspaces-per
 6dd0516c3fab,,sentence,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,4a870c6304a7a4df
 78c2407fe7df,,sentence,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,612545b94b623249
 640923eddd10,,nav,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,74187577c4977e68
-6bbbe7dc1644,,nav,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,8b8e065f6747514e
+6bbbe7dc1644,"next update Role-based access controls, API credentials, and Brain for Max",nav,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,8b8e065f6747514e
 b84759f507a4,,label,https://www.perplexity.ai/changelog/shared-workspaces-personal-computer-for-windows-and-model-council,changelog,other,2026-11-27,crawl,12d662c07d88523a
 b0fe122d7fc0,,title,https://www.perplexity.ai/changelog/teammates-fully-local-computer-on-mac-and-voice-mode,changelog,other,2026-11-27,crawl,5e7a05535b6c023e
 24b4fb974168,,button,https://www.perplexity.ai/changelog/teammates-fully-local-computer-on-mac-and-voice-mode,changelog,other,2026-11-27,crawl,4edc8bfafc6bd936
@@ -21370,7 +21370,7 @@ eb68c2092ca7,,sentence,https://www.perplexity.ai/changelog/ultrafast-computer-mo
 4808b06cdb2b,,sentence,https://www.perplexity.ai/changelog/ultrafast-computer-models-decisions-api-and-connector-controls,changelog,other,2026-11-27,crawl,1cf262bd259fed52
 f7aa38d8331d,,sentence,https://www.perplexity.ai/changelog/ultrafast-computer-models-decisions-api-and-connector-controls,changelog,other,2026-11-27,crawl,8de21225da6d5d61
 0b68e720ae12,,sentence,https://www.perplexity.ai/changelog/ultrafast-computer-models-decisions-api-and-connector-controls,changelog,other,2026-11-27,crawl,5e80f2ff1d53698d
-60e9ab180870,,sentence,https://www.perplexity.ai/changelog/ultrafast-computer-models-decisions-api-and-connector-controls,changelog,other,2026-11-27,crawl,8d7ccda2e79ac6da
+60e9ab180870,Learn more: Role-based connector access,sentence,https://www.perplexity.ai/changelog/ultrafast-computer-models-decisions-api-and-connector-controls,changelog,other,2026-11-27,crawl,8d7ccda2e79ac6da
 d6f9a29d000b,,sentence,https://www.perplexity.ai/changelog/ultrafast-computer-models-decisions-api-and-connector-controls,changelog,other,2026-11-27,crawl,1ee26ea85aa0f8c2
 6d3078afa608,,heading,https://www.perplexity.ai/changelog/ultrafast-computer-models-decisions-api-and-connector-controls,changelog,other,2026-11-27,crawl,10924f6223651559
 d0d18b76b46c,,sentence,https://www.perplexity.ai/changelog/ultrafast-computer-models-decisions-api-and-connector-controls,changelog,other,2026-11-27,crawl,ab73b2e19d5c9f00
@@ -21507,7 +21507,7 @@ d1d862f61c95,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---dec
 2de71fbcf011,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,eaa3c44aa29421bd
 91884360b489,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,4804ffa37ee69112
 0a9824bf3458,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,ec6ab42d075d76a4
-52d36a82de9d,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,231ecd45f1b62cd5
+52d36a82de9d,Memories and search history are automatically disabled in incognito mode.,sentence,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,231ecd45f1b62cd5
 7faa6b106976,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,46d8b5764fa8cf77
 175a72942c36,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,e7b623cd4a1563b9
 56bc75f8b487,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,edfcabb03f968a9e
@@ -21516,7 +21516,7 @@ bda6311d6fd7,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---dec
 f6a3aa5278a1,,heading,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,717dfcb46505b92d
 914bb5e738c8,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,c326781f88033cbc
 f0cc62a74487,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,f0d1cbddfff7994a
-2cf0936e48cf,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,91cf00c89d3e8c98
+2cf0936e48cf,"Chat messages: Your inputs are now displayed as a chat bubble in a simplified experience, supporting more natural back-and-forth exchanges …",sentence,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,91cf00c89d3e8c98
 1208daedd32b,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,84fc88c9b6145a15
 8d4a1117a3fb,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,caaf265aa4f80f9d
 3161f3f6a9c7,,heading,https://www.perplexity.ai/changelog/what-we-shipped---december-5th,changelog,other,2026-11-27,crawl,c8c2844161c2e7d2
@@ -21626,7 +21626,7 @@ d008779a6cd3,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---feb
 034f66f55efe,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,e4a69fcd26a44b1f
 7dd8e5ff21b2,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,5a2b254b1a08d9f3
 7f1e62cc17c6,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,e165a019bdccab8b
-dd7a11bc8a87,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,e6434a716b34bed2
+dd7a11bc8a87,Memories and search history are automatically disabled in Incognito mode.,sentence,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,e6434a716b34bed2
 e97eb78b398b,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,28090d963c2b45ad
 a7ec3a37aa9d,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,449bed14a120cd1b
 28721f7ddf0d,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,72267f9994d0a3c2
@@ -21640,7 +21640,7 @@ b36c1b7f599c,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---feb
 5e05bf7d7865,,heading,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,9c378545d80262fa
 8003f1b4c22a,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,21ae9de99bf25202
 964d3bc3718f,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,8f5741b1af867a59
-7af30ac2b651,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,55e86a9eda28fcdb
+7af30ac2b651,"On Windows, you can turn on Ctrl + Tab as an opt‑in shortcut.",sentence,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,55e86a9eda28fcdb
 f665945b04b7,,heading,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,2eaf6a9ceba15ea0
 d3bf6fa253e1,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,ceb4e591943bb8ef
 3bbd2b406c61,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---february-20th-2026,changelog,other,2026-11-27,crawl,d10b42f85d93b7d5
@@ -21898,7 +21898,7 @@ d78736233271,,button,https://www.perplexity.ai/changelog/what-we-shipped---march
 7a7ec903f7f8,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---march-13-2026,changelog,other,2026-11-27,crawl,972247466eda73ab
 a2b5a5e1c729,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---march-13-2026,changelog,other,2026-11-27,crawl,75e6e48f5026e53a
 02592f597ff4,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---march-13-2026,changelog,other,2026-11-27,crawl,58981b0bb76442a5
-82d22275194e,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---march-13-2026,changelog,other,2026-11-27,crawl,78d9cfc7b2856fdb
+82d22275194e,"Size a market opportunity: ""What's the total addressable market for AI-powered customer service in North America, with growth projections through …",sentence,https://www.perplexity.ai/changelog/what-we-shipped---march-13-2026,changelog,other,2026-11-27,crawl,78d9cfc7b2856fdb
 f0fbe331e418,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---march-13-2026,changelog,other,2026-11-27,crawl,1cbcb3442f72b28f
 9bf7e94a977b,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---march-13-2026,changelog,other,2026-11-27,crawl,ff2c253e6cf21548
 9da515d7c7d1,,sentence,https://www.perplexity.ai/changelog/what-we-shipped---march-13-2026,changelog,other,2026-11-27,crawl,6377b83ac8ed2d50
@@ -21997,7 +21997,7 @@ db5d78e6f8a3,,sentence,https://www.perplexity.ai/changelog/what-we-shipped--marc
 9573f627d245,,sentence,https://www.perplexity.ai/changelog/what-we-shipped--march-27-2026,changelog,other,2026-11-27,crawl,7ad932618aae87f3
 0a46fedd3658,,sentence,https://www.perplexity.ai/changelog/what-we-shipped--march-27-2026,changelog,other,2026-11-27,crawl,eb38226cc3486a56
 6846ef84d93c,,heading,https://www.perplexity.ai/changelog/what-we-shipped--march-27-2026,changelog,other,2026-11-27,crawl,a2c4e5fb70eb7745
-863991b775c0,,sentence,https://www.perplexity.ai/changelog/what-we-shipped--march-27-2026,changelog,other,2026-11-27,crawl,a5a94b676bea076d
+863991b775c0,"New Workflows: Computer workflows, currently available to Enterprise users, now include six workflows, with two new additions: website generation and …",sentence,https://www.perplexity.ai/changelog/what-we-shipped--march-27-2026,changelog,other,2026-11-27,crawl,a5a94b676bea076d
 a4ecde87bebb,,sentence,https://www.perplexity.ai/changelog/what-we-shipped--march-27-2026,changelog,other,2026-11-27,crawl,dc3e18f20fe316c6
 43c73f34de46,,sentence,https://www.perplexity.ai/changelog/what-we-shipped--march-27-2026,changelog,other,2026-11-27,crawl,ce9511bd723abaf6
 d57f0daa18d2,,sentence,https://www.perplexity.ai/changelog/what-we-shipped--march-27-2026,changelog,other,2026-11-27,crawl,593983f3e4347f3d
@@ -22297,7 +22297,7 @@ e1bb14049421,,heading,https://www.perplexity.ai/changelog/what-we-shipped-june-1
 99e6f2346680,,button,https://www.perplexity.ai/changelog/what-we-shipped-june-13th,changelog,other,2026-11-27,crawl,07548c2c6511d4d1
 76079c7d643e,,heading,https://www.perplexity.ai/changelog/what-we-shipped-june-13th,changelog,other,2026-11-27,crawl,0826331b65893e9c
 bbbd80f42270,,sentence,https://www.perplexity.ai/changelog/what-we-shipped-june-13th,changelog,other,2026-11-27,crawl,9fdee00bc1df3fc4
-47bcd2c7f7c8,,sentence,https://www.perplexity.ai/changelog/what-we-shipped-june-13th,changelog,other,2026-11-27,crawl,ad888dc05b350029
+47bcd2c7f7c8,"Pro and Enterprise users can now automate any recurring search or research report on a daily, weekly, monthly or annual …",sentence,https://www.perplexity.ai/changelog/what-we-shipped-june-13th,changelog,other,2026-11-27,crawl,ad888dc05b350029
 cb2cbd6c2980,,sentence,https://www.perplexity.ai/changelog/what-we-shipped-june-13th,changelog,other,2026-11-27,crawl,8e59ae96edd0c746
 ae863c6e2406,,heading,https://www.perplexity.ai/changelog/what-we-shipped-june-13th,changelog,other,2026-11-27,crawl,0f35f17fa6b3bfa7
 c21cb71a142b,,sentence,https://www.perplexity.ai/changelog/what-we-shipped-june-13th,changelog,other,2026-11-27,crawl,878afe1cbec89a51
@@ -22381,7 +22381,7 @@ cbe8d4787558,,sentence,https://www.perplexity.ai/changelog/what-we-shipped-june-
 cd8e245032a3,,nav,https://www.perplexity.ai/changelog/what-we-shipped-june-6th,changelog,other,2026-11-27,crawl,74187577c4977e68
 8a1df8250bf8,,nav,https://www.perplexity.ai/changelog/what-we-shipped-june-6th,changelog,other,2026-11-27,crawl,68ee203f0591150d
 34488e642f99,,label,https://www.perplexity.ai/changelog/what-we-shipped-june-6th,changelog,other,2026-11-27,crawl,ab11c6462b8fe80d
-16c70cec0fa9,,title,https://www.perplexity.ai/changelog/what-we-shipped-may-19th,changelog,other,2026-11-27,crawl,57d29bbe16ab4eb7
+16c70cec0fa9,"Perplexify Me, F1 standings, and improved file uploads",title,https://www.perplexity.ai/changelog/what-we-shipped-may-19th,changelog,other,2026-11-27,crawl,57d29bbe16ab4eb7
 97c3788eb28d,,button,https://www.perplexity.ai/changelog/what-we-shipped-may-19th,changelog,other,2026-11-27,crawl,4edc8bfafc6bd936
 303171f1e5b8,,button,https://www.perplexity.ai/changelog/what-we-shipped-may-19th,changelog,other,2026-11-27,crawl,76f68a75f01ed76f
 47ed191944e2,,nav,https://www.perplexity.ai/changelog/what-we-shipped-may-19th,changelog,other,2026-11-27,crawl,aabe76f1f4ec532b
@@ -22401,7 +22401,7 @@ d630d4f31977,,heading,https://www.perplexity.ai/changelog/what-we-shipped-may-19
 8b6da0df1883,,sentence,https://www.perplexity.ai/changelog/what-we-shipped-may-19th,changelog,other,2026-11-27,crawl,a23eaa4428e67157
 dbbd80f490e9,,sentence,https://www.perplexity.ai/changelog/what-we-shipped-may-19th,changelog,other,2026-11-27,crawl,e4330f87315692c9
 c607b1aba348,,heading,https://www.perplexity.ai/changelog/what-we-shipped-may-19th,changelog,other,2026-11-27,crawl,2dab0900e3f28084
-6f78dfc64b1b,,sentence,https://www.perplexity.ai/changelog/what-we-shipped-may-19th,changelog,other,2026-11-27,crawl,41bc330ba4dab8ac
+6f78dfc64b1b,Try the new improved file upload experience with a cleaner and more intuitive design.,sentence,https://www.perplexity.ai/changelog/what-we-shipped-may-19th,changelog,other,2026-11-27,crawl,41bc330ba4dab8ac
 1e9e24b84365,,sentence,https://www.perplexity.ai/changelog/what-we-shipped-may-19th,changelog,other,2026-11-27,crawl,b0650f05a2df11fa
 78de018b8e88,,sentence,https://www.perplexity.ai/changelog/what-we-shipped-may-19th,changelog,other,2026-11-27,crawl,8b6cbceeff29e159
 3b6ea2898618,,heading,https://www.perplexity.ai/changelog/what-we-shipped-may-19th,changelog,other,2026-11-27,crawl,04e0f8e6d7e4e690
@@ -22759,8 +22759,8 @@ f9024081652b,,button,https://www.perplexity.ai/changelog/what-we-shipped-septemb
 86da52dd4441,,label,https://www.perplexity.ai/changelog/what-we-shipped-september-19th,changelog,other,2026-11-27,crawl,752d8b94fbef704f
 cc2a0052ebb3,,heading,https://www.perplexity.ai/changelog/what-we-shipped-september-19th,changelog,other,2026-11-27,crawl,2710a96a56947d6d
 81a00b198085,,heading,https://www.perplexity.ai/changelog/what-we-shipped-september-19th,changelog,other,2026-11-27,crawl,63991bc4d1b5ee6c
-44b4582195d7,,sentence,https://www.perplexity.ai/changelog/what-we-shipped-september-19th,changelog,other,2026-11-27,crawl,d2e9dc50fd4040a7
-9a8c1fef0f1d,,sentence,https://www.perplexity.ai/changelog/what-we-shipped-september-19th,changelog,other,2026-11-27,crawl,840df22ca54a6090
+44b4582195d7,"Pro and Max subscribers now have access to a suite of new app connectors, enabling them to search and take …",sentence,https://www.perplexity.ai/changelog/what-we-shipped-september-19th,changelog,other,2026-11-27,crawl,d2e9dc50fd4040a7
+9a8c1fef0f1d,New app connectors include:,sentence,https://www.perplexity.ai/changelog/what-we-shipped-september-19th,changelog,other,2026-11-27,crawl,840df22ca54a6090
 73471082cb45,,sentence,https://www.perplexity.ai/changelog/what-we-shipped-september-19th,changelog,other,2026-11-27,crawl,bc6819ad23ef9796
 2579a412cd1a,,sentence,https://www.perplexity.ai/changelog/what-we-shipped-september-19th,changelog,other,2026-11-27,crawl,0a6964d46efade8e
 c07c4d313dba,,sentence,https://www.perplexity.ai/changelog/what-we-shipped-september-19th,changelog,other,2026-11-27,crawl,78fb6b1061b52191
@@ -22943,7 +22943,7 @@ faa5248eeeb9,,sentence,https://www.perplexity.ai/enterprise,pricing,other,2026-1
 720e43d29e1b,,sentence,https://www.perplexity.ai/enterprise,pricing,other,2026-11-26,crawl,445b4e21a155f15d
 7fc79bf3b5ac,,sentence,https://www.perplexity.ai/enterprise,pricing,other,2026-11-26,crawl,3fddb281c5071ef0
 673581776314,,sentence,https://www.perplexity.ai/enterprise,pricing,other,2026-11-26,crawl,a6576444ffa918d5
-f8e814ba7874,What is the difference between Enterprise Pro and Enterprise Max?,sentence,https://www.perplexity.ai/enterprise,pricing,other,2026-11-26,crawl,4bace687170a26ec
+f8e814ba7874,,sentence,https://www.perplexity.ai/enterprise,pricing,other,2026-11-26,crawl,4bace687170a26ec
 c4c7df361bf8,,sentence,https://www.perplexity.ai/enterprise,pricing,other,2026-11-26,crawl,e1211b942b52a59c
 21f1df53994d,,sentence,https://www.perplexity.ai/enterprise,pricing,other,2026-11-26,crawl,dfd3c17b1df971ec
 4bed402c7f68,,sentence,https://www.perplexity.ai/enterprise,pricing,other,2026-11-26,crawl,4ff188252f9ee2c1
@@ -22961,7 +22961,7 @@ f5a9fd80f702,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/1
 87497b7ef6b5,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583745-getting-started-with-comet-set-up.md,help,other,2026-11-26,crawl,fe7af9e1819e42e0
 9f6ec2e26e7f,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583745-getting-started-with-comet-set-up.md,help,other,2026-11-26,crawl,ec07e3634ca7c3c3
 646cf0147630,"Perplexity AI-powered search as the primary search engine for accurate, verified information",sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583745-getting-started-with-comet-set-up.md,help,other,2026-11-26,crawl,9fdaf847725ce821
-92e7cce74dea,Personal Search with Comet Assistant that analyzes your browsing history to retrieve relevant information,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583745-getting-started-with-comet-set-up.md,help,other,2026-11-26,crawl,524eb2414eb9cb09
+92e7cce74dea,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583745-getting-started-with-comet-set-up.md,help,other,2026-11-26,crawl,524eb2414eb9cb09
 bf3420078eb0,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583745-getting-started-with-comet-set-up.md,help,other,2026-11-26,crawl,ded09b606779a49d
 fd6b2b8c9144,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583745-getting-started-with-comet-set-up.md,help,other,2026-11-26,crawl,c0f4e070f799376f
 eab09e2a45ac,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583745-getting-started-with-comet-set-up.md,help,other,2026-11-26,crawl,928fc8c76c2624a9
@@ -23081,8 +23081,8 @@ ad0b2273ce5c,,heading,https://www.perplexity.ai/help-center/comet/en/articles/11
 6c0c56a8f228,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583823-do-i-need-a-perplexity-account-to-use-comet.md,help,other,2026-11-26,crawl,d5fb2b0c7ce43058
 9b7b0df0e2ab,,title,https://www.perplexity.ai/help-center/comet/en/articles/11583833-accessibility-on-comet.md,help,other,2026-11-26,crawl,459e6828b08ad11e
 033b14a8db3b,"An overview of accessibility in the Comet browser: supported Chromium features like screen readers, zoom, and keyboard shortcuts, plus current …",sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583833-accessibility-on-comet.md,help,other,2026-11-26,crawl,8d9b6025d5649961
-7301905b03a3,Comet Browser Accessibility FAQ,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583833-accessibility-on-comet.md,help,other,2026-11-26,crawl,35b4c8e8ea0da263
-7da0932793e5,"Comet Browser is built on Chromium, so it inherits many of the accessibility features available in Chrome.",sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583833-accessibility-on-comet.md,help,other,2026-11-26,crawl,aae6df19b8898678
+7301905b03a3,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583833-accessibility-on-comet.md,help,other,2026-11-26,crawl,35b4c8e8ea0da263
+7da0932793e5,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583833-accessibility-on-comet.md,help,other,2026-11-26,crawl,aae6df19b8898678
 fcbb0f732ba7,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583833-accessibility-on-comet.md,help,other,2026-11-26,crawl,40f5ea0a013b22f3
 23ea40ad17cc,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583833-accessibility-on-comet.md,help,other,2026-11-26,crawl,c19520d4e286fed8
 0b615c9dfa3c,,heading,https://www.perplexity.ai/help-center/comet/en/articles/11583833-accessibility-on-comet.md,help,other,2026-11-26,crawl,7b39a18fe6c03637
@@ -23133,13 +23133,13 @@ e46404b3597c,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/1
 cf5511bdb875,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,619b38126088476c
 32e5e96b866b,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,b86ef24dbc9bfcb9
 eed2eb8e72c6,Ctrl,parameter,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,e2ee2909fe279f5c
-3e95430fd568,Windows: Ctrl and +,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,72da30a93d4862cd
+3e95430fd568,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,72da30a93d4862cd
 fdfd45ee5c2f,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,68eafa84d500d8e3
 fda5b69c00ce,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,d1401efd4bca5005
-3864750c048c,Windows: Ctrl and -,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,0e40aba68f1a0bf1
+3864750c048c,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,0e40aba68f1a0bf1
 a97c24538d28,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,37fb26dc025ccdf7
 8c452f2214b4,,parameter,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,e26fb6fa7b9fa285
-f3678438bc58,Mac: ⌘ + Ctrl + f,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,e1f0041c2ab9f6af
+f3678438bc58,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,e1f0041c2ab9f6af
 0931d6a9f86a,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,18ee5dd07e6e9090
 433adc0252d8,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,bde33bb92af0ade2
 6005083057a4,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11583910-personalizing-comet.md,help,other,2026-11-26,crawl,85943b3a3947d338
@@ -23226,8 +23226,8 @@ a2f0903c2990,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/1
 404807774c0d,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11629595-safe-browsing-malware-protection.md,help,other,2026-11-26,crawl,ed3642aa148e0cd9
 32cbe11c8260,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11629595-safe-browsing-malware-protection.md,help,other,2026-11-26,crawl,e95cc291dc5928d0
 ff977cd58408,"You can select your DNS provider (for example, OS default, Cloudflare, or Google DNS).",sentence,https://www.perplexity.ai/help-center/comet/en/articles/11629595-safe-browsing-malware-protection.md,help,other,2026-11-26,crawl,6049627f8b7007ff
-b2fd5789869f,Related: Control what Comet Assistant can access,heading,https://www.perplexity.ai/help-center/comet/en/articles/11629595-safe-browsing-malware-protection.md,help,other,2026-11-26,crawl,36838b74077b038b
-c7c8af501e51,Learn how to manage how Comet Assistant uses browsing context and personal data in our Comet Assistant privacy guide →,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11629595-safe-browsing-malware-protection.md,help,other,2026-11-26,crawl,e59f57cce1178f9c
+b2fd5789869f,,heading,https://www.perplexity.ai/help-center/comet/en/articles/11629595-safe-browsing-malware-protection.md,help,other,2026-11-26,crawl,36838b74077b038b
+c7c8af501e51,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11629595-safe-browsing-malware-protection.md,help,other,2026-11-26,crawl,e59f57cce1178f9c
 342c9b0ab5f6,,heading,https://www.perplexity.ai/help-center/comet/en/articles/11629595-safe-browsing-malware-protection.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
 95ae574bfafb,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11629595-safe-browsing-malware-protection.md,help,other,2026-11-26,crawl,5289498e26a5fcac
 5d8199b9d1d3,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11629595-safe-browsing-malware-protection.md,help,other,2026-11-26,crawl,d3637a3a68670207
@@ -23465,7 +23465,7 @@ df9c983d7091,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/1
 4b4f79b233af,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,165a2f9170698e92
 3cb16e4eeff1,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,7bc1cdabd4808d57
 ffc1ee93418e,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,0c674df3ebf1e37e
-7c06e2c742e0,Open the built-in Comet Assistant to explore AI capabilities with the open page as context,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,1b16fad48da7e49c
+7c06e2c742e0,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,1b16fad48da7e49c
 c175a82bb33f,,heading,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,5fe23d1836f55afb
 062686b9a0eb,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,116d70e2222c9943
 015479326be3,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11732243-advice-and-use-cases.md,help,other,2026-11-26,crawl,57e8d8016a4d56b4
@@ -23796,7 +23796,7 @@ d2fa163299c8,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/1
 2547e2552644,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11734910-fix-connection-and-loading-errors-on-comet.md,help,other,2026-11-26,crawl,99e38a33cf32579e
 cb933aed3c48,,heading,https://www.perplexity.ai/help-center/comet/en/articles/11734910-fix-connection-and-loading-errors-on-comet.md,help,other,2026-11-26,crawl,5ff7d19e7579feaf
 83de7b491bbf,,nav,https://www.perplexity.ai/help-center/comet/en/articles/11734910-fix-connection-and-loading-errors-on-comet.md,help,other,2026-11-26,crawl,3351f1350c1ed15e
-a118406c9306,"If these steps don’t fix the issue, open Help → Report an Issue... inside Comet or visit the Help Center.",sentence,https://www.perplexity.ai/help-center/comet/en/articles/11734910-fix-connection-and-loading-errors-on-comet.md,help,other,2026-11-26,crawl,680269e21575030f
+a118406c9306,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11734910-fix-connection-and-loading-errors-on-comet.md,help,other,2026-11-26,crawl,680269e21575030f
 9922a4d10f6a,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11734910-fix-connection-and-loading-errors-on-comet.md,help,other,2026-11-26,crawl,5740d439adaf956a
 f45962b7e0ea,,heading,https://www.perplexity.ai/help-center/comet/en/articles/11734910-fix-connection-and-loading-errors-on-comet.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
 dff6fb78270b,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/11734910-fix-connection-and-loading-errors-on-comet.md,help,other,2026-11-26,crawl,2dd526d41e85eeab
@@ -24045,7 +24045,7 @@ da795e4bced9,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/1
 934ddaf64c1d,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12658082-control-what-comet-assistant-can-use.md,help,other,2026-11-26,crawl,9246a6f5e057dbc4
 0e6ab5d84995,,heading,https://www.perplexity.ai/help-center/comet/en/articles/12658082-control-what-comet-assistant-can-use.md,help,other,2026-11-26,crawl,3838a4d8cb8c5ccc
 834894072a65,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12658082-control-what-comet-assistant-can-use.md,help,other,2026-11-26,crawl,40f29dd5be49d7fe
-139608d8953a,"For fully private sessions, use Incognito mode, which prevents Assistant from indexing your browsing activity.",sentence,https://www.perplexity.ai/help-center/comet/en/articles/12658082-control-what-comet-assistant-can-use.md,help,other,2026-11-26,crawl,2b4b1718e8c25f54
+139608d8953a,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12658082-control-what-comet-assistant-can-use.md,help,other,2026-11-26,crawl,2b4b1718e8c25f54
 ebd0240dbb80,,heading,https://www.perplexity.ai/help-center/comet/en/articles/12658082-control-what-comet-assistant-can-use.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
 672df238aeea,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12658082-control-what-comet-assistant-can-use.md,help,other,2026-11-26,crawl,03a2a1e3493c5d3d
 70f91f400cf2,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12658082-control-what-comet-assistant-can-use.md,help,other,2026-11-26,crawl,3629412b4bac0414
@@ -24114,7 +24114,7 @@ f0198eac2cef,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/1
 90c47a4d5e92,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12867356-browsing-privacy-safety.md,help,other,2026-11-26,crawl,1fd3ca6bf5013538
 0e2cc4fb51e9,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12867356-browsing-privacy-safety.md,help,other,2026-11-26,crawl,97612d4d676ffb0d
 c252099f4923,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12867356-browsing-privacy-safety.md,help,other,2026-11-26,crawl,12849dee04498c5a
-8ad31203d0ac,Incognito Mode Behavior (for browsing safety only),heading,https://www.perplexity.ai/help-center/comet/en/articles/12867356-browsing-privacy-safety.md,help,other,2026-11-26,crawl,355a4a062d8ca0fd
+8ad31203d0ac,,heading,https://www.perplexity.ai/help-center/comet/en/articles/12867356-browsing-privacy-safety.md,help,other,2026-11-26,crawl,355a4a062d8ca0fd
 b84fdca9a7a9,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12867356-browsing-privacy-safety.md,help,other,2026-11-26,crawl,96a55ff330ded719
 d02c53408dc5,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12867356-browsing-privacy-safety.md,help,other,2026-11-26,crawl,7d5df286300a2b1a
 474694aab804,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12867356-browsing-privacy-safety.md,help,other,2026-11-26,crawl,9b76bd893316f197
@@ -24280,7 +24280,7 @@ b01201aa01d4,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/1
 9bd7b8408707,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12875447-comet-for-android-quick-start-and-key-features.md,help,other,2026-11-26,crawl,9f4eb070faf9e028
 b36191a1f331,,heading,https://www.perplexity.ai/help-center/comet/en/articles/12875447-comet-for-android-quick-start-and-key-features.md,help,other,2026-11-26,crawl,1e636356bc97ea66
 0e97d0bf26a5,,heading,https://www.perplexity.ai/help-center/comet/en/articles/12875447-comet-for-android-quick-start-and-key-features.md,help,other,2026-11-26,crawl,0b86db21403cee9d
-cf7c1720bbfa,"Tap a suggestion on the home page (e.g., “Add today’s bestselling book to my cart”).",sentence,https://www.perplexity.ai/help-center/comet/en/articles/12875447-comet-for-android-quick-start-and-key-features.md,help,other,2026-11-26,crawl,4e4fb16f7b7b7857
+cf7c1720bbfa,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12875447-comet-for-android-quick-start-and-key-features.md,help,other,2026-11-26,crawl,4e4fb16f7b7b7857
 6e29205cb772,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12875447-comet-for-android-quick-start-and-key-features.md,help,other,2026-11-26,crawl,e6f7d1bc3c908ff9
 b47746034ec3,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12875447-comet-for-android-quick-start-and-key-features.md,help,other,2026-11-26,crawl,ddfe2449d7ac088b
 c4562e9882d4,,sentence,https://www.perplexity.ai/help-center/comet/en/articles/12875447-comet-for-android-quick-start-and-key-features.md,help,other,2026-11-26,crawl,d82124bcf12877f1
@@ -24611,7 +24611,7 @@ a8ae04e5fe97,,sentence,https://www.perplexity.ai/help-center/comet/en/collection
 c9917cf6e439,,sentence,https://www.perplexity.ai/help-center/comet/en/collections/18800270-enterprise.md,help,other,2026-11-26,crawl,32406f8837d89fbc
 f8924369861d,,heading,https://www.perplexity.ai/help-center/comet/en/collections/18800270-enterprise.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
 4c65a5a7b1cc,,sentence,https://www.perplexity.ai/help-center/comet/en/collections/18800270-enterprise.md,help,other,2026-11-26,crawl,a40dd479cbb64c3a
-fe4e8b2e405a,Teammates for Enterprise,sentence,https://www.perplexity.ai/help-center/comet/en/collections/18800270-enterprise.md,help,other,2026-11-26,crawl,058bf055bd8d32c9
+fe4e8b2e405a,,sentence,https://www.perplexity.ai/help-center/comet/en/collections/18800270-enterprise.md,help,other,2026-11-26,crawl,058bf055bd8d32c9
 1607cae2df23,,title,https://www.perplexity.ai/help-center/comet/en/index.md,help,other,2026-11-26,crawl,aa577c233c28775a
 f426e98510ff,,sentence,https://www.perplexity.ai/help-center/comet/en/index.md,help,other,2026-11-26,crawl,1d1429d75948a850
 74980ab0ee4e,,heading,https://www.perplexity.ai/help-center/comet/en/index.md,help,other,2026-11-26,crawl,aa577c233c28775a
@@ -24631,8 +24631,8 @@ d51a88a477ba,,sentence,https://www.perplexity.ai/help-center/comet/en/index.md,h
 ceedd8ae79ae,,sentence,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,757a9fbf307429bd
 eba7491186a4,,sentence,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,22d4a3ba12ddbb13
 fedfe47051a5,"Each response includes citations and links to original sources, enabling you to verify the information and explore topics in greater …",sentence,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,635e36a58ff01b99
-3386a22086b0,"The platform integrates cutting-edge AI models, including OpenAI's GPT models and Anthropic's Claude, giving you the flexibility to choose the …",sentence,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,48f3d7be64968187
-11d36c7e76cf,"To explore the different search capabilities available—including Search (which applies Pro Search automatically on eligible plans), Deep Research, and Create …",sentence,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,e033e0aa5f38bccc
+3386a22086b0,,sentence,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,48f3d7be64968187
+11d36c7e76cf,,sentence,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,e033e0aa5f38bccc
 877ae329af0c,,heading,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,2c2789b7bb3cc1e0
 964696911bae,,sentence,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,51fe951a89e0189b
 d66f4714a7cb,,sentence,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,9817b43f35d957e9
@@ -24643,7 +24643,7 @@ ce72aad338c8,,sentence,https://www.perplexity.ai/help-center/en/articles/1035215
 b1da4d44dce7,,sentence,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,600541d04d5a7734
 74d2cfd187c7,,sentence,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,b99c6b30fac7eb1b
 c97b183e69b5,,heading,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
-25cb6eb22b9d,What is Perplexity Health?,sentence,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,0700cea3271cee10
+25cb6eb22b9d,,sentence,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,0700cea3271cee10
 62fb30600e2b,,sentence,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,e9a14f00069f3222
 9e4590baf612,,sentence,https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md,help,other,2026-11-26,crawl,ec0f9db2f6304b2c
 d3a7bd99b769,,title,https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work.md,help,other,2026-11-26,crawl,cdae5a2dc8c9c3ca
@@ -24682,8 +24682,8 @@ d3fabcf9369b,,sentence,https://www.perplexity.ai/help-center/en/articles/1035289
 f06faf13e56f,,sentence,https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work.md,help,other,2026-11-26,crawl,993623176d609ba2
 7001ff3ae2ee,,sentence,https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work.md,help,other,2026-11-26,crawl,9802592fbdad148d
 f8018648a427,,heading,https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work.md,help,other,2026-11-26,crawl,e68ee04dff59551b
-57ee0540e662,"For instance, if you ask, ""What are the health benefits of yoga?"" Perplexity will:",sentence,https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work.md,help,other,2026-11-26,crawl,4578cdc310ae8d31
-56adc4b33668,"Scan health and fitness websites, medical journals, and yoga blogs",sentence,https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work.md,help,other,2026-11-26,crawl,7540cb8f64e96e0f
+57ee0540e662,,sentence,https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work.md,help,other,2026-11-26,crawl,4578cdc310ae8d31
+56adc4b33668,,sentence,https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work.md,help,other,2026-11-26,crawl,7540cb8f64e96e0f
 08d1d7aa8db0,,sentence,https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work.md,help,other,2026-11-26,crawl,5a0ef39376f11ab7
 85bb37198a82,,sentence,https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work.md,help,other,2026-11-26,crawl,f72fc8193bb9bcdf
 986cf6c57d5d,,heading,https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
@@ -24751,7 +24751,7 @@ abdb15189b31,,sentence,https://www.perplexity.ai/help-center/en/articles/1035290
 8f51ba319d15,,sentence,https://www.perplexity.ai/help-center/en/articles/10352901-what-is-perplexity-pro.md,help,other,2026-11-26,crawl,c9618b1b6473a332
 810ea18d7db2,,sentence,https://www.perplexity.ai/help-center/en/articles/10352901-what-is-perplexity-pro.md,help,other,2026-11-26,crawl,04d1746c8dd4edb6
 b80ee8b33607,,sentence,https://www.perplexity.ai/help-center/en/articles/10352901-what-is-perplexity-pro.md,help,other,2026-11-26,crawl,a1edf05788bdea9c
-defe4eed8dd1,What is Enterprise Pro?,sentence,https://www.perplexity.ai/help-center/en/articles/10352901-what-is-perplexity-pro.md,help,other,2026-11-26,crawl,96d40b8e6bfd4920
+defe4eed8dd1,,sentence,https://www.perplexity.ai/help-center/en/articles/10352901-what-is-perplexity-pro.md,help,other,2026-11-26,crawl,96d40b8e6bfd4920
 e186be56c402,,title,https://www.perplexity.ai/help-center/en/articles/10352903-what-is-pro-search.md,help,other,2026-11-26,crawl,43e5f5421871b067
 b17683fe8609,,sentence,https://www.perplexity.ai/help-center/en/articles/10352903-what-is-pro-search.md,help,other,2026-11-26,crawl,c7848b2f3c290bb0
 71e1a9d94cea,,sentence,https://www.perplexity.ai/help-center/en/articles/10352903-what-is-pro-search.md,help,other,2026-11-26,crawl,6fd729f403ba4b1c
@@ -24826,7 +24826,7 @@ b415d682ee20,,sentence,https://www.perplexity.ai/help-center/en/articles/1035290
 1685065de115,,heading,https://www.perplexity.ai/help-center/en/articles/10352906-what-is-instant-buy.md,help,other,2026-11-26,crawl,fc88f498fb74fafe
 55d82c64a689,,heading,https://www.perplexity.ai/help-center/en/articles/10352906-what-is-instant-buy.md,help,other,2026-11-26,crawl,9516edaa4d7099ef
 0e6558400d04,,sentence,https://www.perplexity.ai/help-center/en/articles/10352906-what-is-instant-buy.md,help,other,2026-11-26,crawl,e4317bd7a04e8a42
-7b2d45f225ae,Not applicable for users with Enterprise Pro or Enterprise Max plans.,sentence,https://www.perplexity.ai/help-center/en/articles/10352906-what-is-instant-buy.md,help,other,2026-11-26,crawl,2da439de6b027868
+7b2d45f225ae,,sentence,https://www.perplexity.ai/help-center/en/articles/10352906-what-is-instant-buy.md,help,other,2026-11-26,crawl,2da439de6b027868
 ef6f58478390,,heading,https://www.perplexity.ai/help-center/en/articles/10352906-what-is-instant-buy.md,help,other,2026-11-26,crawl,72731b199777a6fa
 11785b4a19bd,,sentence,https://www.perplexity.ai/help-center/en/articles/10352906-what-is-instant-buy.md,help,other,2026-11-26,crawl,f1b3c0e11643329b
 883cae85a88f,,sentence,https://www.perplexity.ai/help-center/en/articles/10352906-what-is-instant-buy.md,help,other,2026-11-26,crawl,d5021553501dcdda
@@ -24853,7 +24853,7 @@ eca0e15a476e,,sentence,https://www.perplexity.ai/help-center/en/articles/1035290
 9365b1660f3a,,heading,https://www.perplexity.ai/help-center/en/articles/10352906-what-is-instant-buy.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
 b4efbee689ea,,sentence,https://www.perplexity.ai/help-center/en/articles/10352906-what-is-instant-buy.md,help,other,2026-11-26,crawl,04d1746c8dd4edb6
 ce7c62414bb4,,sentence,https://www.perplexity.ai/help-center/en/articles/10352906-what-is-instant-buy.md,help,other,2026-11-26,crawl,16c91e0c61937412
-ab3955f39423,What is Enterprise Max?,sentence,https://www.perplexity.ai/help-center/en/articles/10352906-what-is-instant-buy.md,help,other,2026-11-26,crawl,09d9018325414788
+ab3955f39423,,sentence,https://www.perplexity.ai/help-center/en/articles/10352906-what-is-instant-buy.md,help,other,2026-11-26,crawl,09d9018325414788
 f98551d128e9,,sentence,https://www.perplexity.ai/help-center/en/articles/10352906-what-is-instant-buy.md,help,other,2026-11-26,crawl,c2dc9143f2e18579
 b68ea646496a,,title,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,8ddd4c175dfbdb57
 0f3e19f06b72,Internal Knowledge Search allows both Perplexity Pro and Enterprise users to search across internal files alongside the web.,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,660163e5d5a92137
@@ -24866,7 +24866,7 @@ c55a86f212e5,,sentence,https://www.perplexity.ai/help-center/en/articles/1035291
 e75fc01109a8,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,ee8e956ae9eb025b
 c2a9601c76c4,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,745eb3c8a9e0a3a4
 ad39712e6aad,How does Internal Knowledge Search work for Enterprise users?,heading,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,0ada8963e0f34818
-82aac8c39d8b,Enterprise users can use Internal Knowledge Search in two main ways:,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,d0749bd61fae3386
+82aac8c39d8b,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,d0749bd61fae3386
 25f6523fb0c0,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,fd54ed8b0ab6f852
 ade176d005ba,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,d7d7af87f8276dbf
 84b4237d9889,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,9b75120b24eedb90
@@ -24878,7 +24878,7 @@ e9dfb582bd1c,,sentence,https://www.perplexity.ai/help-center/en/articles/1035291
 426dab9c89a8,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,2b3b3aec24b261df
 28c2e1c2004a,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,d17a4dfd8790b5ca
 b066109c3886,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,3959a69a1e3e88a9
-43b06f9fd970,Creating a project: Enterprise users can create Perplexity Projects to organize their sessions and collaborate with team members.,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,22d4df702afc778c
+43b06f9fd970,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,22d4df702afc778c
 a759f721378f,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,40382530a2966569
 6f08e7a3da40,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,2e0e78f8c156a6e3
 7ff49028ddc0,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,9519dd4b9efe5c26
@@ -24889,7 +24889,7 @@ f03e488175aa,,sentence,https://www.perplexity.ai/help-center/en/articles/1035291
 cfb98774d563,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,29c61e8076aeaf39
 394d4a58a0a7,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,24e92298c83cfdc3
 182779ae8995,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,c194ae1cc3d96826
-bdce36d82ee5,File Upload vs. Internal Knowledge Search,heading,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,9a92359a441377f3
+bdce36d82ee5,,heading,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,9a92359a441377f3
 eed562294eff,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,34c9997ab0fb56d7
 a8d6fcf65866,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,fa85e7c1b5809e2d
 34a6ffce507a,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,680e4b789c7b84f6
@@ -24898,7 +24898,7 @@ e0cee1d4f6f2,"Organization files: Enterprise administrators can upload up to 500
 74d80aaf3ae6,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,92ef1b3ccba9abef
 3c32d1b1ade4,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,ae9b013defc75267
 7d5c7de011d1,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,88faa7272f67aae7
-0c21889295a8,Learn more about File Upload.,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,65e8ae4f670f6d79
+0c21889295a8,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,65e8ae4f670f6d79
 5b6ddf3cd356,,heading,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,eb7345cb5ab57d74
 96c542752cc1,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,46e7608182981ff6
 2316a14e5fa5,,sentence,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md,help,other,2026-11-26,crawl,7901e2469bbe7b5f
@@ -25047,12 +25047,12 @@ c453c240ddc7,,sentence,https://www.perplexity.ai/help-center/en/articles/1035295
 e72b4d8f04b7,,sentence,https://www.perplexity.ai/help-center/en/articles/10352958-what-is-internal-knowledge-search-for-enterprise.md,help,other,2026-11-26,crawl,c3f846b0defbed72
 35588b4facf1,,heading,https://www.perplexity.ai/help-center/en/articles/10352958-what-is-internal-knowledge-search-for-enterprise.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
 6eb621e3bd17,,sentence,https://www.perplexity.ai/help-center/en/articles/10352958-what-is-internal-knowledge-search-for-enterprise.md,help,other,2026-11-26,crawl,8ddd4c175dfbdb57
-04884d732149,What is Enterprise Pro?,sentence,https://www.perplexity.ai/help-center/en/articles/10352958-what-is-internal-knowledge-search-for-enterprise.md,help,other,2026-11-26,crawl,96d40b8e6bfd4920
+04884d732149,,sentence,https://www.perplexity.ai/help-center/en/articles/10352958-what-is-internal-knowledge-search-for-enterprise.md,help,other,2026-11-26,crawl,96d40b8e6bfd4920
 870c886131c0,,title,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,74ce4819372194ec
 65da9ab38da8,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,2dfe9a5adc4549ab
 67c80317fbc3,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,8ad5c85fdc05c7c7
 029bc86f3b7d,,heading,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,9d62999a8167664d
-b6e6b290d6a7,"Create a new project modal in Perplexity, showing Title and Description fields and the Brain toggle",sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,b4288f0292b87377
+b6e6b290d6a7,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,b4288f0292b87377
 008480c5f854,,button,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,a41eb2bf7245d3bc
 f89be1f9df34,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,97335546705a6253
 74a993d4b93e,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,22f4ca9b77859391
@@ -25069,7 +25069,7 @@ afd5226db263,,heading,https://www.perplexity.ai/help-center/en/articles/10352961
 1d25d025e4b8,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,aaa9d12dd3c66243
 04d2add78c8b,,heading,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,c25337055464f8d3
 b9eb034e205e,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,77be384ba0675cf3
-df978f13f40c,"Some settings are owner-only: automatic Brain updates, personal memory, and approving requests to join.",sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,ee3d8f6a15e86b1d
+df978f13f40c,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,ee3d8f6a15e86b1d
 19ec7fde2cdf,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,49ee7709a9ee7c06
 16e31c6094bd,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,416e0963133af593
 63bca08aa125,,heading,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,a5e9e2b7aeadd669
@@ -25113,8 +25113,8 @@ c853a756025a,,sentence,https://www.perplexity.ai/help-center/en/articles/1035296
 3afe8a0d596d,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,1699a09fb6897b75
 404cce5d9e62,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,efafef572c6514b3
 8b5177b926c6,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,ed958bfca5b97bf5
-e73a07ef5f45,Brain,heading,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,7e4d5c460c04457e
-3b4ce8ea7caf,Brain is your Project's memory.,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,8dc2cf5bab1e1d99
+e73a07ef5f45,,heading,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,7e4d5c460c04457e
+3b4ce8ea7caf,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,8dc2cf5bab1e1d99
 4aa9ef5b109f,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,f92edf53a44d59f2
 67e71ff39178,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,e61230218ce6b336
 dfb193cfedc8,,sentence,https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects.md,help,other,2026-11-26,crawl,c91ab495ec84e14b
@@ -25191,9 +25191,9 @@ bb4170b2cc08,,sentence,https://www.perplexity.ai/help-center/en/articles/1035296
 1184fe31b216,,sentence,https://www.perplexity.ai/help-center/en/articles/10352967-5-practical-prompts-for-perplexity-pro-users.md,help,other,2026-11-26,crawl,3a634b65eb1bf399
 fc63d41a2e06,,sentence,https://www.perplexity.ai/help-center/en/articles/10352967-5-practical-prompts-for-perplexity-pro-users.md,help,other,2026-11-26,crawl,628f9622b9627513
 214fa0230b11,,heading,https://www.perplexity.ai/help-center/en/articles/10352967-5-practical-prompts-for-perplexity-pro-users.md,help,other,2026-11-26,crawl,06ce972efe24c276
-6e08ff7c56fa,"“Based on my vaccination record and travel itinerary through Africa, what additional vaccinations should I consider based on the latest …",sentence,https://www.perplexity.ai/help-center/en/articles/10352967-5-practical-prompts-for-perplexity-pro-users.md,help,other,2026-11-26,crawl,8c18768284ada084
+6e08ff7c56fa,,sentence,https://www.perplexity.ai/help-center/en/articles/10352967-5-practical-prompts-for-perplexity-pro-users.md,help,other,2026-11-26,crawl,8c18768284ada084
 ae8b1664a8ac,,sentence,https://www.perplexity.ai/help-center/en/articles/10352967-5-practical-prompts-for-perplexity-pro-users.md,help,other,2026-11-26,crawl,a69c2b804ba7d154
-562224e249dc,3. Home renovation,heading,https://www.perplexity.ai/help-center/en/articles/10352967-5-practical-prompts-for-perplexity-pro-users.md,help,other,2026-11-26,crawl,998895fc4257d47f
+562224e249dc,,heading,https://www.perplexity.ai/help-center/en/articles/10352967-5-practical-prompts-for-perplexity-pro-users.md,help,other,2026-11-26,crawl,998895fc4257d47f
 9115dbc989a2,,sentence,https://www.perplexity.ai/help-center/en/articles/10352967-5-practical-prompts-for-perplexity-pro-users.md,help,other,2026-11-26,crawl,4546f42bb94630b8
 bf55052fef09,,sentence,https://www.perplexity.ai/help-center/en/articles/10352967-5-practical-prompts-for-perplexity-pro-users.md,help,other,2026-11-26,crawl,f11cf7fe53e0a026
 cb103a01f11e,,sentence,https://www.perplexity.ai/help-center/en/articles/10352967-5-practical-prompts-for-perplexity-pro-users.md,help,other,2026-11-26,crawl,93f25b9ed35b5341
@@ -25282,8 +25282,8 @@ f8651addedac,,sentence,https://www.perplexity.ai/help-center/en/articles/1035297
 a61d45205fc2,,sentence,https://www.perplexity.ai/help-center/en/articles/10352973-what-is-enterprise-pro.md,help,other,2026-11-26,crawl,2c03aa50b6b3907e
 d68726407131,,sentence,https://www.perplexity.ai/help-center/en/articles/10352973-what-is-enterprise-pro.md,help,other,2026-11-26,crawl,5f2c328cd013aaca
 ddefef8dc196,,sentence,https://www.perplexity.ai/help-center/en/articles/10352973-what-is-enterprise-pro.md,help,other,2026-11-26,crawl,ed4317e5fe03f4be
-3a45332c1fdb,"For the hardest problems, Enterprise Max adds the most advanced models and the highest usage limits.",sentence,https://www.perplexity.ai/help-center/en/articles/10352973-what-is-enterprise-pro.md,help,other,2026-11-26,crawl,65fc97eeb5c1e420
-f2cad2f1ab33,See What is Enterprise Max?,sentence,https://www.perplexity.ai/help-center/en/articles/10352973-what-is-enterprise-pro.md,help,other,2026-11-26,crawl,1e1898632b258bf7
+3a45332c1fdb,,sentence,https://www.perplexity.ai/help-center/en/articles/10352973-what-is-enterprise-pro.md,help,other,2026-11-26,crawl,65fc97eeb5c1e420
+f2cad2f1ab33,,sentence,https://www.perplexity.ai/help-center/en/articles/10352973-what-is-enterprise-pro.md,help,other,2026-11-26,crawl,1e1898632b258bf7
 376cf8bf99a4,,sentence,https://www.perplexity.ai/help-center/en/articles/10352973-what-is-enterprise-pro.md,help,other,2026-11-26,crawl,5e2773f228f9246d
 4d14aa713439,,heading,https://www.perplexity.ai/help-center/en/articles/10352973-what-is-enterprise-pro.md,help,other,2026-11-26,crawl,345f30db047c0ab8
 1c8bb374920e,,sentence,https://www.perplexity.ai/help-center/en/articles/10352973-what-is-enterprise-pro.md,help,other,2026-11-26,crawl,a61712df14e482b4
@@ -25337,7 +25337,7 @@ ebaeb22f8854,,sentence,https://www.perplexity.ai/help-center/en/articles/1035297
 1dc0a8f434c5,,title,https://www.perplexity.ai/help-center/en/articles/10352978-user-management-for-enterprise-organizations.md,help,other,2026-11-26,crawl,be72c83a1014f851
 d4d7f2efcbb3,,sentence,https://www.perplexity.ai/help-center/en/articles/10352978-user-management-for-enterprise-organizations.md,help,other,2026-11-26,crawl,c10a494fd3516305
 d5e02aea39d5,,heading,https://www.perplexity.ai/help-center/en/articles/10352978-user-management-for-enterprise-organizations.md,help,other,2026-11-26,crawl,079c84e27b2f844a
-938944c02e11,"From the Members screen in your Organization settings page, you can invite a single or multiple users: enter the email(s) …",sentence,https://www.perplexity.ai/help-center/en/articles/10352978-user-management-for-enterprise-organizations.md,help,other,2026-11-26,crawl,e975ce4e00d195e3
+938944c02e11,,sentence,https://www.perplexity.ai/help-center/en/articles/10352978-user-management-for-enterprise-organizations.md,help,other,2026-11-26,crawl,e975ce4e00d195e3
 44f654f3091f,,sentence,https://www.perplexity.ai/help-center/en/articles/10352978-user-management-for-enterprise-organizations.md,help,other,2026-11-26,crawl,05bded690ce49157
 729fc36a8dba,,sentence,https://www.perplexity.ai/help-center/en/articles/10352978-user-management-for-enterprise-organizations.md,help,other,2026-11-26,crawl,f8b7e26bd9e10350
 753a6866973b,,sentence,https://www.perplexity.ai/help-center/en/articles/10352978-user-management-for-enterprise-organizations.md,help,other,2026-11-26,crawl,d477a0fbb8ccab8d
@@ -25757,7 +25757,7 @@ d916b9405157,,sentence,https://www.perplexity.ai/help-center/en/articles/1035300
 6dd23e25fb5f,,sentence,https://www.perplexity.ai/help-center/en/articles/10353002-billing-faq-for-pro-plan-subscribers.md,help,other,2026-11-26,crawl,dbb219c4d06b1311
 2b728f64535c,,sentence,https://www.perplexity.ai/help-center/en/articles/10353002-billing-faq-for-pro-plan-subscribers.md,help,other,2026-11-26,crawl,22b92051f9d4981d
 1af0f6269e7a,,heading,https://www.perplexity.ai/help-center/en/articles/10353002-billing-faq-for-pro-plan-subscribers.md,help,other,2026-11-26,crawl,6ea46f8b246ba835
-b744641d6a57,Go to the Perplexity home page.,sentence,https://www.perplexity.ai/help-center/en/articles/10353002-billing-faq-for-pro-plan-subscribers.md,help,other,2026-11-26,crawl,c19c7b3e4996ecac
+b744641d6a57,,sentence,https://www.perplexity.ai/help-center/en/articles/10353002-billing-faq-for-pro-plan-subscribers.md,help,other,2026-11-26,crawl,c19c7b3e4996ecac
 e8a05d5977b2,,button,https://www.perplexity.ai/help-center/en/articles/10353002-billing-faq-for-pro-plan-subscribers.md,help,other,2026-11-26,crawl,7e1b0d5641f2640c
 43cb7c8ad6eb,,sentence,https://www.perplexity.ai/help-center/en/articles/10353002-billing-faq-for-pro-plan-subscribers.md,help,other,2026-11-26,crawl,61adb6b33c5ab929
 0be7305217f6,,button,https://www.perplexity.ai/help-center/en/articles/10353002-billing-faq-for-pro-plan-subscribers.md,help,other,2026-11-26,crawl,6e1301fea21f36b2
@@ -26032,8 +26032,8 @@ a1c7a138a386,,sentence,https://www.perplexity.ai/help-center/en/articles/1035428
 6422551908c4,,sentence,https://www.perplexity.ai/help-center/en/articles/10354288-refunds.md,help,other,2026-11-26,crawl,146a257ee4bd0e94
 6c3c9d5e22bb,,sentence,https://www.perplexity.ai/help-center/en/articles/10354288-refunds.md,help,other,2026-11-26,crawl,370e4b8a808fa527
 86a72da962b9,,sentence,https://www.perplexity.ai/help-center/en/articles/10354288-refunds.md,help,other,2026-11-26,crawl,6819fb7f2cb2ea1c
-dc50b66eaa6d,Usage of Computer credits and teammates,sentence,https://www.perplexity.ai/help-center/en/articles/10354288-refunds.md,help,other,2026-11-26,crawl,8ea06fcf0b91e331
-437b727a9861,Using bonus and monthly Computer credits reduces the refund amount by $0.01 per credit.,sentence,https://www.perplexity.ai/help-center/en/articles/10354288-refunds.md,help,other,2026-11-26,crawl,71940c729d50c4bf
+dc50b66eaa6d,,sentence,https://www.perplexity.ai/help-center/en/articles/10354288-refunds.md,help,other,2026-11-26,crawl,8ea06fcf0b91e331
+437b727a9861,,sentence,https://www.perplexity.ai/help-center/en/articles/10354288-refunds.md,help,other,2026-11-26,crawl,71940c729d50c4bf
 06a9e8b97780,,sentence,https://www.perplexity.ai/help-center/en/articles/10354288-refunds.md,help,other,2026-11-26,crawl,d6d3a783c72e33f0
 880c9eb3f771,,sentence,https://www.perplexity.ai/help-center/en/articles/10354288-refunds.md,help,other,2026-11-26,crawl,3b11401f4cd312e6
 7c8dacf4f4ea,,sentence,https://www.perplexity.ai/help-center/en/articles/10354288-refunds.md,help,other,2026-11-26,crawl,0c19e7a3360493e7
@@ -26195,7 +26195,7 @@ c8ae49844ce8,,sentence,https://www.perplexity.ai/help-center/en/articles/1035477
 f796809e24e6,,sentence,https://www.perplexity.ai/help-center/en/articles/10354775-technical-capabilities-of-threads.md,help,other,2026-11-26,crawl,1b13c23234ee6524
 e39bebe29ffc,,heading,https://www.perplexity.ai/help-center/en/articles/10354775-technical-capabilities-of-threads.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
 39d073572285,,sentence,https://www.perplexity.ai/help-center/en/articles/10354775-technical-capabilities-of-threads.md,help,other,2026-11-26,crawl,95496478374404ec
-4a8404ac8f63,Deep Research and Model Council in Computer,sentence,https://www.perplexity.ai/help-center/en/articles/10354775-technical-capabilities-of-threads.md,help,other,2026-11-26,crawl,6e80ed3a5b96cf8a
+4a8404ac8f63,,sentence,https://www.perplexity.ai/help-center/en/articles/10354775-technical-capabilities-of-threads.md,help,other,2026-11-26,crawl,6e80ed3a5b96cf8a
 df46c8ccef40,,sentence,https://www.perplexity.ai/help-center/en/articles/10354775-technical-capabilities-of-threads.md,help,other,2026-11-26,crawl,a40dd479cbb64c3a
 515b11d09c78,,title,https://www.perplexity.ai/help-center/en/articles/10354781-generating-images-with-perplexity.md,help,other,2026-11-26,crawl,ea09b26b2d84c15c
 cf63702db0e7,,sentence,https://www.perplexity.ai/help-center/en/articles/10354781-generating-images-with-perplexity.md,help,other,2026-11-26,crawl,1ad7d2b5341efd66
@@ -26296,7 +26296,7 @@ e16ab4915382,,sentence,https://www.perplexity.ai/help-center/en/articles/1035480
 851c14d55fe9,,sentence,https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads.md,help,other,2026-11-26,crawl,b5880755dc368baa
 855b9e4d2f8a,,sentence,https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads.md,help,other,2026-11-26,crawl,162e605b129cc602
 cf9f51300d6a,,sentence,https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads.md,help,other,2026-11-26,crawl,c1d5303dde17423d
-34c8b93df62b,"File and image uploads in Search do not consume Computer credits, so they do not appear on the usage page.",sentence,https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads.md,help,other,2026-11-26,crawl,1d4c680c21ff33d8
+34c8b93df62b,,sentence,https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads.md,help,other,2026-11-26,crawl,1d4c680c21ff33d8
 f63e93b40b91,,sentence,https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads.md,help,other,2026-11-26,crawl,439e720ed12c2594
 0b15699e7528,,sentence,https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads.md,help,other,2026-11-26,crawl,5fad31db85d2b7d3
 4cc9da82d663,,heading,https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads.md,help,other,2026-11-26,crawl,fdf0baf3f97ccec4
@@ -26784,9 +26784,9 @@ a9406638b86f,,sentence,https://www.perplexity.ai/help-center/en/articles/1035491
 fbffcf8e0670,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,210dc325d084453d
 19895125a368,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,c2bffbf8650548b5
 2bcac7842b15,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,cb23ff639e0d5b88
-49e096a09f20,"Model Council — Consult several models at once for research, complex decisions, or verification.",sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,14071d88894b9393
+49e096a09f20,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,14071d88894b9393
 aa6b8ca56b77,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,cb776c47728aa0d6
-59b0f609f0e5,See What is Model Council?.,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,a10a78475c7d7556
+59b0f609f0e5,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,a10a78475c7d7556
 723c9100bb3f,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,d2fc915b8de0307d
 9300bdc5a17b,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,5ed591b88c6191cc
 75f0d8556aba,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,6faf1ab46491da44
@@ -26829,8 +26829,8 @@ bc06f7d171b1,,sentence,https://www.perplexity.ai/help-center/en/articles/1035491
 96589f078ca8,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,67290ccec9cbe32a
 d3ced456cab0,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,845adec72badbed1
 91a9ed5aa0a0,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,24cc7dc58e1e578e
-b9844b3103d2,Models used by Model Council,heading,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,e8495e460d181e85
-d4119ece9460,Model Council runs several models on the same question and synthesizes their answers.,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,2e79395add6920c8
+b9844b3103d2,,heading,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,e8495e460d181e85
+d4119ece9460,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,2e79395add6920c8
 0f6aaca29d3c,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,522ac359416b5ad2
 2492bd6951fe,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,d867efe36998bd32
 89e16a0762f6,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,53c38eb88fd2af0b
@@ -26902,7 +26902,7 @@ f60af6763c17,,sentence,https://www.perplexity.ai/help-center/en/articles/1035493
 a4b0963f7038,,heading,https://www.perplexity.ai/help-center/en/articles/10354937-what-is-the-difference-between-a-prompt-and-a-search.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
 2eb64f3606f4,,sentence,https://www.perplexity.ai/help-center/en/articles/10354937-what-is-the-difference-between-a-prompt-and-a-search.md,help,other,2026-11-26,crawl,fbcbb24d60d9a93e
 64367a15a45b,,sentence,https://www.perplexity.ai/help-center/en/articles/10354937-what-is-the-difference-between-a-prompt-and-a-search.md,help,other,2026-11-26,crawl,219f1d0b6587402e
-bf86f6473b5a,What is Portable Computer?,sentence,https://www.perplexity.ai/help-center/en/articles/10354937-what-is-the-difference-between-a-prompt-and-a-search.md,help,other,2026-11-26,crawl,740277cd97ad5b04
+bf86f6473b5a,,sentence,https://www.perplexity.ai/help-center/en/articles/10354937-what-is-the-difference-between-a-prompt-and-a-search.md,help,other,2026-11-26,crawl,740277cd97ad5b04
 4ad873ff8fae,,title,https://www.perplexity.ai/help-center/en/articles/10354939-what-s-the-difference-between-typing-a-question-and-uploading-a-file-or-image.md,help,other,2026-11-26,crawl,356fa8fd6acc7651
 e6514fc07f33,,sentence,https://www.perplexity.ai/help-center/en/articles/10354939-what-s-the-difference-between-typing-a-question-and-uploading-a-file-or-image.md,help,other,2026-11-26,crawl,205cad681eb7e514
 23ad56ab1941,,sentence,https://www.perplexity.ai/help-center/en/articles/10354939-what-s-the-difference-between-typing-a-question-and-uploading-a-file-or-image.md,help,other,2026-11-26,crawl,05258ba16cce1426
@@ -27341,7 +27341,7 @@ d0a909404d33,Browser extensions may be blocking the file picker (try disabling e
 b2a332f77bc8,,sentence,https://www.perplexity.ai/help-center/en/articles/10673197-perplexity-connectors-for-enterprise-frequently-asked-questions.md,help,other,2026-11-26,crawl,f0fc90a46f866fea
 2d9df954cc86,,heading,https://www.perplexity.ai/help-center/en/articles/10673197-perplexity-connectors-for-enterprise-frequently-asked-questions.md,help,other,2026-11-26,crawl,f586d44a4d9803f3
 6f62c113eed0,,sentence,https://www.perplexity.ai/help-center/en/articles/10673197-perplexity-connectors-for-enterprise-frequently-asked-questions.md,help,other,2026-11-26,crawl,867192d94db5f054
-0871e3038d90,See Role-based access control for connectors.,sentence,https://www.perplexity.ai/help-center/en/articles/10673197-perplexity-connectors-for-enterprise-frequently-asked-questions.md,help,other,2026-11-26,crawl,757c3d3f1e219aa8
+0871e3038d90,,sentence,https://www.perplexity.ai/help-center/en/articles/10673197-perplexity-connectors-for-enterprise-frequently-asked-questions.md,help,other,2026-11-26,crawl,757c3d3f1e219aa8
 25de5e3d6091,,heading,https://www.perplexity.ai/help-center/en/articles/10673197-perplexity-connectors-for-enterprise-frequently-asked-questions.md,help,other,2026-11-26,crawl,667a41df7d1c8160
 048515030baf,,sentence,https://www.perplexity.ai/help-center/en/articles/10673197-perplexity-connectors-for-enterprise-frequently-asked-questions.md,help,other,2026-11-26,crawl,96d2f78f8afefec0
 f79a6cacfe85,,heading,https://www.perplexity.ai/help-center/en/articles/10673197-perplexity-connectors-for-enterprise-frequently-asked-questions.md,help,other,2026-11-26,crawl,13838c74915e8835
@@ -28426,7 +28426,7 @@ aaa856545148,,sentence,https://www.perplexity.ai/help-center/en/articles/1118775
 10c1b0bd4da4,,heading,https://www.perplexity.ai/help-center/en/articles/11187754-enterprise-roles-and-permissions.md,help,other,2026-11-26,crawl,412b8b41268e13f9
 9d8d8b6876ed,The organization-level setting is the master switch.,sentence,https://www.perplexity.ai/help-center/en/articles/11187754-enterprise-roles-and-permissions.md,help,other,2026-11-26,crawl,e68927a11f5a8031
 66e02a88c2a1,,sentence,https://www.perplexity.ai/help-center/en/articles/11187754-enterprise-roles-and-permissions.md,help,other,2026-11-26,crawl,4f6e94f22fdb243e
-9d74f9113875,What happened to existing settings when my organization was upgraded?,heading,https://www.perplexity.ai/help-center/en/articles/11187754-enterprise-roles-and-permissions.md,help,other,2026-11-26,crawl,5af6f6ed1b0985a5
+9d74f9113875,,heading,https://www.perplexity.ai/help-center/en/articles/11187754-enterprise-roles-and-permissions.md,help,other,2026-11-26,crawl,5af6f6ed1b0985a5
 ad8644f87727,,sentence,https://www.perplexity.ai/help-center/en/articles/11187754-enterprise-roles-and-permissions.md,help,other,2026-11-26,crawl,b2670b1482682281
 f340e16b2f41,,sentence,https://www.perplexity.ai/help-center/en/articles/11187754-enterprise-roles-and-permissions.md,help,other,2026-11-26,crawl,08decdb2e0222a95
 c12337689f14,,heading,https://www.perplexity.ai/help-center/en/articles/11187754-enterprise-roles-and-permissions.md,help,other,2026-11-26,crawl,5eb292b2f1c09895
@@ -28444,7 +28444,7 @@ ba23a62e6fc5,,heading,https://www.perplexity.ai/help-center/en/articles/11187754
 d320fb6b4207,,sentence,https://www.perplexity.ai/help-center/en/articles/11187754-enterprise-roles-and-permissions.md,help,other,2026-11-26,crawl,6e07df829ef02b94
 9144e45aa256,,sentence,https://www.perplexity.ai/help-center/en/articles/11187754-enterprise-roles-and-permissions.md,help,other,2026-11-26,crawl,291ea0ac0e365d64
 58edec3b9b26,,heading,https://www.perplexity.ai/help-center/en/articles/11187754-enterprise-roles-and-permissions.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
-e02cec086ed5,Teammates for Enterprise,sentence,https://www.perplexity.ai/help-center/en/articles/11187754-enterprise-roles-and-permissions.md,help,other,2026-11-26,crawl,058bf055bd8d32c9
+e02cec086ed5,,sentence,https://www.perplexity.ai/help-center/en/articles/11187754-enterprise-roles-and-permissions.md,help,other,2026-11-26,crawl,058bf055bd8d32c9
 43e6ba7b2093,,sentence,https://www.perplexity.ai/help-center/en/articles/11187754-enterprise-roles-and-permissions.md,help,other,2026-11-26,crawl,4452fba64a4755b6
 584900eb26fb,,title,https://www.perplexity.ai/help-center/en/articles/11187762-troubleshooting-common-enterprise-issues.md,help,other,2026-11-26,crawl,a36324a29ef53a0b
 3f267514dcb0,,sentence,https://www.perplexity.ai/help-center/en/articles/11187762-troubleshooting-common-enterprise-issues.md,help,other,2026-11-26,crawl,948b74ea46b7e0cd
@@ -29750,7 +29750,7 @@ dab24ff9140d,,sentence,https://www.perplexity.ai/help-center/en/articles/1165274
 7c5585db4066,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,6e07df829ef02b94
 f408e4b34a90,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,291ea0ac0e365d64
 4a48d5dbe022,,heading,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
-f14539dbba08,Role-based access control for connectors,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,49d9d868fc7c607a
+f14539dbba08,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,49d9d868fc7c607a
 0505e382b159,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,058bf055bd8d32c9
 b028a32652fd,,sentence,https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs.md,help,other,2026-11-26,crawl,099f3df2cf9cafee
 2e6f16beabc1,,title,https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max.md,help,other,2026-11-26,crawl,97d5119173f09571
@@ -30268,7 +30268,7 @@ e2bca3e569af,,heading,https://www.perplexity.ai/help-center/en/articles/12067853
 b83ae114b04e,,sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,4f2ce694878dc28d
 c39fda2cbee1,,sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,ffa38715f563245b
 84e00cbaf94b,,sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,9e8cfe464843accc
-088b92ea7138,See Role-based access control for connectors.,sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,757c3d3f1e219aa8
+088b92ea7138,,sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,757c3d3f1e219aa8
 0a5dc9662b16,,sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,15f01d21d7c82d3e
 cf989403d3c0,,sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,743e789310d68c63
 833d8b035c50,,sentence,https://www.perplexity.ai/help-center/en/articles/12067853-introduction-to-organization-admins.md,help,other,2026-11-26,crawl,bd00c7ebbf864b94
@@ -31483,7 +31483,7 @@ e1f9981224f4,,sentence,https://www.perplexity.ai/help-center/en/articles/1267482
 c4f4da5e2a54,,heading,https://www.perplexity.ai/help-center/en/articles/12674820-microsoft-teams-connector.md,help,other,2026-11-26,crawl,8388ccc405923fbe
 4224e2223767,,sentence,https://www.perplexity.ai/help-center/en/articles/12674820-microsoft-teams-connector.md,help,other,2026-11-26,crawl,cc84e00b65c6c8e9
 bafa664566ed,,sentence,https://www.perplexity.ai/help-center/en/articles/12674820-microsoft-teams-connector.md,help,other,2026-11-26,crawl,a594ec826bea87bc
-9c1e8eb2f777,"Combined with other app connectors, this allows you to query different sources and share updates in Microsoft Teams directly from …",sentence,https://www.perplexity.ai/help-center/en/articles/12674820-microsoft-teams-connector.md,help,other,2026-11-26,crawl,3aaf385e7b6100f0
+9c1e8eb2f777,,sentence,https://www.perplexity.ai/help-center/en/articles/12674820-microsoft-teams-connector.md,help,other,2026-11-26,crawl,3aaf385e7b6100f0
 7418ef49a6e5,,heading,https://www.perplexity.ai/help-center/en/articles/12674820-microsoft-teams-connector.md,help,other,2026-11-26,crawl,94becbf5ec8904d5
 0c0db9d53605,,sentence,https://www.perplexity.ai/help-center/en/articles/12674820-microsoft-teams-connector.md,help,other,2026-11-26,crawl,b0deaf16e002a122
 8c7a2ac17f9a,,sentence,https://www.perplexity.ai/help-center/en/articles/12674820-microsoft-teams-connector.md,help,other,2026-11-26,crawl,e09c1ef272f8c29a
@@ -32166,7 +32166,7 @@ d8e0c7f84569,,sentence,https://www.perplexity.ai/help-center/en/articles/1286850
 c2ef242c5e53,,sentence,https://www.perplexity.ai/help-center/en/articles/12868503-using-perplexity-with-wiley.md,help,other,2026-11-26,crawl,2b1695143d037ae5
 83a6f2635065,,sentence,https://www.perplexity.ai/help-center/en/articles/12868503-using-perplexity-with-wiley.md,help,other,2026-11-26,crawl,f6cae2948a5d5f47
 f820ffd8f102,,sentence,https://www.perplexity.ai/help-center/en/articles/12868503-using-perplexity-with-wiley.md,help,other,2026-11-26,crawl,0d263a9c77ab4551
-c24d7e5b59f5,"You can combine Wiley with Web search, or other sources (including other App Connectors) to enrich your answers, integrating data …",sentence,https://www.perplexity.ai/help-center/en/articles/12868503-using-perplexity-with-wiley.md,help,other,2026-11-26,crawl,cc7175f3090e0e33
+c24d7e5b59f5,,sentence,https://www.perplexity.ai/help-center/en/articles/12868503-using-perplexity-with-wiley.md,help,other,2026-11-26,crawl,cc7175f3090e0e33
 f11cb68c5741,,heading,https://www.perplexity.ai/help-center/en/articles/12868503-using-perplexity-with-wiley.md,help,other,2026-11-26,crawl,e117aab117b9b629
 2a65a84c3ba7,,sentence,https://www.perplexity.ai/help-center/en/articles/12868503-using-perplexity-with-wiley.md,help,other,2026-11-26,crawl,a9061c1aaadcaa80
 588ea9639b79,,sentence,https://www.perplexity.ai/help-center/en/articles/12868503-using-perplexity-with-wiley.md,help,other,2026-11-26,crawl,fb0a9b7e692f9c62
@@ -35761,9 +35761,9 @@ ec73215512d7,,sentence,https://www.perplexity.ai/help-center/en/articles/1383778
 3a34c4617139,,sentence,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,dd029be2d8b8d59b
 d8e2f1831a7f,,heading,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,a1f5d875ab7b5a03
 ae4cc97d1001,,sentence,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,68f720cf94fb30a9
-d8d8dfb75e80,"On supported NVIDIA hardware, Portable Computer runs the model, orchestrator, scheduler, and sandbox on your own device instead, so files …",sentence,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,fbd035b574095ca6
+d8d8dfb75e80,,sentence,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,fbd035b574095ca6
 4c88e95e1bd2,,sentence,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,421afb9bfc02da37
-e0758f0b336d,See What is Portable Computer? for requirements and capabilities.,sentence,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,2ef975a9f3573bce
+e0758f0b336d,,sentence,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,2ef975a9f3573bce
 9458546ba8d3,,sentence,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,d83c9efb00f33c09
 d27b98cde6a9,,sentence,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,555195c83f2ee953
 395df5daf601,,sentence,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,3885e85197f7c481
@@ -35865,7 +35865,7 @@ f8886b0f8636,,sentence,https://www.perplexity.ai/help-center/en/articles/1383778
 1e2e122c4550,,sentence,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,8bd0274c3a74cca3
 acf80962d361,,heading,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,5a38da0df0abc9a5
 aa2f6b6f6f1a,,sentence,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,3a0a31b402ee0e72
-b77cd9249802,What is Portable Computer?,sentence,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,740277cd97ad5b04
+b77cd9249802,,sentence,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,740277cd97ad5b04
 b350efc33b96,,sentence,https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer.md,help,other,2026-11-26,crawl,b6fceff203597d4e
 361cc74d2f4a,,title,https://www.perplexity.ai/help-center/en/articles/13838041-how-credits-work-on-perplexity.md,help,other,2026-11-26,crawl,583bb7d5ec3f7da6
 48750ab5d8bb,,sentence,https://www.perplexity.ai/help-center/en/articles/13838041-how-credits-work-on-perplexity.md,help,other,2026-11-26,crawl,e9cc097be1213ded
@@ -37709,7 +37709,7 @@ f7750b13ffbd,,sentence,https://www.perplexity.ai/help-center/en/articles/1465966
 c7bcc32851bf,,sentence,https://www.perplexity.ai/help-center/en/articles/14659663-what-is-personal-computer.md,help,other,2026-11-26,crawl,98d9f7f369defbc1
 09b02f737f0f,,sentence,https://www.perplexity.ai/help-center/en/articles/14659663-what-is-personal-computer.md,help,other,2026-11-26,crawl,63ceaad8f7b6f52b
 995ccd51ac63,,sentence,https://www.perplexity.ai/help-center/en/articles/14659663-what-is-personal-computer.md,help,other,2026-11-26,crawl,aae72d6fabc010c7
-44d35a25e76a,"On Linux, Portable Computer runs local models on NVIDIA DGX Spark and on PCs with a supported NVIDIA RTX GPU.",sentence,https://www.perplexity.ai/help-center/en/articles/14659663-what-is-personal-computer.md,help,other,2026-11-26,crawl,ed3fae50cb1d07ad
+44d35a25e76a,,sentence,https://www.perplexity.ai/help-center/en/articles/14659663-what-is-personal-computer.md,help,other,2026-11-26,crawl,ed3fae50cb1d07ad
 85d3ffc999eb,,heading,https://www.perplexity.ai/help-center/en/articles/14659663-what-is-personal-computer.md,help,other,2026-11-26,crawl,5e12ebbe49a19488
 8433c427bc42,,sentence,https://www.perplexity.ai/help-center/en/articles/14659663-what-is-personal-computer.md,help,other,2026-11-26,crawl,567e12ae57189fef
 6918c88b4dba,,sentence,https://www.perplexity.ai/help-center/en/articles/14659663-what-is-personal-computer.md,help,other,2026-11-26,crawl,9af3babb0fbc4879
