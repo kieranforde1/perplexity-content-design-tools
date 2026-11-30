@@ -53,6 +53,7 @@ from audit.matching import (  # noqa: E402
     form_pattern,
     inside_identifier,
     is_inside,
+    replacement_fix,
     skips_lowercase,
     spans_of,
     spelling_problem,
@@ -103,10 +104,7 @@ def problems(
                     if is_inside(start, end, longer) or skips_lowercase(status, term, form):
                         continue
                     kind = "deprecated name" if status == "deprecated" else "avoided term"
-                    replacement = entry["use_instead"].strip()
-                    fix = f"Use '{replacement}' instead." if replacement else (
-                        f"Reword without '{term}'."
-                    )
+                    fix = replacement_fix(term, entry["use_instead"])
                 else:
                     kind = spelling_problem(
                         term, form, text, start, labels=heading, company=COMPANY

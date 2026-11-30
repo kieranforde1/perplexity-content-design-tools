@@ -141,8 +141,11 @@ function checkText(text, entries, company, exceptions) {
           if (longer.some(function (l) { return l.start <= m.start && m.end <= l.end; })) return;
           if (status === "deprecated" && form === form.toLowerCase() && term !== term.toLowerCase()) return;
           kind = status === "deprecated" ? "deprecated name" : "avoided term";
-          var replacement = (entry.use_instead || "").trim();
-          fix = replacement ? "Use '" + replacement + "' instead." : "Reword without '" + term + "'.";
+          var options = (entry.use_instead || "").split(",").map(function (o) { return o.trim(); })
+            .filter(Boolean);
+          fix = options.length
+            ? "Use " + options.map(function (o) { return "'" + o + "'"; }).join(" or ") + " instead."
+            : "Reword without '" + term + "'.";
         } else {
           kind = spellingProblem(term, form, t, m.start, heading);
           if (!kind) return;

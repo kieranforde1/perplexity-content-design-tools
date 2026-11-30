@@ -37,6 +37,7 @@ from audit.matching import (
     form_pattern,
     inside_identifier,
     is_inside,
+    replacement_fix,
     skips_lowercase,
     spans_of,
     spelling_problem,
@@ -216,8 +217,8 @@ def avoid_findings(
         written = ", ".join(f"'{f}' ({n})" for f, n in forms.most_common(3))
         what = "a deprecated name" if entry["status"] == "deprecated" else "a word to avoid"
         question = ""
+        fix = replacement_fix(term, replacement)
         if replacement:
-            fix = f"Use '{replacement}' instead."
             # Developer docs can use the word as a literal value in code, which has to
             # stay. Only the team knows which uses those are.
             if entry["status"] == "avoid" and surface == "docs":
@@ -227,7 +228,6 @@ def avoid_findings(
                     "If so, keep it."
                 )
         else:
-            fix = f"Reword without '{term}'."
             question = f"What should these pages say instead of '{term}'?"
         findings.append(Finding(
             standard_id=f"glossary:{term}",

@@ -27,10 +27,10 @@ def test_unknown_surface_is_an_error(tmp_path: Path) -> None:
         config.load("bad", tmp_path)
 
 
-def test_stub_commands_exit_cleanly(capsys: pytest.CaptureFixture[str]) -> None:
+def test_paused_commands_say_so_and_fail(capsys: pytest.CaptureFixture[str]) -> None:
     for command in ("recommend", "style", "tone"):
-        assert main([command]) == 0
-        assert NOT_BUILT in capsys.readouterr().out
+        assert main([command]) == 2
+        assert NOT_BUILT in capsys.readouterr().err
 
 
 def test_private_folder_is_never_tracked() -> None:
