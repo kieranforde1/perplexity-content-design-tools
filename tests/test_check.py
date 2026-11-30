@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from audit import check, config, pattern_table, snippets, terms
+from audit import check, config, matching, pattern_table, snippets, terms
 
 HEADER = "term,status,use_instead,definition,basis,source_url\n"
 
@@ -131,11 +131,17 @@ def test_each_kind_of_variant_gets_its_own_category(tmp_path: Path) -> None:
 
 
 def test_variant_category_rules() -> None:
-    allowed = {"API key"}
-    assert check.variant_category("API Key", allowed) == "capitalization"
-    assert check.variant_category("API-key", allowed) == "spelling or spacing"
-    assert check.variant_category("API-Key", allowed) == "spelling or spacing"
-    assert check.variant_category("API token", allowed) == "other variant"
+    def kind(form: str) -> str | None:
+        text = f"Create an {form} first."
+        return matching.spelling_problem(
+            "API key", form, text, text.index(form), labels=False, company="Example"
+        )
+
+    assert kind("API Key") == "capitalization"
+    assert kind("API-key") == "spelling or spacing"
+    assert kind("API-Key") == "spelling or spacing"
+    assert kind("API token") == "other variant"
+    assert kind("API key") == ""
 
 
 def test_finding_ids_stay_the_same_between_runs(tmp_path: Path) -> None:

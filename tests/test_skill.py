@@ -278,3 +278,13 @@ ORDINARY = [
 def test_committed_skill_passes_ordinary_sentences(sentence: str) -> None:
     script = load_script(COMMITTED / "scripts" / "check_text.py")
     assert script.problems([sentence], script.read_glossary(), script.read_exceptions()) == []
+
+
+def test_script_carries_the_audit_rules_word_for_word() -> None:
+    """The skill's script has no matcher of its own: its rules are matching.py's, pasted
+    in, so the audit and the script can't judge the same words differently."""
+    script = (COMMITTED / "scripts" / "check_text.py").read_text(encoding="utf-8")
+    source = (REPO_ROOT / "src" / "audit" / "matching.py").read_text(encoding="utf-8")
+    rules = source.split(skill.RULES_START, 1)[1].split("\n", 1)[1].strip("\n")
+    assert rules in script
+    assert "from audit" not in script and "import audit" not in script

@@ -31,6 +31,15 @@ from dataclasses import dataclass, field
 
 from audit import evidence, glossary, pattern_table, patterns, snippets, terms
 from audit.config import Target
+from audit.matching import (
+    form_pattern,
+    inside_identifier,
+    is_inside,
+    skips_lowercase,
+    spans_of,
+    spelling_problem,
+    strip_company,
+)
 from audit.terms import Text
 
 FINDING_COLUMNS = (
@@ -61,17 +70,6 @@ class Use:
     start: int
 
 
-def spans_of(phrases: tuple[str, ...], text: str) -> list[tuple[int, int]]:
-    """Where each phrase appears in the text, in any case."""
-    found = []
-    for phrase in phrases:
-        for m in re.finditer(re.escape(phrase), text, re.IGNORECASE):
-            found.append((m.start(), m.end()))
-    return found
-
-
-def is_inside(start: int, end: int, spans: list[tuple[int, int]]) -> bool:
-    return any(s <= start and end <= e for s, e in spans)
 
 
 def uses_of(
@@ -80,8 +78,8 @@ def uses_of(
     """Every use of a term in prose, in any spelling. Code parameters and matches inside
     file names, URLs or IDs don't count. Neither do matches inside a phrase that names
     something else (the config's `other_things`), like "RTX PRO" for Perplexity Pro."""
-    pattern = terms.form_pattern(term, company)
-    words = terms.strip_company(term.replace("-", " ").split(), company)
+    pattern = form_pattern(term, company)
+    words = strip_company(term.replace("-", " ").split(), company)
     first = words[0].lower()
     stem = first.removesuffix("s")
     found = []
@@ -92,17 +90,13 @@ def uses_of(
             continue
         elsewhere = spans_of(other_things, t.text)
         for match in pattern.finditer(t.text):
-            if terms.inside_identifier(t.text, match.start(), match.end()):
+            if inside_identifier(t.text, match.start(), match.end()):
                 continue
             if is_inside(match.start(), match.end(), elsewhere):
                 continue
             found.append(Use(t, match.group(), match.start()))
     return found
 
-
-def is_plural(form: str) -> bool:
-    last = terms.strip_possessive(form).split()[-1] if form.split() else ""
-    return len(last) > 3 and last.endswith("s") and not last.endswith("ss")
 
 
 def longer_uses(
@@ -128,45 +122,9 @@ def longer_uses(
     return spans
 
 
-def title_case(text: str) -> str:
-    return " ".join(w[:1].upper() + w[1:] for w in text.split())
 
 
-def expected_shapes(term: str, group: str, at_start: bool, company: str) -> set[str]:
-    """The spellings that match the glossary form in this place."""
-    base = terms.shape(term, company)
-    allowed = {base}
-    if at_start:
-        allowed.add(base[:1].upper() + base[1:])
-    if group == "labels":
-        allowed.add(title_case(base))
-    return allowed
 
-
-def squash(text: str) -> str:
-    """The letters alone, in lowercase: what's left once case, spaces and hyphens go."""
-    return re.sub(r"[\s-]", "", text).lower()
-
-
-def without_plural_es(written: str, allowed: set[str]) -> str:
-    """'Pro Searches' is the plural of 'Pro Search', not another spelling.
-
-    `terms.shape` drops a final 's', which leaves 'Pro Searche', so the 'e' goes too when
-    that leaves an allowed form in any case. A change of case is still reported."""
-    if written.endswith("e") and written[:-1].lower() in {a.lower() for a in allowed}:
-        return written[:-1]
-    return written
-
-
-def variant_category(written: str, allowed: set[str]) -> str:
-    """What kind of variant a spelling is, compared with the forms allowed in its place."""
-    if written.lower() in {a.lower() for a in allowed}:
-        return "capitalization"
-    if squash(written) in {squash(a) for a in allowed}:
-        return "spelling or spacing"
-    # The matcher only finds changes of case, spaces and hyphens today, so this is a
-    # safety net for anything else it may find later.
-    return "other variant"
 
 
 @dataclass
@@ -237,10 +195,7 @@ def avoid_findings(
             continue
         if is_inside(use.start, use.start + len(use.form), inside_longer[use.text.snippet.id]):
             continue
-        # A deprecated name is a name, so lowercase "space" is the general word, not the
-        # old product. Words to avoid count in any case.
-        is_lowercase = use.form == use.form.lower() and term != term.lower()
-        if entry["status"] == "deprecated" and is_lowercase:
+        if skips_lowercase(entry["status"], term, use.form):
             continue
         by_surface[use.text.snippet.surface].append(use)
     category = STATUS_CATEGORIES[entry["status"]]
@@ -289,27 +244,12 @@ def avoid_findings(
 
 def spelling_of(term: str, form: str, text: str, start: int, kind: str, company: str) -> str | None:
     """How one use of a term to use is written: "" for the glossary form, a category for
-    another spelling, or None where it isn't compared at all."""
+    another spelling, or None where it isn't compared at all. Labels and running text are
+    judged by the same rules as the skill's script (matching.spelling_problem)."""
     group = terms.group_of(kind)
     if group is None:
         return None
-    written = terms.shape(form, company)
-    if written == written.lower() and term != term.lower():
-        return None
-    # ALL CAPS is styling, usually a header, not a different spelling.
-    if len(written) > 1 and written == written.upper() and term != term.upper():
-        return None
-    # "AI Assistant" is the name of one thing, not a variant of "AI assistants". Only
-    # this direction is skipped: a plural of a singular term ("API Keys") still has
-    # its capitals to compare.
-    if is_plural(term) and not is_plural(form):
-        return None
-    at_start = not terms.is_mid_sentence(text, start)
-    allowed = expected_shapes(term, group, at_start, company)
-    written = without_plural_es(written, allowed)
-    if written in allowed:
-        return ""
-    return variant_category(written, allowed)
+    return spelling_problem(term, form, text, start, labels=group == "labels", company=company)
 
 
 def marks(entry: dict[str, str], text: str, kind: str, company: str) -> list[tuple[int, int]]:
@@ -318,14 +258,13 @@ def marks(entry: dict[str, str], text: str, kind: str, company: str) -> list[tup
     It uses the same tests as the check itself, on the string's own text."""
     term = entry["term"]
     found = []
-    for match in terms.form_pattern(term, company).finditer(text):
+    for match in form_pattern(term, company).finditer(text):
         start, end = match.start(), match.end()
-        if terms.inside_identifier(text, start, end):
+        if inside_identifier(text, start, end):
             continue
         form = match.group()
         if entry["status"] in STATUS_CATEGORIES:
-            is_lowercase = form == form.lower() and term != term.lower()
-            if entry["status"] == "deprecated" and is_lowercase:
+            if skips_lowercase(entry["status"], term, form):
                 continue
         elif not spelling_of(term, form, text, start, kind, company):
             continue
