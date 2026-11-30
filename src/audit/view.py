@@ -22,7 +22,7 @@ from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 
-from audit import check, evidence, glossary, pattern_table, snippets, typed
+from audit import check, evidence, glossary, pattern_table, precision, snippets, typed
 from audit.config import Target
 from audit.snippets import Snippet
 from audit.terms import AUTHORITY
@@ -295,6 +295,9 @@ def build_data(
             read_csv(target.data_dir / "glossary_proposals.csv") if editable else []
         ),
         "rules": rules,
+        # Hand-marked accuracy, by kind of rule: [right, marked]. Empty until a person marks
+        # the precision sample.
+        "precision": {c: list(v) for c, v in precision.score(precision.read(target)).items()},
         "patterns": patterns,
         "typed_strings": typed.read(target.typed_strings),
         "snippets": [asdict(s) for s in rows],

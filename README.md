@@ -17,6 +17,22 @@ anyone can read without signing in.
 
 ## How it works
 
+```mermaid
+flowchart LR
+  pages["Public pages<br>and typed app text"] --> table["Strings table"]
+  table --> found["Words that vary<br>(audit terms)"]
+  found -- a person decides --> glossary["Glossary<br>+ patterns<br>+ exceptions"]
+  glossary --> rules["One set of rules<br>(matching.py)"]
+  rules --> site["audit check<br>on the site"]
+  rules --> skill["pplx-content skill<br>on a draft"]
+  rules --> gate["Pre-commit and CI<br>on a strings file"]
+  site --> sample["Precision sample<br>(a person marks it)"]
+```
+
+The glossary, the patterns and the exceptions are the source of truth, and a person
+writes all three. Everything to the right of them is generated and runs the same way
+each time.
+
 1. **Collect.** Download the public pages and split them into strings, each with a link to
    where it came from. App text is typed in by hand from normal use.
 2. **Settle the terms.** The tool lists the terms that are written more than one way. A
@@ -167,6 +183,18 @@ uv run audit typed --check --target perplexity # reports problems by line
 
 After adding strings, run `extract` and `terms` again to include them.
 
+### How often the check is right
+
+```bash
+uv run audit sample --target perplexity            # draws data/<target>/precision_sample.csv
+uv run audit sample --score --target perplexity    # counts the marked rows, by kind of rule
+```
+
+The sample is about 100 flagged strings, the same every time it's drawn, with every kind
+of rule represented. A person marks each one `yes` (a real problem) or `no` (the check is
+wrong) in the `right` column. The Check tab then shows how often each kind of rule is
+right. `sample` never overwrites the file, because the marks in it are a person's.
+
 ## The strings table
 
 Each row is one string: a piece of text collected from a page or typed in from the app.
@@ -189,7 +217,8 @@ The repo commits evidence, not a copy of the company's pages. `extract` writes t
 table, with every excerpt, to `cache/<target>/snippets.csv` on your computer. The
 committed `data/<target>/snippets.csv` keeps every row, but only fills in the excerpt for
 evidence: strings the term map cites as examples, the first few strings of each
-finding from `audit check` (`evidence_per_finding` in the config), and every typed string.
+finding from `audit check` (`evidence_per_finding` in the config), the strings in the
+precision sample, and every typed string.
 
 ## License
 

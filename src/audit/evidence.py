@@ -6,7 +6,8 @@ the snippets table:
 - cache/<target>/snippets.csv, on your computer only: every row, every excerpt.
 - data/<target>/snippets.csv, committed: every row, so IDs, kinds and source links are
   all there, but the excerpt is only filled in for evidence. Evidence means the snippets
-  the term map cites as examples, the first few snippets each finding lists, and every
+  the term map cites as examples, the first few snippets each finding lists, the strings
+  drawn for the precision sample (so a person can read what they're marking), and every
   typed app string.
 
 `extract`, `terms` and `check` all rewrite the committed copy, and all three read both
@@ -48,6 +49,15 @@ def finding_ids(target: Target) -> set[str]:
         }
 
 
+def sample_ids(target: Target) -> set[str]:
+    """Snippet IDs in the precision sample, if one has been drawn."""
+    path = target.precision_sample
+    if not path.exists():
+        return set()
+    with path.open(newline="", encoding="utf-8") as f:
+        return {row["snippet_id"] for row in csv.DictReader(f)}
+
+
 def public_copy(rows: list[Snippet], cited: set[str]) -> list[Snippet]:
     return [
         s if s.method == "typed" or s.id in cited else replace(s, excerpt="")
@@ -59,7 +69,7 @@ def write_public_copy(
     target: Target, rows: list[Snippet], *, log: Callable[[str], None] = print
 ) -> int:
     """Write the committed table and return how many excerpts it fills in."""
-    public = public_copy(rows, cited_ids(target) | finding_ids(target))
+    public = public_copy(rows, cited_ids(target) | finding_ids(target) | sample_ids(target))
     snippets.write(target.public_snippets, public)
     filled = sum(1 for s in public if s.excerpt)
     if filled > target.max_committed_excerpts:

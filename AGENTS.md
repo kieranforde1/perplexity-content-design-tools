@@ -79,7 +79,8 @@ being audited.
 - add a source, a surface or a stage
 - add a dependency
 - delete or overwrite anything a person has filled in (`review`, `definition`,
-  `typed_strings.csv`, `glossary.csv`, `patterns.csv`, a proposal's `decision`)
+  `typed_strings.csv`, `glossary.csv`, `patterns.csv`, a proposal's `decision`, the
+  `right` and `note` columns of `precision_sample.csv`)
 - run `audit terms` while the review page may be in use: it rewrites `terms.csv` and can
   overwrite edits saved during the run
 
@@ -101,6 +102,7 @@ being audited.
 | `src/audit/glossary.py` | Rules for the glossary, used by `audit glossary --check` and by applying proposals |
 | `src/audit/matching.py` | The only copy of the matching rules (how a term is found and judged). Standard library only. `check` and `terms` import it, and `audit skill` pastes it into the skill's script |
 | `src/audit/check.py` | `audit check`: tests the public text against the glossary and the patterns table |
+| `src/audit/precision.py` | `audit sample`: draws flagged strings for a person to mark, and scores the marks |
 | `src/audit/evidence.py` | Decides which excerpts are committed |
 | `src/audit/skill.py`, `skill_template.md`, `skill_check_text.py` | `audit skill`: builds the pplx-content skill from the template, the check script and matching.py's rules |
 | `src/audit/viewer_check.js` | The Try it box: a JavaScript copy of the rules, held to the Python answers by a test over every committed excerpt |
@@ -164,6 +166,11 @@ surface, stage, captured_on. 20 words at most per string. `source_url` is a web 
 or a short description such as "web app, sign-up screen". `audit typed --check` checks
 the file. Never add strings that didn't come from a person's own use of the product, and
 leave out anything personal: usernames, account details and the person's own chats.
+
+`precision_sample.csv` is drawn once by `audit sample` and then belongs to a person:
+standard_id, category, snippet_id, flagged (the words the check marked), source_url,
+right (blank, yes or no) and note. Its strings are committed as evidence, so they count
+toward `max_committed_excerpts`.
 
 `headlines.csv` holds the viewer's front-page cards, written by a person: title, line (24
 words at most), tab (findings, glossary or terms) and term. A card opens that tab searched
