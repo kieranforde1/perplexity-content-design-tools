@@ -328,7 +328,7 @@ def test_front_page_leads_with_four_cards_and_more_behind_a_button(tmp_path: Pat
     html = view.run(make_target(tmp_path), log=lambda _: None).read_text()
     assert "var LEAD_CARDS = 4;" in html
     button = re.search(r'<button[^>]+id="more-cards-button"[^>]*>', html)
-    assert button, "no More findings button"
+    assert button, "no Show more button"
     # A real button, so it works from the keyboard, and it says whether it's open.
     assert 'aria-expanded="false"' in button[0] and 'aria-controls="more-cards"' in button[0]
     assert '<div class="cards" id="more-cards" hidden>' in html

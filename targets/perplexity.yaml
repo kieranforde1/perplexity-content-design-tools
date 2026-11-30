@@ -176,25 +176,20 @@ terms:
   # Capitalized words that aren't this company's terms: generic technical words,
   # languages, standards and formats. Logged as rejected, never dropped silently.
   # Month names, units and file formats are rejected by a rule in terms.py, so they
-  # don't need listing here.
+  # don't need listing here. A final "s" is ignored, so plurals don't need listing either.
   not_terms:
     - API
-    - APIs
     - SDK
-    - SDKs
     - HTTP
     - HTTPS
     - URL
-    - URLs
     - URI
     - ID
-    - IDs
     - UTC
     - ISO
     - CSS
     - SQL
     - LLM
-    - LLMs
     - AI
     - MCP
     - CLI
@@ -209,7 +204,6 @@ terms:
     - PowerShell
     - Unix
     - Mac
-    - macOS
     - Windows
     - Linux
     - Markdown

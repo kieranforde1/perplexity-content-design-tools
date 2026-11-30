@@ -106,7 +106,7 @@ cards and commit messages)
 | `src/content/terms.py` | The term map: candidates, clusters, decisions, questions |
 | `src/content/patterns.py` | `content patterns`: groups look-alike sentences. Writes `cache/<target>/pattern_candidates.csv` |
 | `src/content/pattern_table.py` | Rules for `patterns.csv` and `pattern_proposals.csv`, used by `content patterns --check` |
-| `src/content/view.py`, `viewer.html` | The offline viewer |
+| `src/content/view.py`, `viewer.html`, `viewer.css`, `viewer.js` | The offline viewer. The build pastes the style and scripts into one page |
 | `src/content/review.py` | The local review page, which saves a person's edits |
 | `src/content/typed.py` | Rules for typed app strings, used by `content typed`, extract and review |
 | `src/content/glossary.py` | Rules for the glossary, used by `content glossary --check` and by applying proposals |
@@ -119,8 +119,6 @@ cards and commit messages)
 | `data/<target>/` | Committed outputs: the public strings table, terms, term candidates, typed app strings, patterns, front-page headlines |
 | `pplx-content/` | The generated skill, named by the config's `skill.name`. Committed, never edited by hand |
 | `tests/` | One test file per step, plus checks on the committed data |
-
-### Data contracts
 
 ### Words this project uses
 
@@ -137,6 +135,8 @@ Use these words, and only these, in code, docs, the viewer and commit messages:
   `deprecated` (the data value stays `deprecated`).
 - **the check**: `content check` and the rules it runs. **The tools**: the whole repo.
   Don't call either "the audit".
+
+### Data contracts
 
 `strings.csv` columns (locked): id, excerpt, kind, source_url, surface, stage,
 captured_on, method, hash. Allowed values are in `src/content/strings.py`. There are two

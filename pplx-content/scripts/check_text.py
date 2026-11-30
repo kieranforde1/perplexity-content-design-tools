@@ -113,6 +113,32 @@ def is_inside(start: int, end: int, spans: list[tuple[int, int]]) -> bool:
     return any(s <= start and end <= e for s, e in spans)
 
 
+def longer_spans(
+    term: str,
+    terms: list[str],
+    text: str,
+    company: str,
+    exceptions: dict[str, list[str]] | dict[str, tuple[str, ...]],
+) -> list[tuple[int, int]]:
+    """Where longer glossary terms that contain this one are used in the text.
+
+    "API Portal" and "portal" are both in the glossary. The words of "API Portal" belong
+    to the longer term, so "portal" inside it isn't reported as well. A longer term only
+    claims words where it is itself a use: not inside an identifier, and not inside a
+    phrase that names something else."""
+    own = term.lower()
+    found = []
+    for other in terms:
+        if len(other) <= len(own) or own not in other.lower():
+            continue
+        elsewhere = spans_of(list(exceptions.get(other, ())), text)
+        for m in form_pattern(other, company).finditer(text):
+            if inside_identifier(text, m.start(), m.end()) or is_inside(*m.span(), elsewhere):
+                continue
+            found.append(m.span())
+    return found
+
+
 def is_plural(form: str) -> bool:
     words = strip_possessive(form).split()
     last = words[-1] if words else ""
@@ -195,6 +221,7 @@ def problems(
     `exceptions` maps a term to phrases that contain it but name something else."""
     exceptions = exceptions or {}
     patterns = {e["term"]: form_pattern(e["term"], COMPANY) for e in entries}
+    all_terms = [e["term"] for e in entries]
     found = []
     for number, raw in enumerate(lines, start=1):
         if IGNORE in raw:
@@ -206,14 +233,7 @@ def problems(
         text = CODE.sub(lambda m: " " * len(m.group()), raw[offset:])
         for entry in entries:
             term, status = entry["term"], entry["status"]
-            # A longer glossary term that contains this one ("API Portal" holds "portal")
-            # already reports those words, so they aren't reported twice.
-            longer = [
-                m.span()
-                for other in entries
-                if len(other["term"]) > len(term) and term.lower() in other["term"].lower()
-                for m in patterns[other["term"]].finditer(text)
-            ]
+            longer = longer_spans(term, all_terms, text, COMPANY, exceptions)
             elsewhere = spans_of(exceptions.get(term, []), text)
             for match in patterns[term].finditer(text):
                 start, end = match.span()

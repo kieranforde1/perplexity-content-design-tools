@@ -256,6 +256,13 @@ def test_marks_point_at_the_words_that_break_the_rule() -> None:
     assert found == ["Enable", "enables"]
 
 
+def test_marks_skip_phrases_that_name_something_else() -> None:
+    avoid = {"term": "Pro", "status": "avoid"}
+    text = "The RTX PRO card is not Pro."
+    found = [text[s:e] for s, e in check.marks(avoid, text, "sentence", "Example", ("RTX PRO",))]
+    assert found == ["Pro"]
+
+
 def test_singular_use_of_a_plural_term_is_not_another_spelling(tmp_path: Path) -> None:
     pieces = [
         ("sentence", "Ask the Gadget Helpers for tips.", "https://e.com/a", "help"),
@@ -541,3 +548,14 @@ def test_other_meaning_pages_skip_a_word_that_names_something_else(tmp_path: Pat
     target = write_target(tmp_path, "thread,avoid,session,,recommendation,\n", pieces, check_yaml)
     (row,) = findings(target)
     assert row["count"] == "1"
+
+
+def test_a_longer_term_claims_its_words_only_where_it_is_a_use() -> None:
+    terms_ = ["API Portal", "portal"]
+    text = "See the old API Portal page, then the API Portal."
+    exceptions = {"API Portal": ["old API Portal"]}
+    spans = matching.longer_spans("portal", terms_, text, "Example", exceptions)
+    assert [text[s:e] for s, e in spans] == ["API Portal"]
+    assert spans[0][0] == text.rindex("API Portal")
+    # The longer term doesn't claim words for itself or for terms longer than it.
+    assert matching.longer_spans("API Portal", terms_, text, "Example", {}) == []
