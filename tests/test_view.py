@@ -34,7 +34,7 @@ def test_viewer_is_offline_and_labeled(tmp_path: Path) -> None:
     out = view.run(target, today=lambda: date(2026, 11, 26), log=lambda _: None)
     html = out.read_text()
     assert out == tmp_path / "viewer" / "example" / "index.html"
-    assert "Unofficial content rules built from " in html
+    assert "Content rules and tools to build content standards into design systems at " in html
     # Nothing loads from the web, and no font is bundled.
     assert not re.search(r'<(script|link|img)[^>]+(src|href)="https?://', html)
     assert "@font-face" not in html and "url(" not in html

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Built from another company's text: keep it out of search results and AI training sets. -->
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
-<title>Perplexity content standards</title>
+<title>Perplexity content design tools</title>
 <style>
   /* Colors are Perplexity's published Brand Hub values. The typefaces are licensed, so the
      page uses system fonts in their place and loads nothing. Flat on purpose: the brand
@@ -305,8 +305,8 @@
 </head>
 <body>
 <header>
-  <h1 id="title">Perplexity content standards</h1>
-  <p class="lede" id="lede">Unofficial content rules built from Perplexity's public pages: a glossary, strings to reuse, and a check that runs the same way on the site, in a draft, and in CI.</p>
+  <h1 id="title">Perplexity content design tools</h1>
+  <p class="lede" id="lede">Content rules and tools to build content standards into design systems at Perplexity.</p>
   <p class="notice" id="review-note" hidden>Review mode: edits save to this computer.</p>
 </header>
 <main>
@@ -326,8 +326,8 @@
   <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
     <h2>How it works</h2>
     <ol class="steps" id="steps"></ol>
-    <p class="method">The tool can spot two pages using different words, but not whether the
-      difference was deliberate. Where only the team can answer, it asks.</p>
+    <p class="method">This is just a proof of concept, based on limited content and some big
+      guesses! I'd love to get your thoughts on what this approach might look like in production.</p>
     <div class="try">
       <label for="try-text">Test a line of copy</label>
       <textarea id="try-text" rows="2" placeholder="Paste a UI string or sentence…"></textarea>
@@ -1715,17 +1715,17 @@ if (typeof module !== "undefined" && module.exports) {
     }
     var steps = document.getElementById("steps");
     [
-      step("Collect.", plural(o.pages, "public page", "public pages") + " and " +
-        plural(o.app_strings, "app string", "app strings") + " typed in by hand: " +
-        plural(o.strings, "string", "strings") + " in all, each with a link to where it came from."),
-      step("Settle the terms.", "The tool lists the terms that vary. A person decided " +
-        formatNumber(o.glossary_terms) + " of them: which to use, which to avoid, and what they mean."),
-      step("Check.", "Every string is tested against those rules. " +
-        plural(o.breaking_strings, "string", "strings") + (o.breaking_strings === 1 ? " breaks" : " break") +
-        " at least one, and " + formatNumber(o.rules) + " of the " +
-        plural(o.glossary_terms + o.patterns, "rule", "rules") + " are broken somewhere."),
-      step("Find repeated messages.", "The same message said in different words on different pages. " +
-        plural(o.patterns, "pattern", "patterns") + ", each with one suggested string to reuse.")
+      step("Collect.", "I scraped content from " + plural(o.pages, "public Perplexity page", "public Perplexity pages") +
+        " and added " + plural(o.app_strings, "content string", "content strings") + " from the app."),
+      step("Define.", "I built a database of the major terms used across Perplexity content, and took some " +
+        "informed guesses at their definitions and the terms you want to avoid."),
+      step("Check.", "This tool checks content strings against the documented terms. " +
+        plural(o.breaking_strings, "string", "strings") + " contain terms that need checking."),
+      step("Patterns.", "It also looks at places where similar messages are said using different words. " +
+        "I built " + plural(o.patterns, "prototype pattern", "prototype patterns") +
+        ", to use consistently across the app."),
+      step("Skills.", "The checking process is available as a skill, so that anyone at Perplexity can check " +
+        "their designs and code for term and pattern consistency, improving content standards and user experience.")
     ].forEach(function (li) { steps.appendChild(li); });
 
     var headlines = data.headlines || [];

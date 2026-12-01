@@ -855,17 +855,17 @@
     }
     var steps = document.getElementById("steps");
     [
-      step("Collect.", plural(o.pages, "public page", "public pages") + " and " +
-        plural(o.app_strings, "app string", "app strings") + " typed in by hand: " +
-        plural(o.strings, "string", "strings") + " in all, each with a link to where it came from."),
-      step("Settle the terms.", "The tool lists the terms that vary. A person decided " +
-        formatNumber(o.glossary_terms) + " of them: which to use, which to avoid, and what they mean."),
-      step("Check.", "Every string is tested against those rules. " +
-        plural(o.breaking_strings, "string", "strings") + (o.breaking_strings === 1 ? " breaks" : " break") +
-        " at least one, and " + formatNumber(o.rules) + " of the " +
-        plural(o.glossary_terms + o.patterns, "rule", "rules") + " are broken somewhere."),
-      step("Find repeated messages.", "The same message said in different words on different pages. " +
-        plural(o.patterns, "pattern", "patterns") + ", each with one suggested string to reuse.")
+      step("Collect.", "I scraped content from " + plural(o.pages, "public Perplexity page", "public Perplexity pages") +
+        " and added " + plural(o.app_strings, "content string", "content strings") + " from the app."),
+      step("Define.", "I built a database of the major terms used across Perplexity content, and took some " +
+        "informed guesses at their definitions and the terms you want to avoid."),
+      step("Check.", "This tool checks content strings against the documented terms. " +
+        plural(o.breaking_strings, "string", "strings") + " contain terms that need checking."),
+      step("Patterns.", "It also looks at places where similar messages are said using different words. " +
+        "I built " + plural(o.patterns, "prototype pattern", "prototype patterns") +
+        ", to use consistently across the app."),
+      step("Skills.", "The checking process is available as a skill, so that anyone at Perplexity can check " +
+        "their designs and code for term and pattern consistency, improving content standards and user experience.")
     ].forEach(function (li) { steps.appendChild(li); });
 
     var headlines = data.headlines || [];
