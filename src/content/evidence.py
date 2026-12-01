@@ -7,11 +7,12 @@ the strings table:
 - data/<target>/strings.csv, committed: every row, so IDs, kinds and source links are
   all there, but the excerpt is only filled in for evidence. Evidence means the strings
   the term map cites as examples, the first few strings each finding lists, the strings
-  drawn for the precision sample (so a person can read what they're marking), and every
-  typed app string.
+  drawn for the precision sample (so a person can read what they're marking), one string
+  for each version of a pattern, and every typed app string.
 
-`extract`, `terms` and `check` all rewrite the committed copy, and all three read both
-terms.csv and findings.csv, so whichever runs last keeps the same evidence.
+`extract`, `terms` and `check` all rewrite the committed copy through
+`write_public_copy`, which reads the same files each time, so whichever runs last keeps
+the same evidence.
 """
 
 from __future__ import annotations
@@ -58,6 +59,27 @@ def sample_ids(target: Target) -> set[str]:
         return {row["string_id"] for row in csv.DictReader(f)}
 
 
+def pattern_ids(target: Target, rows: list[String]) -> set[str]:
+    """The first string of each version of each pattern in patterns.csv.
+
+    Strings with the same text share a hash, so one excerpt shows a version. The Patterns
+    tab then lists every version, each with all its pages.
+    """
+    path = target.pattern_table
+    if not path.exists():
+        return set()
+    hashes = {s.id: s.hash for s in rows}
+    keep: set[str] = set()
+    with path.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            seen: set[str] = set()
+            for i in (row.get("string_ids") or "").split():
+                if i in hashes and hashes[i] not in seen:
+                    seen.add(hashes[i])
+                    keep.add(i)
+    return keep
+
+
 def public_copy(rows: list[String], cited: set[str]) -> list[String]:
     return [
         s if s.method == "typed" or s.id in cited else replace(s, excerpt="")
@@ -69,7 +91,8 @@ def write_public_copy(
     target: Target, rows: list[String], *, log: Callable[[str], None] = print
 ) -> int:
     """Write the committed table and return how many excerpts it fills in."""
-    public = public_copy(rows, cited_ids(target) | finding_ids(target) | sample_ids(target))
+    cited = cited_ids(target) | finding_ids(target) | sample_ids(target) | pattern_ids(target, rows)
+    public = public_copy(rows, cited)
     strings.write(target.public_strings, public)
     filled = sum(1 for s in public if s.excerpt)
     if filled > target.max_committed_excerpts:

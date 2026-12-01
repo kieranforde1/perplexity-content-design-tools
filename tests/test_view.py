@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from content import check, config, glossary, pattern_table, strings, view
+from content import check, config, glossary, pattern_table, precision, strings, terms, view
 
 
 def make_target(root: Path) -> config.Target:
@@ -38,11 +38,11 @@ def test_viewer_is_offline_and_labeled(tmp_path: Path) -> None:
     # Nothing loads from the web, and no font is bundled.
     assert not re.search(r'<(script|link|img)[^>]+(src|href)="https?://', html)
     assert "@font-face" not in html and "url(" not in html
-    # The overview comes first and the source data last. The review tabs that follow are
-    # hidden unless the page is served by `content review`.
+    # The overview comes first and About last. The review tabs that follow are hidden
+    # unless the page is served by `content review`.
     tabs = re.findall(r'role="tab" id="tab-([a-z-]+)"[^>]*?(hidden)?>', html)
     assert [t for t, hidden in tabs if not hidden] == [
-        "overview", "check", "patterns", "glossary", "source",
+        "overview", "check", "patterns", "glossary", "source", "about",
     ]
     assert ">Check</button>" in html and ">Findings</button>" not in html
     assert ">Source data</button>" in html
@@ -167,7 +167,7 @@ def test_rules_are_stated_from_the_data_and_sorted_for_reading() -> None:
         finding("glossary:API key", "spelling or spacing", [s.id], written="'API-key' (1)"),
         finding("glossary:Gizmo", "avoided term", [s.id, "x1", "x2"]),
         finding("glossary:Widget", "avoided term", [s.id]),
-        finding("glossary:Gadget", "deprecated name", [s.id]),
+        finding("glossary:Gadget", "retired name", [s.id]),
         finding("pattern:reset-link", check.PATTERN_CATEGORY, [s.id]),
     ]
     wordings = {"reset-link": "Check your email for a reset link."}
@@ -282,6 +282,16 @@ def test_front_page_numbers(tmp_path: Path) -> None:
     assert data["values"] == {"surface": ["docs", "web-app"]}
 
 
+def test_about_counts_come_from_the_files(tmp_path: Path) -> None:
+    target = make_target(tmp_path)
+    assert view.build_data(target, date(2026, 11, 26))["about"] == {"candidates": 0, "sample": 0}
+    write_csv(target.data_dir / "term_candidates.csv", terms.CANDIDATE_COLUMNS, [
+        {"key": "widget", "decision": "proposed"}, {"key": "gadget", "decision": "rejected"},
+    ])
+    write_csv(target.precision_sample, precision.COLUMNS, [{"standard_id": "glossary:Widget"}])
+    assert view.build_data(target, date(2026, 11, 26))["about"] == {"candidates": 2, "sample": 1}
+
+
 HEADLINES = (
     "title,line,tab,term\n"
     '"Two names, one thing","The Widget page and the Gadget page name the same tool.",'
@@ -341,7 +351,7 @@ PATTERN = {
 }
 
 
-def test_patterns_carry_their_advice_and_strings(tmp_path: Path) -> None:
+def test_patterns_carry_their_advice_and_versions(tmp_path: Path) -> None:
     target = make_target(tmp_path)
     hostile, normal = strings.read(target.public_strings)
     # One string without an excerpt, which the Patterns tab has no text to show for.
@@ -358,13 +368,40 @@ def test_patterns_carry_their_advice_and_strings(tmp_path: Path) -> None:
             "string_ids": ids,
             # Only the advice is shown, not the rest of the note.
             "how_to_use": "Put it first on the page.",
-            "strings": [
-                {"id": normal.id, "excerpt": "Use the Search API.",
-                 "source_url": normal.source_url},
+            "versions": [
+                # Every word is one the shared wording uses, so nothing is marked.
+                {"parts": [("Use the Search API.", False)], "pages": [normal.source_url]},
+                {"parts": [], "pages": [hostile.source_url]},
             ],
         }
     ]
     assert data["overview"]["patterns"] == 1  # type: ignore[index]
+
+
+def test_versions_put_strings_together_by_text_and_mark_what_changes() -> None:
+    once = string("Your plan ends.", "https://e.com/a")
+    twice = string("Your account reverts to the free version after the cycle ends.", "https://e.com/b")
+    # The same text on another page, without an excerpt, as most rows are when committed.
+    again = string(twice.excerpt, "https://e.com/c", excerpt=False)
+    pattern = {
+        "shared_wording": "Your account moves to the Free plan when your billing period ends.",
+        "string_ids": f"{once.id} {twice.id} {again.id}",
+    }
+    versions = view.pattern_versions(pattern, {s.id: s for s in (once, twice, again)})
+    # The version on the most pages comes first, with every page it's on.
+    assert [v["pages"] for v in versions] == [
+        ["https://e.com/b", "https://e.com/c"], ["https://e.com/a"],
+    ]
+    # Capitals don't count, and words next to each other are marked as one.
+    assert [p for p, marked in versions[0]["parts"] if marked] == [  # type: ignore[attr-defined]
+        "reverts", "version after", "cycle",
+    ]
+
+
+def test_a_hyphenated_word_is_one_word() -> None:
+    text = "Expert level research"
+    spans = view.unused_words(text, "Perplexity Max: Expert-level research and data analysis.")
+    assert [text[start:end] for start, end in spans] == ["Expert level"]
 
 
 def test_a_note_without_advice_shows_nothing() -> None:

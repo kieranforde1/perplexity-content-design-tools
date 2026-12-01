@@ -111,7 +111,7 @@ def overview(
 # one message in many wordings, then old names and two spellings of one thing. Style
 # choices come last.
 READING_ORDER = (
-    check.PATTERN_CATEGORY, "deprecated name", "other variant", "avoided term",
+    check.PATTERN_CATEGORY, "retired name", "other variant", "avoided term",
     "capitalization", "spelling or spacing",
 )
 # A finding's `written` column quotes up to three forms, each with its count.
@@ -132,6 +132,26 @@ def string_parts(text: str, spans: list[tuple[int, int]]) -> list[tuple[str, boo
     if at < len(text):
         parts.append((text[at:], False))
     return parts
+
+
+# A word on the Patterns tab: letters and digits, with any hyphen, apostrophe or underscore
+# inside it, so "Expert-level" and "Perplexity's" are one word each.
+WORD = re.compile(r"\w+(?:['’-]\w+)*")
+
+
+def unused_words(text: str, wording: str) -> list[tuple[int, int]]:
+    """Where `text` has words that `wording` doesn't use, ignoring capitals. Words next to
+    each other are marked as one, so a changed phrase reads as one change."""
+    used = {w.lower() for w in WORD.findall(wording)}
+    spans: list[tuple[int, int]] = []
+    for m in WORD.finditer(text):
+        if m.group().lower() in used:
+            continue
+        if spans and not text[spans[-1][1]:m.start()].strip():
+            spans[-1] = (spans[-1][0], m.end())
+        else:
+            spans.append((m.start(), m.end()))
+    return spans
 
 
 def rule_kind(source: str, entry: dict[str, str] | None) -> str:
@@ -225,24 +245,35 @@ def how_to_use(note: str) -> str:
     return re.split(r"(?<=\.)\s+(?=[A-Z])", rest, maxsplit=1)[0]
 
 
-def pattern_strings(pattern: dict[str, str], by_id: dict[str, String]) -> list[dict[str, str]]:
-    """The pattern's strings that have text in this build, so each version can be read."""
-    found = []
+def pattern_versions(pattern: dict[str, str], by_id: dict[str, String]) -> list[dict[str, object]]:
+    """The pattern's strings put together by text, so each version is shown once with all
+    its pages, the version on the most pages first.
+
+    Strings with the same text share a hash. The committed table keeps every row's hash, so
+    this works from committed data too, where most strings have no excerpt. Each version
+    has the words the shared wording doesn't use marked."""
+    groups: dict[str, list[String]] = {}
     for string_id in pattern.get("string_ids", "").split():
         s = by_id.get(string_id)
-        if s and s.excerpt:
-            found.append({"id": string_id, "excerpt": s.excerpt, "source_url": s.source_url})
-    return found
+        if s:
+            groups.setdefault(s.hash, []).append(s)
+    versions = []
+    for group in groups.values():
+        text = next((s.excerpt for s in group if s.excerpt), "")
+        pages = list(dict.fromkeys(s.source_url for s in group))
+        versions.append((pages, string_parts(text, unused_words(text, pattern["shared_wording"]))))
+    versions.sort(key=lambda v: -len(v[0]))
+    return [{"parts": parts, "pages": pages} for pages, parts in versions]
 
 
 def read_patterns(target: Target, by_id: dict[str, String]) -> list[dict[str, object]]:
-    """patterns.csv, each row with its how-to-use line from the proposal and its strings."""
+    """patterns.csv, each row with its how-to-use line from the proposal and its versions."""
     advice = {
         p["pattern_id"]: how_to_use(p.get("note", ""))
         for p in pattern_table.read(target.pattern_proposals)
     }
     return [
-        {**p, "how_to_use": advice.get(p["pattern_id"], ""), "strings": pattern_strings(p, by_id)}
+        {**p, "how_to_use": advice.get(p["pattern_id"], ""), "versions": pattern_versions(p, by_id)}
         for p in pattern_table.read(target.pattern_table)
     ]
 
@@ -297,6 +328,11 @@ def build_data(
             "finding_category": list(READING_ORDER),
         },
         "terms": terms,
+        # The About tab's counts, read from the files, so its steps stay right after a re-run.
+        "about": {
+            "candidates": len(read_csv(target.data_dir / "term_candidates.csv")),
+            "sample": len(precision.read(target)),
+        },
         "glossary": glossary_rows,
         # The Try it box skips the same phrases the check and the skill skip.
         "check_exceptions": {

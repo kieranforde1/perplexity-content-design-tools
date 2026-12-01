@@ -131,8 +131,9 @@ Use these words, and only these, in code, docs, the viewer and commit messages:
   `--baseline` report it.
 - **finding**: one row of `findings.csv`, which groups a rule's problems by surface.
 - **pattern**: a message said in more than one place, with one shared string to reuse.
-- **retired**: what the viewer and docs call a glossary row whose status is
-  `deprecated` (the data value stays `deprecated`).
+- **retired**: what the tools, the viewer and the docs call a glossary row whose status
+  is `deprecated` (the glossary's value stays `deprecated`). A finding about one has the
+  category `retired name`.
 - **the check**: `content check` and the rules it runs. **The tools**: the whole repo.
   Don't call either "the audit".
 
@@ -146,7 +147,8 @@ copies of the table:
   and `view` read this when it exists.
 - `data/<target>/strings.csv` (committed): every row, but the excerpt is only filled in
   for evidence, meaning strings cited in `terms.csv`, the first `evidence_per_finding`
-  strings of each row in `findings.csv`, and typed strings. The config's
+  strings of each row in `findings.csv`, the first string of each version of a pattern
+  in `patterns.csv`, and typed strings. The config's
   `max_committed_excerpts` caps how many, and a test enforces it. The repo commits
   evidence, not a copy of the company's pages.
 

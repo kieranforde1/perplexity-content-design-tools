@@ -13,7 +13,7 @@ __VIEWER_CSS__
 <body>
 <header>
   <h1 id="title">__COMPANY__ content standards</h1>
-  <p class="lede" id="lede">Unofficial content rules built from __COMPANY__'s public pages: a glossary, strings to reuse, and a check that runs the same way on the site, in a draft and in CI.</p>
+  <p class="lede" id="lede">Unofficial content rules built from __COMPANY__'s public pages: a glossary, strings to reuse, and a check that runs the same way on the site, in a draft, and in CI.</p>
   <p class="notice" id="review-note" hidden>Review mode: edits save to this computer.</p>
 </header>
 <main>
@@ -24,6 +24,7 @@ __VIEWER_CSS__
     <button role="tab" id="tab-patterns" aria-controls="panel-patterns" aria-selected="false" tabindex="-1">Patterns</button>
     <button role="tab" id="tab-glossary" aria-controls="panel-glossary" aria-selected="false" tabindex="-1">Glossary</button>
     <button role="tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source data</button>
+    <button role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1">About</button>
     <button role="tab" id="tab-proposals" aria-controls="panel-proposals" aria-selected="false" tabindex="-1" hidden>Glossary proposals</button>
     <button role="tab" id="tab-precision" aria-controls="panel-precision" aria-selected="false" tabindex="-1" hidden>Precision sample</button>
     <button role="tab" id="tab-app-strings" aria-controls="panel-app-strings" aria-selected="false" tabindex="-1" hidden>App strings</button>
@@ -57,7 +58,7 @@ __VIEWER_CSS__
         the backlog is fixed.</dd>
       <dt>In a draft</dt>
       <dd>The <a href="https://github.com/kieranforde1/perplexity-content-design-tools/tree/main/pplx-content" target="_blank" rel="noopener noreferrer">pplx-content skill</a> gives a writer, or an AI writing tool, the glossary, the strings
-        to reuse and <code>check_text.py</code>, which checks Markdown, text and JSON strings files.</dd>
+        to reuse, and <code>check_text.py</code>, which checks Markdown, text, and JSON strings files.</dd>
       <dt>Before a commit and in CI</dt>
       <dd>A pre-commit hook runs the same script on a product repo's copy and blocks a commit that
         breaks a rule. This repo's CI runs it on a sample strings file.</dd>
@@ -93,7 +94,9 @@ __VIEWER_CSS__
   <section role="tabpanel" id="panel-patterns" aria-labelledby="tab-patterns" hidden>
     <h2 class="sr-only">Patterns</h2>
     <p class="intro">Some messages appear on many pages in slightly different words. Each pattern
-      suggests one string to reuse, so a change made once reaches every page.</p>
+      lists today's versions, the most common first, and suggests one string to reuse, so a
+      change made once reaches every page. Marked words are ones the suggested string doesn't
+      use.</p>
     <div class="filter-note" id="pattern-filter" hidden>
       <span class="count" id="pattern-count"></span>
       <button class="linkish" type="button" id="pattern-clear"></button>
@@ -142,14 +145,14 @@ __VIEWER_CSS__
 
     <div id="source-terms">
       <h3 class="sr-only">Terms</h3>
-      <p class="intro">The terms the tool found that vary, before a person decided them.</p>
+      <p class="intro">The terms the tool put forward for review, and what a person decided about each one.</p>
       <div class="controls">
         <label for="term-search" class="sr-only">Search terms</label>
         <input type="search" id="term-search" placeholder="Search terms, variants or questions">
         <label for="term-status" class="sr-only">Status</label>
         <select id="term-status">
           <option value="">All terms</option>
-          <option value="question">Needs a decision</option>
+          <option value="question">Open question</option>
           <option value="consistent">Consistent</option>
           <option value="too few to tell">Too few to tell</option>
         </select>
@@ -197,6 +200,66 @@ __VIEWER_CSS__
         <p class="empty" id="strings-empty" hidden>No strings match.</p>
       </div>
       <div class="more"><button class="secondary" type="button" id="strings-more" hidden>Show more</button></div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden>
+    <div class="about">
+      <h2>How I made this</h2>
+      <p>I'm a content designer. I made these tools to show how I'd keep __COMPANY__'s product
+        language consistent: find where the words disagree, settle them, and help new text get
+        them right the first time. I built them in about a week, starting on November 25, 2026,
+        using only public pages.</p>
+
+      <h3>The rules I worked to</h3>
+      <ul>
+        <li>Only pages __COMPANY__ publishes itself, readable without signing in.</li>
+        <li>Fetch politely: obey robots.txt, wait between requests, and say who's asking.</li>
+        <li>No automating the apps. App text is typed in by hand from normal use.</li>
+        <li>Commit evidence, not copies: 20 words at most from any page.</li>
+        <li>Never name anyone who works at __COMPANY__.</li>
+      </ul>
+
+      <h3>What I did</h3>
+      <ol>
+        <li><strong>Collected the text.</strong> __COMPANY__'s own llms.txt files, the page lists it
+          publishes for AI tools, gave me the Help Center and API docs pages. I added the product
+          and API changelogs, 21 guides, and three more pages: pricing, Enterprise, and brand.</li>
+        <li><strong>Let the tool propose terms, then decided them myself.</strong> It found
+          <span data-about="candidates"></span> candidate terms and recorded why it kept or dropped
+          each one. I decided the <span data-about="terms"></span> it put forward, approved every
+          definition, and marked how sure each rule is: published by __COMPANY__, seen in its
+          public text, or my own suggestion.</li>
+        <li><strong>Built the check, then made it a gate.</strong> The same rules run on the public
+          site, in a draft, and before a commit. A baseline lets the check block new problems
+          before the old ones are fixed.</li>
+        <li><strong>Grouped messages that repeat.</strong> The tool found sentences that say the same
+          thing in different words. I picked the real ones and chose one string for each, with a
+          question for the team.</li>
+        <li><strong>Turned the rules into a skill.</strong> A writer, or an AI writing tool, uses the
+          same glossary and patterns on new text, and a script checks the draft.</li>
+        <li><strong>Measured the check.</strong> I drew <span data-about="sample"></span> flagged
+          strings to mark by hand, so I can say how often the check is right.</li>
+        <li><strong>Checked the viewer.</strong> It passes WCAG 2.2 AA checks for contrast, reflow at
+          320 pixels, labels, and keyboard use, in light and dark mode.</li>
+      </ol>
+
+      <h3>How I worked with AI</h3>
+      <p>I built this with Claude Code. I wrote the rules it works to in AGENTS.md: the words the
+        project uses, what code may never write, and what to ask me before doing. Claude wrote
+        most of the code. I decided what each tool should do, made the decisions about words, and
+        approved every change before it merged. Tests keep the three copies of the rules giving
+        the same answers.</p>
+
+      <h3>What I left out</h3>
+      <p>Two steps are paused: recommendations, which are designed but not built, and tone of
+        voice. Neither is needed to show the method, and tone is the hardest to judge from
+        outside.</p>
+
+      <h3>What's next</h3>
+      <p>Marking the precision sample, so the Check tab shows how often each kind of rule is
+        right. The code, the data, and AGENTS.md are
+        <a href="https://github.com/kieranforde1/perplexity-content-design-tools" target="_blank" rel="noopener noreferrer">on GitHub</a>.</p>
     </div>
   </section>
 

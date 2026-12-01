@@ -44,7 +44,7 @@ It exists to stop wording drift: one thing with three names, a retired name that
 - Brand voice, visual identity, logos and color. Use Perplexity's published Brand Hub (https://www.perplexity.ai/hub/brand).
 - Charts, graphs and data visuals. Use pplx-graph, Perplexity's own chart skill.
 - Marketing campaigns, ads and social posts. These rules don't cover them.
-- Legal, privacy or policy wording.
+- New legal, privacy or policy commitments. Where a pattern already says one, such as whether connector data trains AI models, use its string.
 - The style of AI model answers.
 
 ## Routing

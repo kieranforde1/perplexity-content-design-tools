@@ -37,6 +37,25 @@ def test_each_finding_keeps_only_its_first_few_excerpts(tmp_path: Path) -> None:
     assert [s.excerpt for s in committed] == [a.excerpt, b.excerpt, "", d.excerpt]
 
 
+def test_each_version_of_a_pattern_keeps_one_excerpt(tmp_path: Path) -> None:
+    t = target(tmp_path)
+    first = make("Ask your admin to turn it on.")
+    # The same text on another page shares the hash, so it's the same version.
+    same = strings.build(
+        first.excerpt, "sentence", "https://docs.example.com/b", "docs", "other",
+        "2026-11-25", "crawl",
+    )
+    other = make("Contact your administrator.")
+    t.data_dir.mkdir(parents=True, exist_ok=True)
+    with t.pattern_table.open("w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["pattern_id", "string_ids"])
+        writer.writerow(["ask-admin", f"{first.id} {same.id} {other.id}"])
+    evidence.write_public_copy(t, [first, same, other], log=lambda _: None)
+    committed = strings.read(t.public_strings)
+    assert [s.excerpt for s in committed] == [first.excerpt, "", other.excerpt]
+
+
 def test_findings_evidence_counts_towards_the_limit(tmp_path: Path) -> None:
     t = target(tmp_path, limit=1)
     a, b = make("First finding sentence."), make("Second finding sentence.")

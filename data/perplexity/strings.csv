@@ -6125,7 +6125,7 @@ de7c4055d5d8,,sentence,https://docs.perplexity.ai/docs/cookbook/articles/multi-p
 c0812fbd1e15,,sentence,https://docs.perplexity.ai/docs/cookbook/articles/multi-provider-orchestration/README.md,docs,other,2026-11-25,crawl,f42b2872e5476b2e
 a00189b3dd20,,nav,https://docs.perplexity.ai/docs/cookbook/articles/multi-provider-orchestration/README.md,docs,other,2026-11-25,crawl,2490ada64b1214e6
 9247e9106522,,sentence,https://docs.perplexity.ai/docs/cookbook/articles/multi-provider-orchestration/README.md,docs,other,2026-11-25,crawl,29ad25a26e31efbe
-1d00d981517f,,sentence,https://docs.perplexity.ai/docs/cookbook/articles/multi-provider-orchestration/README.md,docs,other,2026-11-25,crawl,489047ed2bec004d
+1d00d981517f,Then export your API key as an environment variable:,sentence,https://docs.perplexity.ai/docs/cookbook/articles/multi-provider-orchestration/README.md,docs,other,2026-11-25,crawl,489047ed2bec004d
 ec4a988d46bf,,heading,https://docs.perplexity.ai/docs/cookbook/articles/multi-provider-orchestration/README.md,docs,other,2026-11-25,crawl,3caea54041c9b5e7
 7fb4f1ae6ae0,,sentence,https://docs.perplexity.ai/docs/cookbook/articles/multi-provider-orchestration/README.md,docs,other,2026-11-25,crawl,9e789323e9b8c3df
 8abafcc03585,,sentence,https://docs.perplexity.ai/docs/cookbook/articles/multi-provider-orchestration/README.md,docs,other,2026-11-25,crawl,93259dca4245f59d
@@ -7989,7 +7989,7 @@ c4f24468500a,,sentence,https://docs.perplexity.ai/docs/cookbook/examples/agent-r
 9400df21f46d,,sentence,https://docs.perplexity.ai/docs/cookbook/examples/agent-research-assistant/README.md,docs,other,2026-11-25,crawl,80dad93dbc15fded
 bb392a39386b,,heading,https://docs.perplexity.ai/docs/cookbook/examples/agent-research-assistant/README.md,docs,other,2026-11-25,crawl,c3fc54aa5390dc2c
 8055d405cc3e,,heading,https://docs.perplexity.ai/docs/cookbook/examples/agent-research-assistant/README.md,docs,other,2026-11-25,crawl,548d0f1d7cdb5249
-21c44d0ea7db,,sentence,https://docs.perplexity.ai/docs/cookbook/examples/agent-research-assistant/README.md,docs,other,2026-11-25,crawl,2db9c0a5233fd745
+21c44d0ea7db,Set your Perplexity API key as an environment variable.,sentence,https://docs.perplexity.ai/docs/cookbook/examples/agent-research-assistant/README.md,docs,other,2026-11-25,crawl,2db9c0a5233fd745
 c0a8d998e024,,sentence,https://docs.perplexity.ai/docs/cookbook/examples/agent-research-assistant/README.md,docs,other,2026-11-25,crawl,9391d7aab5d5b8df
 02ab51ac110c,,heading,https://docs.perplexity.ai/docs/cookbook/examples/agent-research-assistant/README.md,docs,other,2026-11-25,crawl,8d59829c1e15afe1
 89daf1801043,,heading,https://docs.perplexity.ai/docs/cookbook/examples/agent-research-assistant/README.md,docs,other,2026-11-25,crawl,c1879525c75cb5c2
@@ -10475,7 +10475,7 @@ b3a6ee65ffd1,,sentence,https://docs.perplexity.ai/docs/cookbook/examples/decisio
 312fd98165d6,,heading,https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-visual-qa-gate/README.md,docs,other,2026-11-25,crawl,b9fdbdc1450fab02
 0080a5e3ea60,,sentence,https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-visual-qa-gate/README.md,docs,other,2026-11-25,crawl,3de9773a2746d8ed
 5dc9b943907f,,sentence,https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-visual-qa-gate/README.md,docs,other,2026-11-25,crawl,51bcd82bf4d4e153
-0831821072c2,,sentence,https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-visual-qa-gate/README.md,docs,other,2026-11-25,crawl,65b04f4021e891d5
+0831821072c2,A Perplexity API key from the API Console.,sentence,https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-visual-qa-gate/README.md,docs,other,2026-11-25,crawl,65b04f4021e891d5
 93750be12a0c,,sentence,https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-visual-qa-gate/README.md,docs,other,2026-11-25,crawl,b0b64ae56755e1b8
 164ed69e52b5,,heading,https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-visual-qa-gate/README.md,docs,other,2026-11-25,crawl,b5f5bea2b0e09389
 4317f50accc0,,parameter,https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-visual-qa-gate/README.md,docs,other,2026-11-25,crawl,4d7c51b1efe9043e
@@ -12292,7 +12292,7 @@ de91674c04c9,,sentence,https://docs.perplexity.ai/docs/cookbook/getting-started.
 51fd51f73ddb,,sentence,https://docs.perplexity.ai/docs/cookbook/getting-started.md,docs,other,2026-11-25,crawl,4dd1c6e60f9dd7e0
 e651b98cd0a5,,sentence,https://docs.perplexity.ai/docs/cookbook/getting-started.md,docs,other,2026-11-25,crawl,5dd294864259721c
 74398019bc74,,nav,https://docs.perplexity.ai/docs/cookbook/getting-started.md,docs,other,2026-11-25,crawl,2490ada64b1214e6
-25ae3fb30104,,sentence,https://docs.perplexity.ai/docs/cookbook/getting-started.md,docs,other,2026-11-25,crawl,29ad25a26e31efbe
+25ae3fb30104,Navigate to the API Keys tab in the API Portal and generate a new key.,sentence,https://docs.perplexity.ai/docs/cookbook/getting-started.md,docs,other,2026-11-25,crawl,29ad25a26e31efbe
 d826bd8e1bf0,,sentence,https://docs.perplexity.ai/docs/cookbook/getting-started.md,docs,other,2026-11-25,crawl,1a732a9ca49f5129
 301e45a80a80,,sentence,https://docs.perplexity.ai/docs/cookbook/getting-started.md,docs,other,2026-11-25,crawl,dfc7f692bf8e3135
 28ca71a2aacb,,sentence,https://docs.perplexity.ai/docs/cookbook/getting-started.md,docs,other,2026-11-25,crawl,0fbf039d5a7e5461
@@ -26860,7 +26860,7 @@ bc52957289b1,,sentence,https://www.perplexity.ai/help-center/en/articles/1035491
 d64edf06b491,,heading,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,ba27f188cc48757d
 7788c85ee77c,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,aee5f8297e8aa241
 5bf224532788,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,de78a08969db1b99
-9e75270d525b,,heading,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,2cb88cfdf87f67a0
+9e75270d525b,Will my queries be used to train these models?,heading,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,2cb88cfdf87f67a0
 1c618974554e,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,815b22275ed83a3c
 9405e7040dc3,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,eef2908300f03993
 276d7018bc7c,,sentence,https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription.md,help,other,2026-11-26,crawl,6bce6e64c73c0ffc
@@ -29756,7 +29756,7 @@ b028a32652fd,,sentence,https://www.perplexity.ai/help-center/en/articles/1165274
 2e6f16beabc1,,title,https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max.md,help,other,2026-11-26,crawl,97d5119173f09571
 e9eaa36a8772,,sentence,https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max.md,help,other,2026-11-26,crawl,b02c07aef3d67ff6
 3f0f02b2159d,,heading,https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max.md,help,other,2026-11-26,crawl,0dbbba34f27c9c5c
-d24942fe4cdd,,sentence,https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max.md,help,other,2026-11-26,crawl,bf5cbf2ebff38049
+d24942fe4cdd,"Max is Perplexity's most advanced subscription tier built for users who need the highest level of access to the latest, …",sentence,https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max.md,help,other,2026-11-26,crawl,bf5cbf2ebff38049
 7a1e84ec37e1,,sentence,https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max.md,help,other,2026-11-26,crawl,28e266896db56364
 07b930e3d77a,,sentence,https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max.md,help,other,2026-11-26,crawl,9d19d8ee364be3f3
 087b668ecada,,sentence,https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max.md,help,other,2026-11-26,crawl,8b1f1c5fdcaf7a33
@@ -37323,7 +37323,7 @@ ab1b2c7f40bf,,sentence,https://www.perplexity.ai/help-center/en/articles/1401700
 f0839cc67476,,heading,https://www.perplexity.ai/help-center/en/articles/14017006-connecting-perplexity-with-snowflake.md,help,other,2026-11-26,crawl,0010898716b0dcac
 00fa7cab939e,,sentence,https://www.perplexity.ai/help-center/en/articles/14017006-connecting-perplexity-with-snowflake.md,help,other,2026-11-26,crawl,ff7170f225c24038
 fd4d2149ea7e,,sentence,https://www.perplexity.ai/help-center/en/articles/14017006-connecting-perplexity-with-snowflake.md,help,other,2026-11-26,crawl,8f4995237d98e0fd
-5159c9b50216,,heading,https://www.perplexity.ai/help-center/en/articles/14017006-connecting-perplexity-with-snowflake.md,help,other,2026-11-26,crawl,3ca4004cecf1cdff
+5159c9b50216,Will my Snowflake data be used to train AI models?,heading,https://www.perplexity.ai/help-center/en/articles/14017006-connecting-perplexity-with-snowflake.md,help,other,2026-11-26,crawl,3ca4004cecf1cdff
 0ea9c5b9cff1,,sentence,https://www.perplexity.ai/help-center/en/articles/14017006-connecting-perplexity-with-snowflake.md,help,other,2026-11-26,crawl,c7b7331e6bd9fd22
 082a0d79ecee,,heading,https://www.perplexity.ai/help-center/en/articles/14017006-connecting-perplexity-with-snowflake.md,help,other,2026-11-26,crawl,0280eaeb09adf655
 ce89e30b445b,,sentence,https://www.perplexity.ai/help-center/en/articles/14017006-connecting-perplexity-with-snowflake.md,help,other,2026-11-26,crawl,99a8a032d227794d
@@ -38171,7 +38171,7 @@ bb6a2c8c3a1b,,sentence,https://www.perplexity.ai/help-center/en/articles/1481034
 8cbc0e243dad,,sentence,https://www.perplexity.ai/help-center/en/articles/14810342-connecting-perplexity-with-databricks.md,help,other,2026-11-26,crawl,e0e85cdf750b56ad
 873083d00654,,sentence,https://www.perplexity.ai/help-center/en/articles/14810342-connecting-perplexity-with-databricks.md,help,other,2026-11-26,crawl,f4851707aa3ddcbb
 85c032182bcd,,heading,https://www.perplexity.ai/help-center/en/articles/14810342-connecting-perplexity-with-databricks.md,help,other,2026-11-26,crawl,97b8e1b60c1ed2c1
-703ff893fbd1,,sentence,https://www.perplexity.ai/help-center/en/articles/14810342-connecting-perplexity-with-databricks.md,help,other,2026-11-26,crawl,f5b20674cc7d2fcf
+703ff893fbd1,"For Enterprise organizations, Perplexity offers SOC 2 Type II certification, end-to-end encryption, strict data privacy measures, and granular user access …",sentence,https://www.perplexity.ai/help-center/en/articles/14810342-connecting-perplexity-with-databricks.md,help,other,2026-11-26,crawl,f5b20674cc7d2fcf
 f672f6540402,,sentence,https://www.perplexity.ai/help-center/en/articles/14810342-connecting-perplexity-with-databricks.md,help,other,2026-11-26,crawl,048151feac806041
 e7f7ae06903c,,sentence,https://www.perplexity.ai/help-center/en/articles/14810342-connecting-perplexity-with-databricks.md,help,other,2026-11-26,crawl,6c18bc0f0b70e2ad
 99e0de90729d,,sentence,https://www.perplexity.ai/help-center/en/articles/14810342-connecting-perplexity-with-databricks.md,help,other,2026-11-26,crawl,90c967dfcabec54c
@@ -38888,7 +38888,7 @@ d860641d670d,,sentence,https://www.perplexity.ai/help-center/en/articles/1980000
 7a2f66fac6e0,,sentence,https://www.perplexity.ai/help-center/en/articles/19800002-get-started.md,help,other,2026-11-26,crawl,f11b0951f19513d1
 14f7820e6643,,sentence,https://www.perplexity.ai/help-center/en/articles/19800002-get-started.md,help,other,2026-11-26,crawl,0d70691ba34dff40
 6a5a547a8177,,sentence,https://www.perplexity.ai/help-center/en/articles/19800002-get-started.md,help,other,2026-11-26,crawl,2fe70aa22547b7df
-516d6bcb350c,,sentence,https://www.perplexity.ai/help-center/en/articles/19800002-get-started.md,help,other,2026-11-26,crawl,b5bd4c4e5eaa0166
+516d6bcb350c,The Local file system access row shows Blocked by your organization,sentence,https://www.perplexity.ai/help-center/en/articles/19800002-get-started.md,help,other,2026-11-26,crawl,b5bd4c4e5eaa0166
 eb12acd72906,,sentence,https://www.perplexity.ai/help-center/en/articles/19800002-get-started.md,help,other,2026-11-26,crawl,48c82206bf9a5c3e
 0c8b5c72c751,Ask an administrator in your organization to allow desktop tools,sentence,https://www.perplexity.ai/help-center/en/articles/19800002-get-started.md,help,other,2026-11-26,crawl,5d4ba904c577af53
 3de0d0155076,,sentence,https://www.perplexity.ai/help-center/en/articles/19800002-get-started.md,help,other,2026-11-26,crawl,a2bdf318dabc499e
@@ -42720,7 +42720,7 @@ d9211f115c28,,sentence,https://www.perplexity.ai/help-center/en/articles/2026111
 6b702227672d,,sentence,https://www.perplexity.ai/help-center/en/articles/2026111301-use-the-perplexity-browser-extension.md,help,other,2026-11-26,crawl,45dcdc518650aecd
 aa9fcf1d177d,,title,https://www.perplexity.ai/help-center/en/articles/2026111701-teammates-for-enterprise.md,help,other,2026-11-26,crawl,058bf055bd8d32c9
 289f99032242,,sentence,https://www.perplexity.ai/help-center/en/articles/2026111701-teammates-for-enterprise.md,help,other,2026-11-26,crawl,e93ce8c426f350ad
-c1d06741ace1,,sentence,https://www.perplexity.ai/help-center/en/articles/2026111701-teammates-for-enterprise.md,help,other,2026-11-26,crawl,5e5f04d2b63b0e9b
+c1d06741ace1,Teammates are AI agents that own ongoing work.,sentence,https://www.perplexity.ai/help-center/en/articles/2026111701-teammates-for-enterprise.md,help,other,2026-11-26,crawl,5e5f04d2b63b0e9b
 d7fbd1c31363,,sentence,https://www.perplexity.ai/help-center/en/articles/2026111701-teammates-for-enterprise.md,help,other,2026-11-26,crawl,acc008d091d09179
 7bf96ea5a462,,sentence,https://www.perplexity.ai/help-center/en/articles/2026111701-teammates-for-enterprise.md,help,other,2026-11-26,crawl,77da60e72f1d346f
 9f382af39514,,sentence,https://www.perplexity.ai/help-center/en/articles/2026111701-teammates-for-enterprise.md,help,other,2026-11-26,crawl,6420b680ca2c9022
@@ -44483,7 +44483,7 @@ a5eada879698,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-1
 13dc9d44bd8f,Good for limited daily usage,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,f04d0489436b3493
 10c7df85c98d,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,7467b75e4c717a7f
 60b534204143,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,a2024c423b99faf6
-c55ec8d73ada,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,8c234933f02086ea
+c55ec8d73ada,Access to basic AI models,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,8c234933f02086ea
 755e0c0a1d2e,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,2a78025de6aae5e7
 9fc77513e412,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,76327dec9ae3a06a
 120a2f468d9e,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,420fd3b0236a21c6
@@ -44499,7 +44499,7 @@ ff40f769c072,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-1
 c6f0f7d349e5,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,58fede590b10cff8
 c96b6aae69a9,,button,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,61e8d44ad423a4a0
 c8c7b08386a4,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,97d5119173f09571
-e239e500a6af,,sentence,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,d96b195fa1b7d44e
+e239e500a6af,"No limits on scale, built for the hardest problems.",sentence,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,d96b195fa1b7d44e
 1797164b1287,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,390ac9479ff5acf4
 c160d0c2a7eb,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,2f1e4448e96f3453
 ed9e6ad3b264,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,de106ca335056d2b
@@ -44520,7 +44520,7 @@ bdeb9c721c4c,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-1
 648a9aad9eb9,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,8f7b8d927b6b0536
 8209dce27592,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,e5125d9f63d2947b
 286db3c6d710,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,687f5e475cbdfc4d
-5a735011493d,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,a0da185fd3e4f5e9
+5a735011493d,Connect 400+ app connectors,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,a0da185fd3e4f5e9
 c47e676f3146,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,efee2fc72affc2d9
 040777ae6d23,,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,7e4d5c460c04457e
 8468731703c6,File uploads,label,https://www.perplexity.ai/hub/pricing,pricing,upgrade,2026-11-26,crawl,c5811bf7c6311eec
