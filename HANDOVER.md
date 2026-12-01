@@ -133,6 +133,7 @@ cp viewer/perplexity/evidence.html docs/index.html
    the Precision sample tab and mark each string yes (a real problem) or no (the check is
    wrong), with a note where the answer isn't obvious. Then run `content sample --score`,
    `content view --evidence-only` and the Pages copy step. The Check tab shows the result.
+   Record the score in [EVALS.md](EVALS.md), which also has the plans for two more evals.
 2. **A QA, simplification and tidying pass.** See "Candidates for the next tidy-up".
 3. **Before the link is shared:** re-check every card (see "Decisions to keep").
 
