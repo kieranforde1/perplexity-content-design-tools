@@ -77,6 +77,32 @@ def is_inside(start: int, end: int, spans: list[tuple[int, int]]) -> bool:
     return any(s <= start and end <= e for s, e in spans)
 
 
+def longer_spans(
+    term: str,
+    terms: list[str],
+    text: str,
+    company: str,
+    exceptions: dict[str, list[str]] | dict[str, tuple[str, ...]],
+) -> list[tuple[int, int]]:
+    """Where longer glossary terms that contain this one are used in the text.
+
+    "API Portal" and "portal" are both in the glossary. The words of "API Portal" belong
+    to the longer term, so "portal" inside it isn't reported as well. A longer term only
+    claims words where it is itself a use: not inside an identifier, and not inside a
+    phrase that names something else."""
+    own = term.lower()
+    found = []
+    for other in terms:
+        if len(other) <= len(own) or own not in other.lower():
+            continue
+        elsewhere = spans_of(list(exceptions.get(other, ())), text)
+        for m in form_pattern(other, company).finditer(text):
+            if inside_identifier(text, m.start(), m.end()) or is_inside(*m.span(), elsewhere):
+                continue
+            found.append(m.span())
+    return found
+
+
 def is_plural(form: str) -> bool:
     words = strip_possessive(form).split()
     last = words[-1] if words else ""

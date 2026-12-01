@@ -53,6 +53,7 @@ from content.matching import (  # noqa: E402
     form_pattern,
     inside_identifier,
     is_inside,
+    longer_spans,
     replacement_fix,
     skips_lowercase,
     spans_of,
@@ -75,6 +76,7 @@ def problems(
     `exceptions` maps a term to phrases that contain it but name something else."""
     exceptions = exceptions or {}
     patterns = {e["term"]: form_pattern(e["term"], COMPANY) for e in entries}
+    all_terms = [e["term"] for e in entries]
     found = []
     for number, raw in enumerate(lines, start=1):
         if IGNORE in raw:
@@ -86,14 +88,7 @@ def problems(
         text = CODE.sub(lambda m: " " * len(m.group()), raw[offset:])
         for entry in entries:
             term, status = entry["term"], entry["status"]
-            # A longer glossary term that contains this one ("API Portal" holds "portal")
-            # already reports those words, so they aren't reported twice.
-            longer = [
-                m.span()
-                for other in entries
-                if len(other["term"]) > len(term) and term.lower() in other["term"].lower()
-                for m in patterns[other["term"]].finditer(text)
-            ]
+            longer = longer_spans(term, all_terms, text, COMPANY, exceptions)
             elsewhere = spans_of(exceptions.get(term, []), text)
             for match in patterns[term].finditer(text):
                 start, end = match.span()

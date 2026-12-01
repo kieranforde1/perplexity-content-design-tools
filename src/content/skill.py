@@ -43,7 +43,7 @@ HOW_TO_USE = "How to use it:"
 GENERAL_PROMPTS = (
     "Write the empty state for a list the reader hasn't added anything to yet.",
     "Decide whether a new feature name belongs in the glossary, and say what evidence it needs.",
-    "Audit a short help article that names one plan two ways, and return the QA report.",
+    "Check a short help article that names one plan two ways, and return the QA report.",
 )
 
 

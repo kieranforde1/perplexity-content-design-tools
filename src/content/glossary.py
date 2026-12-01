@@ -37,7 +37,7 @@ def problems(row: dict[str, str]) -> list[str]:
         found.append(f"status {status!r} isn't one of: {', '.join(STATUSES)}")
     # An avoid word can wait for its replacement, but a retired name always has one.
     if status == "deprecated" and not (row.get("use_instead") or "").strip():
-        found.append("a deprecated term needs use_instead: the name that replaced it")
+        found.append("a retired term needs use_instead: the name that replaced it")
     if basis not in BASES:
         found.append(f"basis {basis!r} isn't one of: {', '.join(BASES)}")
     if basis == "published" and not source.startswith("https://"):

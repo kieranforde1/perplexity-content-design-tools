@@ -62,7 +62,8 @@ def draw(target: Target, size: int = SIZE) -> list[dict[str, str]]:
         entry = entries.get(standard_id)
         flagged = ""
         if text and entry:
-            spans = check.marks(entry, text.text, text.string.kind, target.display_name)
+            phrases = target.check.other_things.get(entry["term"], ())
+            spans = check.marks(entry, text.text, text.string.kind, target.display_name, phrases)
             flagged = ", ".join(dict.fromkeys(text.text[s:e] for s, e in spans))
         rows.append({
             "standard_id": standard_id,

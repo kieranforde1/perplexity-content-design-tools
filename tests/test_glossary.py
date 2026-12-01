@@ -26,7 +26,7 @@ def test_unknown_status_and_basis_are_named() -> None:
 
 def test_a_deprecated_term_needs_its_replacement() -> None:
     found = glossary.problems(row(term="Spaces", status="deprecated"))
-    assert found == ["a deprecated term needs use_instead: the name that replaced it"]
+    assert found == ["a retired term needs use_instead: the name that replaced it"]
 
 
 def test_an_avoid_word_can_wait_for_its_replacement() -> None:

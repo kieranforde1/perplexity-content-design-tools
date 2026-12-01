@@ -202,7 +202,7 @@ def test_script_skips_a_line_marked_ignore(built: Path) -> None:
     assert [line for line, *_ in script.problems(lines, script.read_glossary())] == [2]
 
 
-def test_script_and_audit_check_agree(built: Path, tmp_path: Path) -> None:
+def test_script_and_check_agree(built: Path, tmp_path: Path) -> None:
     """The same invented sentences, run through `content check` and through the script,
     give the same (sentence, category, term) problems."""
     root = tmp_path / "check"
