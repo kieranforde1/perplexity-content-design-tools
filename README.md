@@ -87,6 +87,9 @@ the check, the script and the viewer's test box all skip them.
 All four steps and the skill work. Scoring tone across the product is planned for later.
 See [ROADMAP.md](ROADMAP.md).
 
+[EVALS.md](EVALS.md) has the evals, which test whether the tools give right answers. The
+first, how often the check is right, is ready to score. Three more are planned.
+
 ## Run it
 
 Needs [uv](https://docs.astral.sh/uv/) and Python 3.12. uv reads `.python-version` and

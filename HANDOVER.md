@@ -11,9 +11,10 @@ Last updated: 2026-12-01.
 
 ## Where things stand
 
-- Pull requests 6 to 37 are merged into `main` (last: #37, the QA and tidy-up pass). The
-  branch after it makes the tools' own words consistent, rewrites two pattern strings,
-  adds the About tab and shows each pattern as before and after. Check with `gh pr list`.
+- Pull requests 6 to 39 are merged into `main`. #38 added the eval plans in
+  [EVALS.md](EVALS.md). #39 made the tools' own words consistent, rewrote two pattern
+  strings, added the About tab and showed each pattern as before and after. Check with
+  `gh pr list`.
 - The command is `content` (for example `uv run content check --target perplexity`), and
   the package is `src/content/`.
 - Built: fetch, extract, typed, terms, review, glossary check, check (with `--baseline`),

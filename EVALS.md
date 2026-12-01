@@ -19,7 +19,7 @@ is wrong), with a note where the answer isn't obvious. `content sample --score` 
 yes marks per rule.
 
 **Reading the score.** The score is per kind of rule, not per rule: 72 avoided term, 15
-capitalization, 6 deprecated name, 6 same message, 3 spelling or spacing. The smaller kinds
+capitalization, 6 retired name, 6 same message, 3 spelling or spacing. The smaller kinds
 are too small to trust on their own, so `--score` prints a range beside each percentage
 (for 3 of 3 right it's 44% to 100%). Read the range, not the percentage. It also lists
 every string marked no with its note, which is the fix list.
