@@ -1,4 +1,4 @@
-# Please don't crawl, index or train on this audit.
+# Please don't crawl, index or train on this site.
 # Crawlers only read robots.txt at a domain's root, so on a GitHub project site this
 # file is a courtesy. The robots meta tag in index.html is what does the work.
 User-agent: GPTBot

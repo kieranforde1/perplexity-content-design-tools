@@ -11,9 +11,9 @@ Last updated: 2026-12-01.
 
 ## Where things stand
 
-- Pull requests 6 to 35 are merged into `main` (last: #35, the renames, the wording pass
-  and the review tab for the precision sample). #36 (this file after #35) and the QA and
-  tidy-up pass built on it were open on 2026-11-30. Check with `gh pr list`.
+- Pull requests 6 to 37 are merged into `main` (last: #37, the QA and tidy-up pass). The
+  branch after it makes the tools' own words consistent, rewrites two pattern strings,
+  adds the About tab and shows each pattern as before and after. Check with `gh pr list`.
 - The command is `content` (for example `uv run content check --target perplexity`), and
   the package is `src/content/`.
 - Built: fetch, extract, typed, terms, review, glossary check, check (with `--baseline`),
@@ -21,8 +21,8 @@ Last updated: 2026-12-01.
   Their designs are under "Later" in the roadmap.
 - Numbers: 592 pages, 45,066 strings (516 typed in from the app), 106 glossary rows,
   9 patterns (115 rules in all), 62 terms for review, 106 findings across 76 of those
-  rules, 1,325 strings that break at least one, 1,149 of 1,200 committed excerpts and
-  267 tests. The precision sample holds 102 strings, none marked yet.
+  rules, 1,325 strings that break at least one, 1,162 of 1,200 committed excerpts and
+  273 tests. The precision sample holds 102 strings, none marked yet.
 - The viewer is published with GitHub Pages from `docs/` on `main`, at the repo's Pages
   address (the repo is `perplexity-content-design-tools`). It carries a noindex tag.
 
@@ -44,7 +44,7 @@ Each of these came from the owner. Don't undo one without asking.
   the Free plan).
 - **Precision sample (2026-11-30).** `data/perplexity/precision_sample.csv` was drawn
   once (seed 20261130). It's the owner's to mark. Never redraw or overwrite it. Its
-  strings count toward the excerpt cap, which leaves 51 spare.
+  strings count toward the excerpt cap, which leaves 38 spare.
 - **Sources (2026-11-27).** Third-party public pages can be read as research. Only
   first-party pages go into the data. See AGENTS.md.
 - **Sources added (2026-11-27).** The company's product changelog (49 entries plus the
@@ -91,6 +91,32 @@ Each of these came from the owner. Don't undo one without asking.
   JavaScript copy is held to it by a test over every committed excerpt. Phrases that
   contain a glossary word but mean something else live once, in the config's
   `check.other_things`, and the check, the skill and the viewer all read them.
+- **Retired, everywhere (2026-12-01).** The check's category for a retired name is
+  `retired name`, in `findings.csv`, `precision_sample.csv`, the script's output and the
+  Try it box. The glossary's status value stays `deprecated`.
+- **Term statuses describe the term (2026-12-01).** On the Source data tab, a term with
+  a question for the team shows "Open question", not "Needs a decision", because a term
+  can be accepted and still have a question open.
+- **Two pattern strings rewritten (2026-12-01).** `turned-off-by-organization` gives the
+  status, then the next step: "Turned off by your organization. Ask your organization
+  admin to turn it on." `enterprise-data-protection` names only controls a reader can
+  check and leaves `[named controls]` for the team. Its training sentence stays passive
+  on purpose (see its note). The skill no longer says it skips all privacy wording: it
+  skips new commitments, and uses a pattern's string for one already made.
+- **The About tab (2026-12-01)** is the owner's account of how the tools were made, in
+  the first person. It lives in `viewer.html`. Its three counts come from
+  `term_candidates.csv`, `terms.csv` and the precision sample, so they follow a re-run.
+  Its "What's next" line changes once the precision sample is marked.
+- **Card retitled (2026-12-01).** "The audit key has two names" became "The audit log
+  API key has two names", which uses the glossary's term. No numbers on the cards moved.
+- **Patterns read as before and after (2026-12-01).** Each pattern lists today's
+  versions, the one on the most pages first, each with its pages, then the suggested
+  string. In a version, the words the suggested string doesn't use are underlined,
+  ignoring capitals. The Check tab's marks keep their fill, because there a mark is a
+  broken rule, not a difference. Versions are put together by the strings table's `hash`,
+  which the committed copy keeps for every row. The committed copy also keeps one excerpt
+  for each version (13 more), so the public copy shows them all, and a test checks that
+  the versions match the `variants` and `pages` columns.
 
 ## Working rules git doesn't show
 
@@ -169,11 +195,6 @@ Checked on 2026-11-30. Done:
 
 Left, for the owner to decide:
 
-- **"Deprecated name" or "retired name".** The category value `deprecated name` is shown
-  in the script's output and the Try it box, but the viewer and docs say "retired". The
-  value is also in `precision_sample.csv`, so renaming it means changing that file.
-- **The card "The audit key has two names"** is about Perplexity's Audit API key, but
-  reads like the word the project avoids. "The Audit API key has two names" is clearer.
 - Smaller code changes, not made: `terms.best_of` repeats grouping that `spellings()`
   does, `terms.general_word` does two jobs, and the token pre-filter is written in both
   `check.py` and `terms.py`.

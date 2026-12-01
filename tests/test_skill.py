@@ -31,7 +31,7 @@ CASES = [
     ("The help panel opens on the right.", []),
     ("# Open The Help Panel", []),
     ("This setting is disabled for guests.", [("avoided term", "disabled")]),
-    ("Gadgets were renamed last year.", [("deprecated name", "Gadget")]),
+    ("Gadgets were renamed last year.", [("retired name", "Gadget")]),
     ("Your gadget list is empty.", []),
     ("Open the Admin Portal to start.", [("avoided term", "Admin Portal")]),
     ("Try a deep Dive on long questions.", [("capitalization", "Deep Dive")]),

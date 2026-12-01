@@ -146,7 +146,7 @@ function checkText(text, entries, company, exceptions) {
         if (status === "avoid" || status === "deprecated") {
           if (longer.some(function (l) { return l.start <= m.start && m.end <= l.end; })) return;
           if (status === "deprecated" && form === form.toLowerCase() && term !== term.toLowerCase()) return;
-          kind = status === "deprecated" ? "deprecated name" : "avoided term";
+          kind = status === "deprecated" ? "retired name" : "avoided term";
           var options = (entry.use_instead || "").split(",").map(function (o) { return o.trim(); })
             .filter(Boolean);
           fix = options.length

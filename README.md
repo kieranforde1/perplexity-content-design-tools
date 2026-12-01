@@ -13,7 +13,7 @@ anyone can read without signing in.
 | Check | Finds the public strings that break a glossary rule or a pattern, and can fail a build on new ones. The same text always gives the same result | `content check` |
 | Pattern finder | Finds messages written several ways, so each can become one string | `content patterns` and [`data/perplexity/patterns.csv`](data/perplexity/patterns.csv) |
 | pplx-content | A skill for writing new text with the glossary and the patterns, with a script that checks a draft | [`pplx-content/`](pplx-content/SKILL.md) |
-| Viewer | Everything in one page: how it works, a test box, the check, the patterns and the glossary | Open [`docs/index.html`](docs/index.html) in a browser |
+| Viewer | Everything in one page: how it works, a test box, the check, the patterns, the glossary, and how the tools were made | Open [`docs/index.html`](docs/index.html) in a browser |
 
 ## How it works
 
@@ -152,7 +152,7 @@ uv run content check --target perplexity              # writes data/<target>/fin
 surface, and other spellings of the terms to use, with labels and running text compared
 separately. It also reports, for each pattern in `data/<target>/patterns.csv`, the
 strings that say its message without its shared wording. Each finding has a category
-(capitalization, spelling or spacing, deprecated name, avoided term, other variant, or
+(capitalization, spelling or spacing, retired name, avoided term, other variant, or
 same message, different words), the term or pattern, what was written, what's wrong, the
 fix and, where only the team can answer, a question. It lists every string it counts.
 

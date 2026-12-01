@@ -243,7 +243,7 @@ def problems(
                 if status in ("avoid", "deprecated"):
                     if is_inside(start, end, longer) or skips_lowercase(status, term, form):
                         continue
-                    kind = "deprecated name" if status == "deprecated" else "avoided term"
+                    kind = "retired name" if status == "deprecated" else "avoided term"
                     fix = replacement_fix(term, entry["use_instead"])
                 else:
                     kind = spelling_problem(

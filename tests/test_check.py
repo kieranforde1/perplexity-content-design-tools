@@ -79,7 +79,7 @@ def test_deprecated_name_points_to_its_replacement(tmp_path: Path) -> None:
     )
     (row,) = findings(target)
     assert row["standard_id"] == "glossary:Widgets"
-    assert row["category"] == "deprecated name"
+    assert row["category"] == "retired name"
     assert row["term"] == "Widgets"
     assert row["written"] == "'Widgets' (1)"
     assert row["fix"] == "Use 'Gadgets' instead."

@@ -45,13 +45,13 @@
   var CATEGORY_LABELS = {
     "capitalization": "Capital letters",
     "spelling or spacing": "Spelling or spacing",
-    "deprecated name": "Retired names still in use",
+    "retired name": "Retired names still in use",
     "avoided term": "Words to avoid",
     "other variant": "Other variants",
     "same message, different words": "Same message, different words"
   };
   var STATUS_LABELS = { use: "Use", avoid: "Avoid", deprecated: "Retired" };
-  var TERM_STATUS_LABELS = { question: "Needs a decision", consistent: "Consistent", "too few to tell": "Too few to tell" };
+  var TERM_STATUS_LABELS = { question: "Open question", consistent: "Consistent", "too few to tell": "Too few to tell" };
   function label(map, value) { return map[value] || value; }
   // A recommendation is the reviewer's, so it's never shown as the company's own rule.
   var BASIS_LABELS = {
@@ -502,14 +502,10 @@
   // Said once, above the rows, not on every string without text.
   document.getElementById("check-notice").hidden = !rules.some(function (r) { return r.more.strings > 0; });
 
-  function stringItem(e) {
-    return el("li", {}, [el("div", { text: e.excerpt }), e.source_url ? sourceLink(e.source_url) : null]);
-  }
-
   function quoted(word) { return "'" + word + "'"; }
   function listOf(words) {
-    if (words.length < 2) return words.join("");
-    return words.slice(0, -1).join(", ") + " or " + words[words.length - 1];
+    if (words.length < 3) return words.join(" or ");
+    return words.slice(0, -1).join(", ") + ", or " + words[words.length - 1];
   }
 
   // The rule in a few words, built only from the glossary and the patterns table.
@@ -542,11 +538,16 @@
     ]);
   }
 
+  // Text in parts, as the build cut it, with the marked parts in <mark>.
+  function markedParts(parts) {
+    return parts.map(function (part) {
+      return part[1] ? el("mark", { text: part[0] }) : document.createTextNode(part[0]);
+    });
+  }
+
   // A string with the words that break the rule marked.
   function markedString(s) {
-    var text = el("div", {}, s.parts.map(function (part) {
-      return part[1] ? el("mark", { text: part[0] }) : document.createTextNode(part[0]);
-    }));
+    var text = el("div", {}, markedParts(s.parts));
     return el("li", {}, [text, s.source_url ? sourceLink(s.source_url) : null]);
   }
 
@@ -621,32 +622,35 @@
     renderPatterns();
   });
 
+  // One version of the message as it's written today, with the pages that use it.
+  function versionItem(v) {
+    var text = v.parts.length
+      ? el("div", { className: "version-text" }, markedParts(v.parts))
+      : el("div", { className: "meta", text: "This version's text isn't in this copy." });
+    return el("li", {}, [text, el("details", {}, [
+      el("summary", { text: plural(v.pages.length, "page", "pages") }),
+      el("ul", {}, v.pages.map(function (url) { return el("li", {}, [sourceLink(url)]); }))
+    ])]);
+  }
+
+  // Today's versions come first and the one string to reuse after them, so the change reads
+  // as before and after.
   function patternBlock(p) {
     var hasRule = rules.some(function (r) { return r.standard_id === "pattern:" + p.pattern_id; });
-    var total = p.string_ids.split(" ").filter(Boolean).length;
     var items = [
+      el("dt", { text: "Today: " + plural(p.variants, "version", "versions") + " on " + plural(p.pages, "page", "pages") }),
+      el("dd", {}, [el("ul", { className: "versions" }, p.versions.map(versionItem))]),
       el("dt", { text: "Suggested string" }),
-      el("dd", { className: "suggested", text: p.shared_wording }),
-      el("dd", { className: "meta", text: plural(p.variants, "version", "versions") + " on " + plural(p.pages, "page", "pages") }),
-      el("dt", { text: "Question for the team" }),
-      el("dd", { text: p.question })
+      el("dd", { className: "suggested", text: p.shared_wording })
     ];
     if (p.how_to_use) {
       items.push(el("dt", { text: "How to use it" }), el("dd", { text: p.how_to_use }));
     }
+    items.push(el("dt", { text: "Question for the team" }), el("dd", { text: p.question }));
     var block = el("article", { className: "pattern", id: "pattern-" + p.pattern_id }, [
       el("h3", { text: p.message }),
       el("dl", {}, items)
     ]);
-    if (p.strings.length) {
-      block.appendChild(el("details", {}, [
-        el("summary", { text: "Show " + plural(p.strings.length, "string", "strings") }),
-        p.strings.length < total
-          ? el("p", { className: "definition", text: "This copy holds " + p.strings.length + " of the " + total + " strings." })
-          : null,
-        el("ul", {}, p.strings.map(stringItem))
-      ]));
-    }
     if (hasRule) {
       var see = el("button", { className: "linkish", type: "button", text: "Open in Check" });
       see.addEventListener("click", function () { openCheck("pattern:" + p.pattern_id); });
@@ -883,7 +887,18 @@
     }
   }
 
+  // About: its counts come from the data, so they stay right after a re-run.
+  function renderAbout() {
+    var about = data.about || {};
+    var counts = { candidates: about.candidates, terms: data.terms.length, sample: about.sample };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-about]"), function (span) {
+      var n = counts[span.getAttribute("data-about")];
+      span.textContent = n === undefined ? "" : formatNumber(n);
+    });
+  }
+
   renderOverview();
+  renderAbout();
   renderTerms();
   renderGlossary();
   renderRules();

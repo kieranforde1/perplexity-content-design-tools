@@ -130,6 +130,22 @@ def test_pattern_files_pass_their_check(path: Path) -> None:
     assert main(["patterns", "--check", "--target", target, "--root", str(REPO_ROOT)]) == 0
 
 
+@pytest.mark.parametrize(
+    "path", sorted(REPO_ROOT.glob("data/*/patterns.csv")), ids=lambda p: p.parent.name
+)
+def test_every_pattern_version_can_be_read(path: Path) -> None:
+    # The Patterns tab shows every version from the committed table alone, and its counts
+    # come from the columns a person wrote, so the two have to agree.
+    target = config.load(path.parent.name, REPO_ROOT)
+    by_id = {s.id: s for s in strings.read(target.public_strings)}
+    for p in pattern_table.read(path):
+        versions = view.pattern_versions(p, by_id)
+        assert all(v["parts"] for v in versions), f"{p['pattern_id']}: a version has no text"
+        assert len(versions) == int(p["variants"]), p["pattern_id"]
+        pages = {by_id[i].source_url for i in p["string_ids"].split()}
+        assert len(pages) == int(p["pages"]), p["pattern_id"]
+
+
 @pytest.mark.parametrize("path", STRING_FILES, ids=lambda p: p.parent.name)
 def test_ids_are_unique(path: Path) -> None:
     ids = [r["id"] for r in rows(path)]

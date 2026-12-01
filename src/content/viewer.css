@@ -138,6 +138,14 @@
   .places code { white-space: nowrap; }
   .footnote { color: var(--muted); font-size: 14px; margin-top: 48px; }
 
+  /* About */
+  .about { max-width: 70ch; }
+  .about h2:first-child { margin-top: 8px; }
+  .about h3 { margin: 32px 0 8px; }
+  .about ul, .about ol { padding-left: 1.5em; margin: 0; }
+  .about li + li { margin-top: 8px; }
+  .about strong { font-weight: 600; }
+
   /* Patterns */
   .patterns { max-width: 80ch; }
   .pattern { border-top: 1px solid var(--line); padding: 32px 0; }
@@ -150,7 +158,16 @@
     font-family: var(--font-serif); font-size: 17px;
   }
   .meta { color: var(--muted); font-size: 14px; }
-  .pattern details { margin-top: 20px; }
+  /* Today's versions sit on a grey line and the suggested string on a turquoise one, set in
+     the same type, so the two read as before and after. */
+  .pattern .versions { list-style: none; margin: 8px 0 0; padding: 0; }
+  .pattern .versions > li { border-left: 3px solid var(--line); padding: 4px 0 4px 16px; margin-bottom: 12px; }
+  .version-text { font-family: var(--font-serif); font-size: 17px; }
+  /* A mark here is a difference, not a broken rule, so it keeps the underline and drops the
+     fill. Most of a version can be marked, and a fill would read as an error report. */
+  .version-text mark { background: transparent; padding: 0; border-radius: 0; }
+  .pattern .versions details { margin-top: 2px; font-size: 14px; }
+  .pattern .versions details li { margin-bottom: 4px; }
   .pattern-actions { margin-top: 16px; }
   .filter-note { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 24px; }
 

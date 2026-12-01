@@ -2,7 +2,7 @@
 
 Three kinds of finding come out, one row each in data/<target>/findings.csv:
 
-- Words to avoid and deprecated (retired) names: where each one still appears, one row
+- Words to avoid and retired names: where each one still appears, one row
   per surface. Developer docs often use words like "disabled" as a setting's value, so
   surfaces are kept apart rather than added together.
 - Terms to use: other spellings of the glossary form, with labels and running text kept
@@ -51,18 +51,18 @@ FINDING_COLUMNS = (
     "issue", "fix", "question", "string_ids",
 )
 
-# The kinds of mismatch, in the order the viewer groups them. There's no separate
-# "retired name": the glossary marks a retired name as `deprecated`, so it's the same thing.
+# The kinds of mismatch, in the order the viewer groups them. A retired name is a glossary
+# row whose status is `deprecated`. The category says "retired", the word readers see.
 PATTERN_CATEGORY = "same message, different words"
 CATEGORIES = (
-    "capitalization", "spelling or spacing", "deprecated name", "avoided term",
+    "capitalization", "spelling or spacing", "retired name", "avoided term",
     "other variant", PATTERN_CATEGORY,
 )
 # A [slot] in a shared wording stands for one to four words, the same short gap that
 # `content patterns` allows in a template.
 SLOT = re.compile(r"\[[^\]]*\]")
 SLOT_WORDS = rf"\S+(?: \S+){{0,{patterns.MAX_SLOT_WORDS - 1}}}"
-STATUS_CATEGORIES = {"deprecated": "deprecated name", "avoid": "avoided term"}
+STATUS_CATEGORIES = {"deprecated": "retired name", "avoid": "avoided term"}
 
 
 @dataclass(frozen=True)
@@ -168,7 +168,7 @@ def avoid_findings(
     target: Target,
     entries: list[dict[str, str]],
 ) -> list[Finding]:
-    """Where a word to avoid, or a deprecated name, still appears. One finding per surface."""
+    """Where a word to avoid, or a retired name, still appears. One finding per surface."""
     term = entry["term"]
     company = target.display_name
     all_terms = [e["term"] for e in entries]

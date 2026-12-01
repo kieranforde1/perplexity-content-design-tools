@@ -1,4 +1,4 @@
-# Full page text. `audit fetch` can rebuild it, so it never needs committing.
+# Full page text. `content fetch` can rebuild it, so it never needs committing.
 cache/
 
 # Private notes. No code reads this folder, and a test fails if git tracks it.
@@ -16,7 +16,7 @@ BRIEF.md
 # Reports stay local until they are ready to publish.
 reports/
 
-# The viewer is rebuilt from data/ by `audit view`.
+# The viewer is rebuilt from data/ by `content view`.
 viewer/
 
 # Lock files record the package index URL, which differs between machines.
