@@ -50,6 +50,7 @@ IGNORE = "check-text: ignore"
 
 # ---- RULES: `content skill` pastes src/content/matching.py's rules in place of this import. ----
 from content.matching import (  # noqa: E402
+    avoid_message,
     form_pattern,
     inside_identifier,
     is_inside,
@@ -98,16 +99,15 @@ def problems(
                 if status in ("avoid", "deprecated"):
                     if is_inside(start, end, longer) or skips_lowercase(status, term, form):
                         continue
-                    kind = "retired name" if status == "deprecated" else "avoided term"
                     fix = replacement_fix(term, entry["use_instead"])
+                    rule = avoid_message(form, entry.get("reason") or "", fix)
                 else:
                     kind = spelling_problem(
                         term, form, text, start, labels=heading, company=COMPANY
                     ) or ""
                     if not kind:
                         continue
-                    fix = f"Write '{term}'."
-                rule = f"{kind} '{form}'. {fix}"
+                    rule = f"{kind} '{form}'. Write '{term}'."
                 found.append((number, offset + start + 1, term, rule))
     return sorted(found)
 

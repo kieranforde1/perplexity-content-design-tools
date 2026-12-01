@@ -258,13 +258,14 @@
       if (status && g.status !== status) return false;
       if (basis && g.basis !== basis) return false;
       if (!q) return true;
-      return (g.term + " " + g.use_instead + " " + g.definition).toLowerCase().indexOf(q) !== -1;
+      return (g.term + " " + g.use_instead + " " + (g.reason || "") + " " + g.definition).toLowerCase().indexOf(q) !== -1;
     });
     rows.forEach(function (g) {
       body.appendChild(el("tr", {}, [
         el("td", { className: "term", text: g.term }),
         el("td", {}, [el("span", { className: "chip", text: label(STATUS_LABELS, g.status) })]),
         el("td", { text: g.use_instead }),
+        el("td", { text: g.reason || "" }),
         el("td", { className: "definition prose-cell", text: g.definition }),
         el("td", { className: "sources" }, [
           el("div", { text: label(BASIS_LABELS, g.basis) }),
@@ -444,7 +445,7 @@
       tryResult.appendChild(document.createTextNode(line.slice(at) + "\n"));
     });
     out.problems.forEach(function (p) {
-      tryProblems.appendChild(el("li", { text: "Line " + p.line + ", column " + p.column + ": " + p.rule }));
+      tryProblems.appendChild(el("li", { text: p.rule }));
     });
   }
   document.getElementById("try-run").addEventListener("click", renderTry);
@@ -855,17 +856,18 @@
     }
     var steps = document.getElementById("steps");
     [
-      step("Collect.", "I scraped content from " + plural(o.pages, "public Perplexity page", "public Perplexity pages") +
-        " and added " + plural(o.app_strings, "content string", "content strings") + " from the app."),
+      step("Collect.", "I crawled content from " + plural(o.pages, "public Perplexity page", "public Perplexity pages") +
+        " and added " + plural(o.app_strings, "content string", "content strings") +
+        " from the app, transcribed from screenshots. That makes " + formatNumber(o.strings) + " strings in all."),
       step("Define.", "I built a database of the major terms used across Perplexity content, and took some " +
         "informed guesses at their definitions and the terms you want to avoid."),
-      step("Check.", "This tool checks content strings against the documented terms. " +
-        plural(o.breaking_strings, "string", "strings") + " contain terms that need checking."),
+      step("Check.", "This tool checks all of those strings against the terminology database. " +
+        formatNumber(o.breaking_strings) + " of them break at least one rule, for example by using a word the database says to avoid."),
       step("Patterns.", "It also looks at places where similar messages are said using different words. " +
         "I built " + plural(o.patterns, "prototype pattern", "prototype patterns") +
-        ", to use consistently across the app."),
-      step("Skills.", "The checking process is available as a skill, so that anyone at Perplexity can check " +
-        "their designs and code for term and pattern consistency, improving content standards and user experience.")
+        ", each with one string to reuse."),
+      step("Skills.", "The check is also packaged as a skill. Anyone at Perplexity can run it on UI text in a " +
+        "prototype or in code, to catch term and pattern problems before they ship.")
     ].forEach(function (li) { steps.appendChild(li); });
 
     var headlines = data.headlines || [];

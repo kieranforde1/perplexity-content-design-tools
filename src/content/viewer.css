@@ -292,3 +292,5 @@
   .proposal-field textarea { min-height: 72px; resize: vertical; }
   .proposal-field :disabled { opacity: 0.7; }
   [hidden] { display: none !important; }
+
+  .banner { background: var(--chip-bg); color: var(--text); border-bottom: 1px solid var(--line); font-size: 14px; padding: 8px 16px; text-align: center; }

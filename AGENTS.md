@@ -161,7 +161,7 @@ review page.
 
 `glossary.csv` is written by a person, either directly or through "Apply accepted" on
 the review page, and never by other code: term, status (use, avoid or deprecated),
-use_instead, definition, basis and source_url. `basis` says how sure we can be:
+use_instead, reason (why an avoid or retired row is one, which the check quotes), definition, basis and source_url. `basis` says how sure we can be:
 `published` (Perplexity said it, and source_url points to where), `observed` (its public
 text uses the term this way) or `recommendation` (the reviewer's suggestion, never
 presented as Perplexity's rule). `content glossary --check` checks the file.

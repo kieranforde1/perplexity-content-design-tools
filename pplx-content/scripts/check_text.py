@@ -169,6 +169,13 @@ def replacement_fix(term: str, use_instead: str) -> str:
     return "Use " + " or ".join(f"'{o}'" for o in options) + " instead."
 
 
+def avoid_message(form: str, reason: str, fix: str) -> str:
+    """The problem for a word to avoid or a retired name: what not to write, why, and what
+    to write instead. A glossary row without a reason skips the "because"."""
+    why = reason.strip().rstrip(".")
+    return f"Don't use '{form}', because {why}. {fix}" if why else f"Don't use '{form}'. {fix}"
+
+
 def spelling_problem(
     term: str, form: str, text: str, start: int, *, labels: bool, company: str
 ) -> str | None:
@@ -243,16 +250,15 @@ def problems(
                 if status in ("avoid", "deprecated"):
                     if is_inside(start, end, longer) or skips_lowercase(status, term, form):
                         continue
-                    kind = "retired name" if status == "deprecated" else "avoided term"
                     fix = replacement_fix(term, entry["use_instead"])
+                    rule = avoid_message(form, entry.get("reason") or "", fix)
                 else:
                     kind = spelling_problem(
                         term, form, text, start, labels=heading, company=COMPANY
                     ) or ""
                     if not kind:
                         continue
-                    fix = f"Write '{term}'."
-                rule = f"{kind} '{form}'. {fix}"
+                    rule = f"{kind} '{form}'. Write '{term}'."
                 found.append((number, offset + start + 1, term, rule))
     return sorted(found)
 

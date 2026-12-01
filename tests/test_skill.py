@@ -15,14 +15,14 @@ import pytest
 from content import check, config, pattern_table, skill, strings
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-GLOSSARY_HEADER = "term,status,use_instead,definition,basis,source_url\n"
+GLOSSARY_HEADER = "term,status,use_instead,reason,definition,basis,source_url\n"
 GLOSSARY = (
-    "Help Panel,use,,The panel of tips on the right.,observed,\n"
-    "Deep Dive,use,,A long search.,observed,\n"
-    "Gadget,deprecated,Tool,The old name for a Tool.,observed,\n"
-    "disabled,avoid,turned off,,recommendation,\n"
-    "Admin Portal,avoid,Admin Console,,recommendation,\n"
-    "portal,avoid,Admin Console,,recommendation,\n"
+    "Help Panel,use,,,The panel of tips on the right.,observed,\n"
+    "Deep Dive,use,,,A long search.,observed,\n"
+    "Gadget,deprecated,Tool,it's a retired name,The old name for a Tool.,observed,\n"
+    "disabled,avoid,turned off,it also describes people,,recommendation,\n"
+    "Admin Portal,avoid,Admin Console,,,recommendation,\n"
+    "portal,avoid,Admin Console,,,recommendation,\n"
 )
 # (line in a draft, what the checker should report as (category, term)), all invented.
 CASES = [
@@ -37,6 +37,17 @@ CASES = [
     ("Try a deep Dive on long questions.", [("capitalization", "Deep Dive")]),
     ("Try a Deep-Dive today.", [("spelling or spacing", "Deep Dive")]),
 ]
+STATUS_KINDS = {"avoid": "avoided term", "deprecated": "retired name"}
+
+
+def kind_of(rule: str, term: str, entries: list[dict[str, str]]) -> str:
+    """The category a problem falls in. A word to avoid or a retired name is worded as
+    "Don't use ...", so its category comes from the glossary row."""
+    if rule.startswith("Don't use"):
+        return STATUS_KINDS[next(e["status"] for e in entries if e["term"] == term)]
+    return rule.split(" '")[0]
+
+
 PATTERNS_HEADER = ",".join(pattern_table.COLUMNS) + "\n"
 PROPOSALS_HEADER = ",".join(pattern_table.PROPOSAL_COLUMNS) + "\n"
 
@@ -128,7 +139,8 @@ def test_script_flags_each_case(built: Path) -> None:
     entries = script.read_glossary()
     for line, expected in CASES:
         found = [
-            (rule.split(" '")[0], term) for _, _, term, rule in script.problems([line], entries)
+            (kind_of(rule, term, entries), term)
+            for _, _, term, rule in script.problems([line], entries)
         ]
         assert found == expected, line
 
@@ -142,8 +154,19 @@ def test_script_reports_line_and_column_and_exits_1(built: Path, tmp_path: Path)
     )
     assert result.returncode == 1
     assert result.stdout == (
-        f"{draft}:2:10: avoided term 'Admin Portal'. Use 'Admin Console' instead.\n"
+        f"{draft}:2:10: Don't use 'Admin Portal'. Use 'Admin Console' instead.\n"
     )
+
+
+def test_a_reason_goes_into_the_message_when_the_row_has_one(built: Path) -> None:
+    script = load_script(built / "scripts" / "check_text.py")
+    entries = script.read_glossary()
+    rules = [r for _, _, _, r in script.problems(["This setting is disabled for guests."], entries)]
+    assert rules == [
+        "Don't use 'disabled', because it also describes people. Use 'turned off' instead."
+    ]
+    rules = [r for _, _, _, r in script.problems(["Gadgets were renamed."], entries)]
+    assert rules == ["Don't use 'Gadgets', because it's a retired name. Use 'Tool' instead."]
 
 
 def test_script_checks_several_files_and_strings_files(built: Path, tmp_path: Path) -> None:
@@ -235,7 +258,7 @@ def test_script_and_check_agree(built: Path, tmp_path: Path) -> None:
     script = load_script(built / "scripts" / "check_text.py")
     entries = script.read_glossary()
     from_script = {
-        (line.removeprefix("# "), rule.split(" '")[0], term)
+        (line.removeprefix("# "), kind_of(rule, term, entries), term)
         for line, _ in CASES
         for _, _, term, rule in script.problems([line], entries)
     }

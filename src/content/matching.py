@@ -133,6 +133,13 @@ def replacement_fix(term: str, use_instead: str) -> str:
     return "Use " + " or ".join(f"'{o}'" for o in options) + " instead."
 
 
+def avoid_message(form: str, reason: str, fix: str) -> str:
+    """The problem for a word to avoid or a retired name: what not to write, why, and what
+    to write instead. A glossary row without a reason skips the "because"."""
+    why = reason.strip().rstrip(".")
+    return f"Don't use '{form}', because {why}. {fix}" if why else f"Don't use '{form}'. {fix}"
+
+
 def spelling_problem(
     term: str, form: str, text: str, start: int, *, labels: bool, company: str
 ) -> str | None:
