@@ -7,7 +7,7 @@ what neither of them records, and what git history doesn't make obvious.
 Keep it current: any change that sets a decision, moves a number below or changes how a
 new machine is set up updates this file in the same pull request.
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-02.
 
 ## Where things stand
 
@@ -20,7 +20,7 @@ Last updated: 2026-12-01.
 - Built: fetch, extract, typed, terms, review, glossary check, check (with `--baseline`),
   patterns, sample (with `--score`), view and skill. Paused: recommend, style and tone.
   Their designs are under "Later" in the roadmap.
-- Numbers: 592 pages, 45,066 strings (516 typed in from the app), 106 glossary rows,
+- Numbers: 592 pages, 45,066 strings (516 transcribed from screenshots of the app), 106 glossary rows,
   9 patterns (115 rules in all), 62 terms for review, 106 findings across 76 of those
   rules, 1,325 strings that break at least one, 1,162 of 1,200 committed excerpts and
   273 tests. The precision sample holds 102 strings, none marked yet.
@@ -108,6 +108,18 @@ Each of these came from the owner. Don't undo one without asking.
   the first person. It lives in `viewer.html`. Its three counts come from
   `term_candidates.csv`, `terms.csv` and the precision sample, so they follow a re-run.
   Its "What's next" line changes once the precision sample is marked.
+- **The overview's five steps (2026-12-02)** are the owner's words, in the first person:
+  Collect, Define, Check, Patterns and Skills. Step names stay one word. The README's
+  "How it works" and the About tab's rules match them. App strings are "transcribed from
+  screenshots", not "typed in". The page opens with an "Unofficial prototype, built by
+  Kieran Forde" banner linking the owner's portfolio.
+- **Glossary reasons (2026-12-02).** `glossary.csv` has a `reason` column, and the check
+  says it in each message: "Don't use 'comprehensive', because it doesn't say what's
+  covered." Rows without one skip the "because". The owner wrote the reasons for
+  `whitelist`, `master`, `sanity check`, `blind`, `kill`, `leverage`, `leveraging` and
+  `simply`. The Try it box no longer shows line and column.
+- **One word per idea (2026-12-02).** "Glossary", not "database"; "string", not "content
+  string". Flag any wording from the owner that breaks the list in AGENTS.md.
 - **Card retitled (2026-12-01).** "The audit key has two names" became "The audit log
   API key has two names", which uses the glossary's term. No numbers on the cards moved.
 - **Patterns read as before and after (2026-12-01).** Each pattern lists today's

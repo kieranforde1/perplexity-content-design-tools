@@ -33,22 +33,23 @@ The glossary, the patterns and the exceptions are the source of truth, and a per
 writes all three. Everything to the right of them is generated and runs the same way
 each time.
 
-1. **Collect.** Download the public pages and split them into strings, each with a link to
-   where it came from. App text is typed in by hand from normal use.
-2. **Settle the terms.** The tool lists the terms that are written more than one way. A
-   person decides which to use, which to avoid and what each one means. That's the
+1. **Collect.** Crawl the public pages and split them into strings, each with a link to
+   where it came from. App text is transcribed from screenshots of normal use.
+2. **Define.** The tool lists the terms that are written more than one way. A person
+   decides which to use, which to avoid and what each one means, and why. That's the
    glossary.
 3. **Check.** Every string is tested against the glossary and the patterns, like a spell
    checker: the same text always gives the same result. The Check tab shows each rule, how
    many strings break it and where, with the words that break it marked.
-4. **Find repeated messages.** The tool groups sentences that say the same thing in
-   different words. A person picks the real ones and writes one string to reuse, so a
-   change made once reaches every page. The check then reports the pages that still say it
-   another way.
+4. **Patterns.** The tool groups sentences that say the same thing in different words. A
+   person picks the real ones and writes one string to reuse, so a change made once
+   reaches every page. The check then reports the pages that still say it another way.
+5. **Skills.** `content skill` turns the glossary and the patterns into the pplx-content
+   skill, so the rules used to check the public text are the same ones used to write new
+   text. Anyone can run its script on UI text in a prototype or in code, or build it into
+   code review tools, such as PR checks.
 
-The tools suggest and a person decides, at every step. `content skill` then turns the
-glossary and the patterns into the pplx-content skill, so the rules used to check the
-public text are the same ones used to write new text.
+The tools suggest and a person decides, at every step.
 
 Working on this with an AI tool, or contributing? Start with [AGENTS.md](AGENTS.md).
 
@@ -142,8 +143,8 @@ nothing is stored anywhere else.
 ### The glossary and the check
 
 `data/<target>/glossary.csv` holds the terms a person has settled on: each one's status
-(`use`, `avoid` or `deprecated`, shown as retired), what to use instead, a definition,
-and its basis (published by the company, observed in its text, or the reviewer's
+(`use`, `avoid` or `deprecated`, shown as retired), what to use instead, the reason
+for an avoid or retired row (the check quotes it), a definition, and its basis (published by the company, observed in its text, or the reviewer's
 recommendation). Only a person edits it.
 
 ```bash

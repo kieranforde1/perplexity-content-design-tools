@@ -857,8 +857,9 @@
     }
     var steps = document.getElementById("steps");
     [
-      step("Collect.", "I crawled content from " + plural(o.pages, "public Perplexity page", "public Perplexity pages") +
-        " and added " + plural(o.app_strings, "string", "strings") +
+      step("Collect.", "I crawled " + plural(o.pages, "public Perplexity page", "public Perplexity pages") +
+        " and split them into " + formatNumber(o.strings - o.app_strings) + " strings: sentences, headings, " +
+        "API parameters, buttons and so on. I added " + plural(o.app_strings, "string", "strings") +
         " from the app, transcribed from screenshots. That makes " + formatNumber(o.strings) + " strings in all."),
       step("Define.", "I built a glossary of the major terms used across Perplexity content, and took some " +
         "informed guesses at their definitions and the words to avoid."),
@@ -871,9 +872,8 @@
         document.createTextNode(" The check is also packaged as a "),
         el("a", { href: "https://github.com/kieranforde1/perplexity-content-design-tools/tree/main/pplx-content",
           target: "_blank", rel: "noopener noreferrer", text: "skill" }),
-        document.createTextNode(". Anyone at Perplexity can run it on UI text in a prototype or in code, to catch " +
-          "term and pattern problems before they ship. Its script fails when it finds a problem, so it can also be " +
-          "built into code reviews, such as PR checks, to keep bad terms from shipping.")
+        document.createTextNode(", so that anyone at Perplexity can run it on UI text in a prototype or in code, " +
+          "or can build it into code review tools to catch term and pattern problems before they ship.")
       ])
     ].forEach(function (li) { steps.appendChild(li); });
 

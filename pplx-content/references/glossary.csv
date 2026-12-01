@@ -59,11 +59,11 @@ My organization,use,,,"Not a feature: the phrase comes from the help article tit
 Sonar,deprecated,Agent API,"it's retired, and its features moved to the Agent API","Perplexity's earlier API for search-backed answers. It's retired, and its features moved to the Agent API.",published,https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview.md
 portal,avoid,API Console,it's another name for the API Console,"Another name for the API Console: both point to console.perplexity.ai. This glossary uses ""API Console"".",recommendation,
 disable,avoid,turn off,'turn off' is plainer and pairs with 'turn on',"To switch off a setting or feature, for yourself or for an organization. This glossary uses ""turn off"": it's plainer and pairs with ""turn on"". When it's about people's access, ""don't allow"" may fit better. Leave code values and API flags as they are.",recommendation,
-whitelist,avoid,allowlist,,,observed,https://www.perplexity.ai/help-center/en/articles/14092010-configuring-network-firewall-policy-for-computer.md
-master,avoid,"main switch, main toggle",,,recommendation,
-sanity check,avoid,quick check,,,recommendation,
-blind,avoid,"gaps, can't see",,,recommendation,
-kill,avoid,"stop, end",,,recommendation,
+whitelist,avoid,allowlist,it can carry racial connotations,,observed,https://www.perplexity.ai/help-center/en/articles/14092010-configuring-network-firewall-policy-for-computer.md
+master,avoid,"main switch, main toggle",it can carry racial connotations,,recommendation,
+sanity check,avoid,quick check,it can carry ableist connotations,,recommendation,
+blind,avoid,"gaps, can't see",it can carry ableist connotations,,recommendation,
+kill,avoid,"stop, end",it's unnecessarily violent,,recommendation,
 Focus,deprecated,Choose sources,it's a retired name,,published,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md
 preset,deprecated,effort,it's a retired name,,published,https://docs.perplexity.ai/docs/resources/changelog.md
 fast-search,deprecated,fast (effort level),it's a retired name,,published,https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/how-to.md
@@ -73,9 +73,9 @@ Azure AD,deprecated,Microsoft Entra ID,it's a retired name,,observed,https://www
 Workflows,deprecated,Skills,it's a retired name,,published,https://www.perplexity.ai/help-center/en/articles/13914413-how-to-use-computer-skills.md
 seat-tier caps,deprecated,usage limits,it's a retired name,,published,https://www.perplexity.ai/help-center/en/articles/13901296-how-credits-work-for-enterprise-organizations-admin-guide.md
 comprehensive,avoid,,it doesn't say what's covered,"Say what's covered, for example ""reads hundreds of sources"".",recommendation,
-leverage,avoid,use,,,recommendation,
+leverage,avoid,use,"it's jargon, and 'use' is simpler",,recommendation,
 robust,avoid,,it doesn't name the safeguard or behavior,Name the safeguard or behavior.,recommendation,
-simply,avoid,,,Delete the word.,recommendation,
+simply,avoid,,"it assumes the task is simple, and a sentence usually works just as well without it",Delete the word.,recommendation,
 Session,use,,,A saved conversation with Perplexity that keeps context across follow-up questions and saves its sources.,observed,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md
 Sessions page,use,,,The page on the web where your saved sessions are stored. Only you can see it.,observed,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md
 thread,avoid,session,people see a saved conversation as a session,"Another word for a saved conversation, which people see as a session. Thread is right for the API's thread objects (thread_id) and for threads in other apps, such as Slack or email.",recommendation,
@@ -104,4 +104,4 @@ disabling,avoid,turning off,'turning off' is plainer and pairs with 'turning on'
 enable,avoid,turn on,'turn on' is plainer and pairs with 'turn off',"To switch on a setting or feature, for yourself or for an organization. This glossary uses ""turn on"": it's plainer and pairs with ""turn off"". Where it means ""lets"", as in ""enables you to"", use ""lets"". Leave code values and API flags as they are.",recommendation,
 Enabled,avoid,turned on,'turned on' is plainer and pairs with 'turned off',"The state of a setting or feature that's switched on. This glossary uses ""turned on"". Where a screen shows ""Enabled"" as a value, quote it as shown.",recommendation,
 enabling,avoid,turning on,'turning on' is plainer and pairs with 'turning off',"The -ing form of ""enable"". This glossary uses ""turning on"".",recommendation,
-leveraging,avoid,using,,,recommendation,
+leveraging,avoid,using,"it's jargon, and 'using' is simpler",,recommendation,
