@@ -97,6 +97,18 @@ def score(rows: list[dict[str, str]]) -> dict[str, tuple[int, int]]:
     return {c: (right[c], marked[c]) for c in check.CATEGORIES if marked[c]}
 
 
+def interval(right: int, marked: int) -> tuple[float, float]:
+    """The range the true rate probably sits in (95%), so 3 of 3 doesn't read as 100%.
+
+    This is the Wilson score interval. A kind with few marked strings gets a wide range."""
+    z = 1.96
+    p = right / marked
+    centre = (p + z * z / (2 * marked)) / (1 + z * z / marked)
+    spread = z * ((p * (1 - p) / marked + z * z / (4 * marked * marked)) ** 0.5)
+    spread /= 1 + z * z / marked
+    return max(0.0, centre - spread), min(1.0, centre + spread)
+
+
 def run(target: Target, *, log: Callable[[str], None] = print) -> list[dict[str, str]]:
     path = target.precision_sample
     if path.exists():
@@ -120,5 +132,12 @@ def report(target: Target, *, log: Callable[[str], None] = print) -> int:
     marked = sum(m for _, m in scores.values())
     log(f"{marked} of {len(rows)} strings marked.")
     for category, (right, n) in scores.items():
-        log(f"  {category}: {right} of {n} right ({right / n:.0%})")
+        low, high = interval(right, n)
+        log(f"  {category}: {right} of {n} right ({right / n:.0%}), likely {low:.0%} to {high:.0%}")
+    wrong = [r for r in rows if r["right"].strip().lower() == "no"]
+    if wrong:
+        log("Marked no, to fix:")
+        for r in wrong:
+            note = f" ({r['note']})" if r["note"].strip() else ""
+            log(f"  {r['standard_id']}: {r['flagged']}{note}")
     return 0

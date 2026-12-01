@@ -7,7 +7,7 @@ what neither of them records, and what git history doesn't make obvious.
 Keep it current: any change that sets a decision, moves a number below or changes how a
 new machine is set up updates this file in the same pull request.
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-01.
 
 ## Where things stand
 
@@ -22,7 +22,7 @@ Last updated: 2026-11-30.
 - Numbers: 592 pages, 45,066 strings (516 typed in from the app), 106 glossary rows,
   9 patterns (115 rules in all), 62 terms for review, 106 findings across 76 of those
   rules, 1,325 strings that break at least one, 1,149 of 1,200 committed excerpts and
-  266 tests. The precision sample holds 102 strings, none marked yet.
+  267 tests. The precision sample holds 102 strings, none marked yet.
 - The viewer is published with GitHub Pages from `docs/` on `main`, at the repo's Pages
   address (the repo is `perplexity-content-design-tools`). It carries a noindex tag.
 
@@ -140,6 +140,9 @@ cp viewer/perplexity/evidence.html docs/index.html
    the Precision sample tab and mark each string yes (a real problem) or no (the check is
    wrong), with a note where the answer isn't obvious. Then run `content sample --score`,
    `content view --evidence-only` and the Pages copy step. The Check tab shows the result.
+   Record the score in [EVALS.md](EVALS.md), which also has the plans for three more evals.
+   `content sample --score` now prints a range beside each percentage and lists the
+   strings marked no.
 2. **Before the link is shared:** re-check every card (see "Decisions to keep").
 3. **Left from the tidy-up pass.** See "Found in the tidy-up pass".
 
