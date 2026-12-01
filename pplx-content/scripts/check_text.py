@@ -6,13 +6,13 @@ Usage:
     python scripts/check_text.py < draft.txt
     python scripts/check_text.py --json en.json
 
-It prints one line per problem, as `file:line:column: rule`, and exits 1 if there are
+It prints one line per problem, as `file:line:column: message`, and exits 1 if there are
 any, so a writer, a writing tool, a pre-commit hook or CI gets the same answer every time.
 `--json` prints the problems as a JSON list instead. It exits 2 if a file can't be read.
 
 A .json file is read as a strings file, the way product UI text is usually stored: every
 string value is checked, and its key path takes the place of the line number
-(`en.json:settings.title:1: rule`).
+(`en.json:settings.title:1: message`).
 
 Each line of the draft is read as one string, the way the check reads each row of its
 strings table. A line that starts with # is a heading, where title case is allowed. Words in

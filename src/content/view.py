@@ -1,4 +1,4 @@
-"""`content view`: build one offline HTML page to browse the rules and evidence.
+"""`content view`: build one offline HTML page to browse the glossary, patterns and evidence.
 
 The page has all its data built in, so it opens from disk with no server and loads
 nothing from the web. Text from crawled pages is inserted as plain text, never as HTML.
@@ -354,7 +354,7 @@ def build_data(
             for r in precision.read(target)
         ] if editable else [],
         "rules": rules,
-        # Hand-marked accuracy, by kind of rule: [right, marked]. Empty until a person marks
+        # Hand-marked accuracy, by kind of problem: [right, marked]. Empty until a person marks
         # the precision sample.
         "precision": {c: list(v) for c, v in precision.score(precision.read(target)).items()},
         "patterns": patterns,

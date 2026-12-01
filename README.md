@@ -10,7 +10,7 @@ anyone can read without signing in.
 | Tool | What it does | Where it is |
 | --- | --- | --- |
 | Glossary | The settled terms: what to use, what to avoid, what's retired and what each one means | [`data/perplexity/glossary.csv`](data/perplexity/glossary.csv) |
-| Check | Finds the public strings that break a glossary rule or a pattern, and can fail a build on new ones. The same text always gives the same result | `content check` |
+| Check | Finds the public strings that break the glossary or a pattern, and can fail a build on new ones. The same text always gives the same result | `content check` |
 | Pattern finder | Finds messages written several ways, so each can become one string | `content patterns` and [`data/perplexity/patterns.csv`](data/perplexity/patterns.csv) |
 | pplx-content | A skill for writing new text with the glossary and the patterns, with a script that checks a draft | [`pplx-content/`](pplx-content/SKILL.md) |
 | Viewer | Everything in one page: how it works, a test box, the check, the patterns, the glossary, and how the tools were made | Open [`docs/index.html`](docs/index.html) in a browser |
@@ -22,7 +22,7 @@ flowchart LR
   pages["Public pages<br>and typed app text"] --> table["Strings table"]
   table --> found["Words that vary<br>(content terms)"]
   found -- a person decides --> glossary["Glossary<br>+ patterns<br>+ exceptions"]
-  glossary --> rules["One set of rules<br>(matching.py)"]
+  glossary --> rules["One copy of the matching<br>(matching.py)"]
   rules --> site["content check<br>on the site"]
   rules --> skill["pplx-content skill<br>on a draft"]
   rules --> gate["Pre-commit and CI<br>on a strings file"]
@@ -39,13 +39,13 @@ each time.
    decides which to use, which to avoid and what each one means, and why. That's the
    glossary.
 3. **Check.** Every string is tested against the glossary and the patterns, like a spell
-   checker: the same text always gives the same result. The Check tab shows each rule, how
+   checker: the same text always gives the same result. The Check tab shows each term or pattern, how
    many strings break it and where, with the words that break it marked.
 4. **Patterns.** The tool groups sentences that say the same thing in different words. A
    person picks the real ones and writes one string to reuse, so a change made once
    reaches every page. The check then reports the pages that still say it another way.
 5. **Skills.** `content skill` turns the glossary and the patterns into the pplx-content
-   skill, so the rules used to check the public text are the same ones used to write new
+   skill, so the glossary and patterns used to check the public text are the same ones used to write new
    text. Anyone can run its script on UI text in a prototype or in code, or build it into
    code review tools, such as PR checks.
 
@@ -55,7 +55,7 @@ Working on this with an AI tool, or contributing? Start with [AGENTS.md](AGENTS.
 
 ## Stop bad copy from shipping
 
-The same rules run in three places, so a term the check flags on the site is flagged in a
+The same check runs in three places, so a term the check flags on the site is flagged in a
 draft, before it ships:
 
 - **On any file.** `python pplx-content/scripts/check_text.py draft.md en.json` checks
@@ -69,7 +69,7 @@ draft, before it ships:
   product repo would.
 
 For the public site, `content check --baseline data/perplexity/findings.csv` writes nothing
-and exits 1 only if a string breaks a rule that the committed findings don't already
+and exits 1 only if a string has a problem that the committed findings don't already
 list. So the check can be switched on before the backlog is fixed. Phrases that contain a
 glossary word but mean something else ("Slack thread") are listed once in the config, and
 the check, the script and the viewer's test box all skip them.
@@ -209,12 +209,12 @@ After adding strings, run `extract` and `terms` again to include them.
 
 ```bash
 uv run content sample --target perplexity            # draws data/<target>/precision_sample.csv
-uv run content sample --score --target perplexity    # counts the marked rows, by kind of rule
+uv run content sample --score --target perplexity    # counts the marked rows, by kind of problem
 ```
 
 The sample is about 100 flagged strings, the same every time it's drawn, with every kind
-of rule represented. A person marks each one `yes` (a real problem) or `no` (the check is
-wrong) in the `right` column. The Check tab then shows how often each kind of rule is
+of problem represented. A person marks each one `yes` (a real problem) or `no` (the check is
+wrong) in the `right` column. The Check tab then shows how often each kind of problem is
 right. `sample` never overwrites the file, because the marks in it are a person's. To
 mark it, run `content review` and open the Precision sample tab, or edit the CSV in a
 spreadsheet.
@@ -229,7 +229,7 @@ spreadsheet.
 - **Set up another computer.** Run `uv sync`. If uv is set to a company package index
   (look for `UV_DEFAULT_INDEX` or `UV_CONSTRAINT`), use public PyPI instead:
   `env -u UV_CONSTRAINT -u UV_BUILD_CONSTRAINT UV_DEFAULT_INDEX=https://pypi.org/simple uv sync`.
-  Install Node, because the test that holds the viewer's JavaScript to the Python rules
+  Install Node, because the test that holds the viewer's JavaScript to the Python matching
   is skipped without it. Then run `uv run pytest -q`, `uv run ruff check .` and
   `uv run mypy`.
 - **Rebuild the live page** after any change to the viewer or committed data:

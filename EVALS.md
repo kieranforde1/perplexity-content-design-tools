@@ -13,18 +13,18 @@ Status: ready, waiting on the owner's marks.
 **Question.** When `content check` flags a string, is it a real problem?
 
 **Method.** `content sample` drew 102 flagged strings into
-`data/perplexity/precision_sample.csv`, spread across the rules. A person marks each one
+`data/perplexity/precision_sample.csv`, spread across the terms and patterns. A person marks each one
 in the review page's Precision sample tab: `right` is yes (a real problem) or no (the check
 is wrong), with a note where the answer isn't obvious. `content sample --score` counts the
-yes marks per rule.
+yes marks per term or pattern.
 
-**Reading the score.** The score is per kind of rule, not per rule: 72 avoided term, 15
+**Reading the score.** The score is per kind of problem, not per term or pattern: 72 avoided term, 15
 capitalization, 6 retired name, 6 same message, 3 spelling or spacing. The smaller kinds
 are too small to trust on their own, so `--score` prints a range beside each percentage
 (for 3 of 3 right it's 44% to 100%). Read the range, not the percentage. It also lists
 every string marked no with its note, which is the fix list.
 
-**What to do with it.** A rule that gets a no mark is fixed in the glossary, in the
+**What to do with it.** A term or pattern that gets a no mark is fixed in the glossary, in the
 config's exceptions or in `matching.py`. If a small kind has a wide range, top it up with
 more strings drawn by hand for that kind before drawing any conclusion. `content sample`
 won't redraw, since the file holds the owner's marks.
@@ -62,7 +62,7 @@ That count is the share of the glossary that came late.
 
 Status: planned, not built.
 
-**Question.** Does text written with the pplx-content skill break fewer rules than text
+**Question.** Does text written with the pplx-content skill have fewer problems than text
 written without it?
 
 **Method.**

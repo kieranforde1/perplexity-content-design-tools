@@ -18,7 +18,7 @@ __VIEWER_CSS__
   <p class="notice" id="review-note" hidden>Review mode: edits save to this computer.</p>
 </header>
 <main>
-  <noscript><p class="intro">This page needs JavaScript to show the rules and evidence.</p></noscript>
+  <noscript><p class="intro">This page needs JavaScript to show the glossary, the patterns and the evidence.</p></noscript>
   <div role="tablist" aria-label="Views">
     <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
     <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Check</button>
@@ -108,9 +108,9 @@ __VIEWER_CSS__
     <div class="controls">
       <label for="glossary-search" class="sr-only">Search the glossary</label>
       <input type="search" id="glossary-search" placeholder="Search terms or definitions">
-      <label for="glossary-status" class="sr-only">Rule</label>
+      <label for="glossary-status" class="sr-only">Status</label>
       <select id="glossary-status">
-        <option value="">Any rule</option>
+        <option value="">Any status</option>
         <option value="use">Use</option>
         <option value="avoid">Avoid</option>
         <option value="deprecated">Retired</option>
@@ -122,7 +122,7 @@ __VIEWER_CSS__
     <div class="table-wrap" tabindex="0" role="region" aria-label="Glossary table">
       <table>
         <thead><tr>
-          <th scope="col">Term</th><th scope="col">Rule</th><th scope="col">Use instead</th><th scope="col">Why</th>
+          <th scope="col">Term</th><th scope="col">Status</th><th scope="col">Use instead</th><th scope="col">Why</th>
           <th scope="col">Definition</th><th scope="col">Based on</th>
         </tr></thead>
         <tbody id="glossary-rows"></tbody>
@@ -208,7 +208,7 @@ __VIEWER_CSS__
         them right the first time. I built them in about a week, starting on November 25, 2026,
         using only public pages.</p>
 
-      <h3>The rules I worked to</h3>
+      <h3>The principles I worked to</h3>
       <ul>
         <li>Only pages __COMPANY__ publishes itself, readable without signing in.</li>
         <li>Fetch politely: obey robots.txt, wait between requests, and say who's asking.</li>
@@ -225,15 +225,15 @@ __VIEWER_CSS__
         <li><strong>Let the tool propose terms, then decided them myself.</strong> It found
           <span data-about="candidates"></span> candidate terms and recorded why it kept or dropped
           each one. I decided the <span data-about="terms"></span> it put forward, approved every
-          definition, and marked how sure each rule is: published by __COMPANY__, seen in its
+          definition, and marked how sure each term is: published by __COMPANY__, seen in its
           public text, or my own suggestion.</li>
-        <li><strong>Built the check, then made it a gate.</strong> The same rules run on the public
+        <li><strong>Built the check, then made it a gate.</strong> The same glossary and patterns run on the public
           site, in a draft, and before a commit. A baseline lets the check block new problems
           before the old ones are fixed.</li>
         <li><strong>Grouped messages that repeat.</strong> The tool found sentences that say the same
           thing in different words. I picked the real ones and chose one string for each, with a
           question for the team.</li>
-        <li><strong>Turned the rules into a skill.</strong> A writer, or an AI writing tool, uses the
+        <li><strong>Turned the glossary and patterns into a skill.</strong> A writer, or an AI writing tool, uses the
           same glossary and patterns on new text, and a script checks the draft.</li>
         <li><strong>Measured the check.</strong> I drew <span data-about="sample"></span> flagged
           strings to mark by hand, so I can say how often the check is right.</li>
@@ -242,10 +242,10 @@ __VIEWER_CSS__
       </ol>
 
       <h3>How I worked with AI</h3>
-      <p>I built this with Claude Code. I wrote the rules it works to in AGENTS.md: the words the
+      <p>I built this with Claude Code. I wrote the instructions it works to in AGENTS.md: the words the
         project uses, what code may never write, and what to ask me before doing. Claude wrote
         most of the code. I decided what each tool should do, made the decisions about words, and
-        approved every change before it merged. Tests keep the three copies of the rules giving
+        approved every change before it merged. Tests keep the three copies of the matching giving
         the same answers.</p>
 
       <h3>What I left out</h3>
@@ -254,7 +254,7 @@ __VIEWER_CSS__
         outside.</p>
 
       <h3>What's next</h3>
-      <p>Marking the precision sample, so the Check tab shows how often each kind of rule is
+      <p>Marking the precision sample, so the Check tab shows how often each kind of problem is
         right. The code, the data, and AGENTS.md are
         <a href="https://github.com/kieranforde1/perplexity-content-design-tools" target="_blank" rel="noopener noreferrer">on GitHub</a>.</p>
     </div>
@@ -268,7 +268,7 @@ __VIEWER_CSS__
     <div class="table-wrap" tabindex="0" role="region" aria-label="Precision sample table">
       <table>
         <thead><tr>
-          <th scope="col">Rule</th><th scope="col">String</th><th scope="col">Real problem?</th>
+          <th scope="col">Term or pattern</th><th scope="col">String</th><th scope="col">Real problem?</th>
           <th scope="col">Note</th>
         </tr></thead>
         <tbody id="precision-rows"></tbody>
@@ -305,7 +305,7 @@ __VIEWER_CSS__
     <div class="table-wrap" tabindex="0" role="region" aria-label="Glossary proposals table">
       <table>
         <thead><tr>
-          <th scope="col">Term</th><th scope="col">Review</th><th scope="col">Rule</th>
+          <th scope="col">Term</th><th scope="col">Review</th><th scope="col">Status</th>
           <th scope="col">Use instead</th><th scope="col">Definition</th><th scope="col">Based on</th>
           <th scope="col">Note</th><th scope="col">Evidence</th>
         </tr></thead>

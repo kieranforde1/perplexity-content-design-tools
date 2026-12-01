@@ -158,8 +158,8 @@ Each of these came from the owner. Don't undo one without asking, and update the
 - **The viewer source is three files (2026-11-30).** `viewer.html`, `viewer.css` and
   `viewer.js`. `content view` pastes them, and `viewer_check.js`, into one page, so the
   built page still works offline.
-- **One set of rules (2026-11-30).** `src/content/matching.py` is the only Python copy of
-  the matching rules. The skill's script carries it word for word. The viewer's
+- **One set of matching (2026-11-30).** `src/content/matching.py` is the only Python copy of
+  the matching. The skill's script carries it word for word. The viewer's
   JavaScript copy is held to it by a test over every committed excerpt. Phrases that
   contain a glossary word but mean something else live once, in the config's
   `check.other_things`, and the check, the skill and the viewer all read them.
@@ -181,7 +181,7 @@ Each of these came from the owner. Don't undo one without asking, and update the
   Its "What's next" line changes once the precision sample is marked.
 - **The overview's five steps (2026-12-02)** are the owner's words, in the first person:
   Collect, Define, Check, Patterns and Skills. Step names stay one word. The README's
-  "How it works" and the About tab's rules match them. App strings are "transcribed from
+  "How it works" and the About tab's list match them. App strings are "transcribed from
   screenshots", not "typed in". The page opens with an "Unofficial prototype, built by
   Kieran Forde" banner linking the owner's portfolio.
 - **Glossary reasons (2026-12-02).** `glossary.csv` has a `reason` column, and the check
@@ -197,7 +197,7 @@ Each of these came from the owner. Don't undo one without asking, and update the
   versions, the one on the most pages first, each with its pages, then the suggested
   string. In a version, the words the suggested string doesn't use are underlined,
   ignoring capitals. The Check tab's marks keep their fill, because there a mark is a
-  broken rule, not a difference. Versions are put together by the strings table's `hash`,
+  problem, not a difference. Versions are put together by the strings table's `hash`,
   which the committed copy keeps for every row. The committed copy also keeps one excerpt
   for each version (13 more), so the public copy shows them all, and a test checks that
   the versions match the `variants` and `pages` columns.
@@ -218,12 +218,12 @@ Each of these came from the owner. Don't undo one without asking, and update the
 | `src/content/review.py` | The local review page, which saves a person's edits |
 | `src/content/typed.py` | Rules for typed app strings, used by `content typed`, extract and review |
 | `src/content/glossary.py` | Rules for the glossary, used by `content glossary --check` and by applying proposals |
-| `src/content/matching.py` | The only copy of the matching rules (how a term is found and judged). Standard library only. `check` and `terms` import it, and `content skill` pastes it into the skill's script |
+| `src/content/matching.py` | The only copy of the matching (how a term is found and judged). Standard library only. `check` and `terms` import it, and `content skill` pastes it into the skill's script |
 | `src/content/check.py` | `content check`: tests the public text against the glossary and the patterns table |
 | `src/content/precision.py` | `content sample`: draws flagged strings for a person to mark, and scores the marks |
 | `src/content/evidence.py` | Decides which excerpts are committed |
-| `src/content/skill.py`, `skill_template.md`, `skill_check_text.py` | `content skill`: builds the pplx-content skill from the template, the check script and matching.py's rules |
-| `src/content/viewer_check.js` | The Try it box: a JavaScript copy of the rules, held to the Python answers by a test over every committed excerpt |
+| `src/content/skill.py`, `skill_template.md`, `skill_check_text.py` | `content skill`: builds the pplx-content skill from the template, the check script and matching.py's matching |
+| `src/content/viewer_check.js` | The Try it box: a JavaScript copy of the matching, held to the Python answers by a test over every committed excerpt |
 | `data/<target>/` | Committed outputs: the public strings table, terms, term candidates, typed app strings, patterns, front-page headlines |
 | `pplx-content/` | The generated skill, named by the config's `skill.name`. Committed, never edited by hand |
 | `tests/` | One test file per step, plus checks on the committed data |
@@ -237,15 +237,19 @@ wording breaks this, flag it in the reply before using it.
 
 - **string**: one row of the strings table, a piece of text from a page or the app.
 - **term**: a word or name in the glossary.
-- **rule**: a glossary row or a pattern. A string *breaks* a rule.
-- **problem**: one string breaking one rule, as the script, the test box and
+- **term or pattern**: what a string can have a problem with. A word to avoid, a retired
+  name or a different spelling is a problem with a term. A message said in different words
+  is a problem with a pattern. Say "words to avoid" for the glossary's `avoid` rows, and
+  don't call any of these a "rule" in the viewer or the docs. In code, `rule` still names a
+  term or pattern (`check_rules`, `data.rules`).
+- **problem**: one string having a problem with one term or pattern, as the script, the test box and
   `--baseline` report it.
-- **finding**: one row of `findings.csv`, which groups a rule's problems by surface.
+- **finding**: one row of `findings.csv`, which groups the problems with one term or pattern by surface.
 - **pattern**: a message said in more than one place, with one shared string to reuse.
 - **retired**: what the tools, the viewer and the docs call a glossary row whose status
   is `deprecated` (the glossary's value stays `deprecated`). A finding about one has the
   category `retired name`.
-- **the check**: `content check` and the rules it runs. **The tools**: the whole repo.
+- **the check**: `content check` and the matching it runs. **The tools**: the whole repo.
   Don't call either "the audit".
 
 ### Data contracts

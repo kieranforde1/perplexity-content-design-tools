@@ -322,7 +322,7 @@
       if (p.decision === o[0]) option.selected = true;
       decision.appendChild(option);
     });
-    var status = choiceSelect("Rule for " + p.term, data.allowed.glossary_status, p.status);
+    var status = choiceSelect("Status for " + p.term, data.allowed.glossary_status, p.status);
     var useInstead = el("input", { type: "text", "aria-label": "Use instead of " + p.term, maxlength: "400" });
     useInstead.value = p.use_instead;
     var definition = el("textarea", { "aria-label": "Definition of " + p.term, maxlength: "400" });
@@ -416,7 +416,7 @@
     });
   });
 
-  // Test a line of copy: the same rules as the pplx-content skill's check_text.py, run on pasted text.
+  // Test a line of copy: the same matching as the pplx-content skill's check_text.py, run on pasted text.
   var tryText = document.getElementById("try-text");
   var tryStatus = document.getElementById("try-status");
   var tryResult = document.getElementById("try-result");
@@ -472,7 +472,7 @@
   }
 
   // How often the check is right, from strings a person marked by hand. Said once, above
-  // the rules, and only once some are marked.
+  // the table, and only once some are marked.
   var precisionKinds = Object.keys(data.precision || {});
   if (precisionKinds.length) {
     var right = 0, marked = 0;
@@ -486,7 +486,7 @@
     note.hidden = false;
   }
 
-  // Check: one row per rule, in the order `content view` sorts them.
+  // Check: one row per term or pattern, in the order `content view` sorts them.
   var rules = data.rules || [];
   var ruleSearch = document.getElementById("rule-search");
   var ruleCategory = document.getElementById("rule-category");
@@ -496,7 +496,7 @@
   Object.keys(ruleSurfaces).sort().forEach(function (s) {
     ruleSurface.appendChild(el("option", { value: s, text: label(SURFACE_LABELS, s) }));
   });
-  // Only the kinds of rule that something breaks are offered, in reading order.
+  // Only the kinds of problem that something has are offered, in reading order.
   data.allowed.finding_category.filter(function (c) {
     return rules.some(function (r) { return r.categories.indexOf(c) !== -1; });
   }).forEach(function (c) { ruleCategory.appendChild(el("option", { value: c, text: label(CATEGORY_LABELS, c) })); });
@@ -541,7 +541,7 @@
     });
   }
 
-  // The words that break the rule are underlined, and say why on hover or focus.
+  // The words with a problem are underlined, and say why on hover or focus.
   function flaggedParts(parts, r) {
     return parts.map(function (part) {
       if (!part[1]) return document.createTextNode(part[0]);

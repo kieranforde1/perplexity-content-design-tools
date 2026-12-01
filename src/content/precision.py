@@ -4,7 +4,7 @@ A check that flags the wrong words gets switched off, so its accuracy has to be 
 not claimed. This draws a fixed sample of flagged strings into
 `data/<target>/precision_sample.csv`. A person marks each one in the `right` column:
 `yes` if the string really breaks the rule, `no` if the check is wrong. `content sample
---score` then counts, for each kind of rule, how many of the marked strings were right.
+--score` then counts, for each kind of problem, how many of the marked strings were right.
 The viewer shows the same counts on the Check tab.
 
 The draw is the same every time (a fixed seed over the findings in a fixed order), and it
@@ -24,7 +24,7 @@ from content.config import Target
 COLUMNS = ("standard_id", "category", "string_id", "flagged", "source_url", "right", "note")
 ANSWERS = ("yes", "no")
 SIZE = 100
-# Every kind of rule gets at least this many strings, so a small kind still gets a score.
+# Every kind of problem gets at least this many strings, so a small kind still gets a score.
 MIN_PER_CATEGORY = 5
 SEED = 20261130
 
