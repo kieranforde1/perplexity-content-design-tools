@@ -844,7 +844,8 @@
   }
 
   function step(lead, rest) {
-    return el("li", {}, [el("strong", { text: lead }), document.createTextNode(" " + rest)]);
+    var parts = typeof rest === "string" ? [document.createTextNode(" " + rest)] : rest;
+    return el("li", {}, [el("strong", { text: lead })].concat(parts));
   }
 
   function renderOverview() {
@@ -857,17 +858,23 @@
     var steps = document.getElementById("steps");
     [
       step("Collect.", "I crawled content from " + plural(o.pages, "public Perplexity page", "public Perplexity pages") +
-        " and added " + plural(o.app_strings, "content string", "content strings") +
+        " and added " + plural(o.app_strings, "string", "strings") +
         " from the app, transcribed from screenshots. That makes " + formatNumber(o.strings) + " strings in all."),
-      step("Define.", "I built a database of the major terms used across Perplexity content, and took some " +
-        "informed guesses at their definitions and the terms you want to avoid."),
-      step("Check.", "This tool checks all of those strings against the terminology database. " +
-        formatNumber(o.breaking_strings) + " of them break at least one rule, for example by using a word the database says to avoid."),
+      step("Define.", "I built a glossary of the major terms used across Perplexity content, and took some " +
+        "informed guesses at their definitions and the words to avoid."),
+      step("Check.", "This tool checks all of those strings against the glossary. " +
+        formatNumber(o.breaking_strings) + " of them break at least one rule, for example by using a word the glossary says to avoid."),
       step("Patterns.", "It also looks at places where similar messages are said using different words. " +
         "I built " + plural(o.patterns, "prototype pattern", "prototype patterns") +
         ", each with one string to reuse."),
-      step("Skills.", "The check is also packaged as a skill. Anyone at Perplexity can run it on UI text in a " +
-        "prototype or in code, to catch term and pattern problems before they ship.")
+      step("Skills.", [
+        document.createTextNode(" The check is also packaged as a "),
+        el("a", { href: "https://github.com/kieranforde1/perplexity-content-design-tools/tree/main/pplx-content",
+          target: "_blank", rel: "noopener noreferrer", text: "skill" }),
+        document.createTextNode(". Anyone at Perplexity can run it on UI text in a prototype or in code, to catch " +
+          "term and pattern problems before they ship. Its script fails when it finds a problem, so it can also be " +
+          "built into code reviews, such as PR checks, to keep bad terms from shipping.")
+      ])
     ].forEach(function (li) { steps.appendChild(li); });
 
     var headlines = data.headlines || [];

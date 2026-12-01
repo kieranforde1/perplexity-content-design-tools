@@ -122,7 +122,10 @@ cards and commit messages)
 
 ### Words this project uses
 
-Use these words, and only these, in code, docs, the viewer and commit messages:
+Use these words, and only these, in code, docs, the viewer and commit messages. Keep every
+page and doc consistent with them, with one word for each idea ("glossary", not
+"database" or "terminology database"; "string", not "content string"). If the owner's
+wording breaks this, flag it in the reply before using it.
 
 - **string**: one row of the strings table, a piece of text from a page or the app.
 - **term**: a word or name in the glossary.

@@ -71,8 +71,8 @@ Each of these came from the owner. Don't undo one without asking.
   `check.other_meaning_pages` in the config. A question for the team is still open:
   whether "Ask thread", used in one 2026 Help article, is a deliberate sub-type.
 - **The viewer leads with the system (2026-11-30).** It's titled "Perplexity content
-  standards". The Overview shows how it works, the test box and where the rules run (site,
-  draft, pre-commit and CI), then the site findings under "Evidence from the public site".
+  design tools". The Overview shows how it works and the test box, then the site findings
+  under "What the check found". The "Where the rules run" section was removed on 2026-12-01.
 - **Paused commands fail (2026-11-30).** `recommend`, `style` and `tone` print "Not built
   yet" and exit 2, so a script can't mistake them for a success.
 - **Plain names (2026-11-30).** The command and package are `content`, not `audit`. A

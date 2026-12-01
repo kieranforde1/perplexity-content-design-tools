@@ -132,10 +132,6 @@
   .secondary:hover { border-color: var(--accent); }
   .more-cards { margin-top: 24px; }
   #more-cards { margin-top: 16px; }
-  .places { max-width: 70ch; margin: 0; }
-  .places dt { font-weight: 600; margin-top: 16px; }
-  .places dd { margin: 4px 0 0; }
-  .places code { white-space: nowrap; }
   .footnote { color: var(--muted); font-size: 14px; margin-top: 48px; }
 
   /* About */

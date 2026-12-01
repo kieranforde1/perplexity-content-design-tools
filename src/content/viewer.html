@@ -11,7 +11,7 @@ __VIEWER_CSS__
 </style>
 </head>
 <body>
-<div class="banner" id="banner">Unofficial prototype, built by Kieran Forde</div>
+<div class="banner" id="banner">Unofficial prototype, built by <a href="https://kieran-forde.vercel.app/" target="_blank" rel="noopener noreferrer">Kieran Forde</a></div>
 <header>
   <h1 id="title">__COMPANY__ content design tools</h1>
   <p class="lede" id="lede">Content rules and tools to build content standards into design systems at __COMPANY__.</p>
@@ -49,22 +49,7 @@ __VIEWER_CSS__
       <div class="try-result" id="try-result" hidden></div>
       <ul class="try-problems" id="try-problems"></ul>
     </div>
-    <h2>Where the rules run</h2>
-    <p class="prose">One set of rules, from the glossary and the patterns, runs in three places. A term
-      flagged on the site is flagged in a draft too.</p>
-    <dl class="places">
-      <dt>On the public site</dt>
-      <dd><code>content check</code> tests every collected string. With <code>--baseline</code>, it
-        fails only on strings that break a rule the committed findings don't already list, so it can run before
-        the backlog is fixed.</dd>
-      <dt>In a draft</dt>
-      <dd>The <a href="https://github.com/kieranforde1/perplexity-content-design-tools/tree/main/pplx-content" target="_blank" rel="noopener noreferrer">pplx-content skill</a> gives a writer, or an AI writing tool, the glossary, the strings
-        to reuse, and <code>check_text.py</code>, which checks Markdown, text, and JSON strings files.</dd>
-      <dt>Before a commit and in CI</dt>
-      <dd>A pre-commit hook runs the same script on a product repo's copy and blocks a commit that
-        breaks a rule. This repo's CI runs it on a sample strings file.</dd>
-    </dl>
-    <h2 id="headlines-heading">Evidence from the public site</h2>
+    <h2 id="headlines-heading">What the check found</h2>
     <div class="cards" id="headline-cards"></div>
     <div class="more-cards" id="more-cards-wrap" hidden>
       <button class="secondary" type="button" id="more-cards-button" aria-expanded="false" aria-controls="more-cards">Show more</button>
