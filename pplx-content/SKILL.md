@@ -70,7 +70,7 @@ The surface decides the track, and the track decides what matters most.
 
 ## Terms
 
-`references/glossary.csv` has 106 terms. 9 come from Perplexity's own pages, 64 from how its public text uses them, and 33 are the reviewer's suggestions.
+`references/glossary.csv` has 107 terms. 9 come from Perplexity's own pages, 64 from how its public text uses them, and 34 are the reviewer's suggestions.
 
 ### Retired names
 
@@ -113,8 +113,9 @@ The surface decides the track, and the track decides what matters most.
 | master | main switch, main toggle |
 | sanity check | quick check |
 | sidecar | Assistant panel |
+| slave | secondary |
 | thread | session |
-| whitelist | allowlist |
+| whitelist | approved list |
 
 ## Patterns
 
@@ -269,7 +270,7 @@ Use these to test the skill. Most have an answer that the glossary or a pattern 
 pplx-content/
   SKILL.md               this file
   references/
-    glossary.csv         106 settled terms, words to avoid and retired names
+    glossary.csv         107 settled terms, words to avoid and retired names
     exceptions.csv       phrases that contain a term but name something else
     patterns.csv         9 patterns, each with a string to reuse
   scripts/

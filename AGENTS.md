@@ -2,9 +2,9 @@
 
 Read this before changing anything. It covers what the project is for, the rules it
 follows, where things live and how to work on it. [README.md](README.md) explains how to
-run it, [ROADMAP.md](ROADMAP.md) explains what's next, and [HANDOVER.md](HANDOVER.md) has
-the current state, the owner's decisions and how to set up a new computer. Update
-HANDOVER.md in the same pull request as any change it describes.
+run it and what to do next, and [ROADMAP.md](ROADMAP.md) explains what's later. The
+owner's decisions are in "Decisions to keep" below. Update one in the same pull request as
+the change it describes.
 
 ## What this project is for
 
@@ -12,13 +12,15 @@ Content rules for a company's published product language, built from the outside
 rather than a one-off report. Perplexity is the first target. The tool is meant to show
 a systematic way of solving content problems:
 
-1. Collect public text into one table, with a source link for every piece.
-2. Find the terms and show where the wording varies.
-3. Check the public text against the settled terms, the same way every time.
-4. Group messages said in more than one place into patterns, each with one string to
+1. **Collect** public text into one table, with a source link for every piece.
+2. **Define** the terms: find them, show where the wording varies, and settle them in a
+   glossary.
+3. **Check** the public text against the glossary, the same way every time.
+4. **Patterns:** group messages said in more than one place, each with one string to
    reuse.
+5. **Skills:** turn the glossary and the patterns into a skill that checks new text.
 
-All four steps are built. A person settles the terms in a glossary and picks the real
+All five steps are built. A person settles the terms in a glossary and picks the real
 patterns, and `content check` tests the public text against both. `content skill` turns the
 glossary and the patterns into the pplx-content skill that a writer, or an AI writing
 tool, uses on new text. Recommendations, tone and style are paused. Their designs are
@@ -93,6 +95,110 @@ cards and commit messages)
   `right` and `note` columns of `precision_sample.csv`)
 - run `content terms` while the review page may be in use: it rewrites `terms.csv` and can
   overwrite edits saved during the run
+
+## Decisions to keep
+
+Each of these came from the owner. Don't undo one without asking, and update the entry in the pull request that changes it.
+
+- **Publishing.** Pages stays published with the noindex tag. The repo has no homepage
+  link, and nothing in the repo links to the Pages address. GitHub set the homepage on
+  its own after the rename, and it was cleared on 2026-11-28, so check it after any repo
+  setting change. Any pull request that changes the viewer or committed data rebuilds
+  `docs/index.html` (see "Rebuild the Pages copy" below). `test_pages` enforces it.
+- **The front-page cards are hand-written** (`data/perplexity/headlines.csv`). Whenever
+  the data changes, re-check every number and claim on each card, and list any that
+  moved for the owner to approve before the link is shared. All 14 were checked on
+  2026-11-30. Two were rewritten with the owner's go-ahead: "Help still calls some
+  sessions threads" (32 help strings on 19 pages) and "One help article calls the Free
+  plan Standard" (the second article said "standard plan availability", which isn't
+  the Free plan).
+- **Precision sample (2026-11-30).** `data/perplexity/precision_sample.csv` was drawn
+  once (seed 20261130). It's the owner's to mark. Never redraw or overwrite it. Its
+  strings count toward the excerpt cap, which leaves 38 spare.
+- **Sources (2026-11-27).** Third-party public pages can be read as research. Only
+  first-party pages go into the data. See AGENTS.md.
+- **Sources added (2026-11-27).** The company's product changelog (49 entries plus the
+  index) and 21 hub guides. Page footers are skipped by the extractor, because the same
+  footer links counted once per page swamped the real uses.
+- **Spelling (2026-11-27).** US spelling throughout, except the company's own text and the
+  `aria-labelledby` attribute.
+- **Repo name (2026-11-28).** `perplexity-content-design-tools`. The local folder can keep
+  its old name.
+- **The sign-in pattern (2026-11-27).** `api-console-sign-in` is rejected in
+  `pattern_proposals.csv`. It describes two near-copy pages, not a message to users. It
+  isn't a front-page card either.
+- **Instructions aren't replacements (2026-11-27).** `simply`, `robust` and
+  `comprehensive` keep `use_instead` blank, with the instruction in the definition.
+- **Space (2026-11-30).** The definition notes that existing Spaces moved to Projects
+  automatically.
+- **Pro Search (2026-11-30).** It's applied automatically, not switched on. The card asks
+  whether the free limit is five a day or three, because two pages disagree.
+- **"Turned off by your organization" (2026-11-30).** No change to that pattern.
+- **Thread and session (2026-11-30).** "Session" is the word people see for a saved
+  conversation. "Thread" is right for the API's thread objects and for threads in other
+  apps (Slack, Teams, email, Jira). Those pages are listed under
+  `check.other_meaning_pages` in the config. A question for the team is still open:
+  whether "Ask thread", used in one 2026 Help article, is a deliberate sub-type.
+- **The viewer leads with the system (2026-11-30).** It's titled "Perplexity content
+  design tools". The Overview shows how it works and the test box, then the site findings
+  under "What the check found". The "Where the rules run" section was removed on 2026-12-01.
+- **Paused commands fail (2026-11-30).** `recommend`, `style` and `tone` print "Not built
+  yet" and exit 2, so a script can't mistake them for a success.
+- **Plain names (2026-11-30).** The command and package are `content`, not `audit`. A
+  row of the strings table is a "string" everywhere, in code too: `strings.csv`,
+  `strings.py`, the `string_ids` column of `findings.csv` and `string_id` in the
+  precision sample. `FETCH_CONTACT` replaced `AUDIT_CONTACT`. The words the project uses
+  are listed in AGENTS.md under "Words this project uses". Don't call the tools "the
+  audit".
+- **`term_candidates.csv` stays committed (2026-11-30).** It's the record of why each
+  candidate term was kept or rejected, so nothing is dropped silently. It holds counts
+  and reasons, not page text.
+- **The viewer source is three files (2026-11-30).** `viewer.html`, `viewer.css` and
+  `viewer.js`. `content view` pastes them, and `viewer_check.js`, into one page, so the
+  built page still works offline.
+- **One set of rules (2026-11-30).** `src/content/matching.py` is the only Python copy of
+  the matching rules. The skill's script carries it word for word. The viewer's
+  JavaScript copy is held to it by a test over every committed excerpt. Phrases that
+  contain a glossary word but mean something else live once, in the config's
+  `check.other_things`, and the check, the skill and the viewer all read them.
+- **Retired, everywhere (2026-12-01).** The check's category for a retired name is
+  `retired name`, in `findings.csv`, `precision_sample.csv`, the script's output and the
+  Try it box. The glossary's status value stays `deprecated`.
+- **Term statuses describe the term (2026-12-01).** On the Source data tab, a term with
+  a question for the team shows "Open question", not "Needs a decision", because a term
+  can be accepted and still have a question open.
+- **Two pattern strings rewritten (2026-12-01).** `turned-off-by-organization` gives the
+  status, then the next step: "Turned off by your organization. Ask your organization
+  admin to turn it on." `enterprise-data-protection` names only controls a reader can
+  check and leaves `[named controls]` for the team. Its training sentence stays passive
+  on purpose (see its note). The skill no longer says it skips all privacy wording: it
+  skips new commitments, and uses a pattern's string for one already made.
+- **The About tab (2026-12-01)** is the owner's account of how the tools were made, in
+  the first person. It lives in `viewer.html`. Its three counts come from
+  `term_candidates.csv`, `terms.csv` and the precision sample, so they follow a re-run.
+  Its "What's next" line changes once the precision sample is marked.
+- **The overview's five steps (2026-12-02)** are the owner's words, in the first person:
+  Collect, Define, Check, Patterns and Skills. Step names stay one word. The README's
+  "How it works" and the About tab's rules match them. App strings are "transcribed from
+  screenshots", not "typed in". The page opens with an "Unofficial prototype, built by
+  Kieran Forde" banner linking the owner's portfolio.
+- **Glossary reasons (2026-12-02).** `glossary.csv` has a `reason` column, and the check
+  says it in each message: "Don't use 'comprehensive', because it doesn't say what's
+  covered." Rows without one skip the "because". The owner wrote the reasons for
+  `whitelist`, `master`, `sanity check`, `blind`, `kill`, `leverage`, `leveraging` and
+  `simply`. The Try it box no longer shows line and column.
+- **One word per idea (2026-12-02).** "Glossary", not "database"; "string", not "content
+  string". Flag any wording from the owner that breaks the list in AGENTS.md.
+- **Card retitled (2026-12-01).** "The audit key has two names" became "The audit log
+  API key has two names", which uses the glossary's term. No numbers on the cards moved.
+- **Patterns read as before and after (2026-12-01).** Each pattern lists today's
+  versions, the one on the most pages first, each with its pages, then the suggested
+  string. In a version, the words the suggested string doesn't use are underlined,
+  ignoring capitals. The Check tab's marks keep their fill, because there a mark is a
+  broken rule, not a difference. Versions are put together by the strings table's `hash`,
+  which the committed copy keeps for every row. The committed copy also keeps one excerpt
+  for each version (13 more), so the public copy shows them all, and a test checks that
+  the versions match the `variants` and `pages` columns.
 
 ## Where things live
 
@@ -246,6 +352,19 @@ Run all three before committing. CI runs them on every pull request.
 - **Commit messages say why** the change was made. The diff already shows what changed.
 - **Check `git config user.email` before committing.** Commits must use the owner's
   personal identity for this repo.
+- **This is a personal project**, outside any employer's systems. Push and use `gh` as the
+  owner's personal GitHub account, and never use an employer's tools or build system.
+- **Commits use the owner's GitHub noreply address.**
+- **CI doesn't start on its own for pull requests.** Run `gh workflow run ci.yml --ref <branch>`.
+- **Merge pull requests with merge commits, only after the owner says yes.**
+- **Rebuild the live page** in any pull request that changes the viewer or committed data,
+  or `test_pages` fails:
+
+  ```bash
+  uv run content view --target perplexity --evidence-only
+  cp viewer/perplexity/evidence.html docs/index.html
+  ```
+
 - **Fetch needs `FETCH_CONTACT` set.** Most work doesn't need fetch at all: `extract`,
   `terms`, `view` and `review` all run from the cache and the committed data.
 - **New behavior gets a test.** Fixtures in `tests/fixtures/` are invented examples, not

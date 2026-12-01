@@ -59,8 +59,9 @@ My organization,use,,,"Not a feature: the phrase comes from the help article tit
 Sonar,deprecated,Agent API,"it's retired, and its features moved to the Agent API","Perplexity's earlier API for search-backed answers. It's retired, and its features moved to the Agent API.",published,https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview.md
 portal,avoid,API Console,it's another name for the API Console,"Another name for the API Console: both point to console.perplexity.ai. This glossary uses ""API Console"".",recommendation,
 disable,avoid,turn off,'turn off' is plainer and pairs with 'turn on',"To switch off a setting or feature, for yourself or for an organization. This glossary uses ""turn off"": it's plainer and pairs with ""turn on"". When it's about people's access, ""don't allow"" may fit better. Leave code values and API flags as they are.",recommendation,
-whitelist,avoid,allowlist,it can carry racial connotations,,observed,https://www.perplexity.ai/help-center/en/articles/14092010-configuring-network-firewall-policy-for-computer.md
+whitelist,avoid,approved list,it can carry racial connotations,,observed,https://www.perplexity.ai/help-center/en/articles/14092010-configuring-network-firewall-policy-for-computer.md
 master,avoid,"main switch, main toggle",it can carry racial connotations,,recommendation,
+slave,avoid,secondary,it can carry racial connotations,,recommendation,
 sanity check,avoid,quick check,it can carry ableist connotations,,recommendation,
 blind,avoid,"gaps, can't see",it can carry ableist connotations,,recommendation,
 kill,avoid,"stop, end",it's unnecessarily violent,,recommendation,

@@ -85,8 +85,24 @@ the check, the script and the viewer's test box all skip them.
 
 ## Status
 
-All four steps and the skill work. Scoring tone across the product is planned for later.
-See [ROADMAP.md](ROADMAP.md).
+All five steps work. Scoring tone across the product is planned for later. See
+[ROADMAP.md](ROADMAP.md).
+
+Next, in order:
+
+1. **Mark the precision sample.** Run `uv run content review --target perplexity`, open the
+   Precision sample tab and mark each string yes (a real problem) or no (the check is
+   wrong), with a note where the answer isn't obvious. Then run `content sample --score`,
+   rebuild the live page (see "Keep the work safe") and record the score in
+   [EVALS.md](EVALS.md).
+2. **Before the link is shared:** re-check every front-page card in
+   `data/perplexity/headlines.csv` against the data.
+
+Questions only the Perplexity team can answer, shown in the viewer:
+
+- Is "Pro Search" a name people should still learn, or only a plan limit?
+- Is the free Pro Search limit five a day or three?
+- Is "Ask thread" a deliberate name?
 
 [EVALS.md](EVALS.md) has the evals, which test whether the tools give right answers. The
 first, how often the check is right, is ready to score. Three more are planned.
@@ -202,6 +218,29 @@ wrong) in the `right` column. The Check tab then shows how often each kind of ru
 right. `sample` never overwrites the file, because the marks in it are a person's. To
 mark it, run `content review` and open the Precision sample tab, or edit the CSV in a
 spreadsheet.
+
+## Keep the work safe
+
+- **`cache/` has the only full copy of the crawl.** It's gitignored, because the repo
+  commits evidence (20 words at most per string), not a copy of the company's pages. The
+  capture from 2026-11-25 to 27 lives on the owner's computer. Back it up. A new
+  `content fetch` takes today's pages, so the numbers and the cards may move a little.
+  Everything except `fetch`, `extract`, `terms` and `patterns` runs from the committed data.
+- **Set up another computer.** Run `uv sync`. If uv is set to a company package index
+  (look for `UV_DEFAULT_INDEX` or `UV_CONSTRAINT`), use public PyPI instead:
+  `env -u UV_CONSTRAINT -u UV_BUILD_CONSTRAINT UV_DEFAULT_INDEX=https://pypi.org/simple uv sync`.
+  Install Node, because the test that holds the viewer's JavaScript to the Python rules
+  is skipped without it. Then run `uv run pytest -q`, `uv run ruff check .` and
+  `uv run mypy`.
+- **Rebuild the live page** after any change to the viewer or committed data:
+
+  ```bash
+  uv run content view --target perplexity --evidence-only
+  cp viewer/perplexity/evidence.html docs/index.html
+  ```
+
+- **The viewer is published** with GitHub Pages from `docs/` on `main`, with a noindex tag.
+  The repo has no homepage link, so check the setting after any repo setting change.
 
 ## The strings table
 
