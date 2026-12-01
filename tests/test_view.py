@@ -99,7 +99,7 @@ def test_glossary_and_rules_are_included(tmp_path: Path) -> None:
     assert data["glossary"] == glossary.read(target.glossary)
     assert data["rules"] == [{
         "standard_id": "glossary:Search API", "kind": "write", "term": "Search API",
-        "use_instead": "", "wording": "", "forms": ["search API"],
+        "use_instead": "", "reason": "", "message": "", "wording": "", "forms": ["search API"],
         "categories": ["capitalization"], "count": 2, "surfaces": ["docs"],
         # "Search API" is the glossary form, so nothing in this string is marked.
         "strings": [{

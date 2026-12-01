@@ -60,29 +60,40 @@ __VIEWER_CSS__
 
   <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
     <h2 class="sr-only">Check</h2>
-    <p class="intro">Each row is a rule from the glossary or the patterns, with the public strings
-      that break it. Run on the same text, the check always gives the same result.</p>
+    <p class="intro">Where public text breaks the glossary or a pattern. Open a row to see the
+      strings, then change the wording in the product, or tell the team if the glossary is wrong.</p>
+    <section class="found" aria-labelledby="found-heading">
+      <h3 id="found-heading">Problems found</h3>
+      <p id="found-line"></p>
+      <div class="tiles" id="rule-tiles"></div>
+    </section>
     <p class="notice" id="precision-note" hidden></p>
     <p class="notice" id="check-notice" hidden>Where a string's text isn't in this copy, its page is linked instead.</p>
     <div class="controls">
-      <label for="rule-search" class="sr-only">Search rules</label>
-      <input type="search" id="rule-search" placeholder="Search rules or terms">
-      <label for="rule-category" class="sr-only">Kind of rule</label>
-      <select id="rule-category"><option value="">All kinds of rule</option></select>
+      <label for="rule-search" class="sr-only">Search the check</label>
+      <input type="search" id="rule-search" placeholder="Search terms or patterns">
+      <label for="rule-category" class="sr-only">Kind of problem</label>
+      <select id="rule-category"><option value="">All kinds of problem</option></select>
       <label for="rule-surface" class="sr-only">Where</label>
       <select id="rule-surface"><option value="">Everywhere</option></select>
       <span class="count" id="rule-count" aria-live="polite"></span>
     </div>
-    <ol class="rules" id="rule-list"></ol>
-    <p class="empty" id="rule-empty" hidden>No rules match.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Check table">
+      <table class="check-table">
+        <thead><tr>
+          <th scope="col">Term or pattern</th><th scope="col">Kind of problem</th>
+          <th scope="col">What to do</th><th scope="col">Where</th><th scope="col">Strings</th>
+        </tr></thead>
+        <tbody id="rule-list"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="rule-empty" hidden>Nothing matches.</p>
   </section>
 
   <section role="tabpanel" id="panel-patterns" aria-labelledby="tab-patterns" hidden>
     <h2 class="sr-only">Patterns</h2>
-    <p class="intro">Some messages appear on many pages in slightly different words. Each pattern
-      lists today's versions, the most common first, and suggests one string to reuse, so a
-      change made once reaches every page. Marked words are ones the suggested string doesn't
-      use.</p>
+    <p class="intro">Messages that are said in more than one place, each with one string to reuse.
+      Review each suggested string, answer the question for the team, and check today's versions.</p>
     <div class="filter-note" id="pattern-filter" hidden>
       <span class="count" id="pattern-count"></span>
       <button class="linkish" type="button" id="pattern-clear"></button>
@@ -93,7 +104,7 @@ __VIEWER_CSS__
 
   <section role="tabpanel" id="panel-glossary" aria-labelledby="tab-glossary" hidden>
     <h2 class="sr-only">Glossary</h2>
-    <p class="intro">The terms a person settled, and why.</p>
+    <p class="intro">The terms a person settled, and why. Search a term to see what to write instead.</p>
     <div class="controls">
       <label for="glossary-search" class="sr-only">Search the glossary</label>
       <input type="search" id="glossary-search" placeholder="Search terms or definitions">
@@ -122,7 +133,7 @@ __VIEWER_CSS__
 
   <section role="tabpanel" id="panel-source" aria-labelledby="tab-source" hidden>
     <h2 class="sr-only">Source data</h2>
-    <p class="intro">What the rules are built from.</p>
+    <p class="intro">The terms and strings the check is built from. Use it to see where a term came from.</p>
     <p class="notice" id="notice" hidden></p>
     <div class="toggle" role="group" aria-label="Table to show">
       <button type="button" id="show-terms" aria-pressed="true" aria-controls="source-terms">Terms</button>

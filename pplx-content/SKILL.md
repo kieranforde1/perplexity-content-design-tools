@@ -98,7 +98,7 @@ The surface decides the track, and the track decides what matters most.
 | Auto reload, auto top-up | automatic top-up |
 | blind | gaps, can't see |
 | Browser Agent (Comet Assistant) Queries, browser agent queries | Comet Assistant queries |
-| comprehensive, Enterprise-grade, robust, simply | Reword without it |
+| comprehensive | complete, full |
 | disable | turn off |
 | Disabled | turned off |
 | disabling | turning off |
@@ -106,11 +106,13 @@ The surface decides the track, and the track decides what matters most.
 | Enabled | turned on |
 | enabling | turning on |
 | Enterprise admin, Enterprise administrator, org admin, organization administrator | organization admin |
+| Enterprise-grade, simply | Reword without it |
 | Free (Standard) plan, free Standard tier | Free plan |
 | kill | stop, end |
 | leverage | use |
 | leveraging | using |
 | master | main switch, main toggle |
+| robust | reliable |
 | sanity check | quick check |
 | sidecar | Assistant panel |
 | slave | secondary |

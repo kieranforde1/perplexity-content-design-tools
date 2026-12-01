@@ -508,35 +508,30 @@
     if (words.length < 3) return words.join(" or ");
     return words.slice(0, -1).join(", ") + ", or " + words[words.length - 1];
   }
+  function optionsOf(r) {
+    return (r.use_instead || "").split(",").map(function (o) { return o.trim(); }).filter(Boolean);
+  }
 
-  // The rule in a few words, built only from the glossary and the patterns table.
-  function ruleStatement(r) {
-    if (r.kind === "pattern") {
-      return el("span", { className: "rule-text" }, [
-        el("span", { text: "Use one string: " }),
-        el("span", { className: "rule-wording", text: r.wording })
-      ]);
-    }
+  // What to do about a term or pattern, in a few words.
+  function ruleAction(r) {
+    var options = optionsOf(r);
+    if (r.kind === "pattern") return "Use the suggested string (see Patterns)";
     if (r.kind === "write") {
-      return el("span", { className: "rule-text" }, [
-        el("span", { text: "Write " }),
-        el("span", { className: "rule-term", text: quoted(r.term) }),
-        r.forms.length ? el("span", { className: "rule-wrong", text: ", not " + listOf(r.forms.map(quoted)) }) : null
-      ]);
+      return "Write " + quoted(r.term) + (r.forms.length ? ", not " + listOf(r.forms.map(quoted)) : "");
     }
-    if (r.kind === "avoid") {
-      return el("span", { className: "rule-text" }, [
-        el("span", { text: "Avoid " }),
-        el("span", { className: "rule-term", text: quoted(r.term) })
-      ]);
-    }
-    // A word and what to use instead. The arrow is read out as words.
-    return el("span", { className: "rule-text" }, [
-      el("span", { className: "rule-term", text: r.term }),
-      el("span", { className: "rule-arrow", "aria-hidden": "true", text: " → " }),
-      el("span", { className: "sr-only", text: ": use " }),
-      el("span", { className: "rule-term", text: r.use_instead })
-    ]);
+    if (options.length) return "Replace with " + listOf(options.map(quoted));
+    return "Reword without " + quoted(r.term);
+  }
+
+  // The tooltip on a flagged word says the same as the script's message.
+  function flagTip(r, form) {
+    if (r.kind === "write") return "Write " + quoted(r.term) + ".";
+    var options = optionsOf(r);
+    var fix = options.length
+      ? "Use " + options.map(quoted).join(" or ") + " instead."
+      : "Reword without " + quoted(r.term) + ".";
+    var why = (r.reason || "").trim().replace(/\.+$/, "");
+    return "Don't use " + quoted(form) + (why ? ", because " + why : "") + ". " + fix;
   }
 
   // Text in parts, as the build cut it, with the marked parts in <mark>.
@@ -546,9 +541,19 @@
     });
   }
 
-  // A string with the words that break the rule marked.
-  function markedString(s) {
-    var text = el("div", {}, markedParts(s.parts));
+  // The words that break the rule are underlined, and say why on hover or focus.
+  function flaggedParts(parts, r) {
+    return parts.map(function (part) {
+      if (!part[1]) return document.createTextNode(part[0]);
+      return el("mark", { className: "flag", tabindex: "0" }, [
+        document.createTextNode(part[0]),
+        el("span", { className: "tip", text: flagTip(r, part[0]) })
+      ]);
+    });
+  }
+
+  function flaggedString(s, r) {
+    var text = el("div", {}, flaggedParts(s.parts, r));
     return el("li", {}, [text, s.source_url ? sourceLink(s.source_url) : null]);
   }
 
@@ -556,9 +561,24 @@
     return r.kind === "pattern" && patterns.some(function (p) { return p.pattern_id === r.term; }) ? r.term : null;
   }
 
-  function ruleRow(r) {
+  var STRINGS_SHOWN = 5;
+
+  // What opens under a row: the strings, five to start with.
+  function ruleBody(r) {
     var body = [];
-    if (r.strings.length) body.push(el("ul", { className: "rule-strings" }, r.strings.map(markedString)));
+    if (r.strings.length) {
+      var list = el("ul", { className: "rule-strings" }, r.strings.slice(0, STRINGS_SHOWN).map(function (s) { return flaggedString(s, r); }));
+      body.push(list);
+      var rest = r.strings.slice(STRINGS_SHOWN);
+      if (rest.length) {
+        var all = el("button", { className: "linkish", type: "button", text: "Show " + plural(rest.length, "more string", "more strings") });
+        all.addEventListener("click", function () {
+          rest.forEach(function (s) { list.appendChild(flaggedString(s, r)); });
+          all.hidden = true;
+        });
+        body.push(all);
+      }
+    }
     var more = r.more;
     if (more.strings) {
       var where = more.pages.length ? " on " + plural(more.pages.length, "page", "pages") : "";
@@ -576,18 +596,67 @@
       see.addEventListener("click", function () { openPattern(pattern); });
       body.push(el("div", { className: "pattern-actions" }, [see]));
     }
-    return el("li", { className: "rule" }, [
-      el("details", {}, [
-        el("summary", {}, [
-          ruleStatement(r),
-          el("span", { className: "rule-count", text: plural(r.count, "string", "strings") }),
-          el("span", { className: "rule-where" }, r.surfaces.map(function (s) {
-            return el("span", { className: "chip", text: label(SURFACE_LABELS, s) });
-          }))
-        ]),
-        el("div", { className: "rule-body" }, body)
-      ])
+    return el("div", { className: "rule-body" }, body);
+  }
+
+  // One term or pattern: a row, and a hidden row under it that opens to show its strings.
+  function ruleRows(r, index) {
+    var id = "rule-body-" + index;
+    var detail = el("tr", { className: "rule-detail", id: id, hidden: "" }, [
+      el("td", { colspan: "5" }, [ruleBody(r)])
     ]);
+    var caret = el("span", { className: "row-caret", "aria-hidden": "true", text: "▸" });
+    var toggle = el("button", { className: "row-toggle", type: "button", "aria-expanded": "false", "aria-controls": id }, [
+      caret,
+      el("span", { className: "row-name", text: r.kind === "pattern" ? (r.message || r.term) : r.term })
+    ]);
+    toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      caret.textContent = open ? "▾" : "▸";
+      detail.hidden = !open;
+    });
+    var action = [el("div", { className: "action-text", text: ruleAction(r) })];
+    if (r.reason) action.push(el("div", { className: "reason", text: "Because " + r.reason.replace(/\.+$/, "") + "." }));
+    var row = el("tr", { className: "rule-row" }, [
+      el("td", { className: "rule-name" }, [toggle]),
+      el("td", {}, r.categories.map(function (c) { return el("span", { className: "chip", text: label(CATEGORY_LABELS, c) }); })),
+      el("td", { className: "rule-action" }, action),
+      el("td", {}, r.surfaces.map(function (surface) { return el("span", { className: "chip", text: label(SURFACE_LABELS, surface) }); })),
+      el("td", { className: "num", text: formatNumber(r.count) })
+    ]);
+    return [row, detail];
+  }
+
+  // The summary tiles: how many terms or patterns have each kind of problem. A tile filters the table.
+  var CATEGORY_HELP = {
+    "avoided term": "Words the glossary says not to use",
+    "retired name": "Old names that were replaced",
+    "capitalization": "Terms written with other capital letters",
+    "spelling or spacing": "Terms spelled or spaced another way",
+    "other variant": "Other ways of writing a term",
+    "same message, different words": "Messages said in different words"
+  };
+  var tileBox = document.getElementById("rule-tiles");
+  var tileButtons = {};
+  data.allowed.finding_category.forEach(function (c) {
+    var n = rules.filter(function (r) { return r.categories.indexOf(c) !== -1; }).length;
+    if (!n) return;
+    var tile = el("button", { className: "tile", type: "button", "aria-pressed": "false" }, [
+      el("span", { className: "tile-number", text: formatNumber(n) }),
+      el("span", { className: "tile-title", text: label(CATEGORY_LABELS, c) }),
+      el("span", { className: "tile-help", text: CATEGORY_HELP[c] || "" })
+    ]);
+    tile.addEventListener("click", function () {
+      ruleCategory.value = ruleCategory.value === c ? "" : c;
+      renderRules();
+    });
+    tileButtons[c] = tile;
+    tileBox.appendChild(tile);
+  });
+  if (data.overview) {
+    document.getElementById("found-line").textContent = plural(data.overview.breaking_strings, "string has", "strings have") +
+      " at least one problem, across " + plural(rules.length, "term or pattern", "terms and patterns") + ".";
   }
 
   function renderRules() {
@@ -599,12 +668,13 @@
     var rows = rules.filter(function (r) {
       if (category && r.categories.indexOf(category) === -1) return false;
       if (surface && r.surfaces.indexOf(surface) === -1) return false;
-      var haystack = [r.standard_id, r.use_instead, r.wording].concat(r.forms).join(" ").toLowerCase();
+      var haystack = [r.standard_id, r.use_instead, r.reason, r.message, r.wording].concat(r.forms).join(" ").toLowerCase();
       return !q || haystack.indexOf(q) !== -1;
     });
-    rows.forEach(function (r) { list.appendChild(ruleRow(r)); });
+    rows.forEach(function (r, i) { ruleRows(r, i).forEach(function (tr) { list.appendChild(tr); }); });
+    Object.keys(tileButtons).forEach(function (c) { tileButtons[c].setAttribute("aria-pressed", c === category ? "true" : "false"); });
     document.getElementById("rule-empty").hidden = rows.length > 0;
-    document.getElementById("rule-count").textContent = rows.length + " of " + plural(rules.length, "rule", "rules");
+    document.getElementById("rule-count").textContent = rows.length + " of " + plural(rules.length, "term or pattern", "terms and patterns");
   }
   [ruleSearch, ruleCategory, ruleSurface].forEach(function (c) { c.addEventListener("input", renderRules); });
 
@@ -634,13 +704,12 @@
     ])]);
   }
 
-  // Today's versions come first and the one string to reuse after them, so the change reads
-  // as before and after.
+  var VERSIONS_SHOWN = 5;
+
+  // The suggested string comes first, then a closed list of today's versions under it.
   function patternBlock(p) {
     var hasRule = rules.some(function (r) { return r.standard_id === "pattern:" + p.pattern_id; });
     var items = [
-      el("dt", { text: "Today: " + plural(p.variants, "version", "versions") + " on " + plural(p.pages, "page", "pages") }),
-      el("dd", {}, [el("ul", { className: "versions" }, p.versions.map(versionItem))]),
       el("dt", { text: "Suggested string" }),
       el("dd", { className: "suggested", text: p.shared_wording })
     ];
@@ -648,9 +717,29 @@
       items.push(el("dt", { text: "How to use it" }), el("dd", { text: p.how_to_use }));
     }
     items.push(el("dt", { text: "Question for the team" }), el("dd", { text: p.question }));
+
+    var list = el("ul", { className: "versions" }, p.versions.slice(0, VERSIONS_SHOWN).map(versionItem));
+    var inside = [
+      el("p", { className: "meta", text: "Underlined words are ones the suggested string doesn't use." }),
+      list
+    ];
+    var rest = p.versions.slice(VERSIONS_SHOWN);
+    if (rest.length) {
+      var more = el("button", { className: "linkish", type: "button", text: "Show " + plural(rest.length, "more version", "more versions") });
+      more.addEventListener("click", function () {
+        rest.forEach(function (v) { list.appendChild(versionItem(v)); });
+        more.hidden = true;
+      });
+      inside.push(more);
+    }
+    var today = el("details", { className: "today" }, [
+      el("summary", { text: "Today: " + plural(p.variants, "version", "versions") + " on " + plural(p.pages, "page", "pages") })
+    ].concat(inside));
+
     var block = el("article", { className: "pattern", id: "pattern-" + p.pattern_id }, [
       el("h3", { text: p.message }),
-      el("dl", {}, items)
+      el("dl", {}, items),
+      today
     ]);
     if (hasRule) {
       var see = el("button", { className: "linkish", type: "button", text: "Open in Check" });
@@ -864,7 +953,8 @@
       step("Define.", "I built a glossary of the major terms used across Perplexity content, and took some " +
         "informed guesses at their definitions and the words to avoid."),
       step("Check.", "This tool checks all of those strings against the glossary. " +
-        formatNumber(o.breaking_strings) + " of them break at least one rule, for example by using a word the glossary says to avoid."),
+        formatNumber(o.breaking_strings) + " of them have at least one problem. They use a word to avoid, use a retired name, " +
+        "write a term differently from the glossary (capital letters, spelling or spacing), or say a pattern's message in different words."),
       step("Patterns.", "It also looks at places where similar messages are said using different words. " +
         "I built " + plural(o.patterns, "prototype pattern", "prototype patterns") +
         ", each with one string to reuse."),

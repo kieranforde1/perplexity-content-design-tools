@@ -127,8 +127,10 @@ Each of these came from the owner. Don't undo one without asking, and update the
 - **The sign-in pattern (2026-11-27).** `api-console-sign-in` is rejected in
   `pattern_proposals.csv`. It describes two near-copy pages, not a message to users. It
   isn't a front-page card either.
-- **Instructions aren't replacements (2026-11-27).** `simply`, `robust` and
-  `comprehensive` keep `use_instead` blank, with the instruction in the definition.
+- **Instructions aren't replacements (changed 2026-12-02).** `simply` and `Enterprise-grade`
+  keep `use_instead` blank, because the fix is to delete the word or name the control, with
+  the instruction in the definition. `comprehensive` ("complete, full") and `robust`
+  ("reliable") now have best-guess replacements.
 - **Space (2026-11-30).** The definition notes that existing Spaces moved to Projects
   automatically.
 - **Pro Search (2026-11-30).** It's applied automatically, not switched on. The card asks
