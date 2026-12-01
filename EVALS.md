@@ -18,9 +18,19 @@ in the review page's Precision sample tab: `right` is yes (a real problem) or no
 is wrong), with a note where the answer isn't obvious. `content sample --score` counts the
 yes marks per rule.
 
-**What to do with it.** A rule with many no marks gets fixed in the glossary, in the
-config's exceptions or in `matching.py`. Then the check is re-run and a fresh sample is
-drawn for that rule only.
+**Reading the score.** The score is per kind of rule, not per rule: 72 avoided term, 15
+capitalization, 6 deprecated name, 6 same message, 3 spelling or spacing. The smaller kinds
+are too small to trust on their own, so `--score` prints a range beside each percentage
+(for 3 of 3 right it's 44% to 100%). Read the range, not the percentage. It also lists
+every string marked no with its note, which is the fix list.
+
+**What to do with it.** A rule that gets a no mark is fixed in the glossary, in the
+config's exceptions or in `matching.py`. If a small kind has a wide range, top it up with
+more strings drawn by hand for that kind before drawing any conclusion. `content sample`
+won't redraw, since the file holds the owner's marks.
+
+**Limit.** One person marks, so there's no check on that person's own consistency. Say so
+when the number is shown.
 
 **Results.** Not marked yet (102 of 102 blank on 2026-11-30).
 
@@ -40,6 +50,11 @@ Two sets, both invented, kept in `tests/fixtures/`:
   term from the glossary, and check that the new problem is found.
 
 Count misses and false alarms against the expected answers.
+
+**Limit.** This only finds misses for terms already in the glossary. It can't find terms
+that vary in the public text but were never added. For that, count the accepted terms in
+`terms.csv` whose candidate wasn't covered by a glossary row when the term was proposed.
+That count is the share of the glossary that came late.
 
 **Results.** Not run.
 
@@ -61,8 +76,28 @@ written without it?
 4. Second round: give each flagged answer back to the model with the script's output, and
    count how many problems it fixes without adding new ones.
 
+5. Blind read: pick 5 to 8 pairs, hide which answer used the skill, and judge which is
+   better writing. Do this before looking at the check's counts.
+
 Keep the prompts and the answers in this repo, since they are invented and not company
 text.
+
+**Limit.** The skill and the check are built from the same glossary, so fewer problems
+shows the skill follows the glossary, not that the writing is better. Only step 5 speaks
+to quality, so report the two results side by side.
+
+**Results.** Not run.
+
+## 4. How fast the check goes out of date
+
+Status: planned, not built.
+
+**Question.** How many problems appear or disappear when the same pages are fetched again
+later?
+
+**Method.** Re-fetch a sample of about 30 pages some weeks after the first fetch, run the
+check on both versions with `--baseline`, and count problems gained and lost. This needs
+`FETCH_CONTACT` set and follows the fetch rules in AGENTS.md. Don't run it from CI.
 
 **Results.** Not run.
 

@@ -56,4 +56,24 @@ def test_report_prints_each_kind(tmp_path: Path) -> None:
     lines: list[str] = []
     assert precision.report(target, log=lines.append) == 0
     assert lines[0] == f"1 of {len(rows)} strings marked."
-    assert "1 of 1 right (100%)" in lines[1]
+    assert "1 of 1 right (100%), likely 21% to 100%" in lines[1]
+
+
+def test_interval_is_wide_for_few_marks_and_narrow_for_many() -> None:
+    low, high = precision.interval(3, 3)
+    assert (round(low, 2), high) == (0.44, 1.0)
+    low, high = precision.interval(90, 100)
+    assert 0.82 < low < 0.84 and 0.94 < high < 0.96
+
+
+def test_report_lists_strings_marked_no_with_their_notes(tmp_path: Path) -> None:
+    target = write_target(tmp_path, GLOSSARY)
+    findings(target)
+    rows = precision.draw(target)
+    rows[0]["right"] = "no"
+    rows[0]["note"] = "product name"
+    terms.write_csv(target.precision_sample, precision.COLUMNS, rows)
+    lines: list[str] = []
+    precision.report(target, log=lines.append)
+    assert "Marked no, to fix:" in lines
+    assert f"  {rows[0]['standard_id']}: {rows[0]['flagged']} (product name)" in lines
