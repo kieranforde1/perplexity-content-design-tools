@@ -6,13 +6,13 @@ Usage:
     python scripts/check_text.py < draft.txt
     python scripts/check_text.py --json en.json
 
-It prints one line per problem, as `file:line:column: rule`, and exits 1 if there are
+It prints one line per problem, as `file:line:column: message`, and exits 1 if there are
 any, so a writer, a writing tool, a pre-commit hook or CI gets the same answer every time.
 `--json` prints the problems as a JSON list instead. It exits 2 if a file can't be read.
 
 A .json file is read as a strings file, the way product UI text is usually stored: every
 string value is checked, and its key path takes the place of the line number
-(`en.json:settings.title:1: rule`).
+(`en.json:settings.title:1: message`).
 
 Each line of the draft is read as one string, the way the check reads each row of its
 strings table. A line that starts with # is a heading, where title case is allowed. Words in
@@ -169,6 +169,13 @@ def replacement_fix(term: str, use_instead: str) -> str:
     return "Use " + " or ".join(f"'{o}'" for o in options) + " instead."
 
 
+def avoid_message(form: str, reason: str, fix: str) -> str:
+    """The problem for a word to avoid or a retired name: what not to write, why, and what
+    to write instead. A glossary row without a reason skips the "because"."""
+    why = reason.strip().rstrip(".")
+    return f"Don't use '{form}', because {why}. {fix}" if why else f"Don't use '{form}'. {fix}"
+
+
 def spelling_problem(
     term: str, form: str, text: str, start: int, *, labels: bool, company: str
 ) -> str | None:
@@ -243,16 +250,15 @@ def problems(
                 if status in ("avoid", "deprecated"):
                     if is_inside(start, end, longer) or skips_lowercase(status, term, form):
                         continue
-                    kind = "retired name" if status == "deprecated" else "avoided term"
                     fix = replacement_fix(term, entry["use_instead"])
+                    rule = avoid_message(form, entry.get("reason") or "", fix)
                 else:
                     kind = spelling_problem(
                         term, form, text, start, labels=heading, company=COMPANY
                     ) or ""
                     if not kind:
                         continue
-                    fix = f"Write '{term}'."
-                rule = f"{kind} '{form}'. {fix}"
+                    rule = f"{kind} '{form}'. Write '{term}'."
                 found.append((number, offset + start + 1, term, rule))
     return sorted(found)
 

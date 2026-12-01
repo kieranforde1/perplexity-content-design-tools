@@ -1,4 +1,4 @@
-// The "Test a line of copy" box on the Check tab. This is a JavaScript copy of the rules in
+// The "Test a line of copy" box on the Check tab. This is a JavaScript copy of the matching in
 // matching.py, which the check uses and the pplx-content skill ships. A test runs both over
 // every committed excerpt and fails if they ever disagree, so change the two files together.
 // `content view` pastes this file into the viewer, so it can't contain a closing script tag.
@@ -143,26 +143,28 @@ function checkText(text, entries, company, exceptions) {
         if (elsewhere.some(function (e) { return e.start <= m.start && m.end <= e.end; })) return;
         var kind;
         var fix;
+        var rule;
         if (status === "avoid" || status === "deprecated") {
           if (longer.some(function (l) { return l.start <= m.start && m.end <= l.end; })) return;
           if (status === "deprecated" && form === form.toLowerCase() && term !== term.toLowerCase()) return;
-          kind = status === "deprecated" ? "retired name" : "avoided term";
           var options = (entry.use_instead || "").split(",").map(function (o) { return o.trim(); })
             .filter(Boolean);
           fix = options.length
             ? "Use " + options.map(function (o) { return "'" + o + "'"; }).join(" or ") + " instead."
             : "Reword without '" + term + "'.";
+          var why = (entry.reason || "").trim().replace(/\.+$/, "");
+          rule = "Don't use '" + form + "'" + (why ? ", because " + why : "") + ". " + fix;
         } else {
           kind = spellingProblem(term, form, t, m.start, heading);
           if (!kind) return;
-          fix = "Write '" + term + "'.";
+          rule = kind + " '" + form + "'. Write '" + term + "'.";
         }
         found.push({
           line: index + 1,
           column: offset + m.start + 1,
           length: m.end - m.start,
           term: term,
-          rule: kind + " '" + form + "'. " + fix
+          rule: rule
         });
       });
     });
@@ -177,7 +179,7 @@ function checkText(text, entries, company, exceptions) {
   return { lines: lines, problems: found };
 }
 
-// Up to three sample strings for the box, taken from the Check tab's glossary rules, so
+// Up to three sample strings for the box, taken from the Check tab's glossary rows, so
 // every sample is published text the check found, not invented copy. One per kind of
 // rule where it can, the shortest string in each, and only strings checkText flags.
 // A sample has to read as copy on its own: one word ("Enable") or code ("search_type")

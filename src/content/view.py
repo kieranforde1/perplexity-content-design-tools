@@ -1,4 +1,4 @@
-"""`content view`: build one offline HTML page to browse the rules and evidence.
+"""`content view`: build one offline HTML page to browse the glossary, patterns and evidence.
 
 The page has all its data built in, so it opens from disk with no server and loads
 nothing from the web. Text from crawled pages is inserted as plain text, never as HTML.
@@ -174,13 +174,15 @@ def check_rules(
     by_id: dict[str, String],
     company: str,
     other_things: Mapping[str, tuple[str, ...]] | None = None,
+    messages: Mapping[str, str] | None = None,
 ) -> list[dict[str, object]]:
     """One row per rule for the Check tab. A rule can have several findings, one per
     surface or kind of variant, so they're put together and each string counted once.
 
     Strings with text in this build are listed with the words that break the rule marked.
     The rest are counted, with the pages they're on, so the reader can still open them.
-    `wordings` is each pattern's shared wording, by pattern_id."""
+    `wordings` is each pattern's shared wording, and `messages` its one-sentence message,
+    both by pattern_id."""
     by_rule: dict[str, list[dict[str, str]]] = {}
     for f in findings:
         by_rule.setdefault(f["standard_id"], []).append(f)
@@ -219,6 +221,8 @@ def check_rules(
             "kind": kind,
             "term": name,
             "use_instead": entry["use_instead"].strip() if entry else "",
+            "reason": (entry.get("reason") or "").strip() if entry else "",
+            "message": (messages or {}).get(name, "") if source == "pattern" else "",
             "wording": wordings.get(name, "") if source == "pattern" else "",
             # Only other spellings are shown next to the rule. A word to avoid is wrong in
             # any form, but every form is searchable.
@@ -289,8 +293,10 @@ def build_data(
     patterns = read_patterns(target, by_id)
     glossary_rows = glossary.read(target.glossary)
     wordings = {str(p["pattern_id"]): str(p["shared_wording"]) for p in patterns}
+    messages = {str(p["pattern_id"]): str(p["message"]) for p in patterns}
     rules = check_rules(
-        findings, glossary_rows, wordings, by_id, target.display_name, target.check.other_things
+        findings, glossary_rows, wordings, by_id, target.display_name, target.check.other_things,
+        messages,
     )
     numbers = overview(rows, glossary_rows, findings, patterns)
     if evidence_only:
@@ -348,7 +354,7 @@ def build_data(
             for r in precision.read(target)
         ] if editable else [],
         "rules": rules,
-        # Hand-marked accuracy, by kind of rule: [right, marked]. Empty until a person marks
+        # Hand-marked accuracy, by kind of problem: [right, marked]. Empty until a person marks
         # the precision sample.
         "precision": {c: list(v) for c, v in precision.score(precision.read(target)).items()},
         "patterns": patterns,

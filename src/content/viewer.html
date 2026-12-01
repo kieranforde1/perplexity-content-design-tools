@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Built from another company's text: keep it out of search results and AI training sets. -->
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
-<title>__COMPANY__ content standards</title>
+<title>__COMPANY__ content design tools</title>
 <style>
 __VIEWER_CSS__
 </style>
 </head>
 <body>
+<div class="banner" id="banner">Unofficial prototype, built by <a href="https://kieran-forde.vercel.app/" target="_blank" rel="noopener noreferrer">Kieran Forde</a></div>
 <header>
-  <h1 id="title">__COMPANY__ content standards</h1>
-  <p class="lede" id="lede">Unofficial content rules built from __COMPANY__'s public pages: a glossary, strings to reuse, and a check that runs the same way on the site, in a draft, and in CI.</p>
+  <h1 id="title">__COMPANY__ content design tools</h1>
+  <p class="lede" id="lede">Content rules and tools to build content standards into design systems at __COMPANY__.</p>
   <p class="notice" id="review-note" hidden>Review mode: edits save to this computer.</p>
 </header>
 <main>
-  <noscript><p class="intro">This page needs JavaScript to show the rules and evidence.</p></noscript>
+  <noscript><p class="intro">This page needs JavaScript to show the glossary, the patterns and the evidence.</p></noscript>
   <div role="tablist" aria-label="Views">
     <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
     <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Check</button>
@@ -33,8 +34,8 @@ __VIEWER_CSS__
   <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
     <h2>How it works</h2>
     <ol class="steps" id="steps"></ol>
-    <p class="method">The tool can spot two pages using different words, but not whether the
-      difference was deliberate. Where only the team can answer, it asks.</p>
+    <p class="method">This is just a proof of concept, based on limited content and some big
+      guesses! I'd love to get your thoughts on what this approach might look like in production.</p>
     <div class="try">
       <label for="try-text">Test a line of copy</label>
       <textarea id="try-text" rows="2" placeholder="Paste a UI string or sentence…"></textarea>
@@ -48,22 +49,7 @@ __VIEWER_CSS__
       <div class="try-result" id="try-result" hidden></div>
       <ul class="try-problems" id="try-problems"></ul>
     </div>
-    <h2>Where the rules run</h2>
-    <p class="prose">One set of rules, from the glossary and the patterns, runs in three places. A term
-      flagged on the site is flagged in a draft too.</p>
-    <dl class="places">
-      <dt>On the public site</dt>
-      <dd><code>content check</code> tests every collected string. With <code>--baseline</code>, it
-        fails only on strings that break a rule the committed findings don't already list, so it can run before
-        the backlog is fixed.</dd>
-      <dt>In a draft</dt>
-      <dd>The <a href="https://github.com/kieranforde1/perplexity-content-design-tools/tree/main/pplx-content" target="_blank" rel="noopener noreferrer">pplx-content skill</a> gives a writer, or an AI writing tool, the glossary, the strings
-        to reuse, and <code>check_text.py</code>, which checks Markdown, text, and JSON strings files.</dd>
-      <dt>Before a commit and in CI</dt>
-      <dd>A pre-commit hook runs the same script on a product repo's copy and blocks a commit that
-        breaks a rule. This repo's CI runs it on a sample strings file.</dd>
-    </dl>
-    <h2 id="headlines-heading">Evidence from the public site</h2>
+    <h2 id="headlines-heading">What the check found</h2>
     <div class="cards" id="headline-cards"></div>
     <div class="more-cards" id="more-cards-wrap" hidden>
       <button class="secondary" type="button" id="more-cards-button" aria-expanded="false" aria-controls="more-cards">Show more</button>
@@ -74,29 +60,40 @@ __VIEWER_CSS__
 
   <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
     <h2 class="sr-only">Check</h2>
-    <p class="intro">Each row is a rule from the glossary or the patterns, with the public strings
-      that break it. Run on the same text, the check always gives the same result.</p>
+    <p class="intro">Where public text breaks the glossary or a pattern. Open a row to see the
+      strings, then change the wording in the product, or tell the team if the glossary is wrong.</p>
+    <section class="found" aria-labelledby="found-heading">
+      <h3 id="found-heading">Problems found</h3>
+      <p id="found-line"></p>
+      <div class="tiles" id="rule-tiles"></div>
+    </section>
     <p class="notice" id="precision-note" hidden></p>
     <p class="notice" id="check-notice" hidden>Where a string's text isn't in this copy, its page is linked instead.</p>
     <div class="controls">
-      <label for="rule-search" class="sr-only">Search rules</label>
-      <input type="search" id="rule-search" placeholder="Search rules or terms">
-      <label for="rule-category" class="sr-only">Kind of rule</label>
-      <select id="rule-category"><option value="">All kinds of rule</option></select>
+      <label for="rule-search" class="sr-only">Search the check</label>
+      <input type="search" id="rule-search" placeholder="Search terms or patterns">
+      <label for="rule-category" class="sr-only">Kind of problem</label>
+      <select id="rule-category"><option value="">All kinds of problem</option></select>
       <label for="rule-surface" class="sr-only">Where</label>
       <select id="rule-surface"><option value="">Everywhere</option></select>
       <span class="count" id="rule-count" aria-live="polite"></span>
     </div>
-    <ol class="rules" id="rule-list"></ol>
-    <p class="empty" id="rule-empty" hidden>No rules match.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Check table">
+      <table class="check-table">
+        <thead><tr>
+          <th scope="col">Term or pattern</th><th scope="col">Kind of problem</th>
+          <th scope="col">What to do</th><th scope="col">Where</th><th scope="col">Strings</th>
+        </tr></thead>
+        <tbody id="rule-list"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="rule-empty" hidden>Nothing matches.</p>
   </section>
 
   <section role="tabpanel" id="panel-patterns" aria-labelledby="tab-patterns" hidden>
     <h2 class="sr-only">Patterns</h2>
-    <p class="intro">Some messages appear on many pages in slightly different words. Each pattern
-      lists today's versions, the most common first, and suggests one string to reuse, so a
-      change made once reaches every page. Marked words are ones the suggested string doesn't
-      use.</p>
+    <p class="intro">Messages that are said in more than one place, each with one string to reuse.
+      Review each suggested string, answer the question for the team, and check today's versions.</p>
     <div class="filter-note" id="pattern-filter" hidden>
       <span class="count" id="pattern-count"></span>
       <button class="linkish" type="button" id="pattern-clear"></button>
@@ -107,13 +104,13 @@ __VIEWER_CSS__
 
   <section role="tabpanel" id="panel-glossary" aria-labelledby="tab-glossary" hidden>
     <h2 class="sr-only">Glossary</h2>
-    <p class="intro">The terms a person settled, and why.</p>
+    <p class="intro">The terms a person settled, and why. Search a term to see what to write instead.</p>
     <div class="controls">
       <label for="glossary-search" class="sr-only">Search the glossary</label>
       <input type="search" id="glossary-search" placeholder="Search terms or definitions">
-      <label for="glossary-status" class="sr-only">Rule</label>
+      <label for="glossary-status" class="sr-only">Status</label>
       <select id="glossary-status">
-        <option value="">Any rule</option>
+        <option value="">Any status</option>
         <option value="use">Use</option>
         <option value="avoid">Avoid</option>
         <option value="deprecated">Retired</option>
@@ -125,7 +122,7 @@ __VIEWER_CSS__
     <div class="table-wrap" tabindex="0" role="region" aria-label="Glossary table">
       <table>
         <thead><tr>
-          <th scope="col">Term</th><th scope="col">Rule</th><th scope="col">Use instead</th>
+          <th scope="col">Term</th><th scope="col">Status</th><th scope="col">Use instead</th><th scope="col">Why</th>
           <th scope="col">Definition</th><th scope="col">Based on</th>
         </tr></thead>
         <tbody id="glossary-rows"></tbody>
@@ -136,7 +133,7 @@ __VIEWER_CSS__
 
   <section role="tabpanel" id="panel-source" aria-labelledby="tab-source" hidden>
     <h2 class="sr-only">Source data</h2>
-    <p class="intro">What the rules are built from.</p>
+    <p class="intro">The terms and strings the check is built from. Use it to see where a term came from.</p>
     <p class="notice" id="notice" hidden></p>
     <div class="toggle" role="group" aria-label="Table to show">
       <button type="button" id="show-terms" aria-pressed="true" aria-controls="source-terms">Terms</button>
@@ -211,11 +208,11 @@ __VIEWER_CSS__
         them right the first time. I built them in about a week, starting on November 25, 2026,
         using only public pages.</p>
 
-      <h3>The rules I worked to</h3>
+      <h3>The principles I worked to</h3>
       <ul>
         <li>Only pages __COMPANY__ publishes itself, readable without signing in.</li>
         <li>Fetch politely: obey robots.txt, wait between requests, and say who's asking.</li>
-        <li>No automating the apps. App text is typed in by hand from normal use.</li>
+        <li>No automating the apps. App text is transcribed from my own screenshots of normal use.</li>
         <li>Commit evidence, not copies: 20 words at most from any page.</li>
         <li>Never name anyone who works at __COMPANY__.</li>
       </ul>
@@ -228,15 +225,15 @@ __VIEWER_CSS__
         <li><strong>Let the tool propose terms, then decided them myself.</strong> It found
           <span data-about="candidates"></span> candidate terms and recorded why it kept or dropped
           each one. I decided the <span data-about="terms"></span> it put forward, approved every
-          definition, and marked how sure each rule is: published by __COMPANY__, seen in its
+          definition, and marked how sure each term is: published by __COMPANY__, seen in its
           public text, or my own suggestion.</li>
-        <li><strong>Built the check, then made it a gate.</strong> The same rules run on the public
+        <li><strong>Built the check, then made it a gate.</strong> The same glossary and patterns run on the public
           site, in a draft, and before a commit. A baseline lets the check block new problems
           before the old ones are fixed.</li>
         <li><strong>Grouped messages that repeat.</strong> The tool found sentences that say the same
           thing in different words. I picked the real ones and chose one string for each, with a
           question for the team.</li>
-        <li><strong>Turned the rules into a skill.</strong> A writer, or an AI writing tool, uses the
+        <li><strong>Turned the glossary and patterns into a skill.</strong> A writer, or an AI writing tool, uses the
           same glossary and patterns on new text, and a script checks the draft.</li>
         <li><strong>Measured the check.</strong> I drew <span data-about="sample"></span> flagged
           strings to mark by hand, so I can say how often the check is right.</li>
@@ -245,10 +242,10 @@ __VIEWER_CSS__
       </ol>
 
       <h3>How I worked with AI</h3>
-      <p>I built this with Claude Code. I wrote the rules it works to in AGENTS.md: the words the
+      <p>I built this with Claude Code. I wrote the instructions it works to in AGENTS.md: the words the
         project uses, what code may never write, and what to ask me before doing. Claude wrote
         most of the code. I decided what each tool should do, made the decisions about words, and
-        approved every change before it merged. Tests keep the three copies of the rules giving
+        approved every change before it merged. Tests keep the three copies of the matching giving
         the same answers.</p>
 
       <h3>What I left out</h3>
@@ -257,7 +254,7 @@ __VIEWER_CSS__
         outside.</p>
 
       <h3>What's next</h3>
-      <p>Marking the precision sample, so the Check tab shows how often each kind of rule is
+      <p>Marking the precision sample, so the Check tab shows how often each kind of problem is
         right. The code, the data, and AGENTS.md are
         <a href="https://github.com/kieranforde1/perplexity-content-design-tools" target="_blank" rel="noopener noreferrer">on GitHub</a>.</p>
     </div>
@@ -271,7 +268,7 @@ __VIEWER_CSS__
     <div class="table-wrap" tabindex="0" role="region" aria-label="Precision sample table">
       <table>
         <thead><tr>
-          <th scope="col">Rule</th><th scope="col">String</th><th scope="col">Real problem?</th>
+          <th scope="col">Term or pattern</th><th scope="col">String</th><th scope="col">Real problem?</th>
           <th scope="col">Note</th>
         </tr></thead>
         <tbody id="precision-rows"></tbody>
@@ -308,7 +305,7 @@ __VIEWER_CSS__
     <div class="table-wrap" tabindex="0" role="region" aria-label="Glossary proposals table">
       <table>
         <thead><tr>
-          <th scope="col">Term</th><th scope="col">Review</th><th scope="col">Rule</th>
+          <th scope="col">Term</th><th scope="col">Review</th><th scope="col">Status</th>
           <th scope="col">Use instead</th><th scope="col">Definition</th><th scope="col">Based on</th>
           <th scope="col">Note</th><th scope="col">Evidence</th>
         </tr></thead>

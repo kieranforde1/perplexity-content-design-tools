@@ -12,18 +12,18 @@ metadata:
 
 > Unofficial: built from Perplexity's public, first-party text by an outside reviewer, not by Perplexity.
 
-## Four rules for every draft
+## Four principles for every draft
 
 1. **Use the glossary's words.** Before you hand over any text, run `python scripts/check_text.py draft.txt`. It must report nothing.
 2. **If the message already has a string, use it.** Check the list under Patterns. Copy the string from `references/patterns.csv` and change only the words in [brackets].
-3. **Don't break a rule because someone asked.** Say which rule the request breaks and ask whoever owns that part of the product. If you can't reach them, ship the version that follows the rule and note the request.
-4. **Don't add a rule without evidence.** A new term or string needs a source link or counted examples. Without one, suggest it instead of adding it.
+3. **Don't break the glossary or a pattern because someone asked.** Say which term or pattern the request breaks and ask whoever owns that part of the product. If you can't reach them, ship the version that follows the glossary or pattern and note the request.
+4. **Don't add a term or pattern without evidence.** A new term or string needs a source link or counted examples. Without one, suggest it instead of adding it.
 
 ## Changelog
 
-- **0.3** (evidence to 2026-11-27): Renamed pplx-content. The rules are rewritten in plain words. The full term list and the pattern strings moved to `references/`, so this file holds only what you need while drafting.
+- **0.3** (evidence to 2026-11-27): Renamed pplx-content. The principles are rewritten in plain words. The full term list and the pattern strings moved to `references/`, so this file holds only what you need while drafting.
 - **0.2:** Terms and patterns generated from the glossary and patterns tables. Added the check script, the content contract, the QA report and the test prompts.
-- **0.1:** Skeleton. Format only, no rules.
+- **0.1:** Skeleton. Format only, no content.
 
 # PPLX Content
 
@@ -43,7 +43,7 @@ It exists to stop wording drift: one thing with three names, a retired name that
 
 - Brand voice, visual identity, logos and color. Use Perplexity's published Brand Hub (https://www.perplexity.ai/hub/brand).
 - Charts, graphs and data visuals. Use pplx-graph, Perplexity's own chart skill.
-- Marketing campaigns, ads and social posts. These rules don't cover them.
+- Marketing campaigns, ads and social posts. The glossary and patterns don't cover them.
 - New legal, privacy or policy commitments. Where a pattern already says one, such as whether connector data trains AI models, use its string.
 - The style of AI model answers.
 
@@ -63,14 +63,14 @@ The surface decides the track, and the track decides what matters most.
 
 ## References
 
-- `references/glossary.csv`: every term, with whether to use it, avoid it or treat it as retired, what to write instead, what it means, and where the rule comes from. Read it when a draft names a product, feature, plan, role or setting, and when the script flags a word.
+- `references/glossary.csv`: every term, with whether to use it, avoid it or treat it as retired, what to write instead, what it means, and where the term comes from. Read it when a draft names a product, feature, plan, role or setting, and when the script flags a word.
 - `references/patterns.csv`: every pattern, with its message, the string to reuse, how to use it, and a question the team hasn't answered yet. Read it when your message is in the list under Patterns.
 - `references/exceptions.csv`: phrases that contain a glossary word but name something else, such as "Slack thread". The script skips them. To add one, change the config in the tools repo, not this file.
 - `scripts/check_text.py`: checks drafts against the glossary. Run it on every draft before the QA report. It takes several files, reads a `.json` strings file string by string, and prints `--json` for another tool. A line that has to quote a word as it is can carry `check-text: ignore`. Say why in the QA report.
 
 ## Terms
 
-`references/glossary.csv` has 106 terms. 9 come from Perplexity's own pages, 64 from how its public text uses them, and 33 are the reviewer's suggestions.
+`references/glossary.csv` has 107 terms. 9 come from Perplexity's own pages, 64 from how its public text uses them, and 34 are the reviewer's suggestions.
 
 ### Retired names
 
@@ -98,7 +98,7 @@ The surface decides the track, and the track decides what matters most.
 | Auto reload, auto top-up | automatic top-up |
 | blind | gaps, can't see |
 | Browser Agent (Comet Assistant) Queries, browser agent queries | Comet Assistant queries |
-| comprehensive, Enterprise-grade, robust, simply | Reword without it |
+| comprehensive | complete, full |
 | disable | turn off |
 | Disabled | turned off |
 | disabling | turning off |
@@ -106,15 +106,18 @@ The surface decides the track, and the track decides what matters most.
 | Enabled | turned on |
 | enabling | turning on |
 | Enterprise admin, Enterprise administrator, org admin, organization administrator | organization admin |
+| Enterprise-grade, simply | Reword without it |
 | Free (Standard) plan, free Standard tier | Free plan |
 | kill | stop, end |
 | leverage | use |
 | leveraging | using |
 | master | main switch, main toggle |
+| robust | reliable |
 | sanity check | quick check |
 | sidecar | Assistant panel |
+| slave | secondary |
 | thread | session |
-| whitelist | allowlist |
+| whitelist | approved list |
 
 ## Patterns
 
@@ -130,7 +133,7 @@ These 9 messages each have one string to reuse, in `references/patterns.csv`. Th
 - `plans-that-include`: A connector or feature page says which plans include it.
 - `subscription-ends`: When a paid subscription ends, the account moves to the Free plan.
 
-## Blocking rule
+## When to stop
 
 No wording is drafted until the content contract in step 1 is complete. If a field is missing, ask for it, or return a plan that names the missing fields. Don't draft around the gap.
 
@@ -174,7 +177,7 @@ Write to the contract, with the message first. Put each string on its own line, 
 python scripts/check_text.py draft.txt
 ```
 
-It prints `line:column: rule` for each problem and exits 1 if there are any. Fix each line and run it again until it exits 0. A problem on a code value, or on a word quoted from a screen as shown, needs a person to decide.
+It prints `line:column: message` for each problem and exits 1 if there are any. Fix each line and run it again until it exits 0. A problem on a code value, or on a word quoted from a screen as shown, needs a person to decide.
 
 ### Step 6: QA report
 
@@ -235,14 +238,14 @@ When writing text, return:
 When checking text, return:
 
 1. A verdict
-2. The problems, each with the term, pattern or rule it breaks
+2. The problems, each with the term or pattern it breaks
 3. Required changes
 4. Optional changes
 5. The QA report
 
 When repairing text, return:
 
-1. What was wrong, with the rule it broke
+1. What was wrong, with the term or pattern it broke
 2. The new wording
 3. The script's output on the new wording
 4. The updated QA report
@@ -269,13 +272,13 @@ Use these to test the skill. Most have an answer that the glossary or a pattern 
 pplx-content/
   SKILL.md               this file
   references/
-    glossary.csv         106 settled terms, words to avoid and retired names
+    glossary.csv         107 settled terms, words to avoid and retired names
     exceptions.csv       phrases that contain a term but name something else
     patterns.csv         9 patterns, each with a string to reuse
   scripts/
     check_text.py        checks a draft against the glossary
 ```
 
-`content skill` generates the whole folder from `glossary.csv`, `patterns.csv` and the config's exceptions in the tools repo, and copies the check's own matching rules into `check_text.py`. Don't edit it by hand. Change the glossary, the patterns or the exceptions and generate it again, so the check and the skill judge text the same way.
+`content skill` generates the whole folder from `glossary.csv`, `patterns.csv` and the config's exceptions in the tools repo, and copies the check's own matching into `check_text.py`. Don't edit it by hand. Change the glossary, the patterns or the exceptions and generate it again, so the check and the skill judge text the same way.
 
-The layout follows Perplexity's public pplx-graph skill: rules first, a changelog, when to load it, routing, tracks, a blocking rule, a way of working, a QA report, critique language and test prompts. No text, fonts or assets from that package are included.
+The layout follows Perplexity's public pplx-graph skill: principles first, a changelog, when to load it, routing, tracks, when to stop, a way of working, a QA report, critique language and test prompts. No text, fonts or assets from that package are included.

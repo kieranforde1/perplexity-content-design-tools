@@ -34,7 +34,7 @@ def _add_target(p: argparse.ArgumentParser) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="content",
-        description="Build and check content rules from a company's public text. Unofficial.",
+        description="Build and check a glossary and patterns from public text. Unofficial.",
         epilog="The numbers follow the method: 1 collect, 2 settle the words, 3 check, "
         "4 find repeated messages.",
     )
@@ -72,7 +72,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--baseline",
         type=Path,
-        help="Write nothing; exit 1 if any string breaks a rule this findings file doesn't list",
+        help="Write nothing; exit 1 if any string has a problem this findings file doesn't list",
     )
 
     p = sub.add_parser("patterns", help="4. Find sentences that say the same thing differently")

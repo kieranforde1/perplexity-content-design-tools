@@ -6,13 +6,13 @@ Usage:
     python scripts/check_text.py < draft.txt
     python scripts/check_text.py --json en.json
 
-It prints one line per problem, as `file:line:column: rule`, and exits 1 if there are
+It prints one line per problem, as `file:line:column: message`, and exits 1 if there are
 any, so a writer, a writing tool, a pre-commit hook or CI gets the same answer every time.
 `--json` prints the problems as a JSON list instead. It exits 2 if a file can't be read.
 
 A .json file is read as a strings file, the way product UI text is usually stored: every
 string value is checked, and its key path takes the place of the line number
-(`en.json:settings.title:1: rule`).
+(`en.json:settings.title:1: message`).
 
 Each line of the draft is read as one string, the way the check reads each row of its
 strings table. A line that starts with # is a heading, where title case is allowed. Words in
@@ -50,6 +50,7 @@ IGNORE = "check-text: ignore"
 
 # ---- RULES: `content skill` pastes src/content/matching.py's rules in place of this import. ----
 from content.matching import (  # noqa: E402
+    avoid_message,
     form_pattern,
     inside_identifier,
     is_inside,
@@ -98,16 +99,15 @@ def problems(
                 if status in ("avoid", "deprecated"):
                     if is_inside(start, end, longer) or skips_lowercase(status, term, form):
                         continue
-                    kind = "retired name" if status == "deprecated" else "avoided term"
                     fix = replacement_fix(term, entry["use_instead"])
+                    rule = avoid_message(form, entry.get("reason") or "", fix)
                 else:
                     kind = spelling_problem(
                         term, form, text, start, labels=heading, company=COMPANY
                     ) or ""
                     if not kind:
                         continue
-                    fix = f"Write '{term}'."
-                rule = f"{kind} '{form}'. {fix}"
+                    rule = f"{kind} '{form}'. Write '{term}'."
                 found.append((number, offset + start + 1, term, rule))
     return sorted(found)
 

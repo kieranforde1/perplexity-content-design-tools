@@ -16,7 +16,10 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-COLUMNS = ("term", "status", "use_instead", "definition", "basis", "source_url")
+COLUMNS = ("term", "status", "use_instead", "reason", "definition", "basis", "source_url")
+# reason is the why behind an avoid or retired row, shown in the check's messages. A file
+# without the column still works, and so does a row with it blank.
+REQUIRED = tuple(c for c in COLUMNS if c != "reason")
 # use: write it like this. avoid: don't write it. deprecated: an old name that was replaced.
 STATUSES = ("use", "avoid", "deprecated")
 BASES = ("published", "observed", "recommendation")
@@ -62,7 +65,7 @@ def read(path: Path) -> list[dict[str, str]]:
 def check_rows(columns: list[str], rows: list[dict[str, str]]) -> list[tuple[int, str]]:
     """(line number, problem) for every problem, as if the rows were a file with this
     header. Line 1 is the header."""
-    missing = [c for c in COLUMNS if c not in columns]
+    missing = [c for c in REQUIRED if c not in columns]
     if missing:
         return [(1, f"the header is missing: {', '.join(missing)}")]
     found = []
@@ -97,6 +100,10 @@ def merge(rows: list[dict[str, str]], accepted: list[dict[str, str]]) -> list[di
         if change == "update":
             if key(new["term"]) not in where:
                 raise ValueError(f"{new['term']} is an update, but the glossary has no such term")
+            old = merged[where[key(new["term"])]]
+            # Proposals have no reason column, so an update keeps the row's reason.
+            if "reason" not in proposal:
+                new["reason"] = old.get("reason", "")
             merged[where[key(new["term"])]] = new
         elif change == "add":
             merged.append(new)

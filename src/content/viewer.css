@@ -132,10 +132,6 @@
   .secondary:hover { border-color: var(--accent); }
   .more-cards { margin-top: 24px; }
   #more-cards { margin-top: 16px; }
-  .places { max-width: 70ch; margin: 0; }
-  .places dt { font-weight: 600; margin-top: 16px; }
-  .places dd { margin: 4px 0 0; }
-  .places code { white-space: nowrap; }
   .footnote { color: var(--muted); font-size: 14px; margin-top: 48px; }
 
   /* About */
@@ -172,25 +168,6 @@
   .filter-note { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 24px; }
 
   /* Check: one row per rule. The summary is the row, and opening it lists the strings. */
-  .rules { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  .rule { border-bottom: 1px solid var(--line); }
-  .rule > details > summary {
-    list-style: none; cursor: pointer; padding: 14px 4px 14px 28px; position: relative;
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
-  }
-  .rule > details > summary::-webkit-details-marker { display: none; }
-  .rule > details > summary::before {
-    content: "▸"; position: absolute; left: 6px; top: 14px; color: var(--muted);
-  }
-  .rule > details[open] > summary::before { content: "▾"; }
-  .rule > details > summary:hover .rule-term { color: var(--strong); }
-  .rule-text { flex: 1 1 320px; min-width: 0; }
-  .rule-term { font-weight: 600; }
-  .rule-arrow, .rule-wrong { color: var(--muted); }
-  .rule-wording { font-family: var(--font-serif); font-size: 17px; }
-  .rule-count { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .rule-where { flex: 1 0 100%; }
-  .rule-where .chip { margin-bottom: 0; }
   .rule-body { padding: 0 4px 20px 28px; max-width: 80ch; }
   .rule-strings { margin: 0; padding-left: 18px; }
   .rule-strings li, .more-pages li { margin-bottom: 12px; }
@@ -292,3 +269,38 @@
   .proposal-field textarea { min-height: 72px; resize: vertical; }
   .proposal-field :disabled { opacity: 0.7; }
   [hidden] { display: none !important; }
+
+  .banner { background: var(--chip-bg); color: var(--text); border-bottom: 1px solid var(--line); font-size: 14px; padding: 8px 16px; text-align: center; }
+
+  /* Check: summary tiles, then one table. A row opens to show its strings. */
+  .found { border-left: 4px solid var(--warn); padding: 4px 0 4px 16px; margin: 0 0 24px; }
+  .found h3 { margin: 0 0 4px; font-size: 20px; }
+  .found p { margin: 0 0 12px; color: var(--muted); }
+  .tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; padding: 12px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .tile:hover { border-color: var(--accent); }
+  .tile[aria-pressed="true"] { border-color: var(--accent); outline: 2px solid var(--accent); }
+  .tile-number { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tile-title { font-weight: 600; }
+  .tile-help { color: var(--muted); font-size: 13px; }
+  .check-table td.num { text-align: right; white-space: nowrap; }
+  .check-table .rule-detail td { background: var(--chip-bg); }
+  .row-toggle { display: flex; align-items: baseline; gap: 8px; background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--text); text-align: left; cursor: pointer; }
+  .row-toggle:hover .row-name { color: var(--strong); }
+  .row-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row-caret { color: var(--muted); }
+  .rule-action { min-width: 220px; }
+  .action-text { font-family: var(--font-serif); }
+  .reason { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .check-table .rule-name { min-width: 160px; }
+  /* A flagged word is underlined, as in the patterns, and says why on hover or focus. */
+  mark.flag { background: transparent; padding: 0; border-radius: 0; position: relative; cursor: help; }
+  mark.flag .tip {
+    display: none; position: absolute; left: 0; top: 100%; z-index: 5; width: max-content;
+    max-width: min(320px, 80vw); margin-top: 4px; padding: 6px 10px; border-radius: 6px;
+    background: var(--text); color: var(--bg); font-family: var(--font-sans); font-size: 14px; line-height: 1.4;
+  }
+  mark.flag:hover .tip, mark.flag:focus .tip { display: block; }
+  mark.flag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .today { margin-top: 16px; }
+  .today > summary { cursor: pointer; font-weight: 600; color: var(--link); }
