@@ -417,9 +417,10 @@ patterns:
     - Enterprise Pro
     - Enterprise Max
 
-# The committed strings table only fills in excerpts for evidence rows. A test fails if
-# it holds more than this many.
-max_committed_excerpts: 1200
+# The committed strings table only fills in excerpts for evidence rows, and an 8-word
+# window for the other strings a glossary finding lists. A test fails if it holds more
+# than this many, windows included.
+max_committed_excerpts: 1700
 # How many of each finding's strings keep their excerpt, to illustrate it rather than
 # list every one.
 evidence_per_finding: 5

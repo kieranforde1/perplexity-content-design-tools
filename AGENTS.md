@@ -114,7 +114,7 @@ Each of these came from the owner. Don't undo one without asking, and update the
   the Free plan).
 - **Precision sample (2026-11-30).** `data/perplexity/precision_sample.csv` was drawn
   once (seed 20261130). It's the owner's to mark. Never redraw or overwrite it. Its
-  strings count toward the excerpt cap, which leaves 38 spare.
+  strings count toward the excerpt cap.
 - **Sources (2026-11-27).** Third-party public pages can be read as research. Only
   first-party pages go into the data. See AGENTS.md.
 - **Sources added (2026-11-27).** The company's product changelog (49 entries plus the
@@ -196,6 +196,19 @@ Each of these came from the owner. Don't undo one without asking, and update the
   underlined, the suggested fix in words ("Change 'Enable' to 'turn on'"), and the page. Five
   show first, and one section holds the rest. The tab no longer shows the hand-marked
   accuracy line or the "text isn't in this copy" note.
+- **Flagged words in place (2026-12-02).** Every string a glossary finding lists, past
+  the first five, commits an 8-word window around the flagged words (`evidence.py`), so
+  the Check tab shows the problem instead of "The text isn't in this copy." A window is
+  kept only if the check still marks the words inside it. The cap went from 1,200 to
+  1,700. 1,653 are used: 1,162 excerpts and 491 windows.
+- **Cache recovery (2026-12-02).** The November cache was lost. Cloudflare challenges
+  the crawler's Python client on www.perplexity.ai, and the tools don't work around that.
+  The local copy was rebuilt from a docs crawl and from Wayback Machine captures, keeping
+  a string's text only where its sha256 matches the committed `hash`. 33,405 of 45,066
+  strings have their text back. The Wayback copies only restore the local cache. They
+  aren't a source, and `strings.csv` still points every string at Perplexity's own page.
+  Don't run `content check` or `terms` until the cache is complete, because they would
+  count from the partial copy. A backup sits outside the repo.
 - **Card retitled (2026-12-01).** "The audit key has two names" became "The audit log
   API key has two names", which uses the glossary's term. No numbers on the cards moved.
 - **Patterns read as before and after (2026-12-01).** Each pattern lists today's
@@ -269,8 +282,9 @@ copies of the table:
 - `data/<target>/strings.csv` (committed): every row, but the excerpt is only filled in
   for evidence, meaning strings cited in `terms.csv`, the first `evidence_per_finding`
   strings of each row in `findings.csv`, the first string of each version of a pattern
-  in `patterns.csv`, and typed strings. The config's
-  `max_committed_excerpts` caps how many, and a test enforces it. The repo commits
+  in `patterns.csv`, and typed strings. Every other string a glossary finding lists
+  keeps an 8-word window around the flagged words, when the local copy has its text. The
+  config's `max_committed_excerpts` caps how many, windows included, and a test enforces it. The repo commits
   evidence, not a copy of the company's pages.
 
 `cache/<target>/full_text.csv` holds each string's full text by ID, for counting.
