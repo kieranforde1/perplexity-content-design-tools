@@ -112,6 +112,7 @@ def test_glossary_and_rules_are_included(tmp_path: Path) -> None:
     assert data["overview"]["glossary_terms"] == 2  # type: ignore[index]
     assert data["overview"]["rules"] == 1  # type: ignore[index]
     assert data["overview"]["breaking_strings"] == 2  # type: ignore[index]
+    assert data["overview"]["term_strings"] == 2  # type: ignore[index]
     # The Check tab offers categories in reading order.
     assert data["allowed"]["finding_category"] == list(view.READING_ORDER)  # type: ignore[index]
     assert set(view.READING_ORDER) == set(check.CATEGORIES)
@@ -276,6 +277,8 @@ def test_front_page_numbers(tmp_path: Path) -> None:
         # A string that breaks two findings is counted once, and two findings of one
         # rule are one rule.
         "breaking_strings": 4, "rules": 2, "patterns": 0,
+        # Only the strings that break a glossary term, which the Check tab counts.
+        "term_strings": 4,
     }
     # No local cache here, so the page says most of the text is missing.
     assert "content extract" in str(data["notice"])

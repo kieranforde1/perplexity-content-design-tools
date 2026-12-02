@@ -103,6 +103,11 @@ def overview(
         # A string that breaks two rules is counted once.
         "breaking_strings": len({i for f in findings for i in f["string_ids"].split()}),
         "rules": len({f["standard_id"] for f in findings}),
+        # The Check tab lists terms only, so it counts the strings that break one.
+        "term_strings": len({
+            i for f in findings if f["standard_id"].startswith("glossary:")
+            for i in f["string_ids"].split()
+        }),
         "patterns": len(pattern_rows),
     }
 
