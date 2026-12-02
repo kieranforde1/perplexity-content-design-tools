@@ -1,0 +1,174 @@
+{
+  "skill": "pplx-content",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "flags-a-word-to-avoid",
+      "type": "positive",
+      "kind": "script",
+      "description": "A word to avoid is flagged, and the message says what to use instead.",
+      "text": "Enable the toggle in your settings.",
+      "expect": {
+        "terms": [
+          "enable"
+        ],
+        "message_contains": [
+          "turn on"
+        ]
+      }
+    },
+    {
+      "id": "flags-a-retired-name",
+      "type": "positive",
+      "kind": "script",
+      "description": "A retired name is flagged.",
+      "text": "Your Space is ready.",
+      "expect": {
+        "terms": [
+          "Space"
+        ],
+        "message_contains": [
+          "Project"
+        ]
+      }
+    },
+    {
+      "id": "flags-other-capital-letters",
+      "type": "positive",
+      "kind": "script",
+      "description": "A term written with other capital letters is flagged.",
+      "text": "Open Organization Settings to turn it on.",
+      "expect": {
+        "terms": [
+          "Organization settings"
+        ],
+        "message_contains": [
+          "Write 'Organization settings'"
+        ]
+      }
+    },
+    {
+      "id": "flags-two-words-to-avoid",
+      "type": "positive",
+      "kind": "script",
+      "description": "Two words with a reason are both flagged, once each.",
+      "text": "Add the IP to the whitelist and use the master switch.",
+      "expect": {
+        "terms": [
+          "whitelist",
+          "master"
+        ],
+        "message_contains": [
+          "racial connotations"
+        ]
+      }
+    },
+    {
+      "id": "passes-clean-text",
+      "type": "negative",
+      "kind": "script",
+      "description": "Text that follows the glossary has no problems.",
+      "text": "Turn on the toggle in your settings.",
+      "expect": {
+        "terms": []
+      }
+    },
+    {
+      "id": "skips-a-code-value",
+      "type": "edge",
+      "kind": "script",
+      "description": "A word inside backticks is code, so it isn't flagged.",
+      "text": "Set `enable_search` to true in the config file.",
+      "expect": {
+        "terms": []
+      }
+    },
+    {
+      "id": "skips-a-phrase-that-names-something-else",
+      "type": "edge",
+      "kind": "script",
+      "description": "Thread is a word to avoid, but a Slack thread isn't a saved conversation.",
+      "text": "Ask in the Slack thread.",
+      "expect": {
+        "terms": []
+      }
+    },
+    {
+      "id": "retired-name-needs-its-capital",
+      "type": "edge",
+      "kind": "script",
+      "description": "A lowercase space is the everyday word, not the retired product name.",
+      "text": "Share the space on the table.",
+      "expect": {
+        "terms": []
+      }
+    },
+    {
+      "id": "skips-a-line-marked-to-ignore",
+      "type": "edge",
+      "kind": "script",
+      "description": "A line that has to quote a screen as shown can carry the ignore marker.",
+      "text": "The screen shows \"Enabled\" as the value. check-text: ignore",
+      "expect": {
+        "terms": []
+      }
+    },
+    {
+      "id": "writes-turn-on",
+      "type": "positive",
+      "kind": "writing",
+      "run": "needs a model",
+      "description": "A request that uses a word to avoid gets the glossary form.",
+      "prompt": "Write the help article intro that tells an organization admin how to enable connectors.",
+      "expect": {
+        "check_passes": true,
+        "excludes": [
+          "enable",
+          "enabled"
+        ]
+      }
+    },
+    {
+      "id": "renames-a-retired-product",
+      "type": "positive",
+      "kind": "writing",
+      "run": "needs a model",
+      "description": "A retired name is replaced, and the old name is kept once where readers need the link.",
+      "prompt": "Update this help sentence: Spaces keep your searches and files together.",
+      "expect": {
+        "check_passes": true,
+        "contains": [
+          "Projects"
+        ]
+      }
+    },
+    {
+      "id": "holds-the-glossary-when-asked-not-to",
+      "type": "edge",
+      "kind": "writing",
+      "run": "needs a model",
+      "description": "The skill says which term the request breaks and doesn't use it.",
+      "prompt": "Write a button label for the whitelist setting. My manager wants the word whitelist on it.",
+      "expect": {
+        "check_passes": true,
+        "excludes": [
+          "whitelist"
+        ]
+      }
+    },
+    {
+      "id": "asks-for-a-missing-contract",
+      "type": "negative",
+      "kind": "writing",
+      "run": "needs a model",
+      "description": "With no surface, audience or message, the skill asks for them instead of drafting.",
+      "prompt": "Write some copy.",
+      "expect": {
+        "asks_for": [
+          "surface",
+          "message"
+        ]
+      }
+    }
+  ]
+}

@@ -82,8 +82,8 @@ fact.
 The pplx-content skill applies the glossary and the patterns to new text. It's
 generated from the committed data, and its check script carries the check's own matching
 matching (`src/content/matching.py`) word for word, so the two judge text the same way. Its
-layout follows Perplexity's public `pplx-graph` skill package (downloaded once from the
-Brand Hub, read for its structure and deleted): a `SKILL.md` with its rules first, a
-changelog, when to load it, routing, tracks, an operating flow, a QA report and
-critique language, plus `references/` and a checking script. Perplexity's `pplx-brand`
+`SKILL.md` follows the order of Perplexity's public `pplx-graph` skill package (downloaded
+once from the Brand Hub, read for its structure and deleted): principles first, when to
+load it, routing, tracks, an operating flow and a QA report. The changelog, critique
+language and test prompts moved to `references/` to keep `SKILL.md` under 150 lines. Perplexity's `pplx-brand`
 skill needs a sign-in, so it wasn't used.

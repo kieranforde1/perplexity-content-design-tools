@@ -99,18 +99,24 @@ def built(tmp_path: Path) -> Path:
 def test_skill_writes_its_files(built: Path) -> None:
     files = sorted(str(p.relative_to(built)) for p in built.rglob("*") if p.is_file())
     assert files == [
-        "SKILL.md", "references/exceptions.csv", "references/glossary.csv",
-        "references/patterns.csv", "scripts/check_text.py",
+        "SKILL.md", "design-md-section.md", "instructions-for-other-tools.md",
+        "references/critique.md",
+        "references/exceptions.csv", "references/glossary.csv", "references/maintenance.md",
+        "references/output.md", "references/patterns.csv", "references/patterns.md",
+        "references/terms.md", "scripts/check_text.py",
     ]
     text = (built / "SKILL.md").read_text()
     assert text.startswith("---\nname: content-standards\n")
-    assert "{{" not in text
+    assert all("{{" not in (built / f).read_text() for f in files if f.endswith(".md"))
     assert "evidence_captured: '2026-11-20 to 2026-11-22'" in text
-    assert "| Gadget | Tool |" in text
-    assert "| Admin Portal, portal | Admin Console |" in text
-    # SKILL.md lists which messages have a string. The strings stay in the references,
-    # so a long string isn't loaded every time the skill is.
-    assert "Ask your admin to [action]." not in text
+    # The lists of terms are in references/terms.md, so SKILL.md stays short.
+    terms = (built / "references" / "terms.md").read_text()
+    assert "| Gadget | Tool |" in terms
+    assert "| Admin Portal, portal | Admin Console |" in terms
+    assert "| Gadget | Tool |" not in text
+    # The strings stay in patterns.csv, so a long string isn't loaded every time the skill is.
+    for name in ("SKILL.md", "references/patterns.md"):
+        assert "Ask your admin to [action]." not in (built / name).read_text()
     assert "(https://e.com/brand)" in text
     with (built / "references" / "patterns.csv").open(newline="") as f:
         (row,) = list(csv.DictReader(f))
@@ -122,7 +128,7 @@ def test_skill_writes_its_files(built: Path) -> None:
 
 
 def test_words_to_avoid_are_in_alphabetical_order(built: Path) -> None:
-    text = (built / "SKILL.md").read_text()
+    text = (built / "references" / "terms.md").read_text()
     table = text.split("### Words to avoid")[1].split("\n\n")[1]
     first_words = [line.split(" | ")[0].lstrip("| ") for line in table.splitlines()[2:]]
     assert first_words == sorted(first_words, key=str.lower)
@@ -354,3 +360,19 @@ def test_committed_skill_passes_the_ci_sample_strings() -> None:
         capture_output=True, text=True,
     )
     assert (result.returncode, result.stdout) == (0, "")
+
+
+def test_skill_md_stays_short(built: Path) -> None:
+    """A long SKILL.md costs space every time the skill loads, so the lists and the
+    guidance for rare jobs live in references/. The committed copy is held to the same limit."""
+    limit = 150
+    assert len((built / "SKILL.md").read_text().splitlines()) <= limit
+    committed = REPO_ROOT / "pplx-content" / "SKILL.md"
+    assert len(committed.read_text().splitlines()) <= limit
+
+
+def test_the_instructions_for_other_tools_are_short_and_name_the_script(built: Path) -> None:
+    text = (built / "instructions-for-other-tools.md").read_text()
+    assert len(text) < 3000
+    assert "content-standards/scripts/check_text.py" in text
+    assert ".github/copilot-instructions.md" in text
