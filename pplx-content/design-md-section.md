@@ -1,0 +1,53 @@
+## Voice & Content Strategy
+
+Built from Perplexity's public text by `content skill`, unofficially. It covers terms and shared strings. Tone of voice and brand expression belong to the Brand Hub.
+
+- **Terminology:** Use the glossary's term for every product, feature, plan, role and setting. 107 terms are settled in `pplx-content/references/glossary.csv`. Pick one word per concept and keep it.
+- **Retired names:** Write the current name.
+  - Use "Agent API", not "Sonar"
+  - Use "Choose sources", not "Focus"
+  - Use "effort", not "preset"
+  - Use "fast (effort level)", not "fast-search"
+  - Use "Microsoft 365 connector", not "OneDrive connector" or "SharePoint connector"
+  - Use "Microsoft Entra ID", not "Azure AD"
+  - Use "Project", not "Space"
+  - Use "Skills", not "Workflows"
+  - Use "usage limits", not "seat-tier caps"
+- **Words to avoid:** Write what the glossary says to use instead.
+  - Use "API Console", not "API Portal" or "portal"
+  - Use "API project", not "API Group"
+  - Use "approved list", not "whitelist"
+  - Use "Assistant panel", not "sidecar"
+  - Use "audit log API key", not "Audit API key"
+  - Use "automatic top-up", not "Auto reload" or "auto top-up"
+  - Use "Comet Assistant queries", not "Browser Agent (Comet Assistant) Queries" or "browser agent queries"
+  - Use "complete" or "full", not "comprehensive"
+  - Use "Free plan", not "Free (Standard) plan" or "free Standard tier"
+  - Use "gaps" or "can't see", not "blind"
+  - Use "main switch" or "main toggle", not "master"
+  - Use "organization admin", not "Enterprise admin", "Enterprise administrator", "org admin" or "organization administrator"
+  - Use "organization analytics API key", not "Analytics API key"
+  - Use "quick check", not "sanity check"
+  - Use "reliable", not "robust"
+  - Use "secondary", not "slave"
+  - Use "session", not "thread"
+  - Use "stop" or "end", not "kill"
+  - Use "turn off", not "disable"
+  - Use "turn on", not "enable"
+  - Use "turned off", not "Disabled"
+  - Use "turned on", not "Enabled"
+  - Use "turning off", not "disabling"
+  - Use "turning on", not "enabling"
+  - Use "use", not "leverage"
+  - Use "using", not "leveraging"
+  - Reword without "Enterprise-grade" or "simply"
+- **Shared strings:** 9 messages have one string to reuse, in `pplx-content/references/patterns.csv`. Use it word for word and fill only its slots.
+  - `api-key-setup`: To call the API, create an API key in the API Console and set it as an environment variable.
+  - `turned-off-by-organization`: An organization admin has turned this off for you, so you can't use it.
+  - `ask-organization-admin`: You can't fix this yourself, so ask your organization admin and say what to ask for.
+  - `plan-one-liners`: Each plan has one line that says who it's for and what it gives you.
+  - `computer-plan-features`: The Computer feature list says what Computer can do on Perplexity Pro and on Perplexity Max.
+  - `teammates-definition`: One line says what Teammates are, and one says who can use them.
+  - `enterprise-data-protection`: Connector pages say whether connected data is used to train AI models, and which security protections Enterprise organizations get.
+  - `plans-that-include`: A connector or feature page says which plans include it.
+  - `subscription-ends`: When a paid subscription ends, the account moves to the Free plan.

@@ -148,6 +148,56 @@ def patterns_section(rows: list[dict[str, str]], company: str) -> str:
     return "\n".join(lines)
 
 
+def design_md_section(
+    entries: list[dict[str, str]], rows: list[dict[str, str]], company: str
+) -> str:
+    """The "Voice & Content Strategy" section of a DESIGN.md (the format at
+    github.com/google-labs-code/design.md), for a design system's own file. It is prose
+    only, and covers what the glossary and the patterns settle: terms and shared strings.
+    Tone of voice is the Brand Hub's."""
+
+    def quoted(words: list[str]) -> str:
+        names = [f'"{w}"' for w in words]
+        return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " or " + names[-1]
+
+    def uses(status: str) -> list[str]:
+        """One line for each replacement, with every word it replaces."""
+        groups: dict[str, list[str]] = {}
+        for e in entries:
+            if e["status"] == status and e["use_instead"].strip():
+                groups.setdefault(e["use_instead"].strip(), []).append(e["term"])
+        lines = []
+        for use_instead, old in sorted(groups.items(), key=lambda g: alphabetical(g[0])):
+            new_words = [o.strip() for o in use_instead.split(",") if o.strip()]
+            old_words = sorted(old, key=alphabetical)
+            lines.append(f"  - Use {quoted(new_words)}, not {quoted(old_words)}")
+        return lines
+
+    reworded = sorted(
+        (e["term"] for e in entries if e["status"] == "avoid" and not e["use_instead"].strip()),
+        key=alphabetical,
+    )
+    lines = [
+        "## Voice & Content Strategy",
+        "",
+        f"Built from {company}'s public text by `content skill`, unofficially. It covers terms and "
+        "shared strings. Tone of voice and brand expression belong to the Brand Hub.",
+        "",
+        f"- **Terminology:** Use the glossary's term for every product, feature, plan, role and "
+        f"setting. {len(entries)} terms are settled in `pplx-content/references/glossary.csv`. "
+        "Pick one word per concept and keep it.",
+        "- **Retired names:** Write the current name.",
+        *uses("deprecated"),
+        "- **Words to avoid:** Write what the glossary says to use instead.",
+        *uses("avoid"),
+        *([f"  - Reword without {quoted(reworded)}"] if reworded else []),
+        f"- **Shared strings:** {len(rows)} messages have one string to reuse, in "
+        "`pplx-content/references/patterns.csv`. Use it word for word and fill only its slots.",
+        *[f"  - `{r['pattern_id']}`: {r['message']}" for r in rows],
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def benchmark_prompts(
     entries: list[dict[str, str]], rows: list[dict[str, str]], company: str
 ) -> list[str]:
@@ -239,6 +289,7 @@ def render(target: Target) -> dict[str, str]:
         raise ValueError(f"{TEMPLATE.name} has a placeholder that nothing fills in")
     return {
         **split_template(text),
+        "design-md-section.md": design_md_section(entries, rows, company),
         "references/glossary.csv": to_csv(glossary.COLUMNS, entries),
         "references/patterns.csv": to_csv(PATTERN_COLUMNS, rows),
         "references/exceptions.csv": to_csv(EXCEPTION_COLUMNS, exception_rows(target)),

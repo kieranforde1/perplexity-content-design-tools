@@ -99,7 +99,8 @@ def built(tmp_path: Path) -> Path:
 def test_skill_writes_its_files(built: Path) -> None:
     files = sorted(str(p.relative_to(built)) for p in built.rglob("*") if p.is_file())
     assert files == [
-        "SKILL.md", "instructions-for-other-tools.md", "references/critique.md",
+        "SKILL.md", "design-md-section.md", "instructions-for-other-tools.md",
+        "references/critique.md",
         "references/exceptions.csv", "references/glossary.csv", "references/maintenance.md",
         "references/output.md", "references/patterns.csv", "references/patterns.md",
         "references/terms.md", "scripts/check_text.py",

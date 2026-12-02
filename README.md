@@ -13,6 +13,7 @@ anyone can read without signing in.
 | Check | Finds the public strings that break the glossary or a pattern, and can fail a build on new ones. The same text always gives the same result | `content check` |
 | Pattern finder | Finds messages written several ways, so each can become one string | `content patterns` and [`data/perplexity/patterns.csv`](data/perplexity/patterns.csv) |
 | pplx-content | A skill for writing new text with the glossary and the patterns, with a script that checks a draft | [`pplx-content/`](pplx-content/SKILL.md) |
+| DESIGN.md | The viewer's design language in the [DESIGN.md format](https://github.com/google-labs-code/design.md), with a terms and strings section that `content skill` generates | [`DESIGN.md`](DESIGN.md) |
 | Viewer | Everything in one page: how it works, a test box, the check, the patterns, the glossary, and how the tools were made | Open [`docs/index.html`](docs/index.html) in a browser |
 
 ## How it works

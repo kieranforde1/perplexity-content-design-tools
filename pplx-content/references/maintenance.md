@@ -52,4 +52,4 @@ pplx-content/
 
 `content skill` generates the whole folder from `glossary.csv`, `patterns.csv` and the config's exceptions in the tools repo, and copies the check's own matching into `check_text.py`. Don't edit it by hand. Change the glossary, the patterns or the exceptions and generate it again, so the check and the skill judge text the same way.
 
-The layout follows Perplexity's public pplx-graph skill: principles first, a changelog, when to load it, routing, tracks, when to stop, a way of working, a QA report, critique language and test prompts. No text, fonts or assets from that package are included.
+SKILL.md follows the order of Perplexity's public pplx-graph skill: principles first, when to load it, routing, tracks, when to stop, a way of working and a QA report. The changelog, critique language and test prompts have their own files here, which keeps SKILL.md under 150 lines. No text, fonts or assets from that package are included.
