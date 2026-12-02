@@ -40,7 +40,7 @@ each time.
    decides which to use, which to avoid and what each one means, and why. That's the
    glossary.
 3. **Check.** Every string is tested against the glossary and the patterns, like a spell
-   checker: the same text always gives the same result. The Check tab shows each term or pattern, how
+   checker: the same text always gives the same result. The Check tab lists each term with a problem, how
    many strings break it and where, with the words that break it marked.
 4. **Patterns.** The tool groups sentences that say the same thing in different words. A
    person picks the real ones and writes one string to reuse, so a change made once
@@ -219,8 +219,8 @@ uv run content sample --score --target perplexity    # counts the marked rows, b
 
 The sample is about 100 flagged strings, the same every time it's drawn, with every kind
 of problem represented. A person marks each one `yes` (a real problem) or `no` (the check is
-wrong) in the `right` column. The Check tab then shows how often each kind of problem is
-right. `sample` never overwrites the file, because the marks in it are a person's. To
+wrong) in the `right` column. `sample --score` then prints how often each kind of problem
+is right. `sample` never overwrites the file, because the marks in it are a person's. To
 mark it, run `content review` and open the Precision sample tab, or edit the CSV in a
 spreadsheet.
 

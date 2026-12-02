@@ -27,6 +27,7 @@ ENTRIES = [
     {"term": "Admin Portal", "status": "avoid", "use_instead": "Admin Console"},
     {"term": "portal", "status": "avoid", "use_instead": "Admin Console"},
     {"term": "simply", "status": "avoid", "use_instead": ""},
+    {"term": "preset", "status": "avoid", "use_instead": "effort"},
 ]
 TEXT = """Turn on the Help Panel to see tips.
 Turn on the help Panel from settings.
@@ -42,6 +43,7 @@ The Admin Portal has a portal. See admin-portal.png and a portal/page.
 Use `Help panel` in code, then the help Panel.
 - list item with the Deep dive
 1. numbered item: Deep Dive and DEEP DIVE
+Pick a higher effort preset. Pick a preset. Pick a preset effort.
 """
 
 
@@ -153,3 +155,13 @@ def test_samples_are_flagged_strings_from_the_rules() -> None:
         "The Gadget is old.",
         "Turn on the help Panel.",
     ]
+
+
+@NODE
+def test_no_replacement_where_a_neighbor_is_already_the_replacement() -> None:
+    """"effort preset" would become "effort effort", so both checkers say to reword."""
+    entries = [{"term": "preset", "status": "avoid", "use_instead": "effort"}]
+    expected, got = both_checkers("A higher effort preset.\nPick a preset.", entries, COMPANY)
+    assert got == expected
+    assert "Reword without 'preset'" in str(expected[0][2])
+    assert "Use 'effort' instead" in str(expected[1][2])

@@ -60,34 +60,31 @@ __VIEWER_CSS__
 
   <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
     <h2 class="sr-only">Check</h2>
-    <p class="intro">Where public text breaks the glossary or a pattern. Open a row to see the
-      strings, then change the wording in the product, or tell the team if the glossary is wrong.</p>
+    <p class="intro">Listing all the terms that need to be reviewed. They could be words to avoid, retired names, or terms with capitalization or spelling issues.</p>
     <section class="found" aria-labelledby="found-heading">
       <h3 id="found-heading">Problems found</h3>
       <p id="found-line"></p>
       <div class="tiles" id="rule-tiles"></div>
     </section>
-    <p class="notice" id="precision-note" hidden></p>
-    <p class="notice" id="check-notice" hidden>Where a string's text isn't in this copy, its page is linked instead.</p>
     <div class="controls">
-      <label for="rule-search" class="sr-only">Search the check</label>
-      <input type="search" id="rule-search" placeholder="Search terms or patterns">
+      <label for="rule-search" class="sr-only">Search terms</label>
+      <input type="search" id="rule-search" placeholder="Search terms">
       <label for="rule-category" class="sr-only">Kind of problem</label>
       <select id="rule-category"><option value="">All kinds of problem</option></select>
       <label for="rule-surface" class="sr-only">Where</label>
       <select id="rule-surface"><option value="">Everywhere</option></select>
       <span class="count" id="rule-count" aria-live="polite"></span>
     </div>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Check table">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Terms to review">
       <table class="check-table">
         <thead><tr>
-          <th scope="col">Term or pattern</th><th scope="col">Kind of problem</th>
+          <th scope="col">Term</th><th scope="col">Kind of problem</th>
           <th scope="col">What to do</th><th scope="col">Where</th><th scope="col">Strings</th>
         </tr></thead>
         <tbody id="rule-list"></tbody>
       </table>
     </div>
-    <p class="empty" id="rule-empty" hidden>Nothing matches.</p>
+    <p class="empty" id="rule-empty" hidden>No terms match.</p>
   </section>
 
   <section role="tabpanel" id="panel-patterns" aria-labelledby="tab-patterns" hidden>
@@ -104,7 +101,7 @@ __VIEWER_CSS__
 
   <section role="tabpanel" id="panel-glossary" aria-labelledby="tab-glossary" hidden>
     <h2 class="sr-only">Glossary</h2>
-    <p class="intro">The terms a person settled, and why. Search a term to see what to write instead.</p>
+    <p class="intro">A list of the important terms used across Perplexity content, with assumed definitions and replacements. This is what the tool and skills check against.</p>
     <div class="controls">
       <label for="glossary-search" class="sr-only">Search the glossary</label>
       <input type="search" id="glossary-search" placeholder="Search terms or definitions">
@@ -254,8 +251,9 @@ __VIEWER_CSS__
         outside.</p>
 
       <h3>What's next</h3>
-      <p>Marking the precision sample, so the Check tab shows how often each kind of problem is
-        right. The code, the data, and AGENTS.md are
+      <p>I marked 101 of the 102 strings in the precision sample. The check is right on every
+        word to avoid and retired name I marked, and on 11 of 14 capitalization problems. It is
+        right on 1 of 6 patterns, so the patterns come next. The code, the data, and AGENTS.md are
         <a href="https://github.com/kieranforde1/perplexity-content-design-tools" target="_blank" rel="noopener noreferrer">on GitHub</a>.</p>
     </div>
   </section>

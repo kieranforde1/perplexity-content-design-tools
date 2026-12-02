@@ -294,6 +294,10 @@
       if (!q) return true;
       return (g.term + " " + g.use_instead + " " + (g.reason || "") + " " + g.definition).toLowerCase().indexOf(q) !== -1;
     });
+    // Words to avoid first, then retired names, then the terms to use. The sort is stable,
+    // so each group keeps the glossary's own order.
+    var STATUS_ORDER = { avoid: 0, deprecated: 1, use: 2 };
+    rows = rows.slice().sort(function (a, b) { return (STATUS_ORDER[a.status] ?? 3) - (STATUS_ORDER[b.status] ?? 3); });
     rows.forEach(function (g) {
       body.appendChild(el("tr", {}, [
         el("td", { className: "term", text: g.term }),
@@ -505,23 +509,8 @@
     samplesBox.hidden = false;
   }
 
-  // How often the check is right, from strings a person marked by hand. Said once, above
-  // the table, and only once some are marked.
-  var precisionKinds = Object.keys(data.precision || {});
-  if (precisionKinds.length) {
-    var right = 0, marked = 0;
-    var parts = precisionKinds.map(function (c) {
-      var v = data.precision[c]; right += v[0]; marked += v[1];
-      return label(CATEGORY_LABELS, c) + " " + v[0] + " of " + v[1];
-    });
-    var note = document.getElementById("precision-note");
-    note.textContent = "Checked by hand: " + right + " of " + plural(marked, "flagged string", "flagged strings") +
-      " are real problems (" + parts.join(", ") + ").";
-    note.hidden = false;
-  }
-
-  // Check: one row per term or pattern, in the order `content view` sorts them.
-  var rules = data.rules || [];
+  // Check: one row per term, in the order `content view` sorts them. Patterns have their own tab.
+  var rules = (data.rules || []).filter(function (r) { return r.kind !== "pattern"; });
   var ruleSearch = document.getElementById("rule-search");
   var ruleCategory = document.getElementById("rule-category");
   var ruleSurface = document.getElementById("rule-surface");
@@ -534,8 +523,6 @@
   data.allowed.finding_category.filter(function (c) {
     return rules.some(function (r) { return r.categories.indexOf(c) !== -1; });
   }).forEach(function (c) { ruleCategory.appendChild(el("option", { value: c, text: label(CATEGORY_LABELS, c) })); });
-  // Said once, above the rows, not on every string without text.
-  document.getElementById("check-notice").hidden = !rules.some(function (r) { return r.more.strings > 0; });
 
   function quoted(word) { return "'" + word + "'"; }
   function listOf(words) {
@@ -557,10 +544,27 @@
     return "Reword without " + quoted(r.term);
   }
 
-  // The tooltip on a flagged word says the same as the script's message.
-  function flagTip(r, form) {
-    if (r.kind === "write") return "Write " + quoted(r.term) + ".";
+  // True where the word before or after a flagged word is already the replacement, as in
+  // "effort preset" with "effort" to use: swapping would give "effort effort".
+  function repeatsNeighbor(parts, i, r) {
+    if (r.kind === "write" || r.kind === "pattern") return false;
     var options = optionsOf(r);
+    if (!options.length) return false;
+    var before = parts.slice(0, i).map(function (p) { return p[0]; }).join("");
+    var after = parts.slice(i + 1).map(function (p) { return p[0]; }).join("");
+    var left = /(\S+)\s+$/.exec(before);
+    var right = /^\s+(\S+)/.exec(after);
+    function bare(w) { return w.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ""); }
+    return options.some(function (o) {
+      var words = o.toLowerCase().split(/\s+/);
+      return (left && bare(left[1]) === words[words.length - 1]) || (right && bare(right[1]) === words[0]);
+    });
+  }
+
+  // The tooltip on a flagged word says the same as the script's message.
+  function flagTip(r, form, repeats) {
+    if (r.kind === "write") return "Write " + quoted(r.term) + ".";
+    var options = repeats ? [] : optionsOf(r);
     var fix = options.length
       ? "Use " + options.map(quoted).join(" or ") + " instead."
       : "Reword without " + quoted(r.term) + ".";
@@ -577,58 +581,73 @@
 
   // The words with a problem are underlined, and say why on hover or focus.
   function flaggedParts(parts, r) {
-    return parts.map(function (part) {
+    return parts.map(function (part, i) {
       if (!part[1]) return document.createTextNode(part[0]);
       return el("mark", { className: "flag", tabindex: "0" }, [
         document.createTextNode(part[0]),
-        el("span", { className: "tip", text: flagTip(r, part[0]) })
+        el("span", { className: "tip", text: flagTip(r, part[0], repeatsNeighbor(parts, i, r)) })
       ]);
     });
   }
 
-  function flaggedString(s, r) {
-    var text = el("div", {}, flaggedParts(s.parts, r));
-    return el("li", {}, [text, s.source_url ? sourceLink(s.source_url) : null]);
-  }
-
-  function patternIdOf(r) {
-    return r.kind === "pattern" && patterns.some(function (p) { return p.pattern_id === r.term; }) ? r.term : null;
-  }
-
   var STRINGS_SHOWN = 5;
 
-  // What opens under a row: the strings, five to start with.
+  // The change for one flagged word, said in words: what is written now, and what to write.
+  function fixFor(r, form, repeats) {
+    if (r.kind === "write") return "Change " + quoted(form) + " to " + quoted(r.term);
+    var options = repeats ? [] : optionsOf(r);
+    if (options.length) return "Change " + quoted(form) + " to " + listOf(options.map(quoted));
+    return "Reword without " + quoted(form);
+  }
+
+  // One string: as written with the problem underlined, then the change, then its page.
+  function stringRow(s, r) {
+    var fixes = [];
+    s.parts.forEach(function (part, i) {
+      if (!part[1]) return;
+      var fix = fixFor(r, part[0], repeatsNeighbor(s.parts, i, r));
+      if (fixes.indexOf(fix) === -1) fixes.push(fix);
+    });
+    // An excerpt stops at 20 words, so the flagged words can fall past its end.
+    if (!fixes.length) fixes = [ruleAction(r)];
+    return el("tr", {}, [
+      el("td", {}, flaggedParts(s.parts, r)),
+      el("td", {}, fixes.map(function (text) { return el("div", { text: text }); })),
+      el("td", { className: "string-page" }, [s.source_url ? sourceLink(s.source_url) : null])
+    ]);
+  }
+
+  // A string whose text isn't in this copy: its page is the only thing to show.
+  function pageRow(url, r) {
+    return el("tr", {}, [
+      el("td", { className: "meta", text: "The text isn't in this copy." }),
+      el("td", { text: ruleAction(r) }),
+      el("td", { className: "string-page" }, [sourceLink(url)])
+    ]);
+  }
+
+  // The section for the rest repeats the columns, so it has no header of its own.
+  function stringsTable(rows, headed) {
+    var head = headed ? [el("thead", {}, [el("tr", {}, [
+      el("th", { scope: "col", text: "String as written, problem underlined" }),
+      el("th", { scope: "col", text: "Suggested fix" }),
+      el("th", { scope: "col", text: "Page" })
+    ])])] : [];
+    return el("table", { className: "strings-table" }, head.concat([el("tbody", {}, rows)]));
+  }
+
+  // What opens under a row: five strings, then one section for all the rest.
   function ruleBody(r) {
     var body = [];
-    if (r.strings.length) {
-      var list = el("ul", { className: "rule-strings" }, r.strings.slice(0, STRINGS_SHOWN).map(function (s) { return flaggedString(s, r); }));
-      body.push(list);
-      var rest = r.strings.slice(STRINGS_SHOWN);
-      if (rest.length) {
-        var all = el("button", { className: "linkish", type: "button", text: "Show " + plural(rest.length, "more string", "more strings") });
-        all.addEventListener("click", function () {
-          rest.forEach(function (s) { list.appendChild(flaggedString(s, r)); });
-          all.hidden = true;
-        });
-        body.push(all);
-      }
-    }
-    var more = r.more;
-    if (more.strings) {
-      var where = more.pages.length ? " on " + plural(more.pages.length, "page", "pages") : "";
-      var line = plural(more.strings, r.strings.length ? "more string" : "string", r.strings.length ? "more strings" : "strings") + where;
-      body.push(more.pages.length
-        ? el("details", { className: "more-pages" }, [
-            el("summary", { text: line }),
-            el("ul", {}, more.pages.map(function (url) { return el("li", {}, [sourceLink(url)]); }))
-          ])
-        : el("p", { className: "meta", text: line }));
-    }
-    var pattern = patternIdOf(r);
-    if (pattern) {
-      var see = el("button", { className: "linkish", type: "button", text: "See the pattern" });
-      see.addEventListener("click", function () { openPattern(pattern); });
-      body.push(el("div", { className: "pattern-actions" }, [see]));
+    if (r.strings.length) body.push(stringsTable(r.strings.slice(0, STRINGS_SHOWN).map(function (s) { return stringRow(s, r); }), true));
+    var rest = r.strings.slice(STRINGS_SHOWN).map(function (s) { return stringRow(s, r); });
+    var pages = r.more.pages.map(function (url) { return pageRow(url, r); });
+    var left = Math.max(r.strings.length - STRINGS_SHOWN, 0) + r.more.strings;
+    if (left) {
+      var inside = [stringsTable(rest.concat(pages), false)];
+      body.push(el("details", { className: "more-strings" }, [
+        el("summary", { text: "Show " + plural(left, "more string", "more strings") })
+      ].concat(inside)));
     }
     return el("div", { className: "rule-body" }, body);
   }
@@ -689,8 +708,8 @@
     tileBox.appendChild(tile);
   });
   if (data.overview) {
-    document.getElementById("found-line").textContent = plural(data.overview.breaking_strings, "string has", "strings have") +
-      " at least one problem, across " + plural(rules.length, "term or pattern", "terms and patterns") + ".";
+    document.getElementById("found-line").textContent = plural(data.overview.term_strings, "string has", "strings have") +
+      " a problem.";
   }
 
   function renderRules() {
@@ -708,7 +727,7 @@
     rows.forEach(function (r, i) { ruleRows(r, i).forEach(function (tr) { list.appendChild(tr); }); });
     Object.keys(tileButtons).forEach(function (c) { tileButtons[c].setAttribute("aria-pressed", c === category ? "true" : "false"); });
     document.getElementById("rule-empty").hidden = rows.length > 0;
-    document.getElementById("rule-count").textContent = rows.length + " of " + plural(rules.length, "term or pattern", "terms and patterns");
+    document.getElementById("rule-count").textContent = rows.length + " of " + plural(rules.length, "term", "terms");
   }
   [ruleSearch, ruleCategory, ruleSurface].forEach(function (c) { c.addEventListener("input", renderRules); });
 
@@ -742,7 +761,6 @@
 
   // The suggested string comes first, then a closed list of today's versions under it.
   function patternBlock(p) {
-    var hasRule = rules.some(function (r) { return r.standard_id === "pattern:" + p.pattern_id; });
     var items = [
       el("dt", { text: "Suggested string" }),
       el("dd", { className: "suggested", text: p.shared_wording })
@@ -775,11 +793,6 @@
       el("dl", {}, items),
       today
     ]);
-    if (hasRule) {
-      var see = el("button", { className: "linkish", type: "button", text: "Open in Check" });
-      see.addEventListener("click", function () { openCheck("pattern:" + p.pattern_id); });
-      block.appendChild(el("div", { className: "pattern-actions" }, [see]));
-    }
     return block;
   }
 
@@ -981,21 +994,19 @@
     var steps = document.getElementById("steps");
     [
       step("Collect.", "I crawled " + plural(o.pages, "public Perplexity page", "public Perplexity pages") +
-        " and split them into " + formatNumber(o.strings - o.app_strings) + " strings: sentences, headings, " +
-        "API parameters, buttons and so on. I added " + plural(o.app_strings, "string", "strings") +
-        " from the app, transcribed from screenshots. That makes " + formatNumber(o.strings) + " strings in all."),
+        " and all the in-product content I could access on my plan. Then I split them into strings: " +
+        "sentences, headings, API parameters, buttons, and so on."),
       step("Define.", "I built a glossary of the major terms used across Perplexity content, and took some " +
-        "informed guesses at their definitions and the words to avoid."),
-      step("Check.", "This tool checks all of those strings against the glossary. " +
-        formatNumber(o.breaking_strings) + " of them have at least one problem. They use a word to avoid, use a retired name, " +
-        "write a term differently from the glossary (capital letters, spelling or spacing), or say a pattern's message in different words."),
-      step("Patterns.", "It also looks at places where similar messages are said using different words. " +
-        "I built " + plural(o.patterns, "prototype pattern", "prototype patterns") +
-        ", each with one string to reuse."),
+        "informed guesses at their definitions, retired names, and a list of words to avoid."),
+      step("Check.", "I built checks that compare strings with the glossary. " +
+        plural(o.breaking_strings, "string has", "strings have") + " at least one problem, like using a word to avoid, " +
+        "using a retired name, or using inconsistent capital letters and spelling."),
+      step("Patterns.", "I used an LLM to look at places where similar messages are written using different words. " +
+        "I built prototype patterns to standardize those messages."),
       step("Skills.", [
-        document.createTextNode(" The check is also packaged as a "),
+        document.createTextNode(" The check is also packaged as "),
         el("a", { href: "https://github.com/kieranforde1/perplexity-content-design-tools/tree/main/pplx-content",
-          target: "_blank", rel: "noopener noreferrer", text: "skill" }),
+          target: "_blank", rel: "noopener noreferrer", text: "pplx-content skill" }),
         document.createTextNode(", so that anyone at Perplexity can run it on UI text in a prototype or in code, " +
           "or can build it into code review tools to catch term and pattern problems before they ship.")
       ])

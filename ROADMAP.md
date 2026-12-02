@@ -19,7 +19,7 @@ for the team. It doesn't need to be perfect or ready for production.
 | Use it on new text | `skill` | Nothing: the skill is generated from the glossary and patterns |
 
 The viewer is published from `docs/` on GitHub Pages, with a robots tag that keeps it out
-of search. Its Check tab lists one term or pattern per row, with the strings that break it. The
+of search. Its Check tab lists one term per row, with the strings that break it. The
 analysis is the front-page cards and the Patterns tab.
 
 ## Later
