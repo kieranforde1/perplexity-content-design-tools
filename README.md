@@ -55,13 +55,17 @@ Working on this with an AI tool, or contributing? Start with [AGENTS.md](AGENTS.
 
 ## Stop bad copy from shipping
 
-The same check runs in three places, so a term the check flags on the site is flagged in a
+The same check runs in four places, so a term the check flags on the site is flagged in a
 draft, before it ships:
 
 - **On any file.** `python pplx-content/scripts/check_text.py draft.md en.json` checks
   Markdown, text and JSON strings files (each string by its key) and exits 1 if a word
   breaks the glossary. `--json` prints the problems for another tool to read. It needs
   only Python 3.9 or later.
+- **In another AI tool.** `pplx-content/instructions-for-other-tools.md` is a short
+  version to copy into that tool's own instructions file, such as
+  `.github/copilot-instructions.md` for GitHub Copilot and its code review, a Cursor rules
+  file, `AGENTS.md` or `CLAUDE.md`. It tells the tool to run the script on changed text.
 - **Before a commit.** Another repo can add the `pplx-content` hook from
   [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml).
 - **In CI.** This repo's CI runs the script on

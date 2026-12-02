@@ -101,12 +101,22 @@ check on both versions with `--baseline`, and count problems gained and lost. Th
 
 **Results.** Not run.
 
+## Eval cases for the skill
+
+`evals/pplx-content.eval.json` holds 13 cases, each marked positive, negative or edge. The
+nine `script` cases run the skill's check script on invented text, and `tests/test_evals.py`
+runs them on every build, so they hold the script to its expected problems. The four
+`writing` cases are prompts with what a good answer must do (pass the script, leave out a
+word to avoid, ask for a missing contract). They need a model to write the answer, so
+they're the first prompts for eval 3 and aren't run yet.
+
 ## Checks that already exist as tests
 
 These hold the tools to their own answers, so they aren't evals of quality:
 
 - The viewer's Try it box, the skill's script and `content check` give the same problems
   on every committed excerpt (`tests/test_viewer_check.py`, `tests/test_skill.py`).
-- The committed skill matches a fresh build (`tests/test_skill.py`).
+- The committed skill matches a fresh build, and its SKILL.md stays under 150 lines
+  (`tests/test_skill.py`).
 - The accept and reject counts in `terms.csv` and `pattern_proposals.csv` show how often
   the proposals were right. They aren't scored anywhere yet.

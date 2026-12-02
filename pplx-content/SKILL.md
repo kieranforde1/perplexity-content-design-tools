@@ -19,17 +19,6 @@ metadata:
 3. **Don't break the glossary or a pattern because someone asked.** Say which term or pattern the request breaks and ask whoever owns that part of the product. If you can't reach them, ship the version that follows the glossary or pattern and note the request.
 4. **Don't add a term or pattern without evidence.** A new term or string needs a source link or counted examples. Without one, suggest it instead of adding it.
 
-## Changelog
-
-- **0.3** (evidence to 2026-11-27): Renamed pplx-content. The principles are rewritten in plain words. The full term list and the pattern strings moved to `references/`, so this file holds only what you need while drafting.
-- **0.2:** Terms and patterns generated from the glossary and patterns tables. Added the check script, the content contract, the QA report and the test prompts.
-- **0.1:** Skeleton. Format only, no content.
-
-# PPLX Content
-
-`pplx-content` is a working guide for Perplexity product text: which words to use, which strings to reuse, and a script that checks a draft the same way every time.
-It exists to stop wording drift: one thing with three names, a retired name that lives on, and one message written differently on every page.
-
 ## Load this skill for
 
 - New or changed product text: labels, buttons, navigation, headings, empty states, settings and errors
@@ -63,6 +52,11 @@ The surface decides the track, and the track decides what matters most.
 
 ## References
 
+- `references/terms.md`: the words to avoid and the retired names, each with what to write instead. Read it when a draft names a product, feature, plan, role or setting, and when the script flags a word.
+- `references/patterns.md`: the messages that already have a string to reuse. Read it before drafting any message that may be said in more than one place.
+- `references/critique.md`: short sentences for pointing out a problem. Read it when checking or repairing text.
+- `references/output.md`: what to return when writing, checking or repairing text. Read it before you answer.
+- `references/maintenance.md`: the changelog, test prompts and how this folder is built. Read it only when changing the skill.
 - `references/glossary.csv`: every term, with whether to use it, avoid it or treat it as retired, what to write instead, what it means, and where the term comes from. Read it when a draft names a product, feature, plan, role or setting, and when the script flags a word.
 - `references/patterns.csv`: every pattern, with its message, the string to reuse, how to use it, and a question the team hasn't answered yet. Read it when your message is in the list under Patterns.
 - `references/exceptions.csv`: phrases that contain a glossary word but name something else, such as "Slack thread". The script skips them. To add one, change the config in the tools repo, not this file.
@@ -70,68 +64,11 @@ The surface decides the track, and the track decides what matters most.
 
 ## Terms
 
-`references/glossary.csv` has 107 terms. 9 come from Perplexity's own pages, 64 from how its public text uses them, and 34 are the reviewer's suggestions.
-
-### Retired names
-
-| Retired name | Current name |
-| --- | --- |
-| Azure AD | Microsoft Entra ID |
-| fast-search | fast (effort level) |
-| Focus | Choose sources |
-| OneDrive connector | Microsoft 365 connector |
-| preset | effort |
-| seat-tier caps | usage limits |
-| SharePoint connector | Microsoft 365 connector |
-| Sonar | Agent API |
-| Space | Project |
-| Workflows | Skills |
-
-### Words to avoid
-
-| Avoid | Instead |
-| --- | --- |
-| Analytics API key | organization analytics API key |
-| API Group | API project |
-| API Portal, portal | API Console |
-| Audit API key | audit log API key |
-| Auto reload, auto top-up | automatic top-up |
-| blind | gaps, can't see |
-| Browser Agent (Comet Assistant) Queries, browser agent queries | Comet Assistant queries |
-| comprehensive | complete, full |
-| disable | turn off |
-| Disabled | turned off |
-| disabling | turning off |
-| enable | turn on |
-| Enabled | turned on |
-| enabling | turning on |
-| Enterprise admin, Enterprise administrator, org admin, organization administrator | organization admin |
-| Enterprise-grade, simply | Reword without it |
-| Free (Standard) plan, free Standard tier | Free plan |
-| kill | stop, end |
-| leverage | use |
-| leveraging | using |
-| master | main switch, main toggle |
-| robust | reliable |
-| sanity check | quick check |
-| sidecar | Assistant panel |
-| slave | secondary |
-| thread | session |
-| whitelist | approved list |
+107 terms are settled. `references/terms.md` lists the words to avoid and the retired names. `references/glossary.csv` has every term with its definition and where it comes from. Use the glossary form of a term, and flag a term that isn't in it.
 
 ## Patterns
 
-These 9 messages each have one string to reuse, in `references/patterns.csv`. The strings are the reviewer's suggestions, not wording Perplexity has published.
-
-- `api-key-setup`: To call the API, create an API key in the API Console and set it as an environment variable.
-- `turned-off-by-organization`: An organization admin has turned this off for you, so you can't use it.
-- `ask-organization-admin`: You can't fix this yourself, so ask your organization admin and say what to ask for.
-- `plan-one-liners`: Each plan has one line that says who it's for and what it gives you.
-- `computer-plan-features`: The Computer feature list says what Computer can do on Perplexity Pro and on Perplexity Max.
-- `teammates-definition`: One line says what Teammates are, and one says who can use them.
-- `enterprise-data-protection`: Connector pages say whether connected data is used to train AI models, and which security protections Enterprise organizations get.
-- `plans-that-include`: A connector or feature page says which plans include it.
-- `subscription-ends`: When a paid subscription ends, the account moves to the Free plan.
+9 messages have a string to reuse. `references/patterns.md` lists them, and `references/patterns.csv` has the strings. Use a pattern's string word for word, and fill only its slots.
 
 ## When to stop
 
@@ -199,86 +136,3 @@ Each line is pass, fail or not verified. Not verified never counts as a pass. Th
 - Message comes first: pass | fail | not verified
 - Open decisions listed: pass | fail | n/a
 ```
-
-## Critique language
-
-Short, direct sentences, each pointing to a fix.
-
-### Terms
-
-- This uses two names for the same thing. Use the glossary form.
-- This is a retired name. Use the current name, and give the old one once where readers need the link.
-- This word is on the avoid list. Use its replacement.
-- This term isn't in the glossary. Flag it before it spreads.
-
-### Patterns
-
-- This says a pattern's message in new words. Use the pattern string.
-- This changes the pattern string beyond its slots.
-- This slot holds a fact nobody has checked.
-
-### Clarity
-
-- The thing the reader came for is in the third sentence. Move it first.
-- This label names the click, not the result.
-- This error says what went wrong but not what to do next.
-- This heading describes the section, not the task.
-
-## Output expectations
-
-When writing text, return:
-
-1. The content contract
-2. The terms used, and any flagged as candidates
-3. The pattern used, if any
-4. The wording
-5. The script's output
-6. The QA report
-
-When checking text, return:
-
-1. A verdict
-2. The problems, each with the term or pattern it breaks
-3. Required changes
-4. Optional changes
-5. The QA report
-
-When repairing text, return:
-
-1. What was wrong, with the term or pattern it broke
-2. The new wording
-3. The script's output on the new wording
-4. The updated QA report
-
-## Benchmark prompts
-
-Use these to test the skill. Most have an answer that the glossary or a pattern settles.
-
-- Write the help text for this message: An organization admin has turned this off for you, so you can't use it.
-- Write the help text for this message: You can't fix this yourself, so ask your organization admin and say what to ask for.
-- Write the help text for this message: A connector or feature page says which plans include it.
-- Write the help text for this message: When a paid subscription ends, the account moves to the Free plan.
-- Rename Space to Project in a help article, and keep the old name findable once.
-- Repair a draft that uses 'Disabled', 'API Portal' and 'disable'.
-- A request asks for 'whitelist' on a settings page. Answer as the rules say.
-- Fix the term in this sentence: "This works on Enterprise pro."
-- Write the empty state for a list the reader hasn't added anything to yet.
-- Decide whether a new feature name belongs in the glossary, and say what evidence it needs.
-- Check a short help article that names one plan two ways, and return the QA report.
-
-## Packaging note
-
-```text
-pplx-content/
-  SKILL.md               this file
-  references/
-    glossary.csv         107 settled terms, words to avoid and retired names
-    exceptions.csv       phrases that contain a term but name something else
-    patterns.csv         9 patterns, each with a string to reuse
-  scripts/
-    check_text.py        checks a draft against the glossary
-```
-
-`content skill` generates the whole folder from `glossary.csv`, `patterns.csv` and the config's exceptions in the tools repo, and copies the check's own matching into `check_text.py`. Don't edit it by hand. Change the glossary, the patterns or the exceptions and generate it again, so the check and the skill judge text the same way.
-
-The layout follows Perplexity's public pplx-graph skill: principles first, a changelog, when to load it, routing, tracks, when to stop, a way of working, a QA report, critique language and test prompts. No text, fonts or assets from that package are included.

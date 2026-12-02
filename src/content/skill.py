@@ -5,10 +5,11 @@ the strings to reuse, and a script that checks a draft the same way every time. 
 written to a folder at the top of the repo, named by the config's `skill.name`, and
 committed.
 
-SKILL.md holds the rules and the way of working, plus the two short lists a writer has
-to keep in mind while drafting (retired names and words to avoid). The full glossary and
-the pattern strings live only in references/, so they're read when needed, not every
-time the skill loads.
+SKILL.md holds the principles and the way of working, and stays under 150 lines, because a
+long skill file costs space every time the skill loads. The lists of retired names and
+words to avoid, the full glossary and the pattern strings live in references/, so they're
+read when needed. A short instructions-for-other-tools.md can be copied into another AI
+tool's own instructions file.
 
 Everything in it comes from committed data (glossary.csv, patterns.csv, the "How to
 use it:" start of each note in pattern_proposals.csv, and the config's check exceptions),
@@ -24,6 +25,7 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 from collections.abc import Callable
 from pathlib import Path
 
@@ -98,7 +100,7 @@ def alphabetical(text: str) -> str:
 
 
 def terms_section(entries: list[dict[str, str]], company: str) -> str:
-    """The two lists a writer keeps in mind while drafting. Everything else about a term,
+    """The two lists of terms, for references/terms.md. Everything else about a term,
     including the words to use, is in references/glossary.csv."""
     bases = {b: sum(1 for e in entries if e["basis"] == b) for b in glossary.BASES}
     lines = [
@@ -236,12 +238,23 @@ def render(target: Target) -> dict[str, str]:
     if "{{" in text:
         raise ValueError(f"{TEMPLATE.name} has a placeholder that nothing fills in")
     return {
-        "SKILL.md": text,
+        **split_template(text),
         "references/glossary.csv": to_csv(glossary.COLUMNS, entries),
         "references/patterns.csv": to_csv(PATTERN_COLUMNS, rows),
         "references/exceptions.csv": to_csv(EXCEPTION_COLUMNS, exception_rows(target)),
         "scripts/check_text.py": script_text(company),
     }
+
+
+def split_template(text: str) -> dict[str, str]:
+    """The template holds several files. SKILL.md comes first, and each line like
+    `<<< references/terms.md >>>` starts the next file. SKILL.md stays short, because a
+    long skill file costs space every time the skill is loaded."""
+    first, *rest = re.split(r"(?m)^<<< (\S+) >>>\n", text)
+    files = {"SKILL.md": first.rstrip() + "\n"}
+    for path, content in zip(rest[::2], rest[1::2], strict=True):
+        files[path] = content.strip() + "\n"
+    return files
 
 
 def script_text(company: str) -> str:

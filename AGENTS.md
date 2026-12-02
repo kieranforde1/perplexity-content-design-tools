@@ -226,6 +226,7 @@ Each of these came from the owner. Don't undo one without asking, and update the
 | `src/content/viewer_check.js` | The Try it box: a JavaScript copy of the matching, held to the Python answers by a test over every committed excerpt |
 | `data/<target>/` | Committed outputs: the public strings table, terms, term candidates, typed app strings, patterns, front-page headlines |
 | `pplx-content/` | The generated skill, named by the config's `skill.name`. Committed, never edited by hand |
+| `evals/` | Test cases for the skill: `script` cases that tests run, and `writing` cases that need a model |
 | `tests/` | One test file per step, plus checks on the committed data |
 
 ### Words this project uses
@@ -318,7 +319,9 @@ for the term, so the term must be in the glossary. Anything quoted in a line is 
 at most. A test checks both.
 
 `pplx-content/` (the folder named by the config's `skill.name`) is written by `content skill` and by nothing
-else: `SKILL.md`, `references/glossary.csv` (the glossary's columns, copied),
+else: `SKILL.md` (150 lines at most, so the lists live in `references/terms.md`, `patterns.md`,
+`critique.md`, `output.md` and `maintenance.md`), `instructions-for-other-tools.md` (a short copy for
+other AI tools), `references/glossary.csv` (the glossary's columns, copied),
 `references/patterns.csv` (pattern_id, message, shared_wording, how_to_use, question,
 where how_to_use is the first sentence of the proposal's "How to use it:" note),
 `references/exceptions.csv` (term, phrase: the config's `check.other_things`, so the
