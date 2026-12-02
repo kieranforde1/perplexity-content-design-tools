@@ -420,7 +420,7 @@
 
   <section role="tabpanel" id="panel-glossary" aria-labelledby="tab-glossary" hidden>
     <h2 class="sr-only">Glossary</h2>
-    <p class="intro">The terms a person settled, and why. Search a term to see what to write instead.</p>
+    <p class="intro">A list of the important terms used across Perplexity content, with assumed definitions and replacements. This is what the tool and skills check against.</p>
     <div class="controls">
       <label for="glossary-search" class="sr-only">Search the glossary</label>
       <input type="search" id="glossary-search" placeholder="Search terms or definitions">
@@ -721,6 +721,20 @@ function checkText(text, entries, company, exceptions) {
     );
   }
 
+  // True where the word before or after a use is already the replacement ("effort preset"
+  // with "effort" to use), so swapping would repeat it. Same as repeats_neighbor in matching.py.
+  function repeatsNeighbor(t, start, end, options) {
+    function bare(word) { return word.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ""); }
+    var left = /(\S+)\s+$/.exec(t.slice(0, start));
+    var right = /^\s+(\S+)/.exec(t.slice(end));
+    return options.some(function (option) {
+      var list = option.toLowerCase().split(/\s+/).filter(Boolean);
+      if (!list.length) return false;
+      return Boolean((left && bare(left[1]) === list[list.length - 1]) ||
+        (right && bare(right[1]) === list[0]));
+    });
+  }
+
   function isPlural(form) {
     var list = words(form.replace(/['’]s$/, ""));
     var last = list.length ? list[list.length - 1] : "";
@@ -818,6 +832,8 @@ function checkText(text, entries, company, exceptions) {
           if (status === "deprecated" && form === form.toLowerCase() && term !== term.toLowerCase()) return;
           var options = (entry.use_instead || "").split(",").map(function (o) { return o.trim(); })
             .filter(Boolean);
+          // The word next to this one is already the replacement, so there's nothing to swap in.
+          if (repeatsNeighbor(t, m.start, m.end, options)) options = [];
           fix = options.length
             ? "Use " + options.map(function (o) { return "'" + o + "'"; }).join(" or ") + " instead."
             : "Reword without '" + term + "'.";
@@ -1177,6 +1193,10 @@ if (typeof module !== "undefined" && module.exports) {
       if (!q) return true;
       return (g.term + " " + g.use_instead + " " + (g.reason || "") + " " + g.definition).toLowerCase().indexOf(q) !== -1;
     });
+    // Words to avoid first, then retired names, then the terms to use. The sort is stable,
+    // so each group keeps the glossary's own order.
+    var STATUS_ORDER = { avoid: 0, deprecated: 1, use: 2 };
+    rows = rows.slice().sort(function (a, b) { return (STATUS_ORDER[a.status] ?? 3) - (STATUS_ORDER[b.status] ?? 3); });
     rows.forEach(function (g) {
       body.appendChild(el("tr", {}, [
         el("td", { className: "term", text: g.term }),
@@ -1423,10 +1443,27 @@ if (typeof module !== "undefined" && module.exports) {
     return "Reword without " + quoted(r.term);
   }
 
-  // The tooltip on a flagged word says the same as the script's message.
-  function flagTip(r, form) {
-    if (r.kind === "write") return "Write " + quoted(r.term) + ".";
+  // True where the word before or after a flagged word is already the replacement, as in
+  // "effort preset" with "effort" to use: swapping would give "effort effort".
+  function repeatsNeighbor(parts, i, r) {
+    if (r.kind === "write" || r.kind === "pattern") return false;
     var options = optionsOf(r);
+    if (!options.length) return false;
+    var before = parts.slice(0, i).map(function (p) { return p[0]; }).join("");
+    var after = parts.slice(i + 1).map(function (p) { return p[0]; }).join("");
+    var left = /(\S+)\s+$/.exec(before);
+    var right = /^\s+(\S+)/.exec(after);
+    function bare(w) { return w.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ""); }
+    return options.some(function (o) {
+      var words = o.toLowerCase().split(/\s+/);
+      return (left && bare(left[1]) === words[words.length - 1]) || (right && bare(right[1]) === words[0]);
+    });
+  }
+
+  // The tooltip on a flagged word says the same as the script's message.
+  function flagTip(r, form, repeats) {
+    if (r.kind === "write") return "Write " + quoted(r.term) + ".";
+    var options = repeats ? [] : optionsOf(r);
     var fix = options.length
       ? "Use " + options.map(quoted).join(" or ") + " instead."
       : "Reword without " + quoted(r.term) + ".";
@@ -1443,11 +1480,11 @@ if (typeof module !== "undefined" && module.exports) {
 
   // The words with a problem are underlined, and say why on hover or focus.
   function flaggedParts(parts, r) {
-    return parts.map(function (part) {
+    return parts.map(function (part, i) {
       if (!part[1]) return document.createTextNode(part[0]);
       return el("mark", { className: "flag", tabindex: "0" }, [
         document.createTextNode(part[0]),
-        el("span", { className: "tip", text: flagTip(r, part[0]) })
+        el("span", { className: "tip", text: flagTip(r, part[0], repeatsNeighbor(parts, i, r)) })
       ]);
     });
   }
@@ -1455,19 +1492,23 @@ if (typeof module !== "undefined" && module.exports) {
   var STRINGS_SHOWN = 5;
 
   // The change for one flagged word, said in words: what is written now, and what to write.
-  function fixFor(r, form) {
+  function fixFor(r, form, repeats) {
     if (r.kind === "write") return "Change " + quoted(form) + " to " + quoted(r.term);
-    var options = optionsOf(r);
+    var options = repeats ? [] : optionsOf(r);
     if (options.length) return "Change " + quoted(form) + " to " + listOf(options.map(quoted));
     return "Reword without " + quoted(form);
   }
 
   // One string: as written with the problem underlined, then the change, then its page.
   function stringRow(s, r) {
-    var forms = [];
-    s.parts.forEach(function (part) { if (part[1] && forms.indexOf(part[0]) === -1) forms.push(part[0]); });
+    var fixes = [];
+    s.parts.forEach(function (part, i) {
+      if (!part[1]) return;
+      var fix = fixFor(r, part[0], repeatsNeighbor(s.parts, i, r));
+      if (fixes.indexOf(fix) === -1) fixes.push(fix);
+    });
     // An excerpt stops at 20 words, so the flagged words can fall past its end.
-    var fixes = forms.length ? forms.map(function (f) { return fixFor(r, f); }) : [ruleAction(r)];
+    if (!fixes.length) fixes = [ruleAction(r)];
     return el("tr", {}, [
       el("td", {}, flaggedParts(s.parts, r)),
       el("td", {}, fixes.map(function (text) { return el("div", { text: text }); })),
@@ -1503,10 +1544,6 @@ if (typeof module !== "undefined" && module.exports) {
     var left = Math.max(r.strings.length - STRINGS_SHOWN, 0) + r.more.strings;
     if (left) {
       var inside = [stringsTable(rest.concat(pages), false)];
-      if (r.more.strings > r.more.pages.length) {
-        inside.push(el("p", { className: "meta", text: plural(r.more.strings, "string", "strings") +
-          " without text are listed by page." }));
-      }
       body.push(el("details", { className: "more-strings" }, [
         el("summary", { text: "Show " + plural(left, "more string", "more strings") })
       ].concat(inside)));
@@ -1571,7 +1608,7 @@ if (typeof module !== "undefined" && module.exports) {
   });
   if (data.overview) {
     document.getElementById("found-line").textContent = plural(data.overview.term_strings, "string has", "strings have") +
-      " a problem with one of " + plural(rules.length, "term", "terms") + ".";
+      " a problem.";
   }
 
   function renderRules() {
@@ -1856,21 +1893,19 @@ if (typeof module !== "undefined" && module.exports) {
     var steps = document.getElementById("steps");
     [
       step("Collect.", "I crawled " + plural(o.pages, "public Perplexity page", "public Perplexity pages") +
-        " and split them into " + formatNumber(o.strings - o.app_strings) + " strings: sentences, headings, " +
-        "API parameters, buttons and so on. I added " + plural(o.app_strings, "string", "strings") +
-        " from the app, transcribed from screenshots. That makes " + formatNumber(o.strings) + " strings in all."),
+        " and all the in-product content I could access on my plan. Then I split them into strings: " +
+        "sentences, headings, API parameters, buttons, and so on."),
       step("Define.", "I built a glossary of the major terms used across Perplexity content, and took some " +
-        "informed guesses at their definitions and the words to avoid."),
-      step("Check.", "This tool checks all of those strings against the glossary. " +
-        formatNumber(o.breaking_strings) + " of them have at least one problem. They use a word to avoid, use a retired name, " +
-        "write a term differently from the glossary (capital letters, spelling or spacing), or say a pattern's message in different words."),
-      step("Patterns.", "It also looks at places where similar messages are said using different words. " +
-        "I built " + plural(o.patterns, "prototype pattern", "prototype patterns") +
-        ", each with one string to reuse."),
+        "informed guesses at their definitions, retired names, and a list of words to avoid."),
+      step("Check.", "I built checks that compare strings with the glossary. " +
+        plural(o.breaking_strings, "string has", "strings have") + " at least one problem, like using a word to avoid, " +
+        "using a retired name, or using inconsistent capital letters and spelling."),
+      step("Patterns.", "I used an LLM to look at places where similar messages are written using different words. " +
+        "I built prototype patterns to standardize those messages."),
       step("Skills.", [
-        document.createTextNode(" The check is also packaged as a "),
+        document.createTextNode(" The check is also packaged as "),
         el("a", { href: "https://github.com/kieranforde1/perplexity-content-design-tools/tree/main/pplx-content",
-          target: "_blank", rel: "noopener noreferrer", text: "skill" }),
+          target: "_blank", rel: "noopener noreferrer", text: "pplx-content skill" }),
         document.createTextNode(", so that anyone at Perplexity can run it on UI text in a prototype or in code, " +
           "or can build it into code review tools to catch term and pattern problems before they ship.")
       ])

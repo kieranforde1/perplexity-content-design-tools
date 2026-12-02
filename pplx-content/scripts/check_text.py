@@ -169,6 +169,27 @@ def replacement_fix(term: str, use_instead: str) -> str:
     return "Use " + " or ".join(f"'{o}'" for o in options) + " instead."
 
 
+def repeats_neighbor(text: str, start: int, end: int, use_instead: str) -> bool:
+    """True where the word before or after a use is already the replacement, as in
+    "effort preset" with "effort" to use. Swapping would say "effort effort", so the
+    message offers no replacement there."""
+
+    def bare(word: str) -> str:
+        return re.sub(r"^[^a-z0-9]+|[^a-z0-9]+$", "", word.lower())
+
+    left = re.search(r"(\S+)\s+$", text[:start])
+    right = re.match(r"\s+(\S+)", text[end:])
+    for option in use_instead.split(","):
+        words = option.lower().split()
+        if not words:
+            continue
+        if left and bare(left.group(1)) == words[-1]:
+            return True
+        if right and bare(right.group(1)) == words[0]:
+            return True
+    return False
+
+
 def avoid_message(form: str, reason: str, fix: str) -> str:
     """The problem for a word to avoid or a retired name: what not to write, why, and what
     to write instead. A glossary row without a reason skips the "because"."""
@@ -250,7 +271,10 @@ def problems(
                 if status in ("avoid", "deprecated"):
                     if is_inside(start, end, longer) or skips_lowercase(status, term, form):
                         continue
-                    fix = replacement_fix(term, entry["use_instead"])
+                    use = entry["use_instead"]
+                    if repeats_neighbor(text, start, end, use):
+                        use = ""
+                    fix = replacement_fix(term, use)
                     rule = avoid_message(form, entry.get("reason") or "", fix)
                 else:
                     kind = spelling_problem(

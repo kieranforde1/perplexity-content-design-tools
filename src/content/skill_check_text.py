@@ -55,6 +55,7 @@ from content.matching import (  # noqa: E402
     inside_identifier,
     is_inside,
     longer_spans,
+    repeats_neighbor,
     replacement_fix,
     skips_lowercase,
     spans_of,
@@ -99,7 +100,10 @@ def problems(
                 if status in ("avoid", "deprecated"):
                     if is_inside(start, end, longer) or skips_lowercase(status, term, form):
                         continue
-                    fix = replacement_fix(term, entry["use_instead"])
+                    use = entry["use_instead"]
+                    if repeats_neighbor(text, start, end, use):
+                        use = ""
+                    fix = replacement_fix(term, use)
                     rule = avoid_message(form, entry.get("reason") or "", fix)
                 else:
                     kind = spelling_problem(

@@ -52,6 +52,20 @@ function checkText(text, entries, company, exceptions) {
     );
   }
 
+  // True where the word before or after a use is already the replacement ("effort preset"
+  // with "effort" to use), so swapping would repeat it. Same as repeats_neighbor in matching.py.
+  function repeatsNeighbor(t, start, end, options) {
+    function bare(word) { return word.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ""); }
+    var left = /(\S+)\s+$/.exec(t.slice(0, start));
+    var right = /^\s+(\S+)/.exec(t.slice(end));
+    return options.some(function (option) {
+      var list = option.toLowerCase().split(/\s+/).filter(Boolean);
+      if (!list.length) return false;
+      return Boolean((left && bare(left[1]) === list[list.length - 1]) ||
+        (right && bare(right[1]) === list[0]));
+    });
+  }
+
   function isPlural(form) {
     var list = words(form.replace(/['’]s$/, ""));
     var last = list.length ? list[list.length - 1] : "";
@@ -149,6 +163,8 @@ function checkText(text, entries, company, exceptions) {
           if (status === "deprecated" && form === form.toLowerCase() && term !== term.toLowerCase()) return;
           var options = (entry.use_instead || "").split(",").map(function (o) { return o.trim(); })
             .filter(Boolean);
+          // The word next to this one is already the replacement, so there's nothing to swap in.
+          if (repeatsNeighbor(t, m.start, m.end, options)) options = [];
           fix = options.length
             ? "Use " + options.map(function (o) { return "'" + o + "'"; }).join(" or ") + " instead."
             : "Reword without '" + term + "'.";
