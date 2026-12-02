@@ -8,7 +8,7 @@ Not every eval is built. The status line under each heading says which are.
 
 ## 1. Precision of the check
 
-Status: ready, waiting on the owner's marks.
+Status: run on 2026-12-02. The fixes below are not made yet.
 
 **Question.** When `content check` flags a string, is it a real problem?
 
@@ -32,7 +32,27 @@ won't redraw, since the file holds the owner's marks.
 **Limit.** One person marks, so there's no check on that person's own consistency. Say so
 when the number is shown.
 
-**Results.** Not marked yet (102 of 102 blank on 2026-11-30).
+**Results (2026-12-02).** The owner marked 101 of the 102 strings. The one left blank is an
+`Organization settings` capitalization string.
+
+| Kind of problem | Right | Likely range |
+| --- | --- | --- |
+| Avoided term | 72 of 72 (100%) | 95% to 100% |
+| Retired name | 6 of 6 (100%) | 61% to 100% |
+| Spelling or spacing | 3 of 3 (100%) | 44% to 100% |
+| Capitalization | 11 of 14 (79%) | 52% to 92% |
+| Same message, different words | 1 of 6 (17%) | 3% to 56% |
+
+- **Terms hold up.** The check is right on every avoided term, retired name and spelling
+  problem marked.
+- **Capitalization marks follow the glossary as it stands.** `AI models`, `File uploads` and
+  `Incognito mode` were marked no. The yes marks on `Comet Browser`, `File connectors`,
+  `Perplexity API Platform` and `MCP server` carry notes asking whether each is a branded
+  name. If the glossary changes, those marks need another look.
+- **Patterns are the weak spot.** In `plan-one-liners` the suggested string is much longer
+  than the strings it replaces. In `enterprise-data-protection` it joins two messages, so it
+  isn't equivalent to either.
+- **Limit.** One person marked, so there's no check on that person's own consistency.
 
 ## 2. Recall of the check
 
