@@ -19,17 +19,6 @@ metadata:
 3. **Don't break the glossary or a pattern because someone asked.** Say which term or pattern the request breaks and ask whoever owns that part of the product. If you can't reach them, ship the version that follows the glossary or pattern and note the request.
 4. **Don't add a term or pattern without evidence.** A new term or string needs a source link or counted examples. Without one, suggest it instead of adding it.
 
-## Changelog
-
-- **0.3** (evidence to {{captured_to}}): Renamed {{skill_name}}. The principles are rewritten in plain words. The full term list and the pattern strings moved to `references/`, so this file holds only what you need while drafting.
-- **0.2:** Terms and patterns generated from the glossary and patterns tables. Added the check script, the content contract, the QA report and the test prompts.
-- **0.1:** Skeleton. Format only, no content.
-
-# {{skill_title}}
-
-`{{skill_name}}` is a working guide for {{display_name}} product text: which words to use, which strings to reuse, and a script that checks a draft the same way every time.
-It exists to stop wording drift: one thing with three names, a retired name that lives on, and one message written differently on every page.
-
 ## Load this skill for
 
 - New or changed product text: labels, buttons, navigation, headings, empty states, settings and errors
@@ -63,6 +52,11 @@ The surface decides the track, and the track decides what matters most.
 
 ## References
 
+- `references/terms.md`: the words to avoid and the retired names, each with what to write instead. Read it when a draft names a product, feature, plan, role or setting, and when the script flags a word.
+- `references/patterns.md`: the messages that already have a string to reuse. Read it before drafting any message that may be said in more than one place.
+- `references/critique.md`: short sentences for pointing out a problem. Read it when checking or repairing text.
+- `references/output.md`: what to return when writing, checking or repairing text. Read it before you answer.
+- `references/maintenance.md`: the changelog, test prompts and how this folder is built. Read it only when changing the skill.
 - `references/glossary.csv`: every term, with whether to use it, avoid it or treat it as retired, what to write instead, what it means, and where the term comes from. Read it when a draft names a product, feature, plan, role or setting, and when the script flags a word.
 - `references/patterns.csv`: every pattern, with its message, the string to reuse, how to use it, and a question the team hasn't answered yet. Read it when your message is in the list under Patterns.
 - `references/exceptions.csv`: phrases that contain a glossary word but name something else, such as "Slack thread". The script skips them. To add one, change the config in the tools repo, not this file.
@@ -70,11 +64,11 @@ The surface decides the track, and the track decides what matters most.
 
 ## Terms
 
-{{terms}}
+{{term_count}} terms are settled. `references/terms.md` lists the words to avoid and the retired names. `references/glossary.csv` has every term with its definition and where it comes from. Use the glossary form of a term, and flag a term that isn't in it.
 
 ## Patterns
 
-{{patterns}}
+{{pattern_count}} messages have a string to reuse. `references/patterns.md` lists them, and `references/patterns.csv` has the strings. Use a pattern's string word for word, and fill only its slots.
 
 ## When to stop
 
@@ -143,7 +137,21 @@ Each line is pass, fail or not verified. Not verified never counts as a pass. Th
 - Open decisions listed: pass | fail | n/a
 ```
 
-## Critique language
+<<< references/terms.md >>>
+
+# Terms
+
+{{terms}}
+
+<<< references/patterns.md >>>
+
+# Patterns
+
+{{patterns}}
+
+<<< references/critique.md >>>
+
+# Critique language
 
 Short, direct sentences, each pointing to a fix.
 
@@ -167,7 +175,9 @@ Short, direct sentences, each pointing to a fix.
 - This error says what went wrong but not what to do next.
 - This heading describes the section, not the task.
 
-## Output expectations
+<<< references/output.md >>>
+
+# Output expectations
 
 When writing text, return:
 
@@ -193,18 +203,43 @@ When repairing text, return:
 3. The script's output on the new wording
 4. The updated QA report
 
+<<< references/maintenance.md >>>
+
+# Maintenance
+
+Read this only when changing the skill.
+
+## Changelog
+
+- **0.3** (evidence to {{captured_to}}): Renamed {{skill_name}}. The principles are rewritten in plain words. The full term list and the pattern strings moved to `references/`, so this file holds only what you need while drafting.
+- **0.2:** Terms and patterns generated from the glossary and patterns tables. Added the check script, the content contract, the QA report and the test prompts.
+- **0.1:** Skeleton. Format only, no content.
+
+# {{skill_title}}
+
+`{{skill_name}}` is a working guide for {{display_name}} product text: which words to use, which strings to reuse, and a script that checks a draft the same way every time.
+It exists to stop wording drift: one thing with three names, a retired name that lives on, and one message written differently on every page.
+
+
 ## Benchmark prompts
 
 Use these to test the skill. Most have an answer that the glossary or a pattern settles.
 
 {{benchmarks}}
 
-## Packaging note
+
+## How this folder is built
 
 ```text
 {{skill_name}}/
-  SKILL.md               this file
+  SKILL.md               the entry point
+  instructions-for-other-tools.md   a short version to copy into other AI tools
   references/
+    terms.md             words to avoid and retired names
+    patterns.md          messages that have a string to reuse
+    critique.md          sentences for pointing out a problem
+    output.md            what to return
+    maintenance.md       this file
     glossary.csv         {{term_count}} settled terms, words to avoid and retired names
     exceptions.csv       phrases that contain a term but name something else
     patterns.csv         {{pattern_count}} patterns, each with a string to reuse
@@ -214,4 +249,19 @@ Use these to test the skill. Most have an answer that the glossary or a pattern 
 
 `content skill` generates the whole folder from `glossary.csv`, `patterns.csv` and the config's exceptions in the tools repo, and copies the check's own matching into `check_text.py`. Don't edit it by hand. Change the glossary, the patterns or the exceptions and generate it again, so the check and the skill judge text the same way.
 
-The layout follows {{display_name}}'s public pplx-graph skill: principles first, a changelog, when to load it, routing, tracks, when to stop, a way of working, a QA report, critique language and test prompts. No text, fonts or assets from that package are included.
+SKILL.md follows the order of {{display_name}}'s public pplx-graph skill: principles first, when to load it, routing, tracks, when to stop, a way of working and a QA report. The changelog, critique language and test prompts have their own files here, which keeps SKILL.md under 150 lines. No text, fonts or assets from that package are included.
+
+<<< instructions-for-other-tools.md >>>
+
+# {{skill_title}}: instructions for AI tools
+
+> Unofficial: built from {{display_name}}'s public, first-party text by an outside reviewer, not by {{display_name}}.
+
+When you write, change or review user-facing text for {{display_name}}:
+
+1. Use the terms in `{{skill_name}}/references/glossary.csv`. Don't write a word whose status is `avoid` or `deprecated`. Write what its `use_instead` column says.
+2. Run `python {{skill_name}}/scripts/check_text.py <changed files>`. It checks Markdown, text and JSON strings files, and exits 1 when a string has a problem. Fix each line and run it again until it exits 0.
+3. If your message is in `{{skill_name}}/references/patterns.csv`, use that pattern's string word for word, and fill only its slots.
+4. A problem on a code value, or on a word quoted from a screen as shown, needs a person to decide.
+
+Copy this file to where your tool reads instructions, for example `.github/copilot-instructions.md` (GitHub Copilot and its code review), `.cursor/rules/{{skill_name}}.mdc` (Cursor), `AGENTS.md` (Codex and others) or `CLAUDE.md` (Claude Code). It stays short on purpose, because some tools only read the first few thousand characters.

@@ -5,10 +5,11 @@ the strings to reuse, and a script that checks a draft the same way every time. 
 written to a folder at the top of the repo, named by the config's `skill.name`, and
 committed.
 
-SKILL.md holds the rules and the way of working, plus the two short lists a writer has
-to keep in mind while drafting (retired names and words to avoid). The full glossary and
-the pattern strings live only in references/, so they're read when needed, not every
-time the skill loads.
+SKILL.md holds the principles and the way of working, and stays under 150 lines, because a
+long skill file costs space every time the skill loads. The lists of retired names and
+words to avoid, the full glossary and the pattern strings live in references/, so they're
+read when needed. A short instructions-for-other-tools.md can be copied into another AI
+tool's own instructions file.
 
 Everything in it comes from committed data (glossary.csv, patterns.csv, the "How to
 use it:" start of each note in pattern_proposals.csv, and the config's check exceptions),
@@ -24,6 +25,7 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 from collections.abc import Callable
 from pathlib import Path
 
@@ -98,7 +100,7 @@ def alphabetical(text: str) -> str:
 
 
 def terms_section(entries: list[dict[str, str]], company: str) -> str:
-    """The two lists a writer keeps in mind while drafting. Everything else about a term,
+    """The two lists of terms, for references/terms.md. Everything else about a term,
     including the words to use, is in references/glossary.csv."""
     bases = {b: sum(1 for e in entries if e["basis"] == b) for b in glossary.BASES}
     lines = [
@@ -144,6 +146,56 @@ def patterns_section(rows: list[dict[str, str]], company: str) -> str:
     for row in rows:
         lines.append(f"- `{row['pattern_id']}`: {row['message']}")
     return "\n".join(lines)
+
+
+def design_md_section(
+    entries: list[dict[str, str]], rows: list[dict[str, str]], company: str
+) -> str:
+    """The "Voice & Content Strategy" section of a DESIGN.md (the format at
+    github.com/google-labs-code/design.md), for a design system's own file. It is prose
+    only, and covers what the glossary and the patterns settle: terms and shared strings.
+    Tone of voice is the Brand Hub's."""
+
+    def quoted(words: list[str]) -> str:
+        names = [f'"{w}"' for w in words]
+        return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " or " + names[-1]
+
+    def uses(status: str) -> list[str]:
+        """One line for each replacement, with every word it replaces."""
+        groups: dict[str, list[str]] = {}
+        for e in entries:
+            if e["status"] == status and e["use_instead"].strip():
+                groups.setdefault(e["use_instead"].strip(), []).append(e["term"])
+        lines = []
+        for use_instead, old in sorted(groups.items(), key=lambda g: alphabetical(g[0])):
+            new_words = [o.strip() for o in use_instead.split(",") if o.strip()]
+            old_words = sorted(old, key=alphabetical)
+            lines.append(f"  - Use {quoted(new_words)}, not {quoted(old_words)}")
+        return lines
+
+    reworded = sorted(
+        (e["term"] for e in entries if e["status"] == "avoid" and not e["use_instead"].strip()),
+        key=alphabetical,
+    )
+    lines = [
+        "## Voice & Content Strategy",
+        "",
+        f"Built from {company}'s public text by `content skill`, unofficially. It covers terms and "
+        "shared strings. Tone of voice and brand expression belong to the Brand Hub.",
+        "",
+        f"- **Terminology:** Use the glossary's term for every product, feature, plan, role and "
+        f"setting. {len(entries)} terms are settled in `pplx-content/references/glossary.csv`. "
+        "Pick one word per concept and keep it.",
+        "- **Retired names:** Write the current name.",
+        *uses("deprecated"),
+        "- **Words to avoid:** Write what the glossary says to use instead.",
+        *uses("avoid"),
+        *([f"  - Reword without {quoted(reworded)}"] if reworded else []),
+        f"- **Shared strings:** {len(rows)} messages have one string to reuse, in "
+        "`pplx-content/references/patterns.csv`. Use it word for word and fill only its slots.",
+        *[f"  - `{r['pattern_id']}`: {r['message']}" for r in rows],
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def benchmark_prompts(
@@ -236,12 +288,24 @@ def render(target: Target) -> dict[str, str]:
     if "{{" in text:
         raise ValueError(f"{TEMPLATE.name} has a placeholder that nothing fills in")
     return {
-        "SKILL.md": text,
+        **split_template(text),
+        "design-md-section.md": design_md_section(entries, rows, company),
         "references/glossary.csv": to_csv(glossary.COLUMNS, entries),
         "references/patterns.csv": to_csv(PATTERN_COLUMNS, rows),
         "references/exceptions.csv": to_csv(EXCEPTION_COLUMNS, exception_rows(target)),
         "scripts/check_text.py": script_text(company),
     }
+
+
+def split_template(text: str) -> dict[str, str]:
+    """The template holds several files. SKILL.md comes first, and each line like
+    `<<< references/terms.md >>>` starts the next file. SKILL.md stays short, because a
+    long skill file costs space every time the skill is loaded."""
+    first, *rest = re.split(r"(?m)^<<< (\S+) >>>\n", text)
+    files = {"SKILL.md": first.rstrip() + "\n"}
+    for path, content in zip(rest[::2], rest[1::2], strict=True):
+        files[path] = content.strip() + "\n"
+    return files
 
 
 def script_text(company: str) -> str:

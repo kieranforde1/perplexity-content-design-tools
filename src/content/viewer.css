@@ -164,16 +164,9 @@
   .version-text mark { background: transparent; padding: 0; border-radius: 0; }
   .pattern .versions details { margin-top: 2px; font-size: 14px; }
   .pattern .versions details li { margin-bottom: 4px; }
-  .pattern-actions { margin-top: 16px; }
   .filter-note { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 24px; }
 
   /* Check: one row per rule. The summary is the row, and opening it lists the strings. */
-  .rule-body { padding: 0 4px 20px 28px; max-width: 80ch; }
-  .rule-strings { margin: 0; padding-left: 18px; }
-  .rule-strings li, .more-pages li { margin-bottom: 12px; }
-  .rule-strings li a, .more-pages li a { display: block; font-size: 14px; overflow-wrap: anywhere; }
-  .more-pages summary { color: var(--link); cursor: pointer; }
-  .more-pages ul { margin: 8px 0 0; padding-left: 18px; }
   .try { margin: 32px 0; max-width: 80ch; }
   .try label { display: block; font-weight: 600; margin-bottom: 6px; }
   .try textarea {
@@ -312,3 +305,16 @@
   .mark-button[aria-pressed="true"] { background: var(--button-bg); border-color: var(--button-bg); color: var(--button-text); }
   .glossary-context { min-width: 220px; max-width: 36ch; font-size: 14px; }
   .glossary-context > div { margin-bottom: 4px; }
+
+  /* Check: the strings under a term, in columns. The first column is the problem, the second the fix. */
+  .rule-body { max-width: none; padding: 8px 0 12px; }
+  .strings-table { width: 100%; border-collapse: collapse; background: var(--bg); border: 1px solid var(--line); }
+  .strings-table th { font-size: 13px; color: var(--muted); padding: 6px 12px; position: static; }
+  .strings-table th:nth-child(1) { width: 46%; }
+  .strings-table th:nth-child(2) { width: 34%; }
+  .strings-table td { padding: 8px 12px; }
+  .strings-table tr:last-child td { border-bottom: 0; }
+  .strings-table td:nth-child(2) { font-family: var(--font-serif); }
+  .string-page a { font-size: 14px; overflow-wrap: anywhere; }
+  details.more-strings { margin-top: 12px; }
+  details.more-strings > summary { color: var(--link); cursor: pointer; margin-bottom: 8px; }

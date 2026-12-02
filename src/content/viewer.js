@@ -505,23 +505,8 @@
     samplesBox.hidden = false;
   }
 
-  // How often the check is right, from strings a person marked by hand. Said once, above
-  // the table, and only once some are marked.
-  var precisionKinds = Object.keys(data.precision || {});
-  if (precisionKinds.length) {
-    var right = 0, marked = 0;
-    var parts = precisionKinds.map(function (c) {
-      var v = data.precision[c]; right += v[0]; marked += v[1];
-      return label(CATEGORY_LABELS, c) + " " + v[0] + " of " + v[1];
-    });
-    var note = document.getElementById("precision-note");
-    note.textContent = "Checked by hand: " + right + " of " + plural(marked, "flagged string", "flagged strings") +
-      " are real problems (" + parts.join(", ") + ").";
-    note.hidden = false;
-  }
-
-  // Check: one row per term or pattern, in the order `content view` sorts them.
-  var rules = data.rules || [];
+  // Check: one row per term, in the order `content view` sorts them. Patterns have their own tab.
+  var rules = (data.rules || []).filter(function (r) { return r.kind !== "pattern"; });
   var ruleSearch = document.getElementById("rule-search");
   var ruleCategory = document.getElementById("rule-category");
   var ruleSurface = document.getElementById("rule-surface");
@@ -534,8 +519,6 @@
   data.allowed.finding_category.filter(function (c) {
     return rules.some(function (r) { return r.categories.indexOf(c) !== -1; });
   }).forEach(function (c) { ruleCategory.appendChild(el("option", { value: c, text: label(CATEGORY_LABELS, c) })); });
-  // Said once, above the rows, not on every string without text.
-  document.getElementById("check-notice").hidden = !rules.some(function (r) { return r.more.strings > 0; });
 
   function quoted(word) { return "'" + word + "'"; }
   function listOf(words) {
@@ -586,49 +569,64 @@
     });
   }
 
-  function flaggedString(s, r) {
-    var text = el("div", {}, flaggedParts(s.parts, r));
-    return el("li", {}, [text, s.source_url ? sourceLink(s.source_url) : null]);
-  }
-
-  function patternIdOf(r) {
-    return r.kind === "pattern" && patterns.some(function (p) { return p.pattern_id === r.term; }) ? r.term : null;
-  }
-
   var STRINGS_SHOWN = 5;
 
-  // What opens under a row: the strings, five to start with.
+  // The change for one flagged word, said in words: what is written now, and what to write.
+  function fixFor(r, form) {
+    if (r.kind === "write") return "Change " + quoted(form) + " to " + quoted(r.term);
+    var options = optionsOf(r);
+    if (options.length) return "Change " + quoted(form) + " to " + listOf(options.map(quoted));
+    return "Reword without " + quoted(form);
+  }
+
+  // One string: as written with the problem underlined, then the change, then its page.
+  function stringRow(s, r) {
+    var forms = [];
+    s.parts.forEach(function (part) { if (part[1] && forms.indexOf(part[0]) === -1) forms.push(part[0]); });
+    // An excerpt stops at 20 words, so the flagged words can fall past its end.
+    var fixes = forms.length ? forms.map(function (f) { return fixFor(r, f); }) : [ruleAction(r)];
+    return el("tr", {}, [
+      el("td", {}, flaggedParts(s.parts, r)),
+      el("td", {}, fixes.map(function (text) { return el("div", { text: text }); })),
+      el("td", { className: "string-page" }, [s.source_url ? sourceLink(s.source_url) : null])
+    ]);
+  }
+
+  // A string whose text isn't in this copy: its page is the only thing to show.
+  function pageRow(url, r) {
+    return el("tr", {}, [
+      el("td", { className: "meta", text: "The text isn't in this copy." }),
+      el("td", { text: ruleAction(r) }),
+      el("td", { className: "string-page" }, [sourceLink(url)])
+    ]);
+  }
+
+  // The section for the rest repeats the columns, so it has no header of its own.
+  function stringsTable(rows, headed) {
+    var head = headed ? [el("thead", {}, [el("tr", {}, [
+      el("th", { scope: "col", text: "String as written, problem underlined" }),
+      el("th", { scope: "col", text: "Suggested fix" }),
+      el("th", { scope: "col", text: "Page" })
+    ])])] : [];
+    return el("table", { className: "strings-table" }, head.concat([el("tbody", {}, rows)]));
+  }
+
+  // What opens under a row: five strings, then one section for all the rest.
   function ruleBody(r) {
     var body = [];
-    if (r.strings.length) {
-      var list = el("ul", { className: "rule-strings" }, r.strings.slice(0, STRINGS_SHOWN).map(function (s) { return flaggedString(s, r); }));
-      body.push(list);
-      var rest = r.strings.slice(STRINGS_SHOWN);
-      if (rest.length) {
-        var all = el("button", { className: "linkish", type: "button", text: "Show " + plural(rest.length, "more string", "more strings") });
-        all.addEventListener("click", function () {
-          rest.forEach(function (s) { list.appendChild(flaggedString(s, r)); });
-          all.hidden = true;
-        });
-        body.push(all);
+    if (r.strings.length) body.push(stringsTable(r.strings.slice(0, STRINGS_SHOWN).map(function (s) { return stringRow(s, r); }), true));
+    var rest = r.strings.slice(STRINGS_SHOWN).map(function (s) { return stringRow(s, r); });
+    var pages = r.more.pages.map(function (url) { return pageRow(url, r); });
+    var left = Math.max(r.strings.length - STRINGS_SHOWN, 0) + r.more.strings;
+    if (left) {
+      var inside = [stringsTable(rest.concat(pages), false)];
+      if (r.more.strings > r.more.pages.length) {
+        inside.push(el("p", { className: "meta", text: plural(r.more.strings, "string", "strings") +
+          " without text are listed by page." }));
       }
-    }
-    var more = r.more;
-    if (more.strings) {
-      var where = more.pages.length ? " on " + plural(more.pages.length, "page", "pages") : "";
-      var line = plural(more.strings, r.strings.length ? "more string" : "string", r.strings.length ? "more strings" : "strings") + where;
-      body.push(more.pages.length
-        ? el("details", { className: "more-pages" }, [
-            el("summary", { text: line }),
-            el("ul", {}, more.pages.map(function (url) { return el("li", {}, [sourceLink(url)]); }))
-          ])
-        : el("p", { className: "meta", text: line }));
-    }
-    var pattern = patternIdOf(r);
-    if (pattern) {
-      var see = el("button", { className: "linkish", type: "button", text: "See the pattern" });
-      see.addEventListener("click", function () { openPattern(pattern); });
-      body.push(el("div", { className: "pattern-actions" }, [see]));
+      body.push(el("details", { className: "more-strings" }, [
+        el("summary", { text: "Show " + plural(left, "more string", "more strings") })
+      ].concat(inside)));
     }
     return el("div", { className: "rule-body" }, body);
   }
@@ -689,8 +687,8 @@
     tileBox.appendChild(tile);
   });
   if (data.overview) {
-    document.getElementById("found-line").textContent = plural(data.overview.breaking_strings, "string has", "strings have") +
-      " at least one problem, across " + plural(rules.length, "term or pattern", "terms and patterns") + ".";
+    document.getElementById("found-line").textContent = plural(data.overview.term_strings, "string has", "strings have") +
+      " a problem with one of " + plural(rules.length, "term", "terms") + ".";
   }
 
   function renderRules() {
@@ -708,7 +706,7 @@
     rows.forEach(function (r, i) { ruleRows(r, i).forEach(function (tr) { list.appendChild(tr); }); });
     Object.keys(tileButtons).forEach(function (c) { tileButtons[c].setAttribute("aria-pressed", c === category ? "true" : "false"); });
     document.getElementById("rule-empty").hidden = rows.length > 0;
-    document.getElementById("rule-count").textContent = rows.length + " of " + plural(rules.length, "term or pattern", "terms and patterns");
+    document.getElementById("rule-count").textContent = rows.length + " of " + plural(rules.length, "term", "terms");
   }
   [ruleSearch, ruleCategory, ruleSurface].forEach(function (c) { c.addEventListener("input", renderRules); });
 
@@ -742,7 +740,6 @@
 
   // The suggested string comes first, then a closed list of today's versions under it.
   function patternBlock(p) {
-    var hasRule = rules.some(function (r) { return r.standard_id === "pattern:" + p.pattern_id; });
     var items = [
       el("dt", { text: "Suggested string" }),
       el("dd", { className: "suggested", text: p.shared_wording })
@@ -775,11 +772,6 @@
       el("dl", {}, items),
       today
     ]);
-    if (hasRule) {
-      var see = el("button", { className: "linkish", type: "button", text: "Open in Check" });
-      see.addEventListener("click", function () { openCheck("pattern:" + p.pattern_id); });
-      block.appendChild(el("div", { className: "pattern-actions" }, [see]));
-    }
     return block;
   }
 

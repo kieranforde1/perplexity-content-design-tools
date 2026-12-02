@@ -191,13 +191,17 @@ Each of these came from the owner. Don't undo one without asking, and update the
   `simply`. The Try it box no longer shows line and column.
 - **One word per idea (2026-12-02).** "Glossary", not "database"; "string", not "content
   string". Flag any wording from the owner that breaks the list in AGENTS.md.
+- **The Check tab lists terms only (2026-12-02).** Patterns are on the Patterns tab, which
+  has no link to Check. A row opens to a table of strings: as written with the problem
+  underlined, the suggested fix in words ("Change 'Enable' to 'turn on'"), and the page. Five
+  show first, and one section holds the rest. The tab no longer shows the hand-marked
+  accuracy line or the "text isn't in this copy" note.
 - **Card retitled (2026-12-01).** "The audit key has two names" became "The audit log
   API key has two names", which uses the glossary's term. No numbers on the cards moved.
 - **Patterns read as before and after (2026-12-01).** Each pattern lists today's
   versions, the one on the most pages first, each with its pages, then the suggested
   string. In a version, the words the suggested string doesn't use are underlined,
-  ignoring capitals. The Check tab's marks keep their fill, because there a mark is a
-  problem, not a difference. Versions are put together by the strings table's `hash`,
+  ignoring capitals. The Check tab underlines flagged words too, and says why on hover. Versions are put together by the strings table's `hash`,
   which the committed copy keeps for every row. The committed copy also keeps one excerpt
   for each version (13 more), so the public copy shows them all, and a test checks that
   the versions match the `variants` and `pages` columns.
@@ -226,6 +230,8 @@ Each of these came from the owner. Don't undo one without asking, and update the
 | `src/content/viewer_check.js` | The Try it box: a JavaScript copy of the matching, held to the Python answers by a test over every committed excerpt |
 | `data/<target>/` | Committed outputs: the public strings table, terms, term candidates, typed app strings, patterns, front-page headlines |
 | `pplx-content/` | The generated skill, named by the config's `skill.name`. Committed, never edited by hand |
+| `DESIGN.md` | The viewer's design language, in the DESIGN.md format. Its "Voice & Content Strategy" section is the one in `pplx-content/design-md-section.md`, and a test holds them equal |
+| `evals/` | Test cases for the skill: `script` cases that tests run, and `writing` cases that need a model |
 | `tests/` | One test file per step, plus checks on the committed data |
 
 ### Words this project uses
@@ -318,7 +324,9 @@ for the term, so the term must be in the glossary. Anything quoted in a line is 
 at most. A test checks both.
 
 `pplx-content/` (the folder named by the config's `skill.name`) is written by `content skill` and by nothing
-else: `SKILL.md`, `references/glossary.csv` (the glossary's columns, copied),
+else: `SKILL.md` (150 lines at most, so the lists live in `references/terms.md`, `patterns.md`,
+`critique.md`, `output.md` and `maintenance.md`), `instructions-for-other-tools.md` (a short copy for
+other AI tools), `design-md-section.md` (the content section of DESIGN.md), `references/glossary.csv` (the glossary's columns, copied),
 `references/patterns.csv` (pattern_id, message, shared_wording, how_to_use, question,
 where how_to_use is the first sentence of the proposal's "How to use it:" note),
 `references/exceptions.csv` (term, phrase: the config's `check.other_things`, so the
