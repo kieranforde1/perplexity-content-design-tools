@@ -96,3 +96,55 @@ def test_viewer_falls_back_to_the_committed_copy(tmp_path: Path) -> None:
     # The evidence-only build skips the local copy even when it's there.
     rows, full = evidence.load_table(t, committed_only=True)
     assert [s.excerpt for s in rows] == ["Committed row."] and not full
+
+
+def test_a_window_keeps_the_flagged_words_and_a_few_around_them() -> None:
+    text = "one two three four five six seven eight nine ten eleven twelve"
+    start = text.index("seven")
+    expected = "… five six seven eight nine ten eleven twelve"
+    assert evidence.window(text, start, start + 5) == expected
+    assert evidence.window(text, 0, 3) == "one two three four five six seven eight …"
+    assert evidence.window("Short one.", 0, 5) == "Short one."
+
+
+def write_glossary_finding(t: config.Target, term: str, string_ids: list[str]) -> None:
+    t.data_dir.mkdir(parents=True, exist_ok=True)
+    (t.data_dir / "glossary.csv").write_text(
+        "term,status,use_instead,reason,definition,basis,source_url\n"
+        f"{term},avoid,,,,recommendation,\n"
+    )
+    with (t.data_dir / "findings.csv").open("w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["finding_id", "standard_id", "string_ids"])
+        writer.writerow(["f0", f"glossary:{term}", " ".join(string_ids)])
+
+
+def write_full_text(t: config.Target, rows: list[strings.String], texts: list[str]) -> None:
+    t.cache_dir.mkdir(parents=True, exist_ok=True)
+    with t.full_text.open("w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["id", "text"])
+        writer.writerows([(s.id, text) for s, text in zip(rows, texts, strict=True)])
+
+
+def test_flagged_strings_past_the_first_few_keep_a_window(tmp_path: Path) -> None:
+    t = target(tmp_path, per_finding=1)
+    texts = [
+        "Our docs simply explain how to set up the account.",
+        "Once the account is ready you can simply turn on the setting from the menu.",
+    ]
+    first, second = (make(text) for text in texts)
+    write_glossary_finding(t, "simply", [first.id, second.id])
+    write_full_text(t, [first, second], texts)
+    evidence.write_public_copy(t, [first, second], log=lambda _: None)
+    committed = strings.read(t.public_strings)
+    assert committed[0].excerpt == first.excerpt
+    assert committed[1].excerpt == "… you can simply turn on the setting from …"
+
+
+def test_no_window_without_the_full_text(tmp_path: Path) -> None:
+    t = target(tmp_path, per_finding=0)
+    flagged = make("You can simply turn it on.")
+    write_glossary_finding(t, "simply", [flagged.id])
+    evidence.write_public_copy(t, [flagged], log=lambda _: None)
+    assert strings.read(t.public_strings)[0].excerpt == ""
