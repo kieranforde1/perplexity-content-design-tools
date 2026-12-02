@@ -107,6 +107,30 @@
     });
   });
 
+  // What the glossary or the patterns say about a flagged string's term or pattern, so a
+  // person can judge it without leaving the page. A term marked "use" is here because the check
+  // flags another way of writing it, such as other capital letters.
+  function precisionContext(r) {
+    var name = r.standard_id.replace(/^(glossary|pattern):/, "");
+    if (r.standard_id.indexOf("pattern:") === 0) {
+      var pattern = patterns.filter(function (p) { return p.pattern_id === name; })[0];
+      return pattern
+        ? [el("div", { className: "meta", text: "Suggested string" }), el("div", { text: pattern.shared_wording })]
+        : [];
+    }
+    var g = data.glossary.filter(function (e) { return e.term === name; })[0];
+    if (!g) return [el("div", { className: "meta", text: "Not in the glossary." })];
+    var lines = [el("div", {}, [el("span", { className: "chip", text: label(STATUS_LABELS, g.status) })])];
+    if (g.status === "use") {
+      lines.push(el("div", { text: "Write " + "'" + g.term + "'. The check flags other ways of writing it." }));
+    } else {
+      lines.push(el("div", { text: g.use_instead ? "Use instead: " + g.use_instead : "No replacement word." }));
+      if (g.reason) lines.push(el("div", { text: "Because " + g.reason.replace(/\.+$/, "") + "." }));
+    }
+    if (g.definition) lines.push(el("div", { className: "meta", text: g.definition }));
+    return lines;
+  }
+
   // Precision sample (review mode only). Each mark saves straight away.
   function renderPrecision() {
     var rows = data.precision_sample || [];
@@ -118,26 +142,36 @@
     }
     rows.forEach(function (r) {
       var rule = r.standard_id.replace(/^glossary:/, "").replace(/^pattern:/, "Pattern: ");
-      var answer = choiceSelect("Real problem? " + rule, ["yes", "no"], r.right);
       var note = el("input", { type: "text", "aria-label": "Note on " + rule, maxlength: "400" });
       note.value = r.note || "";
       var status = el("span", { className: "status", "aria-live": "polite" });
-      function store() {
+      // Yes and No are buttons, so a mark is one click. Clicking the chosen one again clears it.
+      var yes = el("button", { type: "button", className: "mark-button", text: "Yes", "aria-label": "Real problem: " + rule });
+      var no = el("button", { type: "button", className: "mark-button", text: "No", "aria-label": "Not a problem: " + rule });
+      function showMark() {
+        yes.setAttribute("aria-pressed", r.right === "yes" ? "true" : "false");
+        no.setAttribute("aria-pressed", r.right === "no" ? "true" : "false");
+      }
+      function store(right) {
+        status.className = "status";
         status.textContent = "Saving…";
-        save("/api/precision", { standard_id: r.standard_id, string_id: r.string_id, right: answer.value, note: note.value })
-          .then(function (saved) { r.right = saved.right; r.note = saved.note; status.textContent = "Saved"; counted(); })
+        save("/api/precision", { standard_id: r.standard_id, string_id: r.string_id, right: right, note: note.value })
+          .then(function (saved) { r.right = saved.right; r.note = saved.note; status.textContent = "Saved"; showMark(); counted(); })
           .catch(function (e) { status.className = "status error"; status.textContent = e.message; });
       }
-      answer.addEventListener("change", store);
-      note.addEventListener("change", store);
+      yes.addEventListener("click", function () { store(r.right === "yes" ? "" : "yes"); });
+      no.addEventListener("click", function () { store(r.right === "no" ? "" : "no"); });
+      note.addEventListener("change", function () { store(r.right || ""); });
+      showMark();
       body.appendChild(el("tr", {}, [
-        el("td", {}, [el("div", { text: rule }), el("div", { className: "meta", text: label(CATEGORY_LABELS, r.category) })]),
+        el("td", {}, [el("div", { className: "row-name", text: rule }), el("div", { className: "meta", text: label(CATEGORY_LABELS, r.category) })]),
+        el("td", { className: "glossary-context" }, precisionContext(r)),
         el("td", {}, [
           el("div", { text: r.excerpt || "(text not in this copy)" }),
           r.flagged ? el("div", { className: "meta", text: "Flagged: " + r.flagged }) : null,
           r.source_url ? sourceLink(r.source_url) : null
         ]),
-        el("td", { className: "proposal-field" }, [answer, status]),
+        el("td", { className: "proposal-field" }, [el("div", { className: "mark-buttons" }, [yes, no]), status]),
         el("td", { className: "proposal-field" }, [note])
       ]));
     });
