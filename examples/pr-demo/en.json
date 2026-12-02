@@ -1,0 +1,6 @@
+{
+  "connectors.off": "Turned off by your organization. Ask your organization admin to turn it on.",
+  "settings.sharing.title": "Sharing",
+  "settings.sharing.help": "Enable sharing to let your team see this project.",
+  "projects.empty": "No projects yet. Create a project to keep your searches together."
+}

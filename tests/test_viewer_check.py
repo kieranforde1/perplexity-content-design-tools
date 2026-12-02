@@ -165,3 +165,14 @@ def test_no_replacement_where_a_neighbor_is_already_the_replacement() -> None:
     assert got == expected
     assert "Reword without 'preset'" in str(expected[0][2])
     assert "Use 'effort' instead" in str(expected[1][2])
+
+
+@NODE
+def test_an_exception_phrase_only_matches_whole_words() -> None:
+    """"master the" is an exception for "master", but it must not hide "master they"."""
+    entries = [{"term": "master", "status": "avoid", "use_instead": "main switch"}]
+    exceptions = {"master": ["master the"]}
+    text = "Master the basics.\nThe master they use is old."
+    expected, got = both_checkers(text, entries, COMPANY, exceptions)
+    assert got == expected
+    assert [line for line, _, _ in expected] == [2]

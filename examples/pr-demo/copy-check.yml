@@ -1,0 +1,16 @@
+# An example only: it is not in .github/workflows, so it doesn't run in this repo.
+# Copy it into a project that keeps its UI strings in JSON files.
+name: Copy check
+on:
+  pull_request:
+    paths: ["**/en.json"]
+jobs:
+  copy-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Checks every string in each changed strings file against the glossary.
+      - run: python pplx-content/scripts/check_text.py --json $(git diff --name-only origin/${{ github.base_ref }}... -- '**/en.json')

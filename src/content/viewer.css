@@ -146,9 +146,16 @@
   .patterns { max-width: 80ch; }
   .pattern { border-top: 1px solid var(--line); padding: 32px 0; }
   .pattern:first-child { border-top: 0; padding-top: 0; }
-  .pattern dl { margin: 0; }
-  .pattern dt { font-size: 14px; font-weight: 600; color: var(--muted); margin-top: 16px; }
-  .pattern dd { margin: 4px 0 0; }
+  .pattern .examples { list-style: none; margin: 0; padding: 0; }
+  .pattern .examples > li { margin-bottom: 12px; }
+  .pattern .examples > li:last-child { margin-bottom: 0; }
+  /* Before and after side by side, stacked on a narrow screen. */
+  .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 16px; }
+  .ba-side { border-left: 3px solid var(--line); padding: 4px 0 4px 16px; }
+  .ba-side.suggested { border-left-color: var(--accent); }
+  .ba-label { font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .pattern .ask { margin: 0 0 16px; }
+  @media (max-width: 640px) { .before-after { grid-template-columns: 1fr; } }
   .suggested {
     border-left: 3px solid var(--accent); padding: 4px 0 4px 16px;
     font-family: var(--font-serif); font-size: 17px;
@@ -318,3 +325,16 @@
   .string-page a { font-size: 14px; overflow-wrap: anywhere; }
   details.more-strings { margin-top: 12px; }
   details.more-strings > summary { color: var(--link); cursor: pointer; margin-bottom: 8px; }
+
+  /* Evals and case study */
+  .evals { max-width: 80ch; }
+  .eval { border-top: 1px solid var(--line); padding: 32px 0; }
+  .eval:first-child { border-top: 0; padding-top: 0; }
+  .eval h3 { margin: 0 0 8px; }
+  .eval h4 { margin: 24px 0 8px; font-size: 16px; }
+  .eval .big { font-family: var(--font-serif); font-size: 32px; line-height: 1.2; margin: 0 0 8px; color: var(--strong); }
+  .eval p { margin: 0 0 8px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 16px; }
+  .pair mark { background: transparent; padding: 0; border-radius: 0; text-decoration: underline; text-decoration-color: var(--warn); text-decoration-thickness: 2px; }
+  .code { background: var(--chip-bg); padding: 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }

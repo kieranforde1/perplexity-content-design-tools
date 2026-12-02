@@ -104,7 +104,9 @@ def spans_of(phrases: list[str] | tuple[str, ...], text: str) -> list[tuple[int,
     """Where each phrase appears in the text, in any case."""
     found = []
     for phrase in phrases:
-        for m in re.finditer(re.escape(phrase), text, re.IGNORECASE):
+        # "master the" must not match inside "master they": a phrase starts and ends at a word edge.
+        edge = r"(?<![A-Za-z0-9_])" + re.escape(phrase) + r"(?![A-Za-z0-9_])"
+        for m in re.finditer(edge, text, re.IGNORECASE):
             found.append((m.start(), m.end()))
     return found
 

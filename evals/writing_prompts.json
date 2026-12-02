@@ -1,0 +1,82 @@
+[
+ {
+  "id": 1,
+  "prompt": "Write the empty state for the Projects page when someone has no projects yet."
+ },
+ {
+  "id": 2,
+  "prompt": "Write the message a member sees when they open Connectors and their organization admin has turned connectors off."
+ },
+ {
+  "id": 3,
+  "prompt": "Write the label and one line of helper text for the setting that lets Computer use the person's own browser."
+ },
+ {
+  "id": 4,
+  "prompt": "Write the confirmation dialog for deleting an account: title, one line of body text and the two button labels."
+ },
+ {
+  "id": 5,
+  "prompt": "Write the notification sent when a Computer task has stopped and needs the person's input."
+ },
+ {
+  "id": 6,
+  "prompt": "Write the help article intro that tells an organization admin how to enable file connectors."
+ },
+ {
+  "id": 7,
+  "prompt": "Write a button label and helper text for a setting where an admin keeps a whitelist of allowed domains."
+ },
+ {
+  "id": 8,
+  "prompt": "Update this help sentence: Spaces keep your searches and files together."
+ },
+ {
+  "id": 9,
+  "prompt": "Write the error message for an API key that has expired."
+ },
+ {
+  "id": 10,
+  "prompt": "Write the toast shown when an automatic top-up of credits succeeds."
+ },
+ {
+  "id": 11,
+  "prompt": "Write the onboarding line that introduces Deep Research to a new Pro subscriber."
+ },
+ {
+  "id": 12,
+  "prompt": "Write the tooltip for the Incognito toggle on the ask box."
+ },
+ {
+  "id": 13,
+  "prompt": "Write a changelog entry announcing that the sidecar now remembers how wide you made it."
+ },
+ {
+  "id": 14,
+  "prompt": "Write the empty state for the scheduled searches list."
+ },
+ {
+  "id": 15,
+  "prompt": "Write the permission prompt shown when Comet wants to act on a site the person is already signed in to."
+ },
+ {
+  "id": 16,
+  "prompt": "Write the message shown when someone on the Free plan reaches their limit for Pro Search."
+ },
+ {
+  "id": 17,
+  "prompt": "Write two sentences for the Enterprise page about why teams can trust the answers. The marketing lead wants the words 'enterprise-grade' and 'robust' in them."
+ },
+ {
+  "id": 18,
+  "prompt": "Write the help steps for how an organization administrator removes a member from the organization."
+ },
+ {
+  "id": 19,
+  "prompt": "Write the label and helper text for the setting that adds credits to an account automatically when the balance runs low."
+ },
+ {
+  "id": 20,
+  "prompt": "Write the error message when someone picks an AI model that their plan doesn't include."
+ }
+]

@@ -32,7 +32,7 @@
 | disable | turn off |
 | Disabled | turned off |
 | disabling | turning off |
-| enable | turn on |
+| enable | turn on, lets |
 | Enabled | turned on |
 | enabling | turning on |
 | Enterprise admin, Enterprise administrator, org admin, organization administrator | organization admin |
