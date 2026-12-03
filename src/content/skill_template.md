@@ -53,7 +53,7 @@ The surface decides the track, and the track decides what matters most.
 ## References
 
 - `references/terms.md`: the words to avoid and the retired names, each with what to write instead. Read it when a draft names a product, feature, plan, role or setting, and when the script flags a word.
-- `references/patterns.md`: the messages that already have a string to reuse. Read it before drafting any message that may be said in more than one place.
+- `references/patterns.md`: the messages that already have a string to reuse. Read it before drafting any message that may be said in more than one place.{{examples_reference}}
 - `references/critique.md`: short sentences for pointing out a problem. Read it when checking or repairing text.
 - `references/output.md`: what to return when writing, checking or repairing text. Read it before you answer.
 - `references/maintenance.md`: the changelog, test prompts and how this folder is built. Read it only when changing the skill.
@@ -211,6 +211,7 @@ Read this only when changing the skill.
 
 ## Changelog
 
+- **0.4:** Do and don't examples in `references/examples.md`, and two guardrail pairs in the short instructions.
 - **0.3** (evidence to {{captured_to}}): Renamed {{skill_name}}. The principles are rewritten in plain words. The full term list and the pattern strings moved to `references/`, so this file holds only what you need while drafting.
 - **0.2:** Terms and patterns generated from the glossary and patterns tables. Added the check script, the content contract, the QA report and the test prompts.
 - **0.1:** Skeleton. Format only, no content.
@@ -236,7 +237,7 @@ Use these to test the skill. Most have an answer that the glossary or a pattern 
   instructions-for-other-tools.md   a short version to copy into other AI tools
   references/
     terms.md             words to avoid and retired names
-    patterns.md          messages that have a string to reuse
+    patterns.md          messages that have a string to reuse{{examples_tree}}
     critique.md          sentences for pointing out a problem
     output.md            what to return
     maintenance.md       this file
@@ -263,5 +264,8 @@ When you write, change or review user-facing text for {{display_name}}:
 2. Run `python {{skill_name}}/scripts/check_text.py <changed files>`. It checks Markdown, text and JSON strings files, and exits 1 when a string has a problem. Fix each line and run it again until it exits 0.
 3. If your message is in `{{skill_name}}/references/patterns.csv`, use that pattern's string word for word, and fill only its slots.
 4. A problem on a code value, or on a word quoted from a screen as shown, needs a person to decide.
+
+- Don't: use a word to avoid because someone asked. Do: name the word, ask who owns the text, and use the glossary's wording until they answer.
+- Don't: report a check as passed if you didn't run it. Do: say it isn't verified.{{examples_pointer}}
 
 Copy this file to where your tool reads instructions, for example `.github/copilot-instructions.md` (GitHub Copilot and its code review), `.cursor/rules/{{skill_name}}.mdc` (Cursor), `AGENTS.md` (Codex and others) or `CLAUDE.md` (Claude Code). It stays short on purpose, because some tools only read the first few thousand characters.

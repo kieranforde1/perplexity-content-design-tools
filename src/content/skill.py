@@ -12,7 +12,8 @@ read when needed. A short instructions-for-other-tools.md can be copied into ano
 tool's own instructions file.
 
 Everything in it comes from committed data (glossary.csv, patterns.csv, the "How to
-use it:" start of each note in pattern_proposals.csv, and the config's check exceptions),
+use it:" start of each note in pattern_proposals.csv, the config's check exceptions and
+the hand-written do and don't pairs in skill_examples.md),
 so the check and the skill work from the same rules. There's no build date: the only
 dates are the evidence range, taken from the strings table. So the same data always
 gives the same files, and a test can compare the committed copy with a fresh build.
@@ -32,7 +33,7 @@ from pathlib import Path
 from content import glossary, pattern_table, patterns, strings
 from content.config import Target
 
-VERSION = "0.3"
+VERSION = "0.4"
 TEMPLATE = Path(__file__).parent / "skill_template.md"
 SCRIPT = Path(__file__).parent / "skill_check_text.py"
 MATCHING = Path(__file__).parent / "matching.py"
@@ -41,6 +42,12 @@ RULES_END = "# ---- END OF RULES ----"
 PATTERN_COLUMNS = ("pattern_id", "message", "shared_wording", "how_to_use", "question")
 EXCEPTION_COLUMNS = ("term", "phrase")
 HOW_TO_USE = "How to use it:"
+# Do and don't pairs a person writes for one company, beside its glossary. Optional.
+EXAMPLES = "skill_examples.md"
+EXAMPLES_REFERENCE = (
+    "\n- `references/examples.md`: do and don't pairs for terms, patterns and guardrails. Read it "
+    "when a request pushes against a term, a pattern or a limit of this skill."
+)
 # Benchmark prompts that don't depend on the data. The rest are built from it.
 GENERAL_PROMPTS = (
     "Write the empty state for a list the reader hasn't added anything to yet.",
@@ -265,6 +272,8 @@ def render(target: Target) -> dict[str, str]:
     rows = pattern_rows(target)
     first, last = evidence_dates(target)
     company = target.display_name
+    examples_path = target.data_dir / EXAMPLES
+    examples = examples_path.read_text(encoding="utf-8") if examples_path.exists() else ""
 
     values = {
         "skill_name": target.skill_name,
@@ -281,6 +290,12 @@ def render(target: Target) -> dict[str, str]:
         "benchmarks": "\n".join(f"- {p}" for p in benchmark_prompts(entries, rows, company)),
         "term_count": str(len(entries)),
         "pattern_count": str(len(rows)),
+        "examples_reference": EXAMPLES_REFERENCE if examples else "",
+        "examples_tree": "\n    examples.md          do and don't pairs" if examples else "",
+        "examples_pointer": (
+            f"\n\nMore do and don't pairs are in `{target.skill_name}/references/examples.md`."
+            if examples else ""
+        ),
     }
     text = TEMPLATE.read_text(encoding="utf-8")
     for name, value in values.items():
@@ -289,6 +304,7 @@ def render(target: Target) -> dict[str, str]:
         raise ValueError(f"{TEMPLATE.name} has a placeholder that nothing fills in")
     return {
         **split_template(text),
+        **({"references/examples.md": examples.strip() + "\n"} if examples else {}),
         "design-md-section.md": design_md_section(entries, rows, company),
         "references/glossary.csv": to_csv(glossary.COLUMNS, entries),
         "references/patterns.csv": to_csv(PATTERN_COLUMNS, rows),
