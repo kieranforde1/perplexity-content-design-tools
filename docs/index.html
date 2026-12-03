@@ -343,15 +343,15 @@
 
   /* Evals and case study. The Evals tab is a dashboard: headline numbers, then one card per
      test. Every bar has its count in words beside it, so the bar itself is decoration. */
-  .tiles { list-style: none; margin: 16px 0 24px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
-  .tiles li { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 12px 16px; }
-  .tile-value { font-family: var(--font-serif); font-size: 32px; line-height: 1.2; }
-  .tile-label { font-size: 15px; line-height: 1.4; }
-  .tiles.small { gap: 8px; margin: 16px 0; }
-  .tiles.small li { border-top-width: 1px; padding: 8px 12px; }
-  .tiles.small .tile-value { font-size: 24px; }
+  .stats { list-style: none; margin: 16px 0 24px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+  .stats li { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; padding: 12px 16px; }
+  .stat-value { font-family: var(--font-serif); font-size: 32px; line-height: 1.2; }
+  .stat-label { font-size: 15px; line-height: 1.4; }
+  .stats.small { gap: 8px; margin: 16px 0; }
+  .stats.small li { border-top-width: 1px; padding: 8px 12px; }
+  .stats.small .stat-value { font-size: 24px; }
   .evals { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; align-items: start; }
-  .eval { border: 1px solid var(--line); padding: 20px; min-width: 0; }
+  .eval { border: 1px solid var(--line); border-radius: 8px; padding: 20px; min-width: 0; }
   .eval h3:not(.sr-only) { font-size: 19px; margin: 0 0 16px; }
   .bars-title { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
   .bars { list-style: none; margin: 0 0 16px; padding: 0; }
@@ -366,7 +366,7 @@
   details.examples { margin-top: 12px; }
   details.examples > summary { color: var(--link); cursor: pointer; margin-bottom: 12px; }
   details.examples .pair { grid-template-columns: 1fr; gap: 8px; margin-bottom: 20px; }
-  @media (max-width: 800px) { .tiles { grid-template-columns: 1fr 1fr; } .evals { grid-template-columns: 1fr; } }
+  @media (max-width: 800px) { .stats { grid-template-columns: 1fr 1fr; } .evals { grid-template-columns: 1fr; } }
   @media (forced-colors: active) { .bar { border: 1px solid CanvasText; } .bar span { background: CanvasText; } }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 16px; }
   .pair mark { background: transparent; padding: 0; border-radius: 0; text-decoration: underline; text-decoration-color: var(--warn); text-decoration-thickness: 2px; }
@@ -580,7 +580,7 @@ name for the API Console. Use 'API Console' instead.</pre>
 
   <section role="tabpanel" id="panel-source" aria-labelledby="tab-source" hidden>
     <h2 class="sr-only">Source data</h2>
-    <p class="intro">Every string the tools read, with its source.</p>
+    <p class="intro">The strings behind the findings, each with its source.</p>
     <p class="notice" id="notice" hidden></p>
     <div class="toggle" id="source-toggle" role="group" aria-label="Table to show" hidden>
       <button type="button" id="show-terms" aria-pressed="false" aria-controls="source-terms">Terms</button>
@@ -649,11 +649,11 @@ name for the API Console. Use 'API Console' instead.</pre>
   <section role="tabpanel" id="panel-evals" aria-labelledby="tab-evals" hidden>
     <h2 class="sr-only">Evals</h2>
     <p class="intro">Four tests of the tools, run on December 2, 2026.</p>
-    <ul class="tiles">
-      <li><span class="tile-value">87%</span><span class="tile-label">of flagged strings were real problems</span><span class="meta">88 of 101 marked by hand</span></li>
-      <li><span class="tile-value">93%</span><span class="tile-label">of swapped-in words were found</span><span class="meta">126 of 135</span></li>
-      <li><span class="tile-value">0 of 20</span><span class="tile-label">answers had a problem with the skill</span><span class="meta">4 of 20 without it</span></li>
-      <li><span class="tile-value">6%</span><span class="tile-label">of API docs pages changed in a week</span><span class="meta">12 of 210</span></li>
+    <ul class="stats">
+      <li><span class="stat-value">87%</span><span class="stat-label">of flagged strings were real problems</span><span class="meta">88 of 101 marked by hand</span></li>
+      <li><span class="stat-value">93%</span><span class="stat-label">of swapped-in words were found</span><span class="meta">126 of 135</span></li>
+      <li><span class="stat-value">0 of 20</span><span class="stat-label">answers had a problem with the skill</span><span class="meta">4 of 20 without it</span></li>
+      <li><span class="stat-value">6%</span><span class="stat-label">of API docs pages changed in a week</span><span class="meta">12 of 210</span></li>
     </ul>
     <div class="evals">
       <article class="eval">
@@ -735,11 +735,11 @@ name for the API Console. Use 'API Console' instead.</pre>
           <li><span class="bar-label">Pages that changed</span><span class="bar-value">12 of 210</span>
             <span class="bar" aria-hidden="true"><span style="width: 5.7%"></span></span></li>
         </ul>
-        <ul class="tiles small">
-          <li><span class="tile-value">443</span><span class="tile-label">new strings</span></li>
-          <li><span class="tile-value">60</span><span class="tile-label">strings gone</span></li>
-          <li><span class="tile-value">15</span><span class="tile-label">new problems</span></li>
-          <li><span class="tile-value">1</span><span class="tile-label">problem lost</span></li>
+        <ul class="stats small">
+          <li><span class="stat-value">443</span><span class="stat-label">new strings</span></li>
+          <li><span class="stat-value">60</span><span class="stat-label">strings gone</span></li>
+          <li><span class="stat-value">15</span><span class="stat-label">new problems</span></li>
+          <li><span class="stat-value">1</span><span class="stat-label">problem lost</span></li>
         </ul>
         <p class="meta">Limit: API docs pages only, about 16,000 strings. The Help Center and pricing pages were not fetched again.</p>
       </article>
