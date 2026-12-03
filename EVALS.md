@@ -56,7 +56,7 @@ when the number is shown.
 
 ## 2. Recall of the check
 
-Status: planned, not built.
+Status: run on 2026-12-02 (`evals/recall.py`, fixtures in `tests/fixtures/recall_cases.csv`).
 
 **Question.** What does the check miss?
 
@@ -76,11 +76,29 @@ that vary in the public text but were never added. For that, count the accepted 
 `terms.csv` whose candidate wasn't covered by a glossary row when the term was proposed.
 That count is the share of the glossary that came late.
 
-**Results.** Not run.
+**Results (2026-12-02).**
+
+| Test | Result |
+| --- | --- |
+| 52 invented sentences with the expected problems written next to them | All 43 planted problems found, 0 false alarms on the clean and edge lines |
+| 135 swaps of a word to avoid or a retired name into clean committed excerpts | 126 found (93%). Before the fix below, 125 |
+
+- **Found and fixed.** An exception phrase such as "master the" matched inside "master they"
+  and hid the problem. Exceptions now match whole words (`spans_of` in `matching.py`,
+  `spansOf` in `viewer_check.js`, with a test).
+- **Found, not fixed.** The 9 misses are all lowercase terms with a hyphen: `fast-search`,
+  `seat-tier caps` and `auto top-up`. The check reads a lowercase hyphenated word as a code ID
+  ("sonar-pro"), so it skips them. For `auto top-up`, which is an avoided term, that is a real
+  gap, and the same rule lets a lowercase `enterprise-grade` through. The fix is to stop
+  skipping a hyphenated word that is itself the glossary term, only for avoided terms. It
+  changes `content check`, so it needs the full cache and a re-run of the findings.
+- **Not measured.** The share of the glossary that came late. The invented sentences were
+  written knowing the glossary, so they show the matching works, not what the glossary lacks.
 
 ## 3. Does the skill help a writer?
 
-Status: planned, not built.
+Status: run on 2026-12-02 (`evals/writing_prompts.json`, answers in `evals/results/writing/`,
+scored by `evals/score_writing.py`).
 
 **Question.** Does text written with the pplx-content skill have fewer problems than text
 written without it?
@@ -106,11 +124,29 @@ text.
 shows the skill follows the glossary, not that the writing is better. Only step 5 speaks
 to quality, so report the two results side by side.
 
-**Results.** Not run.
+**Results (2026-12-02).** Two Claude sessions answered the same 20 briefs. One read the skill's
+SKILL.md and references without running its script. The other had no access to the repo.
+
+| | Answers with a problem | Problems |
+| --- | --- | --- |
+| With the skill | 0 of 20 | 0 |
+| Without the skill | 4 of 20 | 4: `thread`, `Space`, `sidecar`, `robust` |
+
+- **Second round.** The four flagged answers went back with the script's messages. All four
+  came back clean with no new problem.
+- **Blind read.** Six pairs, order shuffled, read before looking at which was which. I picked the
+  skill's answer in four. The two I picked the other way were a shorter answer that used the
+  pattern string exactly, and a plainer one. One reader, six pairs.
+- **A miss inside the result.** In the second round the answer to brief 17 still says
+  "enterprise-grade", lowercase. The check doesn't flag it (see eval 2), so "clean" there is
+  the check's answer, not a clean answer.
+- **Limit.** Both sets came from one model, and the skill and the check share a glossary. The
+  briefs that contain a word to avoid (`enable`, `whitelist`, `Spaces`, `sidecar`,
+  `enterprise-grade`, `robust`) were the hard cases, and the skill's answers held on all of them.
 
 ## 4. How fast the check goes out of date
 
-Status: planned, not built.
+Status: run on 2026-12-02 on the API docs pages only.
 
 **Question.** How many problems appear or disappear when the same pages are fetched again
 later?
@@ -119,7 +155,21 @@ later?
 check on both versions with `--baseline`, and count problems gained and lost. This needs
 `FETCH_CONTACT` set and follows the fetch rules in AGENTS.md. Don't run it from CI.
 
-**Results.** Not run.
+**Results (2026-12-02).** The Help Center, pricing and changelog pages couldn't be fetched
+again, because www.perplexity.ai challenges the crawler. The 212 API docs pages could. The
+first fetch was on 2026-11-25 and the second on 2026-12-02, so this is seven days, not weeks.
+Strings are compared by their hash.
+
+| | Count |
+| --- | --- |
+| Pages in both fetches | 210 (2 pages are new) |
+| Pages with any change | 12 (6%) |
+| Strings gone / new | 60 / 443, out of about 16,000 unique strings |
+| Problems lost / gained | 1 / 15 (9 of them `thread`, 4 `preset`) |
+
+- **Limit.** The lost count comes from the committed findings, which list string IDs, and the
+  gained count from running the check script on the new strings. Seven days on one section of
+  the site says little about the rest. Repeat it on the other pages once they can be fetched.
 
 ## Eval cases for the skill
 

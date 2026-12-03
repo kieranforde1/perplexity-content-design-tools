@@ -143,7 +143,7 @@ Each of these came from the owner. Don't undo one without asking, and update the
   whether "Ask thread", used in one 2026 Help article, is a deliberate sub-type.
 - **The viewer leads with the system (2026-11-30).** It's titled "Perplexity content
   design tools". The Overview shows how it works and the test box, then the site findings
-  under "What the check found". The "Where the rules run" section was removed on 2026-12-01.
+  under "What the check found" (moved to the Check tab on 2026-12-02). The "Where the rules run" section was removed on 2026-12-01.
 - **Paused commands fail (2026-11-30).** `recommend`, `style` and `tone` print "Not built
   yet" and exit 2, so a script can't mistake them for a success.
 - **Plain names (2026-11-30).** The command and package are `content`, not `audit`. A
@@ -209,6 +209,24 @@ Each of these came from the owner. Don't undo one without asking, and update the
   aren't a source, and `strings.csv` still points every string at Perplexity's own page.
   Don't run `content check` or `terms` until the cache is complete, because they would
   count from the partial copy. A backup sits outside the repo.
+- **Capitalization (2026-12-02).** A term is capitalized only when it is a branded name:
+  Comet, Deep Research, Pro Search, Perplexity API Platform. A generic feature word is lower
+  case and takes a capital only at the start of a sentence or in a title or label.
+  `file uploads`, `file connectors` and `Comet browser` changed under this rule. `Incognito
+  mode` stays as it is until the team says whether "Incognito" is a feature name. Check each
+  new row against it.
+- **Evals tab and Case study tab (2026-12-02).** Both are hand-written in `viewer.html`, in the
+  owner's first person, with numbers from EVALS.md. Change a number there in the same pull
+  request as the eval it comes from. The case study's "what happened" is the measured result,
+  because an outside-in project can't say what the company shipped.
+- **Patterns tab (2026-12-02).** A pattern has no visible headline. It shows up to three typical
+  versions beside the suggested string, then the question, then every version. The most widely
+  repeated message comes first. The suggested strings were cut to one or two short sentences.
+  `plan-one-liners` is one line, for Perplexity Pro. `enterprise-data-protection` still joins two
+  messages and waits for the full cache to be split.
+- **The findings cards live on the Check tab (2026-12-02).** The overview is how it works and the
+  test box. The cards, under "Inconsistencies it found", sit above the terms table, and a card
+  scrolls to its rows. This replaces "What the check found" on the overview.
 - **Card retitled (2026-12-01).** "The audit key has two names" became "The audit log
   API key has two names", which uses the glossary's term. No numbers on the cards moved.
 - **Patterns read as before and after (2026-12-01).** Each pattern lists today's

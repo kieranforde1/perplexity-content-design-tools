@@ -515,3 +515,7 @@ Personal,label,"web app, Settings, Credential vault",web-app,settings,2026-11-27
 Add credential,label,"web app, Settings, Credential vault",web-app,settings,2026-11-27
 Saved credentials,heading,"web app, Settings, Credential vault",web-app,settings,2026-11-27
 No personal credentials saved.,sentence,"web app, Settings, Credential vault",web-app,first-use,2026-11-27
+Your free preview of advanced search has expired for today.,heading,"iOS app, answer screen, preview expired",ios-app,upgrade,2026-12-02
+Answers will now use basic search. Upgrade for advanced search and top models.,sentence,"iOS app, answer screen, preview expired",ios-app,upgrade,2026-12-02
+Upgrade,button,"iOS app, answer screen, preview expired",ios-app,upgrade,2026-12-02
+Ask a follow up…,label,"iOS app, answer screen, ask box",ios-app,answering,2026-12-02

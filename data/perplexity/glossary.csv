@@ -22,13 +22,13 @@ Search API,use,,,"The API that returns a ranked list of web results for a query,
 API reference,use,,,The part of the developer docs that lists every endpoint with its full request and response details.,observed,https://docs.perplexity.ai/docs/agent-api/effort.md
 Deep Research,use,,,A mode that reads many sources and writes a detailed report on a complex question.,observed,https://www.perplexity.ai/enterprise
 API Console,use,,,"The website where developers manage their API keys, usage tier and billing for the Perplexity API Platform.",observed,https://docs.perplexity.ai/docs/admin/api-key-management.md
-Comet Browser,use,,,"Another name for Comet, Perplexity's browser built on Chromium.",observed,https://www.perplexity.ai/enterprise
+Comet browser,use,,,"Another name for Comet, Perplexity's browser built on Chromium. Only Comet is the brand name, so browser stays lowercase.",observed,https://www.perplexity.ai/enterprise
 MCP server,use,,,"A server that offers tools to AI assistants through MCP (Model Context Protocol, a shared standard for connecting tools). Perplexity runs one, and you can connect others.",observed,https://docs.perplexity.ai/docs/agent-api/building-agents/give-it-tools.md
 Help Center,use,,,"Perplexity's public support site, with how-to and troubleshooting articles grouped into collections.",observed,https://www.perplexity.ai/hub/pricing
 Agent API models,use,,,"The list of models you can choose when calling the Agent API, with their token prices.",observed,https://docs.perplexity.ai/docs/agent-api/batch.md
 Incognito,use,,,A setting that keeps a search out of your saved history and memory.,observed,https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server.md
 Pro Search,use,,,"A deeper search for complex questions that Perplexity applies automatically on eligible plans. It isn't a separate toggle, so don't tell people to turn it on.",observed,https://www.perplexity.ai/help-center/en/articles/10352903-what-is-pro-search.md
-File Uploads,use,,,"Files you attach to a question, with the attach button or by drag and drop, so Perplexity can read them. Each plan limits how many you can attach.",observed,https://www.perplexity.ai/hub/pricing
+file uploads,use,,,"Files you attach to a question, with the attach button or by drag and drop, so Perplexity can read them. Each plan limits how many you can attach.",observed,https://www.perplexity.ai/hub/pricing
 Teammate,use,,,"An AI agent that takes on ongoing work, such as a project with many steps or regular monitoring.",observed,https://www.perplexity.ai/hub/brand
 Comet Assistant,use,,,"The AI helper in a side panel next to the main Comet window. It summarizes pages, finds information and carries out tasks.",observed,https://www.perplexity.ai/hub/pricing
 Space,deprecated,Project,it's the old name for a Project,"The old name for a Project. Spaces were renamed Projects, and the changelog says every existing Space moved over automatically.",published,https://www.perplexity.ai/hub/blog/spaces-are-now-projects
@@ -46,7 +46,7 @@ Orchestrator API,use,,,"The API that gives you direct access to models from Anth
 App Connectors,use,,,"Short for File App Connectors: connectors for Pro subscribers that link a personal file store, such as Google Drive.",observed,https://www.perplexity.ai/hub/pricing
 Chat Completions,use,,,The OpenAI-style format for sending a conversation to a model. The Orchestrator API accepts it.,observed,https://docs.perplexity.ai/api-reference/gateway-models-get.md
 Content Generation,use,,,"The name of a Help Center category (""AI Models & Content Generation""), not a feature.",observed,https://docs.perplexity.ai/docs/getting-started/integrations/superplane.md
-File Connectors,use,,,"Connectors that let Enterprise Pro and Enterprise Max members search cloud storage, attach cloud files to a question and import files into Projects.",observed,https://www.perplexity.ai/help-center/en/articles/10352973-what-is-enterprise-pro.md
+file connectors,use,,,"Connectors that let Enterprise Pro and Enterprise Max members search cloud storage, attach cloud files to a question and import files into Projects.",observed,https://www.perplexity.ai/help-center/en/articles/10352973-what-is-enterprise-pro.md
 People Search,use,,,An Agent API tool that searches public professional profiles.,observed,https://docs.perplexity.ai/docs/agent-api/building-agents/run-code.md
 Computer credits,use,,,The credits that pay for Computer tasks. They're separate from your subscription and from API credits.,observed,https://www.perplexity.ai/hub/pricing
 Enterprise-grade,avoid,,it doesn't say much on its own,"A catch-all claim about security or admin controls on the Enterprise plans. It doesn't say much on its own, so name the control instead, such as SSO, audit logs or admin roles.",recommendation,https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you.md
@@ -75,7 +75,7 @@ Workflows,deprecated,Skills,it's a retired name,,published,https://www.perplexit
 seat-tier caps,deprecated,usage limits,it's a retired name,,published,https://www.perplexity.ai/help-center/en/articles/13901296-how-credits-work-for-enterprise-organizations-admin-guide.md
 comprehensive,avoid,"complete, full",it doesn't say what's covered,"Say what's covered, for example ""reads hundreds of sources"".",recommendation,
 leverage,avoid,use,"it's jargon, and 'use' is simpler",,recommendation,
-robust,avoid,reliable,it doesn't name the safeguard or behavior,Name the safeguard or behavior.,recommendation,
+robust,avoid,reliable,it's vague. Name the specific safeguard or behavior,Name the safeguard or behavior.,recommendation,
 simply,avoid,,"it assumes the task is simple, and a sentence usually works just as well without it",Delete the word.,recommendation,
 Session,use,,,A saved conversation with Perplexity that keeps context across follow-up questions and saves its sources.,observed,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md
 Sessions page,use,,,The page on the web where your saved sessions are stored. Only you can see it.,observed,https://www.perplexity.ai/help-center/en/articles/10354769-what-is-a-thread.md
@@ -102,7 +102,7 @@ Free plan,use,,,"Perplexity's no-cost plan for individuals, with limited weekly 
 Free (Standard) plan,avoid,Free plan,it's another name for the Free plan,Another name for the Free plan.,recommendation,
 free Standard tier,avoid,Free plan,it's another name for the Free plan,Another name for the Free plan.,recommendation,
 disabling,avoid,turning off,'turning off' is plainer and pairs with 'turning on',"The -ing form of ""disable"", as in ""disabling extensions"". This glossary uses ""turning off"".",recommendation,
-enable,avoid,turn on,'turn on' is plainer and pairs with 'turn off',"To switch on a setting or feature, for yourself or for an organization. This glossary uses ""turn on"": it's plainer and pairs with ""turn off"". Where it means ""lets"", as in ""enables you to"", use ""lets"". Leave code values and API flags as they are.",recommendation,
+enable,avoid,"turn on, lets",'turn on' is plainer and pairs with 'turn off',"To switch on a setting or feature, for yourself or for an organization. This glossary uses ""turn on"": it's plainer and pairs with ""turn off"". Where it means ""lets"", as in ""enables you to"", use ""lets"". Leave code values and API flags as they are.",recommendation,
 Enabled,avoid,turned on,'turned on' is plainer and pairs with 'turned off',"The state of a setting or feature that's switched on. This glossary uses ""turned on"". Where a screen shows ""Enabled"" as a value, quote it as shown.",recommendation,
 enabling,avoid,turning on,'turning on' is plainer and pairs with 'turning off',"The -ing form of ""enable"". This glossary uses ""turning on"".",recommendation,
 leveraging,avoid,using,"it's jargon, and 'using' is simpler",,recommendation,

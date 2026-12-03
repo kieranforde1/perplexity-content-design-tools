@@ -42,7 +42,7 @@ def test_viewer_is_offline_and_labeled(tmp_path: Path) -> None:
     # unless the page is served by `content review`.
     tabs = re.findall(r'role="tab" id="tab-([a-z-]+)"[^>]*?(hidden)?>', html)
     assert [t for t, hidden in tabs if not hidden] == [
-        "overview", "check", "patterns", "glossary", "source", "about",
+        "overview", "check", "patterns", "glossary", "evals", "case", "source", "about",
     ]
     assert ">Check</button>" in html and ">Findings</button>" not in html
     assert ">Source data</button>" in html

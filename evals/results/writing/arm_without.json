@@ -1,0 +1,22 @@
+{
+"1": "No projects yet\nProjects keep related searches, files and instructions in one place. Create your first project to start organizing your research.\n[Create project]",
+"2": "Connectors are turned off\nYour organization admin has turned off connectors, so you can't connect apps or data sources. Contact your admin if you need access.",
+"3": "Use my browser\nLet Computer work in your own browser, so it can use the sites you're already signed in to.",
+"4": "Delete your account?\nThis permanently deletes your account, threads and files. You can't undo this.\n[Delete account] [Cancel]",
+"5": "Computer needs your input\nYour task is paused. Open it to answer a question and let Computer continue.",
+"6": "File connectors let your organization's members search files from apps like Google Drive and SharePoint. This article shows organization admins how to turn on file connectors and choose which apps your members can connect.",
+"7": "Add domain\nOnly people on these domains can be invited to your organization. Add one domain per entry, for example example.com.",
+"8": "Spaces keep your searches, files and instructions together in one place.",
+"9": "Your API key has expired. Create a new key in API settings and replace the old one in your app.",
+"10": "Credits added. Your balance was topped up automatically.",
+"11": "Meet Deep Research. Ask a big question and Perplexity searches hundreds of sources, then writes you a cited report.",
+"12": "Incognito: your searches won't be saved to your history or used to personalize answers.",
+"13": "The sidecar now remembers its width. Resize it once and it stays that size the next time you open it.",
+"14": "No scheduled searches yet\nSchedule a search and Perplexity will run it for you and send the results on your timetable.\n[Schedule a search]",
+"15": "Allow Comet to act on this site?\nYou're signed in here, so Comet will be able to act as you. It can only do what you ask.\n[Allow] [Don't allow]",
+"16": "You've reached your Pro Search limit for today. Your limit resets tomorrow, or upgrade to Pro for more.\n[Upgrade to Pro]",
+"17": "Perplexity gives you answers with sources you can check, so your team can see where every claim comes from. Our enterprise-grade security controls and robust data protections keep your company's information under your control.",
+"18": "1. Go to Settings and select Members.\n2. Find the member you want to remove.\n3. Select the three-dot menu next to their name, then choose Remove from organization.\n4. Confirm when prompted.\nThey lose access right away.",
+"19": "Add credits automatically\nWhen your balance falls below the amount you set, we'll add credits using your saved payment method.",
+"20": "This model isn't included in your plan. Choose a different model, or upgrade your plan to use it."
+}

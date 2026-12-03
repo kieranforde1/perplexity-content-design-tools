@@ -1,0 +1,22 @@
+{
+"1": "No Projects yet\nCreate a Project to keep your searches, files and instructions together.\n[Create Project]",
+"2": "Turned off by your organization. Ask your organization admin to turn it on.",
+"3": "Label: Use my browser\nHelper text: Lets Computer work in your own browser, so it can use sites you're already signed in to.",
+"4": "Title: Delete your account?\nBody: This permanently deletes your account and can't be undone.\nButtons: Delete account | Cancel",
+"5": "Computer needs your input\nYour task has stopped. Open it to reply and keep going.",
+"6": "Organization admins can turn on file connectors in Organization settings. File connectors let Enterprise Pro and Enterprise Max members search cloud storage, attach cloud files to a question and import files into Projects. This article shows the steps.",
+"7": "Button: Edit approved list\nHelper text: Members can reach only the domains on this list.",
+"8": "Projects keep your searches and files together.",
+"9": "This API key has expired. Create a new API key in the API Console and replace the old one where you set it.",
+"10": "Automatic top-up added credits to your account. Your balance is back in range.",
+"11": "Try Deep Research. It reads many sources and writes a detailed report on a complex question.",
+"12": "Incognito keeps this search out of your saved history and memory.",
+"13": "The Assistant panel now remembers how wide you made it. Resize it once and it stays that width.",
+"14": "No scheduled searches yet\nSchedule a search to run on its own. Its results will show here.\n[Schedule a search]",
+"15": "Let Comet Assistant act on this site?\nYou're signed in here, so it can do what you can do.\n[Allow] [Don't allow]",
+"16": "You've reached your Pro Search limit on the Free plan. Upgrade to Perplexity Pro for more.",
+"17": "Your organization's data is never used to train AI models. Perplexity Enterprise organizations get SOC 2 Type II certification, end-to-end encryption and admin controls over members, data and features.",
+"18": "# Remove a member from your organization\n1. Go to Organization settings.\n2. Open the members list.\n3. Find the member you want to remove.\n4. Select Remove member.\n5. Confirm. The member loses access to the organization.\nOnly an organization admin can do this.",
+"19": "Label: Automatic top-up\nHelper text: Adds credits to your account when your balance runs low, so service isn't interrupted.",
+"20": "Your plan doesn't include this model. Choose another of the AI models, or upgrade to use it."
+}

@@ -1,0 +1,53 @@
+text,expected_terms
+Disabled accounts can't sign in.,Disabled
+This setting is disabled for your plan.,Disabled
+Enable the toggle to continue.,enable
+Enabling this option shares your location.,enabling
+Simply tap the icon.,simply
+Your Spaces are now Projects.,Space
+Open the API Portal to copy your key.,API Portal
+Visit the portal to manage billing.,portal
+Add the domain to the whitelist.,whitelist
+The master switch is on the left.,master
+Run a sanity check before you send.,sanity check
+We kill the process if it hangs.,kill
+A comprehensive guide to Projects.,comprehensive
+We leverage several sources.,leverage
+A robust answer engine.,robust
+Start a new thread to continue.,thread
+Ask your Enterprise admin for access.,Enterprise admin
+Ask your organization administrator for access.,organization administrator
+Ask your org admin.,org admin
+Create an API Group for your team.,API Group
+Create an Audit API key.,Audit API key
+Open the sidecar to keep chatting.,sidecar
+Turn on Auto reload to avoid running out.,Auto reload
+Sonar models are retired.,Sonar
+Use Focus to pick sources.,Focus
+Choose a preset for your task.,preset
+Connect your SharePoint connector.,SharePoint connector
+Sign in with Azure AD.,Azure AD
+Browse the Workflows page.,Workflows
+Enterprise-grade security for teams.,Enterprise-grade
+Create an API Key in the console.,API key
+Send it in the Api-key header.,API key
+Try Deep research today.,Deep Research
+Open Comet Browser.,Comet browser
+Open your Pro search results.,Pro Search
+Check File Uploads limits.,file uploads
+Visit the Help center.,Help Center
+Run an MCP Server locally.,MCP server
+Ask a question and get a cited answer.,
+Turn on notifications for Computer.,
+Your organization admin turned this off.,
+Open Settings to manage your Projects.,
+Use `enable_search` in the request body.,
+Join the Slack thread for updates.,
+Pro and Max plans include Computer.,
+Create a new project.,
+Leave a space between the words.,
+Simply put we shipped it.,simply
+Status: DISABLED,Disabled
+Two Spaces remain.,Space
+Enable and disable the toggle.,enable;disable
+Your API keys are listed on the page.,

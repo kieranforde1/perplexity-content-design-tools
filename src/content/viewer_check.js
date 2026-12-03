@@ -75,7 +75,8 @@ function checkText(text, entries, company, exceptions) {
   function spansOf(phrases, t) {
     var found = [];
     (phrases || []).forEach(function (phrase) {
-      var re = new RegExp(escapeRegex(phrase), "gi");
+      // A phrase starts and ends at a word edge, as in spans_of in matching.py.
+      var re = new RegExp("(?<![A-Za-z0-9_])" + escapeRegex(phrase) + "(?![A-Za-z0-9_])", "gi");
       var m;
       while ((m = re.exec(t)) !== null) found.push({ start: m.index, end: m.index + m[0].length });
     });

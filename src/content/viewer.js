@@ -737,6 +737,8 @@
     ruleSurface.value = "";
     renderRules();
     selectTab(document.getElementById("tab-check"));
+    // The cards sit above the table on this tab, so bring the matching rows into view.
+    document.querySelector("#panel-check .controls").scrollIntoView();
   }
 
   // Patterns
@@ -759,16 +761,33 @@
 
   var VERSIONS_SHOWN = 5;
 
-  // The suggested string comes first, then a closed list of today's versions under it.
+  // One example of today's wording: the words, then the pages that use them.
+  function exampleItem(v) {
+    var text = v.parts.length
+      ? el("div", { className: "version-text" }, markedParts(v.parts))
+      : el("div", { className: "meta", text: "This version's text isn't in this copy." });
+    return el("li", {}, [text, el("div", { className: "meta", text: plural(v.pages.length, "page", "pages") })]);
+  }
+
+  // The most common versions of the message, from the one on the most pages down.
+  var EXAMPLES_SHOWN = 3;
+
+  // A pattern is a few typical examples beside the one string to reuse, then the question for the
+  // team, then every version for anyone who wants the evidence. It has no visible headline: the
+  // examples say what the message is.
   function patternBlock(p) {
-    var items = [
-      el("dt", { text: "Suggested string" }),
-      el("dd", { className: "suggested", text: p.shared_wording })
-    ];
-    if (p.how_to_use) {
-      items.push(el("dt", { text: "How to use it" }), el("dd", { text: p.how_to_use }));
-    }
-    items.push(el("dt", { text: "Question for the team" }), el("dd", { text: p.question }));
+    var examples = p.versions.slice(0, EXAMPLES_SHOWN);
+    var label = "Today: " + plural(p.variants, "version", "versions") + " on " + plural(p.pages, "page", "pages");
+    var beforeAfter = el("div", { className: "before-after" }, [
+      el("div", { className: "ba-side today" }, [
+        el("div", { className: "ba-label", text: label }),
+        el("ul", { className: "examples" }, examples.map(exampleItem))
+      ]),
+      el("div", { className: "ba-side suggested" }, [
+        el("div", { className: "ba-label", text: "Suggested string" }),
+        el("div", { className: "version-text", text: p.shared_wording })
+      ])
+    ]);
 
     var list = el("ul", { className: "versions" }, p.versions.slice(0, VERSIONS_SHOWN).map(versionItem));
     var inside = [
@@ -784,22 +803,25 @@
       });
       inside.push(more);
     }
-    var today = el("details", { className: "today" }, [
-      el("summary", { text: "Today: " + plural(p.variants, "version", "versions") + " on " + plural(p.pages, "page", "pages") })
+    if (p.how_to_use) inside.unshift(el("p", { text: "How to use it: " + p.how_to_use }));
+    var all = el("details", { className: "today" }, [
+      el("summary", { text: "All " + plural(p.variants, "version", "versions") })
     ].concat(inside));
 
-    var block = el("article", { className: "pattern", id: "pattern-" + p.pattern_id }, [
-      el("h3", { text: p.message }),
-      el("dl", {}, items),
-      today
+    return el("article", { className: "pattern", id: "pattern-" + p.pattern_id }, [
+      el("h3", { className: "sr-only", text: p.message }),
+      beforeAfter,
+      el("p", { className: "ask" }, [el("strong", { text: "Question for the team. " }), document.createTextNode(p.question)]),
+      all
     ]);
-    return block;
   }
 
   function renderPatterns() {
     var list = document.getElementById("pattern-list");
     list.textContent = "";
-    var rows = patterns.filter(function (p) { return !patternFilter || p.pattern_id === patternFilter; });
+    // The most widely repeated message first.
+    var rows = patterns.filter(function (p) { return !patternFilter || p.pattern_id === patternFilter; })
+      .sort(function (a, b) { return b.pages - a.pages || b.variants - a.variants; });
     rows.forEach(function (p) { list.appendChild(patternBlock(p)); });
     document.getElementById("pattern-empty").hidden = patterns.length > 0;
     document.getElementById("pattern-filter").hidden = !patternFilter;
@@ -973,7 +995,7 @@
     var c = el("button", { className: "card", type: "button" }, [
       el("span", { className: "card-title", text: h.title }),
       el("span", { className: "card-line", text: h.line }),
-      el("span", { className: "card-link", text: "Open in " + tabNames[h.tab] })
+      el("span", { className: "card-link", text: h.tab === "findings" ? "See the strings" : "Open in " + tabNames[h.tab] })
     ]);
     c.addEventListener("click", function () { openHeadline(h); });
     return c;
