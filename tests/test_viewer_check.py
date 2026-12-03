@@ -114,7 +114,7 @@ def test_javascript_matches_the_skill_script_on_the_real_rules() -> None:
 
 
 def rule(kind: str, term: str, texts: list[str]) -> dict[str, object]:
-    """A Check tab rule row, shaped the way `content view` builds it."""
+    """A Terms tab rule row, shaped the way `content view` builds it."""
     return {
         "standard_id": f"glossary:{term}",
         "kind": kind,

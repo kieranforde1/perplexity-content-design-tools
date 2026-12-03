@@ -6,7 +6,7 @@ when the eval has been run, with the date.
 
 ## 1. Precision of the check
 
-Status: run on 2026-12-02. The pattern strings were shortened afterwards. The split and the capitalization questions are open.
+Status: run on 2026-12-02. The patterns were rewritten on 2026-12-03 and haven't been re-marked. The capitalization questions are open.
 
 **Question.** When `content check` flags a string, is it a real problem?
 

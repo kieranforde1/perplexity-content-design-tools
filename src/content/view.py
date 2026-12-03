@@ -75,7 +75,7 @@ def overview(
         # A string that breaks two rules is counted once.
         "breaking_strings": len({i for f in findings for i in f["string_ids"].split()}),
         "rules": len({f["standard_id"] for f in findings}),
-        # The Check tab lists terms only, so it counts the strings that break one.
+        # The Terms tab lists terms only, so it counts the strings that break one.
         "term_strings": len({
             i for f in findings if f["standard_id"].startswith("glossary:")
             for i in f["string_ids"].split()
@@ -84,7 +84,7 @@ def overview(
     }
 
 
-# The Check tab's default order: the problems a newcomer understands at once come first, so
+# The Terms tab's default order: the problems a newcomer understands at once come first, so
 # one message in many wordings, then old names and two spellings of one thing. Style
 # choices come last.
 READING_ORDER = (
@@ -132,7 +132,7 @@ def unused_words(text: str, wording: str) -> list[tuple[int, int]]:
 
 
 def rule_kind(source: str, entry: dict[str, str] | None) -> str:
-    """How the Check tab states a rule: "pattern" (one string to reuse), "write" (the
+    """How the Terms tab states a rule: "pattern" (one string to reuse), "write" (the
     glossary form), "replace" or "retired" (a word and what to use instead), or "avoid"
     (a word with nothing to use instead)."""
     if entry is None:
@@ -189,7 +189,7 @@ def check_rules(
     other_things: Mapping[str, tuple[str, ...]] | None = None,
     messages: Mapping[str, str] | None = None,
 ) -> list[dict[str, object]]:
-    """One row per rule for the Check tab. A rule can have several findings, one per
+    """One row per rule for the Terms tab. A rule can have several findings, one per
     surface or kind of variant, so they're put together and each string counted once.
 
     Strings with text in this build are listed with the words that break the rule marked.
@@ -356,6 +356,7 @@ def read_patterns(
         rows.append({
             **p,
             "how_to_use": advice.get(p["pattern_id"], ""),
+            "first": p["pattern_id"] == target.patterns.first,
             "versions": pattern_versions(p, by_id),
             "reasons": pattern_reasons(
                 [(s.excerpt, s.kind) for s in used if s.excerpt],
@@ -410,7 +411,7 @@ def build_data(
             "stage": list(strings.STAGES),
             "glossary_status": list(glossary.STATUSES),
             "glossary_basis": list(glossary.BASES),
-            # The Check tab offers categories in this order.
+            # The Terms tab offers categories in this order.
             "finding_category": list(READING_ORDER),
         },
         "terms": terms,

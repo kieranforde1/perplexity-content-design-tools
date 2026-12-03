@@ -16,7 +16,7 @@ anyone can read without signing in.
 | Pattern finder | Finds messages written several ways, so each can become one string | `content patterns` and [`data/perplexity/patterns.csv`](data/perplexity/patterns.csv) |
 | pplx-content | A skill for writing new text with the glossary and the patterns, with a script that checks a draft | [`pplx-content/`](pplx-content/SKILL.md) |
 | DESIGN.md | The viewer's design language in the [DESIGN.md format](https://github.com/google-labs-code/design.md), with a terms and strings section that `content skill` generates | [`DESIGN.md`](DESIGN.md) |
-| Viewer | Everything in one page: how it works, a test box, the check, the patterns, the glossary, and how the tools were made | Open [`docs/index.html`](docs/index.html) in a browser |
+| Viewer | Everything in one page: how it works, a test box, the terms with problems, the patterns, the glossary, the evals, a case study, the source data and how the tools were made | Open [`docs/index.html`](docs/index.html) in a browser |
 
 ## How it works
 
@@ -100,7 +100,7 @@ Next, in order:
 1. **Add a pattern for the AI training answer** on connector pages. It needs the full cache.
 2. **Catch lowercase hyphenated words to avoid**, such as "auto top-up", which the check skips as code IDs.
 
-Questions only the Perplexity team can answer, shown in the viewer:
+Open questions that only the Perplexity team can answer:
 
 - Is "Pro Search" a name people should still learn, or only a plan limit?
 - Is the free Pro Search limit five a day or three?
@@ -221,11 +221,13 @@ spreadsheet.
 
 ## Keep the work safe
 
-- **`cache/` has the only full copy of the crawl.** It's gitignored, because the repo
+- **`cache/` holds the full text of the strings.** It's gitignored, because the repo
   commits evidence (20 words at most per string), not a copy of the company's pages. The
-  capture from 2026-11-25 to 27 lives on the owner's computer. Back it up. A new
-  `content fetch` takes today's pages, so the numbers and the cards may move a little.
-  Everything except `fetch`, `extract`, `terms` and `patterns` runs from the committed data.
+  capture from 2026-11-25 to 27 was lost, and the copy rebuilt on 2026-12-02 is partial,
+  because www.perplexity.ai challenges the crawler. Don't run `content extract`, `terms`
+  or `check` on the committed tables until the cache is complete, because they would count
+  from the partial copy. `view`, `review`, `skill` and the tests run from the committed
+  data. Keep a backup of `cache/` outside the repo.
 - **Set up another computer.** Run `uv sync`. If uv is set to a company package index
   (look for `UV_DEFAULT_INDEX` or `UV_CONSTRAINT`), use public PyPI instead:
   `env -u UV_CONSTRAINT -u UV_BUILD_CONSTRAINT UV_DEFAULT_INDEX=https://pypi.org/simple uv sync`.

@@ -19,10 +19,10 @@ pattern disagree, the glossary or pattern wins.
 
 | Don't | Do | Why |
 | --- | --- | --- |
-| This feature has been disabled by your administrator. | Turned off by your organization. Ask your organization admin to turn it on. | The message has a string. Use it word for word. |
 | Please contact your org admin for help. | Ask your organization admin to turn on desktop tools. | Fill the slot with the specific action. |
-| Your plan will be downgraded soon. | Your account moves to the Free plan when your billing period ends. | Says what happens and when. |
+| Your plan will be downgraded soon. | When your paid plan ends, your account moves to the Free plan. | Says what happens and when, without a date the page may not have. |
 | Available with Max and Pro. | Available on Perplexity Pro and Perplexity Max. | Full plan names, in the set order. |
+| Available on Perplexity Pro, Perplexity Max, Enterprise Pro and Enterprise Max. | Available on all paid plans. | When every paid plan has it, a list makes the reader check each name. |
 
 ## Guardrails
 

@@ -413,6 +413,9 @@ patterns:
   # Look-alikes share at least this share of their words. Decided on 2026-11-27: groups
   # chain, so a looser setting such as 0.6 pulls unrelated sentences into one group.
   min_overlap: 0.75
+  # The viewer lists this pattern first, because it's the strongest example. The rest
+  # follow by how many pages say them.
+  first: teammates-definition
   # Plan names from the glossary. Variants that name different plans disagree on a fact.
   plan_names:
     - Perplexity Pro

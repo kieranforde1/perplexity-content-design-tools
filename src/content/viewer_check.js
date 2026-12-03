@@ -1,4 +1,4 @@
-// The "Test a line of copy" box on the Check tab. This is a JavaScript copy of the matching in
+// The "Test a line of copy" box on the Terms tab. This is a JavaScript copy of the matching in
 // matching.py, which the check uses and the pplx-content skill ships. A test runs both over
 // every committed excerpt and fails if they ever disagree, so change the two files together.
 // `content view` pastes this file into the viewer, so it can't contain a closing script tag.
@@ -246,7 +246,7 @@ function memberFor(rule, form, company) {
   return exact[0] || near[0] || members[0];
 }
 
-// Up to three sample strings for the box, taken from the Check tab's glossary rows, so
+// Up to three sample strings for the box, taken from the Terms tab's glossary rows, so
 // every sample is published text the check found, not invented copy. One per kind of
 // rule where it can, the shortest string in each, and only strings checkText flags.
 // A sample has to read as copy on its own: one word ("Enable") or code ("search_type")
