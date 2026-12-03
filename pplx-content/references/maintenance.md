@@ -21,8 +21,8 @@ Use these to test the skill. Most have an answer that the glossary or a pattern 
 
 - Write the docs text for this message: To call the API, create an API key in the API Console.
 - Write the help text for this message: You can't fix this yourself, so ask your organization admin and say what to ask for.
-- Write the help text for this message: Each plan has one short line that says what it gives and who it's for.
-- Write the help text for this message: When a paid subscription ends, the account moves to the Free plan.
+- Write the ios-app text for this message: The Computer feature list says what files Computer can make.
+- Write the ios-app text for this message: The Computer feature list says Computer connects to your apps.
 - Rename Space to Project in a help article, and keep the old name findable once.
 - Repair a draft that uses 'Disabled', 'API Portal' and 'disable'.
 - A request asks for 'whitelist' on a settings page. Answer as the rules say.
@@ -47,7 +47,7 @@ pplx-content/
     maintenance.md       this file
     glossary.csv         102 settled terms, words to avoid and retired names
     exceptions.csv       phrases that contain a term but name something else
-    patterns.csv         9 patterns, each with a string to reuse
+    patterns.csv         11 patterns, each with a string to reuse
   scripts/
     check_text.py        checks a draft against the glossary
 ```

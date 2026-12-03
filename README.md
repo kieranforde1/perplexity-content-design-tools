@@ -97,7 +97,7 @@ All five steps work. Scoring tone across the product is planned for later. See
 
 Next, in order:
 
-1. **Split the `enterprise-data-protection` pattern**, which joins two messages. It needs the full cache.
+1. **Add a pattern for the AI training answer** on connector pages. It needs the full cache.
 2. **Catch lowercase hyphenated words to avoid**, such as "auto top-up", which the check skips as code IDs.
 
 Questions only the Perplexity team can answer, shown in the viewer:

@@ -86,6 +86,7 @@
     // The review column goes straight after the term, so it's on screen without scrolling.
     var head = document.getElementById("term-head");
     head.insertBefore(el("th", { scope: "col", text: "Your review" }), head.children[1]);
+    document.getElementById("source-toggle").hidden = false;
   }
 
   // Tabs
@@ -180,7 +181,7 @@
   }
   if (data.editable) renderPrecision();
 
-  // Source data: Terms or Strings, one at a time.
+  // Source data shows the strings. The review page can also switch to the terms, to review them.
   var toggles = { terms: document.getElementById("show-terms"), strings: document.getElementById("show-strings") };
   function showSource(which) {
     Object.keys(toggles).forEach(function (k) {
@@ -190,6 +191,7 @@
   }
   toggles.terms.addEventListener("click", function () { showSource("terms"); });
   toggles.strings.addEventListener("click", function () { showSource("strings"); });
+  if (data.editable) showSource("terms");
 
   // Terms
   var termSearch = document.getElementById("term-search");

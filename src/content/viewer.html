@@ -197,7 +197,7 @@ __VIEWER_CSS__
       <h3>The problem</h3>
       <p>__COMPANY__ writes the same idea in different words across the app, Help and the API docs. The
         admin role has four names. The setting that adds credits automatically has four. A
-        message about something an organization admin turned off has six versions. People can't tell
+        message about something an organization admin turned off has five versions. People can't tell
         whether these are different things, and a writer has no list to check against.</p>
 
       <h3>The options I weighed</h3>
@@ -228,7 +228,7 @@ __VIEWER_CSS__
       </div>
       <div class="pair">
         <div class="ba-side today"><div class="ba-label">Before: a feature an admin turned off</div>
-          <div class="version-text"><mark>Disabled by your organization</mark>, <mark>My organization has restricted Comet</mark> and four more versions on seven pages.</div></div>
+          <div class="version-text"><mark>Disabled by your organization</mark>, <mark>Blocked by your organization</mark>, <mark>turned off for your organization</mark> and more, across five pages.</div></div>
         <div class="ba-side suggested"><div class="ba-label">After</div>
           <div class="version-text">Turned off by your organization. Ask your organization admin to turn it on.</div>
           <div class="meta">Question: are "Disabled" and "Blocked" different admin controls?</div></div>
@@ -253,21 +253,21 @@ plainer and pairs with 'turn off'. Use 'turn on' or 'lets' instead.</pre>
       <h3>What I did and what I'd ask the team</h3>
       <p>I decided every term, wrote every reason, marked the precision sample and approved every change.
         Claude wrote most of the code. Before this goes anywhere, I'd ask the team three things: which names are the real ones,
-        which of the six versions of a message came from a decision, and where the glossary should live so a change reaches the app,
+        which of the five versions of a message came from a decision, and where the glossary should live so a change reaches the app,
         Help and the API docs at once.</p>
     </div>
   </section>
 
   <section role="tabpanel" id="panel-source" aria-labelledby="tab-source" hidden>
     <h2 class="sr-only">Source data</h2>
-    <p class="intro">The terms and strings the check is built from. Use it to see where a term came from.</p>
+    <p class="intro">Every string the tools read, with its source.</p>
     <p class="notice" id="notice" hidden></p>
-    <div class="toggle" role="group" aria-label="Table to show">
-      <button type="button" id="show-terms" aria-pressed="true" aria-controls="source-terms">Terms</button>
-      <button type="button" id="show-strings" aria-pressed="false" aria-controls="source-strings">Strings</button>
+    <div class="toggle" id="source-toggle" role="group" aria-label="Table to show" hidden>
+      <button type="button" id="show-terms" aria-pressed="false" aria-controls="source-terms">Terms</button>
+      <button type="button" id="show-strings" aria-pressed="true" aria-controls="source-strings">Strings</button>
     </div>
 
-    <div id="source-terms">
+    <div id="source-terms" hidden>
       <h3 class="sr-only">Terms</h3>
       <p class="intro">The terms the tool put forward for review, and what a person decided about each one.</p>
       <div class="controls">
@@ -302,9 +302,8 @@ plainer and pairs with 'turn off'. Use 'turn on' or 'lets' instead.</pre>
       </div>
     </div>
 
-    <div id="source-strings" hidden>
+    <div id="source-strings">
       <h3 class="sr-only">Strings</h3>
-      <p class="intro">Every string the tools read, with its source.</p>
       <div class="controls">
         <label for="strings-search" class="sr-only">Search strings</label>
         <input type="search" id="strings-search" placeholder="Search text or web address">
