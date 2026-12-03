@@ -5,7 +5,7 @@ Read this only when changing the skill.
 ## Changelog
 
 - **0.4:** Do and don't examples in `references/examples.md`, and two guardrail pairs in the short instructions.
-- **0.3** (evidence to 2026-11-27): Renamed pplx-content. The principles are rewritten in plain words. The full term list and the pattern strings moved to `references/`, so this file holds only what you need while drafting.
+- **0.3** (evidence to 2026-12-03): Renamed pplx-content. The principles are rewritten in plain words. The full term list and the pattern strings moved to `references/`, so this file holds only what you need while drafting.
 - **0.2:** Terms and patterns generated from the glossary and patterns tables. Added the check script, the content contract, the QA report and the test prompts.
 - **0.1:** Skeleton. Format only, no content.
 

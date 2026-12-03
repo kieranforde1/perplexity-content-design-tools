@@ -276,6 +276,11 @@ Each of these came from the owner. Don't undo one without asking, and update the
   definition, because the replacement and reason say it. Retired names say what happened.
   `Comet browser` and `Incognito mode` stay as accepted descriptions. `AI-powered` was
   removed, with its one finding.
+- **Comet strings (2026-12-03).** 154 strings from the owner's screenshots of Comet's
+  settings, extensions page and sync dialog. Third-party extension names and descriptions,
+  account names, file paths, language choices, version numbers and the sync code words were
+  left out. The excerpt cap went from 1,700 to 1,900. The rows were added to the tables
+  directly, because a full extract would rebuild them from the partial cache.
 - **Patterns read as before and after (2026-12-01).** Each pattern lists today's
   versions, the one on the most pages first, each with its pages, then the suggested
   string. In a version, the words the suggested string doesn't use are underlined,
