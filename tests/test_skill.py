@@ -127,6 +127,32 @@ def test_skill_writes_its_files(built: Path) -> None:
     assert 'COMPANY = "Example"' in (built / "scripts" / "check_text.py").read_text()
 
 
+def test_examples_are_added_only_when_the_company_has_them(tmp_path: Path) -> None:
+    target = write_target(tmp_path)
+    assert "references/examples.md" not in skill.render(target)
+    (target.data_dir / skill.EXAMPLES).write_text("# Examples\n\nDon't: a. Do: b.\n")
+    files = skill.render(target)
+    assert files["references/examples.md"].startswith("# Examples\n")
+    assert "references/examples.md" in files["SKILL.md"]
+    assert "references/examples.md" in files["instructions-for-other-tools.md"]
+
+
+def test_committed_do_examples_pass_the_check_script(tmp_path: Path) -> None:
+    """The skill mustn't tell a writer to write something its own script flags."""
+    folder = skill.skill_dir(config.load("perplexity", REPO_ROOT))
+    lines = (folder / "references" / "examples.md").read_text().splitlines()
+    rows = [line.strip("|").split("|") for line in lines if line.startswith("| ")]
+    good = [c[1].strip() for c in rows if c[0].strip() not in ("Don't", "---")]
+    assert len(good) >= 10
+    draft = tmp_path / "draft.md"
+    draft.write_text("\n\n".join(good) + "\n")
+    result = subprocess.run(
+        [sys.executable, str(folder / "scripts" / "check_text.py"), str(draft)],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 0, result.stdout
+
+
 def test_words_to_avoid_are_in_alphabetical_order(built: Path) -> None:
     text = (built / "references" / "terms.md").read_text()
     table = text.split("### Words to avoid")[1].split("\n\n")[1]

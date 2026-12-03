@@ -312,6 +312,11 @@ copies of the table:
 column and kept on every re-run. Never write to them from code, except through the
 review page.
 
+`skill_examples.md` is written by a person: do and don't pairs for terms, patterns and
+guardrails, all invented. `content skill` copies it into `references/examples.md`. Every
+"Do" line in its tables has to pass the check script, and a test checks that. It adds no
+term or pattern of its own.
+
 `glossary.csv` is written by a person, either directly or through "Apply accepted" on
 the review page, and never by other code: term, status (use, avoid or deprecated),
 use_instead, reason (why an avoid or retired row is one, which the check quotes), definition, basis and source_url. `basis` says how sure we can be:
@@ -357,7 +362,7 @@ at most. A test checks both.
 
 `pplx-content/` (the folder named by the config's `skill.name`) is written by `content skill` and by nothing
 else: `SKILL.md` (150 lines at most, so the lists live in `references/terms.md`, `patterns.md`,
-`critique.md`, `output.md` and `maintenance.md`), `instructions-for-other-tools.md` (a short copy for
+`critique.md`, `output.md`, `maintenance.md` and `examples.md`), `instructions-for-other-tools.md` (a short copy for
 other AI tools), `design-md-section.md` (the content section of DESIGN.md), `references/glossary.csv` (the glossary's columns, copied),
 `references/patterns.csv` (pattern_id, message, shared_wording, how_to_use, question,
 where how_to_use is the first sentence of the proposal's "How to use it:" note),

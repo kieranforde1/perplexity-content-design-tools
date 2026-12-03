@@ -4,7 +4,7 @@ description: "Load when writing, checking, repairing or reviewing product text f
 license: MIT
 compatibility: "Python 3.9 or later, standard library only, for scripts/check_text.py."
 metadata:
-  version: '0.3'
+  version: '0.4'
   target: 'perplexity'
   generated_by: 'content skill --target perplexity'
   evidence_captured: '2026-11-25 to 2026-11-27'
@@ -54,6 +54,7 @@ The surface decides the track, and the track decides what matters most.
 
 - `references/terms.md`: the words to avoid and the retired names, each with what to write instead. Read it when a draft names a product, feature, plan, role or setting, and when the script flags a word.
 - `references/patterns.md`: the messages that already have a string to reuse. Read it before drafting any message that may be said in more than one place.
+- `references/examples.md`: do and don't pairs for terms, patterns and guardrails. Read it when a request pushes against a term, a pattern or a limit of this skill.
 - `references/critique.md`: short sentences for pointing out a problem. Read it when checking or repairing text.
 - `references/output.md`: what to return when writing, checking or repairing text. Read it before you answer.
 - `references/maintenance.md`: the changelog, test prompts and how this folder is built. Read it only when changing the skill.
