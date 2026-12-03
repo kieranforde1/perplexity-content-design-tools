@@ -709,7 +709,7 @@
   });
   if (data.overview) {
     document.getElementById("found-line").textContent = plural(data.overview.term_strings, "string has", "strings have") +
-      " a problem.";
+      " a problem";
   }
 
   function renderRules() {
@@ -971,10 +971,10 @@
     glossary: { search: glossarySearch, reset: [glossaryStatus, glossaryBasis], render: renderGlossary },
     terms: { search: termSearch, reset: [termStatus, termReview], render: renderTerms }
   };
+  var LEAD_CARDS = 2;
   // headlines.csv keeps the value `findings` for the Check tab.
   var tabNames = { findings: "Check", glossary: "Glossary", terms: "Source data", patterns: "Patterns" };
   // The front page leads with this many cards. The rest wait behind "Show more".
-  var LEAD_CARDS = 4;
 
   function openHeadline(h) {
     if (h.tab === "findings") return openCheck(h.term);
@@ -1035,7 +1035,9 @@
     ].forEach(function (li) { steps.appendChild(li); });
 
     var headlines = data.headlines || [];
-    document.getElementById("headlines-heading").hidden = headlines.length === 0;
+    document.getElementById("highlights").hidden = headlines.length === 0;
+    document.getElementById("highlights-sub").textContent =
+      plural(headlines.length, "inconsistency", "inconsistencies") + " picked out by hand";
     var lead = document.getElementById("headline-cards");
     headlines.slice(0, LEAD_CARDS).forEach(function (h) { lead.appendChild(card(h)); });
     var rest = headlines.slice(LEAD_CARDS);
@@ -1043,11 +1045,10 @@
       var more = document.getElementById("more-cards");
       var button = document.getElementById("more-cards-button");
       rest.forEach(function (h) { more.appendChild(card(h)); });
-      document.getElementById("more-cards-wrap").hidden = false;
+      button.hidden = false;
       button.addEventListener("click", function () {
         var open = button.getAttribute("aria-expanded") !== "true";
         button.setAttribute("aria-expanded", open ? "true" : "false");
-        button.textContent = open ? "Show fewer" : "Show more";
         more.hidden = !open;
       });
     }
