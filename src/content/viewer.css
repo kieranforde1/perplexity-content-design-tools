@@ -332,14 +332,33 @@
   details.more-strings { margin-top: 12px; }
   details.more-strings > summary { color: var(--link); cursor: pointer; margin-bottom: 8px; }
 
-  /* Evals and case study */
-  .evals { max-width: 80ch; }
-  .eval { border-top: 1px solid var(--line); padding: 32px 0; }
-  .eval:first-child { border-top: 0; padding-top: 0; }
-  .eval h3 { margin: 0 0 8px; }
-  .eval h4 { margin: 24px 0 8px; font-size: 16px; }
-  .eval .big { font-family: var(--font-serif); font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
-  .eval p { margin: 0 0 8px; }
+  /* Evals and case study. The Evals tab is a dashboard: headline numbers, then one card per
+     test. Every bar has its count in words beside it, so the bar itself is decoration. */
+  .tiles { list-style: none; margin: 16px 0 24px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+  .tiles li { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 12px 16px; }
+  .tile-value { font-family: var(--font-serif); font-size: 32px; line-height: 1.2; }
+  .tile-label { font-size: 15px; line-height: 1.4; }
+  .tiles.small { gap: 8px; margin: 16px 0; }
+  .tiles.small li { border-top-width: 1px; padding: 8px 12px; }
+  .tiles.small .tile-value { font-size: 24px; }
+  .evals { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; align-items: start; }
+  .eval { border: 1px solid var(--line); padding: 20px; min-width: 0; }
+  .eval h3:not(.sr-only) { font-size: 19px; margin: 0 0 16px; }
+  .bars-title { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+  .bars { list-style: none; margin: 0 0 16px; padding: 0; }
+  .bars li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: end; margin-bottom: 12px; font-size: 15px; line-height: 1.4; }
+  .bar-value { font-family: var(--font-mono); font-size: 14px; white-space: nowrap; }
+  .bar { grid-column: 1 / -1; height: 8px; margin-top: 4px; background: var(--chip-bg); border-radius: 4px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+  .notes { margin: 0 0 16px; padding-left: 1.25em; font-size: 15px; }
+  .notes li { margin-bottom: 4px; }
+  .eval strong { font-weight: 600; }
+  .eval p.meta { margin: 0; }
+  details.examples { margin-top: 12px; }
+  details.examples > summary { color: var(--link); cursor: pointer; margin-bottom: 12px; }
+  details.examples .pair { grid-template-columns: 1fr; gap: 8px; margin-bottom: 20px; }
+  @media (max-width: 800px) { .tiles { grid-template-columns: 1fr 1fr; } .evals { grid-template-columns: 1fr; } }
+  @media (forced-colors: active) { .bar { border: 1px solid CanvasText; } .bar span { background: CanvasText; } }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 16px; }
   .pair mark { background: transparent; padding: 0; border-radius: 0; text-decoration: underline; text-decoration-color: var(--warn); text-decoration-thickness: 2px; }
   .code { background: var(--chip-bg); padding: 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }

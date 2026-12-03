@@ -313,6 +313,10 @@ Each of these came from the owner. Don't undo one without asking, and update the
   is 101, not the 102 drawn. This replaces the earlier About tab entry.
 - **No evidence notice (2026-12-03).** The published Source data tab no longer says it shows
   only the strings cited as evidence.
+- **Evals dashboard (2026-12-03).** The tabs run Overview, Words to fix, Patterns,
+  Glossary, Case study, Source data, Evals, About. The Evals tab is four headline numbers
+  and a card for each test, with bars that carry their counts in words, short notes and one
+  line of limits. The writing examples open on request. It's still written by hand.
 - **Patterns read as before and after (2026-12-01).** Each pattern lists today's
   versions, the one on the most pages first, each with its pages, then the suggested
   string. In a version, the words the suggested string doesn't use are underlined,
