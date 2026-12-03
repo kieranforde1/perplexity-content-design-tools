@@ -311,6 +311,8 @@ Each of these came from the owner. Don't undo one without asking, and update the
   principles or the "What's next" section. Recommendations and tone are described as
   dropped. The strings marked by hand are counted from the precision sample, so the count
   is 101, not the 102 drawn. This replaces the earlier About tab entry.
+- **No evidence notice (2026-12-03).** The published Source data tab no longer says it shows
+  only the strings cited as evidence.
 - **Patterns read as before and after (2026-12-01).** Each pattern lists today's
   versions, the one on the most pages first, each with its pages, then the suggested
   string. In a version, the words the suggested string doesn't use are underlined,

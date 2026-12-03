@@ -386,18 +386,13 @@ def build_data(
     if evidence_only:
         rows = [s for s in rows if s.excerpt]
     terms = read_csv(target.data_dir / "terms.csv")
-    # Said on the Source data tab, only when it holds fewer strings than the numbers count.
-    if evidence_only:
-        notice = (
-            "This copy shows only the strings cited as evidence. "
-            "The full table stays on the computer that built it."
-        )
-    elif not full:
+    # Said on the Source data tab of a local build whose strings have mostly no text. The
+    # published copy shows only the evidence, and says nothing about it.
+    notice = ""
+    if not full and not evidence_only:
         notice = (
             "Most of the strings' text isn't on this computer. Run `content extract` to get it."
         )
-    else:
-        notice = ""
     return {
         "display_name": target.display_name,
         "editable": editable,

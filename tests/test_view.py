@@ -248,7 +248,7 @@ def test_evidence_only_build_uses_committed_rows_with_excerpts(tmp_path: Path) -
 
     data = view.build_data(target, date(2026, 11, 26), evidence_only=True)
     assert data["strings"] == [asdict(hostile)]
-    assert "only the strings cited as evidence" in str(data["notice"])
+    assert data["notice"] == ""
     # The numbers still count every committed row, not just the ones with an excerpt.
     assert data["overview"]["strings"] == 2  # type: ignore[index]
     # The dropped row's excerpt is gone, but the rule still links to its page.
