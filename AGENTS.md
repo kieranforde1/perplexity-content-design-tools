@@ -267,6 +267,10 @@ Each of these came from the owner. Don't undo one without asking, and update the
   only the Perplexity Pro versions. `subscription-ends` has a slot for what ends the plan.
   `enterprise-data-protection` dropped the AI training questions and sentence. This replaces
   the parts of earlier entries that say it joins two messages or keeps `[named controls]`.
+- **Type and color (2026-12-03).** Body text uses the system interface font. Counts, dates
+  and short labels use mono. Headings and page intros are in the text color, and turquoise
+  marks links, the active tab, suggested strings and edges. This follows the brand page's
+  type roles without its typefaces, which are internal.
 - **Patterns read as before and after (2026-12-01).** Each pattern lists today's
   versions, the one on the most pages first, each with its pages, then the suggested
   string. In a version, the words the suggested string doesn't use are underlined,

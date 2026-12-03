@@ -896,7 +896,7 @@
         el("td", { text: s.surface }),
         el("td", { text: s.stage }),
         el("td", { className: "sources" }, [sourceLink(s.source_url)]),
-        el("td", { className: "nowrap", text: s.captured_on }),
+        el("td", { className: "nowrap date", text: s.captured_on }),
         el("td", {}, [remove])
       ]));
     });
@@ -984,7 +984,7 @@
         text,
         el("td", { className: "nowrap", text: label(SURFACE_LABELS, s.surface) }),
         el("td", { className: "sources" }, [sourceLink(s.source_url)]),
-        el("td", { className: "nowrap", text: s.captured_on })
+        el("td", { className: "nowrap date", text: s.captured_on })
       ]));
     });
     var clear = document.getElementById("strings-clear");
