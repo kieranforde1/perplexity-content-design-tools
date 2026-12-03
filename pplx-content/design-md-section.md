@@ -2,7 +2,7 @@
 
 Built from Perplexity's public text by `content skill`, unofficially. It covers terms and shared strings. Tone of voice and brand expression belong to the Brand Hub.
 
-- **Terminology:** Use the glossary's term for every product, feature, plan, role and setting. 102 terms are settled in `pplx-content/references/glossary.csv`. Pick one word per concept and keep it.
+- **Terminology:** Use the glossary's term for every product, feature, plan, role and setting. 101 terms are settled in `pplx-content/references/glossary.csv`. Pick one word per concept and keep it.
 - **Retired names:** Write the current name.
   - Use "Agent API", not "Sonar"
   - Use "Choose sources", not "Focus"
@@ -24,7 +24,7 @@ Built from Perplexity's public text by `content skill`, unofficially. It covers 
   - Use "complete" or "full", not "comprehensive"
   - Use "Free plan", not "Free (Standard) plan" or "free Standard tier"
   - Use "gaps" or "can't see", not "blind"
-  - Use "main switch" or "main toggle", not "master"
+  - Use "main switch", not "master"
   - Use "organization admin", not "Enterprise admin", "Enterprise administrator", "org admin" or "organization administrator"
   - Use "organization analytics API key", not "Analytics API key"
   - Use "quick check", not "sanity check"
@@ -41,13 +41,15 @@ Built from Perplexity's public text by `content skill`, unofficially. It covers 
   - Use "use", not "leverage"
   - Use "using", not "leveraging"
   - Reword without "Enterprise-grade" or "simply"
-- **Shared strings:** 9 messages have one string to reuse, in `pplx-content/references/patterns.csv`. Use it word for word and fill only its slots.
+- **Shared strings:** 11 messages have one string to reuse, in `pplx-content/references/patterns.csv`. Use it word for word and fill only its slots.
   - `api-key-setup`: To call the API, create an API key in the API Console.
   - `turned-off-by-organization`: An organization admin has turned this off for you, so you can't use it.
   - `ask-organization-admin`: You can't fix this yourself, so ask your organization admin and say what to ask for.
-  - `plan-one-liners`: Each plan has one short line that says what it gives and who it's for.
-  - `computer-plan-features`: The Computer feature list says what Computer can do on Perplexity Pro and on Perplexity Max.
-  - `teammates-definition`: One line says what Teammates are, and one says who can use them.
-  - `enterprise-data-protection`: Connector pages say whether connected data is used to train AI models, and which security protections Enterprise organizations get.
+  - `plan-one-liners`: One line says what Perplexity Pro gives and who it's for.
+  - `computer-documents`: The Computer feature list says what files Computer can make.
+  - `computer-apps`: The Computer feature list says Computer connects to your apps.
+  - `teammates-definition`: One line says what Teammates are.
+  - `teammates-availability`: One line says who can use Teammates.
+  - `enterprise-data-protection`: Connector pages say which security protections Enterprise organizations get.
   - `plans-that-include`: A connector or feature page says which plans include it.
   - `subscription-ends`: When a paid subscription ends, the account moves to the Free plan.

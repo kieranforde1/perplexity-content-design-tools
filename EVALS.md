@@ -53,7 +53,8 @@ when the number is shown.
   name. If the glossary changes, those marks need another look.
 - **Patterns are the weak spot.** In `plan-one-liners` the suggested string is much longer
   than the strings it replaces. In `enterprise-data-protection` it joins two messages, so it
-  isn't equivalent to either.
+  isn't equivalent to either. Both were narrowed to one message on 2026-12-03, after this
+  sample was marked.
 - **Limit.** One person marked, so there's no check on that person's own consistency.
 
 ## 2. Recall of the check

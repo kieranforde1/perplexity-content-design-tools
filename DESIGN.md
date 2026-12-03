@@ -28,16 +28,19 @@ typography:
     fontWeight: 500
     lineHeight: 1.3
   body:
-    fontFamily: Seravek, Calibri, system-ui, sans-serif
+    fontFamily: system-ui, -apple-system, Segoe UI, Roboto, sans-serif
     fontSize: 16px
     lineHeight: 1.6
   small:
-    fontFamily: Seravek, Calibri, system-ui, sans-serif
+    fontFamily: system-ui, -apple-system, Segoe UI, Roboto, sans-serif
     fontSize: 14px
     lineHeight: 1.5
   code:
     fontFamily: ui-monospace, Menlo, Consolas, monospace
     fontSize: 14px
+  metadata:
+    fontFamily: ui-monospace, Menlo, Consolas, monospace
+    fontSize: 13px
 rounded:
   sm: 6px
   md: 8px
@@ -72,20 +75,20 @@ This file follows the [DESIGN.md format](https://github.com/google-labs-code/des
 
 ## Overview
 
-A reference page for a content designer: quiet, flat and made to be read. The nearest thing is a well-set help article, with a serif for headings, plain sans for everything else, and one accent that marks where to act. It has to work as a single offline file, so it loads nothing from the web.
+A reference page for a content designer: quiet, flat and made to be read. The nearest thing is a well-set help article, with a serif for headings, the system sans for text, mono for counts and dates, and one accent that marks where to act. It has to work as a single offline file, so it loads nothing from the web.
 
 ## Colors
 
 The palette is Perplexity's published Brand Hub colors, with greys mixed from Off Black and Off White, so no new hues are added.
 
 - **Off White (#FAF8F5)** is the page, and **Off Black (#121516)** is the text. Dark mode swaps them.
-- **Turquoise 600 (#1A6872)** is for links and the main button. Turquoise 500 is for borders and focus rings, because it is too light for small text. Dark mode uses Turquoise 300 and 200.
+- **Turquoise 600 (#1A6872)** is for links and the main button. Turquoise 500 is for borders and focus rings, because it is too light for small text. Headings and page intros stay in the text color, so turquoise marks links, the active tab, suggested strings and edges. Dark mode uses Turquoise 300 and 200.
 - **Warm Orange (#9C451C, or #FFB693 in dark mode)** marks a problem, and only a problem. Words that break a term or pattern are underlined in it.
 - **Muted, line and chip greys** are for secondary text, dividers and chips. Form controls use a darker edge, so they meet 3:1.
 
 ## Typography
 
-No brand typefaces are bundled, because they are licensed. Headings use the system serif and body text uses a system sans, so nothing is downloaded. Body text is 16px at a 1.6 line height, and prose stays under 70 characters wide.
+No brand typefaces are bundled, because they are licensed. Headings use the system serif, body text uses the system interface sans, and counts, dates and short labels use the system mono, so nothing is downloaded. Body text is 16px at a 1.6 line height, and prose stays under 70 characters wide.
 
 ## Layout
 
@@ -104,7 +107,7 @@ Controls have 6px corners. Cards, tiles and table boxes have 8px corners. Chips 
 
 Built from Perplexity's public text by `content skill`, unofficially. It covers terms and shared strings. Tone of voice and brand expression belong to the Brand Hub.
 
-- **Terminology:** Use the glossary's term for every product, feature, plan, role and setting. 102 terms are settled in `pplx-content/references/glossary.csv`. Pick one word per concept and keep it.
+- **Terminology:** Use the glossary's term for every product, feature, plan, role and setting. 101 terms are settled in `pplx-content/references/glossary.csv`. Pick one word per concept and keep it.
 - **Retired names:** Write the current name.
   - Use "Agent API", not "Sonar"
   - Use "Choose sources", not "Focus"
@@ -126,7 +129,7 @@ Built from Perplexity's public text by `content skill`, unofficially. It covers 
   - Use "complete" or "full", not "comprehensive"
   - Use "Free plan", not "Free (Standard) plan" or "free Standard tier"
   - Use "gaps" or "can't see", not "blind"
-  - Use "main switch" or "main toggle", not "master"
+  - Use "main switch", not "master"
   - Use "organization admin", not "Enterprise admin", "Enterprise administrator", "org admin" or "organization administrator"
   - Use "organization analytics API key", not "Analytics API key"
   - Use "quick check", not "sanity check"
@@ -143,14 +146,16 @@ Built from Perplexity's public text by `content skill`, unofficially. It covers 
   - Use "use", not "leverage"
   - Use "using", not "leveraging"
   - Reword without "Enterprise-grade" or "simply"
-- **Shared strings:** 9 messages have one string to reuse, in `pplx-content/references/patterns.csv`. Use it word for word and fill only its slots.
+- **Shared strings:** 11 messages have one string to reuse, in `pplx-content/references/patterns.csv`. Use it word for word and fill only its slots.
   - `api-key-setup`: To call the API, create an API key in the API Console.
   - `turned-off-by-organization`: An organization admin has turned this off for you, so you can't use it.
   - `ask-organization-admin`: You can't fix this yourself, so ask your organization admin and say what to ask for.
-  - `plan-one-liners`: Each plan has one short line that says what it gives and who it's for.
-  - `computer-plan-features`: The Computer feature list says what Computer can do on Perplexity Pro and on Perplexity Max.
-  - `teammates-definition`: One line says what Teammates are, and one says who can use them.
-  - `enterprise-data-protection`: Connector pages say whether connected data is used to train AI models, and which security protections Enterprise organizations get.
+  - `plan-one-liners`: One line says what Perplexity Pro gives and who it's for.
+  - `computer-documents`: The Computer feature list says what files Computer can make.
+  - `computer-apps`: The Computer feature list says Computer connects to your apps.
+  - `teammates-definition`: One line says what Teammates are.
+  - `teammates-availability`: One line says who can use Teammates.
+  - `enterprise-data-protection`: Connector pages say which security protections Enterprise organizations get.
   - `plans-that-include`: A connector or feature page says which plans include it.
   - `subscription-ends`: When a paid subscription ends, the account moves to the Free plan.
 <!-- generated from pplx-content/design-md-section.md by `content skill`: end -->

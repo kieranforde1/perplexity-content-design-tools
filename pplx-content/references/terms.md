@@ -1,6 +1,6 @@
 # Terms
 
-`references/glossary.csv` has 102 terms. 9 come from Perplexity's own pages, 59 from how its public text uses them, and 34 are the reviewer's suggestions.
+`references/glossary.csv` has 101 terms. 9 come from Perplexity's own pages, 58 from how its public text uses them, and 34 are the reviewer's suggestions.
 
 ### Retired names
 
@@ -41,7 +41,7 @@
 | kill | stop, end |
 | leverage | use |
 | leveraging | using |
-| master | main switch, main toggle |
+| master | main switch |
 | robust | reliable |
 | sanity check | quick check |
 | sidecar | Assistant panel |

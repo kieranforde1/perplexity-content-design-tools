@@ -159,7 +159,7 @@ Each of these came from the owner. Don't undo one without asking, and update the
 - **Retired, everywhere (2026-12-01).** The check's category for a retired name is
   `retired name`, in `findings.csv`, `precision_sample.csv`, the script's output and the
   Try it box. The glossary's status value stays `deprecated`.
-- **Term statuses describe the term (2026-12-01).** On the Source data tab, a term with
+- **Term statuses describe the term (2026-12-01).** In the Source data tab's term table, a term with
   a question for the team shows "Open question", not "Needs a decision", because a term
   can be accepted and still have a question open.
 - **Two pattern strings rewritten (2026-12-01).** `turned-off-by-organization` gives the
@@ -257,6 +257,25 @@ Each of these came from the owner. Don't undo one without asking, and update the
   key in the API Console." It keeps only the three versions that tell you to create a key.
   The four about setting an environment variable, or naming where a key came from, are a
   different message and were taken out.
+- **Source data shows strings only (2026-12-03).** The term table was taken off the
+  published page, because readers confused it with the Glossary. The local review page
+  still shows it, because that's where terms are reviewed.
+- **Patterns hold one message each (2026-12-03).** Every version in a pattern has to say
+  the same thing as its suggested string. Versions that didn't were taken out.
+  `computer-plan-features` became `computer-documents` and `computer-apps`, and
+  `teammates-availability` was split from `teammates-definition`. `plan-one-liners` keeps
+  only the Perplexity Pro versions. `subscription-ends` has a slot for what ends the plan.
+  `enterprise-data-protection` dropped the AI training questions and sentence. This replaces
+  the parts of earlier entries that say it joins two messages or keeps `[named controls]`.
+- **Type and color (2026-12-03).** Body text uses the system interface font. Counts, dates
+  and short labels use mono. Headings and page intros are in the text color, and turquoise
+  marks links, the active tab, suggested strings and edges. This follows the brand page's
+  type roles without its typefaces, which are internal.
+- **Glossary tightened (2026-12-03).** Sources that didn't support their definitions were
+  replaced. Words to avoid that were defined only as another name for a term have no
+  definition, because the replacement and reason say it. Retired names say what happened.
+  `Comet browser` and `Incognito mode` stay as accepted descriptions. `AI-powered` was
+  removed, with its one finding.
 - **Patterns read as before and after (2026-12-01).** Each pattern lists today's
   versions, the one on the most pages first, each with its pages, then the suggested
   string. In a version, the words the suggested string doesn't use are underlined,
