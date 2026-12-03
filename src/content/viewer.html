@@ -56,15 +56,13 @@ __VIEWER_CSS__
 
   <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
     <h2 class="sr-only">Check</h2>
-    <p class="intro">Listing all the terms that need to be reviewed. They could be words to avoid, retired names, or terms with capitalization or spelling issues.</p>
-    <h3 id="headlines-heading">Inconsistencies it found</h3>
-    <div class="cards" id="headline-cards"></div>
-    <div class="more-cards" id="more-cards-wrap" hidden>
-      <button class="secondary" type="button" id="more-cards-button" aria-expanded="false" aria-controls="more-cards">Show more</button>
-      <div class="cards" id="more-cards" hidden></div>
-    </div>
+    <p class="intro">The check tests every public string against the glossary. Highlights are the inconsistencies I picked out by hand. All problems is the full list, by term.</p>
+    <details class="highlights" id="highlights">
+      <summary><span class="summary-title">Highlights</span><span class="summary-sub" id="highlights-sub">Inconsistencies picked out by hand</span></summary>
+      <div class="cards" id="headline-cards"></div>
+    </details>
     <section class="found" aria-labelledby="found-heading">
-      <h3 id="found-heading">Problems found</h3>
+      <h3 id="found-heading">All problems</h3>
       <p id="found-line"></p>
       <div class="tiles" id="rule-tiles"></div>
     </section>
