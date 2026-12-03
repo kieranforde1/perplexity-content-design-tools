@@ -45219,3 +45219,60 @@ ce18083f45ad,Get help with Comet,nav,"Comet, Settings, About Comet",comet,other,
 6778329ab8ae,Report an issue,nav,"Comet, Settings, About Comet",comet,other,2026-12-03,typed,635ae219ad13dc71
 26f648c235c7,"Comet is made possible by the Chromium open source project, Adblock-rust and other open source software.",sentence,"Comet, Settings, About Comet",comet,other,2026-12-03,typed,22d21921e3562271
 a5219da00dee,Terms of Service,nav,"Comet, Settings, About Comet",comet,other,2026-12-03,typed,4afa55bf7aec7ddc
+b216a7a6dbb7,Ask anything…,label,"Comet, Assistant panel, ask box",comet,answering,2026-12-03,typed,de781187cbfb16ef
+2ab91321ec37,Do anything…,label,"Comet, Assistant panel, ask box",comet,answering,2026-12-03,typed,defdc76f30ea7b0f
+0c4744f05196,Dictation,label,"Comet, Assistant panel, ask box",comet,answering,2026-12-03,typed,25ce1a09ddc1f2f0
+4426ba9c377b,Add images and files,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03,typed,6cd12d12a2afdaa7
+da9434540ac0,Screenshot,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03,typed,029320ad166c1807
+238b7d910656,Use a plugin,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03,typed,211a9ff30a79fc03
+b6083a539bc2,Work in a project,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03,typed,59e4c46a6c7bfca4
+ba70bcf66453,Deep Research,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03,typed,3e7f33be3e5c77c0
+f4814da87f9a,Included in Pro,label,"Comet, Assistant panel, add menu",comet,answering,2026-12-03,typed,af3f4fd47a4fd645
+2bf6aeea7928,Model Council,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03,typed,efee2fc72affc2d9
+0a6b53d3d2f9,Control Browser,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03,typed,1eedd6b9552519a0
+457af3262863,Learn Step by Step,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03,typed,54efd0c2a4208edb
+2fca245ab52d,Skills,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03,typed,66d0f523a379b2de
+edc0866d39a6,Settings,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03,typed,74a883a037bc227f
+fc45cdc200b3,Access the top AI models,button,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03,typed,cf5a62dbecc87d62
+2b6b20177188,Max,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03,typed,a1a5936d3b0f8a69
+b8af7689eac2,GPT-6.2 Sol,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03,typed,280501d2a9ffb110
+d50698e85429,GPT-6.2 Astra,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03,typed,e2f742f77199e3c3
+7f96977fed55,Gemini 4 Neon,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03,typed,95fb049b4f5cf76d
+624a48464ec4,Gemini 4 Hydrogen,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03,typed,f41a0e3c0adad813
+6928beefa55d,Claude Sonnet 5.5,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03,typed,21d97601528d7cff
+ad0577eb9ba0,Claude Opus 5.5,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03,typed,9243bbfe2cfeea47
+4f3e9598a2c3,Claude Fable 5.2,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03,typed,66224fe28d45c48b
+aa5687768367,Kimi K3,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03,typed,cacf6b25954a57c2
+29cf770e8f58,GLM 5.3,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03,typed,8802b14b7f5b0ed6
+29156eca6493,Grok 4.7,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03,typed,0848fce822d5ed97
+ab102646785d,Nemotron 3.5 Super VL,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03,typed,8e72e31d3a4d292b
+3ca0bd134883,Say something…,heading,"Comet, voice mode",comet,answering,2026-12-03,typed,fd8c1cd4ac21da8c
+c93a708b62a5,Got any quick ideas for lunch?,label,"Comet, voice mode",comet,answering,2026-12-03,typed,d371250dadbe6f9c
+7948a26a8904,Settings,title,"Comet, voice mode, settings",comet,settings,2026-12-03,typed,74a883a037bc227f
+3908b6ef44ce,Conversation Language,nav,"Comet, voice mode, settings",comet,settings,2026-12-03,typed,862af958474d1662
+07e3c1f7039a,Voice Style,nav,"Comet, voice mode, settings",comet,settings,2026-12-03,typed,216cd5dff6754674
+4fc04ee0403e,Free plan,label,"Comet, home",comet,first-use,2026-12-03,typed,899e2f1f2abf2879
+3b79b3cd9430,Upgrade,button,"Comet, home",comet,first-use,2026-12-03,typed,7ec0261b8e8aa3e0
+918ee3a35b2e,New session,nav,"Comet, home",comet,first-use,2026-12-03,typed,cffdba22adf299e8
+3b48757125d7,Automations,nav,"Comet, home",comet,first-use,2026-12-03,typed,ad1fb9ec0cb3c7a4
+a5d7535cdcb5,Artifacts,nav,"Comet, home",comet,first-use,2026-12-03,typed,314ae71b8c8dc9c9
+0858f59b4c98,Plugins,nav,"Comet, home",comet,first-use,2026-12-03,typed,9514b7ff4860ead7
+a6413873dc9a,More,nav,"Comet, home",comet,first-use,2026-12-03,typed,d47d7cb0e4f8fd2b
+6c9eea168392,Teammates,heading,"Comet, home",comet,first-use,2026-12-03,typed,3b7ad4908d80e2e1
+008d9de4be9b,Hire your first teammate,heading,"Comet, home",comet,first-use,2026-12-03,typed,9cddfdb519d441a6
+a2d3d7dc0189,Persistent agents that work for you.,sentence,"Comet, home",comet,first-use,2026-12-03,typed,e72b3229787f7a70
+ea3dade5fa86,Create new teammate,button,"Comet, home",comet,first-use,2026-12-03,typed,2136f41ffd8655d4
+3fb65e855313,Projects,heading,"Comet, home",comet,first-use,2026-12-03,typed,04e2a9728af75840
+7051ed45125d,Sessions,heading,"Comet, home",comet,first-use,2026-12-03,typed,6fa3cbf451b2a1d5
+99980a3358c4,What do you want to know?,heading,"Comet, home",comet,first-use,2026-12-03,typed,66ddb37329e32543
+04e462b081e4,Type / for search modes,label,"Comet, home",comet,first-use,2026-12-03,typed,27d70316bf4c655d
+781d26a19f0d,Search,button,"Comet, home",comet,first-use,2026-12-03,typed,49c266baaaa70981
+25f331156c09,Computer,button,"Comet, home",comet,first-use,2026-12-03,typed,76ed42d22129dc35
+627bf5e26833,Model,button,"Comet, home",comet,first-use,2026-12-03,typed,5e2c614c23f02239
+77800ef9ea52,Customize,button,"Comet, home",comet,first-use,2026-12-03,typed,c5276e27afba47df
+66725b145892,Terms of Service,nav,"Comet, home",comet,first-use,2026-12-03,typed,4afa55bf7aec7ddc
+3a3c4c324bef,Privacy Notice,nav,"Comet, home",comet,first-use,2026-12-03,typed,840b0e9da5da5f14
+18f366ffb669,You’re incognito,heading,"Comet, home, incognito",comet,other,2026-12-03,typed,464f7b1de6705f9f
+2bd34f9922c0,Ask anything…,label,"Comet, home, incognito",comet,other,2026-12-03,typed,de781187cbfb16ef
+de0490796b94,Sessions you create won't save to your history and expire after 24 hours,sentence,"Comet, home, incognito",comet,other,2026-12-03,typed,01f084ad8ba909b2
+dc23c839e3c8,No recent sessions,label,"Comet, home, incognito",comet,other,2026-12-03,typed,100ac08064a6d586

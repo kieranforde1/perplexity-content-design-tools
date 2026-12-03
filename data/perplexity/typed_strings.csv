@@ -673,3 +673,60 @@ Get help with Comet,nav,"Comet, Settings, About Comet",comet,other,2026-12-03
 Report an issue,nav,"Comet, Settings, About Comet",comet,other,2026-12-03
 "Comet is made possible by the Chromium open source project, Adblock-rust and other open source software.",sentence,"Comet, Settings, About Comet",comet,other,2026-12-03
 Terms of Service,nav,"Comet, Settings, About Comet",comet,other,2026-12-03
+Ask anything…,label,"Comet, Assistant panel, ask box",comet,answering,2026-12-03
+Do anything…,label,"Comet, Assistant panel, ask box",comet,answering,2026-12-03
+Dictation,label,"Comet, Assistant panel, ask box",comet,answering,2026-12-03
+Add images and files,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Screenshot,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Use a plugin,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Work in a project,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Deep Research,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Included in Pro,label,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Model Council,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Control Browser,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Learn Step by Step,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Skills,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Settings,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Access the top AI models,button,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Max,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+GPT-6.2 Sol,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+GPT-6.2 Astra,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Gemini 4 Neon,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Gemini 4 Hydrogen,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Claude Sonnet 5.5,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Claude Opus 5.5,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Claude Fable 5.2,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Kimi K3,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+GLM 5.3,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Grok 4.7,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Nemotron 3.5 Super VL,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Say something…,heading,"Comet, voice mode",comet,answering,2026-12-03
+Got any quick ideas for lunch?,label,"Comet, voice mode",comet,answering,2026-12-03
+Settings,title,"Comet, voice mode, settings",comet,settings,2026-12-03
+Conversation Language,nav,"Comet, voice mode, settings",comet,settings,2026-12-03
+Voice Style,nav,"Comet, voice mode, settings",comet,settings,2026-12-03
+Free plan,label,"Comet, home",comet,first-use,2026-12-03
+Upgrade,button,"Comet, home",comet,first-use,2026-12-03
+New session,nav,"Comet, home",comet,first-use,2026-12-03
+Automations,nav,"Comet, home",comet,first-use,2026-12-03
+Artifacts,nav,"Comet, home",comet,first-use,2026-12-03
+Plugins,nav,"Comet, home",comet,first-use,2026-12-03
+More,nav,"Comet, home",comet,first-use,2026-12-03
+Teammates,heading,"Comet, home",comet,first-use,2026-12-03
+Hire your first teammate,heading,"Comet, home",comet,first-use,2026-12-03
+Persistent agents that work for you.,sentence,"Comet, home",comet,first-use,2026-12-03
+Create new teammate,button,"Comet, home",comet,first-use,2026-12-03
+Projects,heading,"Comet, home",comet,first-use,2026-12-03
+Sessions,heading,"Comet, home",comet,first-use,2026-12-03
+What do you want to know?,heading,"Comet, home",comet,first-use,2026-12-03
+Type / for search modes,label,"Comet, home",comet,first-use,2026-12-03
+Search,button,"Comet, home",comet,first-use,2026-12-03
+Computer,button,"Comet, home",comet,first-use,2026-12-03
+Model,button,"Comet, home",comet,first-use,2026-12-03
+Customize,button,"Comet, home",comet,first-use,2026-12-03
+Terms of Service,nav,"Comet, home",comet,first-use,2026-12-03
+Privacy Notice,nav,"Comet, home",comet,first-use,2026-12-03
+You’re incognito,heading,"Comet, home, incognito",comet,other,2026-12-03
+Ask anything…,label,"Comet, home, incognito",comet,other,2026-12-03
+Sessions you create won't save to your history and expire after 24 hours,sentence,"Comet, home, incognito",comet,other,2026-12-03
+No recent sessions,label,"Comet, home, incognito",comet,other,2026-12-03
