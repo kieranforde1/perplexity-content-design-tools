@@ -42,7 +42,7 @@ each time.
    decides which to use, which to avoid and what each one means, and why. That's the
    glossary.
 3. **Check.** Every string is tested against the glossary and the patterns, like a spell
-   checker: the same text always gives the same result. The Terms tab lists each term with a problem, how
+   checker: the same text always gives the same result. The Words to fix tab lists each term with a problem, how
    many strings break it and where, with the words that break it marked.
 4. **Patterns.** The tool groups sentences that say the same thing in different words. A
    person picks the real ones and writes one string to reuse, so a change made once
@@ -92,7 +92,7 @@ the check, the script and the viewer's test box all skip them.
 
 ## Status
 
-All five steps work. Scoring tone across the product is planned for later. See
+All five steps work. Recommendations and scoring tone were scoped and then dropped. See
 [ROADMAP.md](ROADMAP.md).
 
 Next, in order:
@@ -228,9 +228,7 @@ spreadsheet.
   or `check` on the committed tables until the cache is complete, because they would count
   from the partial copy. `view`, `review`, `skill` and the tests run from the committed
   data. Keep a backup of `cache/` outside the repo.
-- **Set up another computer.** Run `uv sync`. If uv is set to a company package index
-  (look for `UV_DEFAULT_INDEX` or `UV_CONSTRAINT`), use public PyPI instead:
-  `env -u UV_CONSTRAINT -u UV_BUILD_CONSTRAINT UV_DEFAULT_INDEX=https://pypi.org/simple uv sync`.
+- **Set up another computer.** Run `uv sync`.
   Install Node, because the test that holds the viewer's JavaScript to the Python matching
   is skipped without it. Then run `uv run pytest -q`, `uv run ruff check .` and
   `uv run mypy`.

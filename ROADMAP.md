@@ -19,19 +19,24 @@ for the team. It doesn't need to be perfect or ready for production.
 | Use it on new text | `skill` | Nothing: the skill is generated from the glossary and patterns |
 
 The viewer is published from `docs/` on GitHub Pages, with a robots tag that keeps it out
-of search. Its Terms tab lists one term per row, with the strings that break it, and
+of search. Its Words to fix tab lists one term per row, with the strings that break it, and
 the Patterns tab shows each message's versions beside the string to reuse.
 
 ## Later
 
-- **Tone and style** (`content tone`, `content style`). Tone is the hardest step and isn't
-  needed to show the method.
 - **More checks** from a standards register: heading case by surface, error messages
   that say what happened and what to do, button labels, reading level by stage.
-- **Recommendations** (`content recommend`): changes at the level of a string, a pattern or
-  the system, each with reach, effort, confidence and a question for the team.
 - **A review tab for pattern proposals.** For now, a person copies accepted rows into `patterns.csv` by hand.
 - **An example target**, so someone new can run the tool on invented data.
+
+## Dropped
+
+Considered and scoped, then dropped on 2026-12-03. Their commands print "Not built yet".
+
+- **Recommendations** (`content recommend`): analysis of content problems, written case by
+  case. It didn't serve the aim of tooling that repeats.
+- **Tone and style** (`content tone`, `content style`): subjective to score, and there's no
+  published tone of voice guide to compare against.
 
 ## Design notes
 

@@ -20,7 +20,7 @@ __VIEWER_CSS__
   <noscript><p class="intro">This page needs JavaScript to show the glossary, the patterns and the evidence.</p></noscript>
   <div role="tablist" aria-label="Views">
     <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
-    <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Terms</button>
+    <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Words to fix</button>
     <button role="tab" id="tab-patterns" aria-controls="panel-patterns" aria-selected="false" tabindex="-1">Patterns</button>
     <button role="tab" id="tab-glossary" aria-controls="panel-glossary" aria-selected="false" tabindex="-1">Glossary</button>
     <button role="tab" id="tab-evals" aria-controls="panel-evals" aria-selected="false" tabindex="-1">Evals</button>
@@ -55,7 +55,7 @@ __VIEWER_CSS__
   </section>
 
   <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
-    <h2 class="sr-only">Terms</h2>
+    <h2 class="sr-only">Words to fix</h2>
     <p class="intro">These are terms that need to be reviewed. They could be words to avoid, retired names, or terms with capitalization or spelling issues.</p>
     <section class="found box" aria-labelledby="found-heading">
       <div class="box-head">
@@ -194,67 +194,87 @@ __VIEWER_CSS__
   <section role="tabpanel" id="panel-case" aria-labelledby="tab-case" hidden>
     <h2 class="sr-only">Case study</h2>
     <div class="about">
-      <h3>The problem</h3>
-      <p>__COMPANY__ writes the same idea in different words across the app, Help and the API docs. The
-        admin role has four names. The setting that adds credits automatically has four. A
-        message about something an organization admin turned off has five versions. People can't tell
-        whether these are different things, and a writer has no list to check against.</p>
+      <p class="intro">Here's an example of how I'd use these tools to solve a real content problem at __COMPANY__.</p>
 
-      <h3>The options I weighed</h3>
+      <h3>The problem</h3>
+      <p>__COMPANY__ writes about the same ideas in different ways across the app, Help and the API docs. For
+        example, Teammates are described as "owning ongoing work", "working while you're away", and as
+        "persistent" (<a href="#" data-pattern="teammates-definition">see the Teammates pattern</a>). All are
+        true, but they have subtly different meanings and emphasis.</p>
+      <p>The place where you manage your API is called the API Portal, API Console and Perplexity API Portal
+        (<a href="#" data-pattern="api-key-setup">see the API key pattern</a>). Sometimes portal and console are
+        capitalized, other times not. This makes it hard to know what to look for, and hard to trust the
+        product, when trying to work in an already technically-complex space.</p>
+      <p>These inconsistent descriptions can also mean that designers, engineers, and agents redesign content
+        that's already been written. It's better to write it once, clearly. Ideally, you'd also add this
+        content as tokens, so that you can easily update it everywhere when you need to.</p>
+
+      <h3>The options</h3>
       <ul>
-        <li><strong>Fix the pages one by one.</strong> Fast, but the next page repeats the problem.</li>
-        <li><strong>Write a style guide.</strong> A document is read once. It can't stop a string in a pull request.</li>
-        <li><strong>Build the standards into tools.</strong> One glossary, one check, one skill. This is what I built, because it
-          holds for a person, an AI writing tool and a build.</li>
+        <li><strong>Audit and fix the pages one by one.</strong> Fast, and hands-on, but doesn't scale.</li>
+        <li><strong>Write a style guide to clarify the standards.</strong> A useful resource, but you can't
+          guarantee it will be used by people or agents.</li>
+        <li><strong>Build the standards into tools.</strong> Create a single source of truth: a glossary, a set
+          of patterns, and services that check product strings against these sources. This is what I built,
+          because it holds for a person, an AI writing tool, and code checks.</li>
       </ul>
 
       <h3>The language I'd ship</h3>
-      <p>Three of the findings, as before and after. The questions are for the team, because from the outside I can't see why
-        the wording differs.</p>
-      <div class="pair">
-        <div class="ba-side today"><div class="ba-label">Before: the admin role</div>
-          <div class="version-text"><mark>Enterprise admin</mark>, <mark>Enterprise administrator</mark>, <mark>organization administrator</mark> and <mark>org admin</mark>.</div>
-          <div class="meta">34 strings say "organization administrator" alone.</div></div>
-        <div class="ba-side suggested"><div class="ba-label">After</div>
-          <div class="version-text">organization admin: a member with the Admin role in an Enterprise organization.</div>
-          <div class="meta">Question: is the Admin role in an API project the same role?</div></div>
-      </div>
-      <div class="pair">
-        <div class="ba-side today"><div class="ba-label">Before: the setting that adds credits</div>
-          <div class="version-text"><mark>Auto reload</mark>, <mark>auto top-up</mark>, <mark>Automatic Top Up</mark> or <mark>auto_recharge</mark>, depending on the page.</div></div>
-        <div class="ba-side suggested"><div class="ba-label">After</div>
-          <div class="version-text">automatic top-up: a setting that adds API credits automatically when your balance runs low.</div>
-          <div class="meta">Question: is "auto_recharge" only the API field name?</div></div>
-      </div>
+      <p>Here are some examples of current wording from the product, and the changes my tool would detect and
+        suggest. I have some questions about some changes, because I'm bound to be missing some important
+        context.</p>
       <div class="pair">
         <div class="ba-side today"><div class="ba-label">Before: what Teammates are</div>
           <div class="version-text">Teammates are <mark>a team of AI agents</mark>, <mark>autonomous agents</mark> or <mark>persistent agents</mark>, depending on where you read it.</div></div>
         <div class="ba-side suggested"><div class="ba-label">After</div>
-          <div class="version-text">Teammates are AI agents that keep working while you're away.</div>
+          <div class="version-text">Teammates are AI agents that own ongoing work.</div>
           <div class="meta">Question: is the brand page's definition the one to follow?</div></div>
       </div>
+      <div class="pair">
+        <div class="ba-side today"><div class="ba-label">Before: where you manage your API</div>
+          <div class="version-text"><mark>API Portal</mark>, <mark>API portal</mark>, <mark>Perplexity API Portal</mark> or <mark>API console</mark>.</div>
+          <div class="meta">"API Portal", in either capitalization, is in 37 strings on 18 API docs pages.</div></div>
+        <div class="ba-side suggested"><div class="ba-label">After</div>
+          <div class="version-text">API Console</div>
+          <div class="meta">Question: is the API Portal ever a different place from the API Console?</div></div>
+      </div>
+      <div class="pair">
+        <div class="ba-side today"><div class="ba-label">Before: how to get an API key</div>
+          <div class="version-text">"Navigate to the API Keys tab in the <mark>API Portal</mark> and generate a new key." "Generate your Perplexity API key from the <mark>API portal</mark>."</div>
+          <div class="meta">Integration guides say this step in 3 ways on 23 pages.</div></div>
+        <div class="ba-side suggested"><div class="ba-label">After</div>
+          <div class="version-text">Create an API key in the API Console.</div>
+          <div class="meta">Question: can every integration guide use this step, or do some need their own wording?</div></div>
+      </div>
 
-      <h3>Stopping it coming back</h3>
-      <p>The check runs on a pull request. In this invented example one string changes from "Turn on sharing" to "Enable sharing". The check fails the
-        pull request and says why. The author changes it back and it passes.</p>
-<pre class="code">-  "settings.sharing.help": "Turn on sharing to let your team see this project.",
-+  "settings.sharing.help": "Enable sharing to let your team see this project.",
+      <h3>Making content standards stick</h3>
+      <p>Ideally, these checks would run on all pull requests before new code is shipped. In this invented
+        example, one string failed the PR check. The author would have the chance to accept the suggested
+        change so that it passes.</p>
+<pre class="code">-  "settings.api.help": "Create an API key in the API Console.",
++  "settings.api.help": "Create an APIkey in the API Portal.",
 
-en.json:settings.sharing.help:1: Don't use 'Enable', because 'turn on' is
-plainer and pairs with 'turn off'. Use 'turn on' or 'lets' instead.</pre>
+en.json:settings.api.help:11: spelling or spacing 'APIkey'. Write 'API key'.
+
+en.json:settings.api.help:25: Don't use 'API Portal', because it's another
+name for the API Console. Use 'API Console' instead.</pre>
       <p>The files are in <code>examples/pr-demo</code> in the
         <a href="https://github.com/kieranforde1/perplexity-content-design-tools/tree/main/examples/pr-demo" target="_blank" rel="noopener noreferrer">repository</a>.</p>
 
-      <h3>What happened</h3>
-      <p>This is outside-in work, so I can't say what the company shipped. What I can show is the measured result: the check is right on
-        88 of 101 flagged strings and finds 126 of 135 planted problems. With the skill, 20 of 20 answers Claude wrote had no problems,
-        against 16 of 20 without it. See the Evals tab for the limits of each number.</p>
+      <h3>Evaluating quality</h3>
+      <p>I'd set up evals for the services and skills. In this prototype, the check is right on 88 of 101
+        flagged strings and finds 126 of 135 planted problems. With the
+        <a href="https://github.com/kieranforde1/perplexity-content-design-tools/tree/main/pplx-content" target="_blank" rel="noopener noreferrer">demo skill I built</a>,
+        20 of 20 answers Claude wrote had no problems, against 16 of 20 without it
+        (<a href="#" data-goto="evals">see the Evals tab</a>).</p>
 
-      <h3>What I did and what I'd ask the team</h3>
-      <p>I decided every term, wrote every reason, marked the precision sample and approved every change.
-        Claude wrote most of the code. Before this goes anywhere, I'd ask the team three things: which names are the real ones,
-        which of the five versions of a message came from a decision, and where the glossary should live so a change reaches the app,
-        Help and the API docs at once.</p>
+      <h3>How I built this and how I'd improve it at __COMPANY__</h3>
+      <p>I decided the terms, wrote the reasons, marked the precision sample, and approved changes (50 PRs and
+        counting!). I used Claude Code to build the tool, and a combination of __COMPANY__ and Claude to
+        research the publicly-available strings.</p>
+      <p>If I were to try and implement a set of tools like this in production at __COMPANY__, I'd look to
+        collaborate with teams to understand the right words and patterns to use, as well as the best way to
+        integrate these checks into agent, designer, and developer workflows.</p>
     </div>
   </section>
 
@@ -329,69 +349,57 @@ plainer and pairs with 'turn off'. Use 'turn on' or 'lets' instead.</pre>
   <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden>
     <div class="about">
       <h2>How I made this</h2>
-      <p>I'm a content designer. I made these tools to show how I'd keep __COMPANY__'s product
-        language consistent: find where the words disagree, settle them, and help new text get
-        them right the first time. I built them in about a week, starting on November 25, 2026,
-        using only public pages.</p>
-
-      <h3>The principles I worked to</h3>
-      <ul>
-        <li>Only pages __COMPANY__ publishes itself, readable without signing in.</li>
-        <li>Fetch politely: obey robots.txt, wait between requests, and say who's asking.</li>
-        <li>No automating the apps. App text is transcribed from my own screenshots of normal use.</li>
-        <li>Commit evidence, not copies: 20 words at most from any page.</li>
-        <li>Never name anyone who works at __COMPANY__.</li>
-      </ul>
+      <p>I made these tools to show how I'd keep __COMPANY__'s product language consistent: find where
+        the words disagree, settle them, and help new text get them right the first time. I built them in
+        about a week, starting on November 25, 2026, using only public pages and product content from
+        easily-accessible free accounts.</p>
 
       <h3>What I did</h3>
       <ol>
-        <li><strong>Collected the text.</strong> __COMPANY__'s own llms.txt files, the page lists it
-          publishes for AI tools, gave me the Help Center and API docs pages. I added the product
-          and API changelogs, 21 guides, and three more pages: pricing, Enterprise, and brand.</li>
+        <li><strong>Collected the text.</strong> I took screenshots of __COMPANY__ in the browser, the iOS
+          app and the Comet app, then extracted strings from them. I used Claude to crawl __COMPANY__'s own
+          llms.txt files, which gave me the Help Center and API docs pages. I also added the product and API
+          changelogs, 21 guides, and the pricing, Enterprise, and brand pages.</li>
         <li><strong>Let the tool propose terms, then decided them myself.</strong> It found
-          <span data-about="candidates"></span> candidate terms and recorded why it kept or dropped
-          each one. I decided the <span data-about="terms"></span> it put forward, approved every
-          definition, and marked how sure each term is: published by __COMPANY__, seen in its
-          public text, or my own suggestion.</li>
-        <li><strong>Built the check, then made it a gate.</strong> The same glossary and patterns run on the public
-          site, in a draft, and before a commit. A baseline lets the check block new problems
-          before the old ones are fixed.</li>
-        <li><strong>Grouped messages that repeat.</strong> The tool found sentences that say the same
-          thing in different words. I picked the real ones and chose one string for each, with a
-          question for the team.</li>
-        <li><strong>Turned the glossary and patterns into a skill.</strong> A writer, or an AI writing tool, uses the
-          same glossary and patterns on new text, and a script checks the draft.</li>
-        <li><strong>Measured the check.</strong> I drew <span data-about="sample"></span> flagged
-          strings to mark by hand, so I can say how often the check is right.</li>
-        <li><strong>Checked the viewer.</strong> It passes WCAG 2.2 AA checks for contrast, reflow at
+          <span data-about="candidates"></span> candidate terms and recorded why it kept or dropped each one.
+          I decided the <span data-about="terms"></span> it put forward, approved every definition, and
+          marked how sure each term is.</li>
+        <li><strong>Built the check.</strong> Comparing the strings against the glossary to find words to fix.</li>
+        <li><strong>Grouped messages that repeat.</strong> The tool suggested sentences that seem to say the
+          same thing using different words. I picked the genuine ones and chose one definitive string for
+          each.</li>
+        <li><strong>Turned the glossary and patterns into a skill.</strong> This means a writer, an AI writing
+          tool, or a code integration check can use the same glossary and patterns to hold new text to the
+          same standards.</li>
+        <li><strong>Measured the check.</strong> I spot-checked <span data-about="sample"></span> flagged
+          strings by hand, marking whether the check was right or wrong so I can say how often the check is
+          successful.</li>
+        <li><strong>Checked the prototype.</strong> It passes WCAG 2.2 AA checks for contrast, reflow at
           320 pixels, labels, and keyboard use, in light and dark mode.</li>
       </ol>
 
       <h3>How I worked with AI</h3>
-      <p>I built this with Claude Code. I wrote the instructions it works to in AGENTS.md: the words the
-        project uses, what code may never write, and what to ask me before doing. Claude wrote
-        most of the code. I decided what each tool should do, made the decisions about words, and
-        approved every change before it merged. Tests keep the three copies of the matching giving
-        the same answers.</p>
+      <p>I built this with Claude Code. I wrote the instructions it works to in
+        <a href="https://github.com/kieranforde1/perplexity-content-design-tools/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>:
+        the words the project uses, what code can and can't do, and what to ask me before doing. Claude wrote
+        most of the code. I decided what each tool should do, made the decisions about words, and approved
+        every change before it merged.</p>
 
       <h3>What I left out</h3>
-      <p>Two steps are paused: recommendations, which are designed but not built, and tone of
-        voice. Neither is needed to show the method, and tone is the hardest to judge from
-        outside.</p>
-
-      <h3>What's next</h3>
-      <p>I marked 101 of the 102 strings in the precision sample. The check is right on every
-        word to avoid I marked, and on 11 of 14 capitalization problems. It was right on 1 of 6
-        retired names, where five were a current name that it now skips, and on 1 of 6 patterns,
-        so the patterns come next. The code, the data, and AGENTS.md are
-        <a href="https://github.com/kieranforde1/perplexity-content-design-tools" target="_blank" rel="noopener noreferrer">on GitHub</a>.</p>
+      <p>I considered and scoped two features that I later dropped:</p>
+      <ul>
+        <li><strong>Recommendations:</strong> curated analysis of content issues. Useful, but it didn't
+          support my basic principle of building scalable, repeatable tooling.</li>
+        <li><strong>Tone and voice:</strong> a subjective thing to quantify, and difficult to judge without a
+          clear understanding of __COMPANY__'s tone and voice guidelines to compare against.</li>
+      </ul>
     </div>
   </section>
 
   <section role="tabpanel" id="panel-precision" aria-labelledby="tab-precision" hidden>
     <h2 class="sr-only">Precision sample</h2>
     <p class="intro">Strings the check flagged, drawn at random. Mark each one: is it a real
-      problem? Each mark saves straight away, and the Terms tab counts them.</p>
+      problem? Each mark saves straight away.</p>
     <p class="count" id="precision-count" aria-live="polite"></p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Precision sample table">
       <table>

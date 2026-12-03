@@ -11,7 +11,7 @@ the strings table:
   for each version of a pattern, and every typed app string.
 
 Every other string a glossary finding lists keeps a short window of its text instead:
-the flagged words and a few around them, so the Terms tab can show each problem in place.
+the flagged words and a few around them, so the Words to fix tab can show each problem in place.
 
 `extract`, `terms` and `check` all rewrite the committed copy through
 `write_public_copy`, which reads the same files each time, so whichever runs last keeps

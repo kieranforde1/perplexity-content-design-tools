@@ -42,7 +42,7 @@ def test_viewer_is_offline_and_labeled(tmp_path: Path) -> None:
     assert [t for t, hidden in tabs if not hidden] == [
         "overview", "check", "patterns", "glossary", "evals", "case", "source", "about",
     ]
-    assert ">Terms</button>" in html and ">Findings</button>" not in html
+    assert ">Words to fix</button>" in html and ">Findings</button>" not in html
     assert ">Source data</button>" in html
 
 
@@ -110,7 +110,7 @@ def test_glossary_and_rules_are_included(tmp_path: Path) -> None:
     assert data["overview"]["rules"] == 1  # type: ignore[index]
     assert data["overview"]["breaking_strings"] == 2  # type: ignore[index]
     assert data["overview"]["term_strings"] == 2  # type: ignore[index]
-    # The Terms tab offers categories in reading order.
+    # The Words to fix tab offers categories in reading order.
     assert data["allowed"]["finding_category"] == list(view.READING_ORDER)  # type: ignore[index]
     assert set(view.READING_ORDER) == set(check.CATEGORIES)
 
@@ -228,7 +228,7 @@ def test_check_tab_says_more_strings_once_not_per_string(tmp_path: Path) -> None
     html = view.run(make_target(tmp_path), log=lambda _: None).read_text()
     assert '"more string"' in html and '"more strings"' in html
     assert "Not in this copy" not in html
-    # The generated sentence and the team question aren't on the Terms tab.
+    # The generated sentence and the team question aren't on the Words to fix tab.
     script = html.split("// Check:", 1)[1].split("// Patterns", 1)[0]
     assert ".issue" not in script and ".question" not in script
 
@@ -297,7 +297,7 @@ def test_front_page_numbers(tmp_path: Path) -> None:
         # A string that breaks two findings is counted once, and two findings of one
         # rule are one rule.
         "breaking_strings": 4, "rules": 2, "patterns": 0,
-        # Only the strings that break a glossary term, which the Terms tab counts.
+        # Only the strings that break a glossary term, which the Words to fix tab counts.
         "term_strings": 4,
     }
     # No local cache here, so the page says most of the text is missing.
@@ -311,7 +311,10 @@ def test_about_counts_come_from_the_files(tmp_path: Path) -> None:
     write_csv(target.data_dir / "term_candidates.csv", terms.CANDIDATE_COLUMNS, [
         {"key": "widget", "decision": "proposed"}, {"key": "gadget", "decision": "rejected"},
     ])
-    write_csv(target.precision_sample, precision.COLUMNS, [{"standard_id": "glossary:Widget"}])
+    # Only the strings a person has marked count.
+    write_csv(target.precision_sample, precision.COLUMNS, [
+        {"standard_id": "glossary:Widget", "right": "yes"}, {"standard_id": "glossary:Gadget"},
+    ])
     assert view.build_data(target, date(2026, 11, 26))["about"] == {"candidates": 2, "sample": 1}
 
 
