@@ -88,6 +88,8 @@ class PatternSettings:
     min_overlap: float = 0.75
     # Plan names from the glossary. Variants that name different plans disagree on a fact.
     plan_names: tuple[str, ...] = ()
+    # The pattern the viewer lists first, ahead of the order by pages. Blank for none.
+    first: str = ""
 
 
 @dataclass(frozen=True)
@@ -248,6 +250,7 @@ def load(name: str, root: Path = Path(".")) -> Target:
     pattern_settings = PatternSettings(
         min_overlap=min_overlap,
         plan_names=tuple(raw_patterns.get("plan_names", [])),
+        first=str(raw_patterns.get("first", "")),
     )
 
     return Target(

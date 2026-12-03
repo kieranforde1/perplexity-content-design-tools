@@ -35,7 +35,7 @@
     --warn: var(--warm-orange-6);
     --button-bg: var(--turquoise-600);
     --button-text: var(--off-white);
-    /* Marked words on the Check tab: Warm Orange behind the normal text color, over 10:1. */
+    /* Marked words on the Terms tab: Warm Orange behind the normal text color, over 10:1. */
     --mark-bg: var(--warm-orange-2);
   }
   @media (prefers-color-scheme: dark) {

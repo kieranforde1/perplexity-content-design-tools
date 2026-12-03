@@ -110,7 +110,7 @@ def test_glossary_and_rules_are_included(tmp_path: Path) -> None:
     assert data["overview"]["rules"] == 1  # type: ignore[index]
     assert data["overview"]["breaking_strings"] == 2  # type: ignore[index]
     assert data["overview"]["term_strings"] == 2  # type: ignore[index]
-    # The Check tab offers categories in reading order.
+    # The Terms tab offers categories in reading order.
     assert data["allowed"]["finding_category"] == list(view.READING_ORDER)  # type: ignore[index]
     assert set(view.READING_ORDER) == set(check.CATEGORIES)
 
@@ -228,7 +228,7 @@ def test_check_tab_says_more_strings_once_not_per_string(tmp_path: Path) -> None
     html = view.run(make_target(tmp_path), log=lambda _: None).read_text()
     assert '"more string"' in html and '"more strings"' in html
     assert "Not in this copy" not in html
-    # The generated sentence and the team question aren't on the Check tab.
+    # The generated sentence and the team question aren't on the Terms tab.
     script = html.split("// Check:", 1)[1].split("// Patterns", 1)[0]
     assert ".issue" not in script and ".question" not in script
 
@@ -297,7 +297,7 @@ def test_front_page_numbers(tmp_path: Path) -> None:
         # A string that breaks two findings is counted once, and two findings of one
         # rule are one rule.
         "breaking_strings": 4, "rules": 2, "patterns": 0,
-        # Only the strings that break a glossary term, which the Check tab counts.
+        # Only the strings that break a glossary term, which the Terms tab counts.
         "term_strings": 4,
     }
     # No local cache here, so the page says most of the text is missing.
@@ -339,6 +339,7 @@ def test_patterns_carry_their_advice_and_versions(tmp_path: Path) -> None:
             "string_ids": ids,
             # Only the advice is shown, not the rest of the note.
             "how_to_use": "Put it first on the page.",
+            "first": False,
             "versions": [
                 # Every word is one the shared wording uses, so nothing is marked.
                 {"parts": [("Use the Search API.", False)], "pages": [normal.source_url],
@@ -349,6 +350,9 @@ def test_patterns_carry_their_advice_and_versions(tmp_path: Path) -> None:
         }
     ]
     assert data["overview"]["patterns"] == 1  # type: ignore[index]
+    # The config can name one pattern to list first.
+    pinned = replace(target, patterns=replace(target.patterns, first="search-api-intro"))
+    assert view.build_data(pinned, date(2026, 11, 26))["patterns"][0]["first"]  # type: ignore[index]
 
 
 def test_versions_put_strings_together_by_text_and_mark_what_changes() -> None:

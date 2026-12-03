@@ -862,7 +862,7 @@
     var productOnly = patternsProduct.checked;
     var rows = patterns.filter(function (p) {
       return !productOnly || p.versions.some(function (v) { return v.product; });
-    }).sort(function (a, b) { return b.pages - a.pages || b.variants - a.variants; });
+    }).sort(function (a, b) { return b.first - a.first || b.pages - a.pages || b.variants - a.variants; });
     rows.forEach(function (p) { list.appendChild(patternBlock(p, productOnly)); });
     document.getElementById("pattern-count").textContent = rows.length + " of " + plural(patterns.length, "pattern", "patterns");
     document.getElementById("pattern-empty").hidden = rows.length > 0;

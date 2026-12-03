@@ -69,7 +69,7 @@ The surface decides the track, and the track decides what matters most.
 
 ## Patterns
 
-11 messages have a string to reuse. `references/patterns.md` lists them, and `references/patterns.csv` has the strings. Use a pattern's string word for word, and fill only its slots.
+10 messages have a string to reuse. `references/patterns.md` lists them, and `references/patterns.csv` has the strings. Use a pattern's string word for word, and fill only its slots.
 
 ## When to stop
 
@@ -107,7 +107,7 @@ If the contract names a pattern, use its string word for word and fill in only t
 
 ### Step 4: Draft
 
-Write to the contract, with the message first. Put each string on its own line, because the script reads each line as one string. Start a heading with #, so title case is allowed there.
+Write to the contract, with the message first. Don't call the product, its plans or its features "our", because the product belongs to the user. Put each string on its own line, because the script reads each line as one string. Start a heading with #, so title case is allowed there.
 
 ### Step 5: Run the script
 

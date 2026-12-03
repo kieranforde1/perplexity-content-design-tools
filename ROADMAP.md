@@ -15,12 +15,12 @@ for the team. It doesn't need to be perfect or ready for production.
 | 2. Settle the terms | `terms`, `review`, `glossary --check` | Accepts or rejects terms, writes the glossary |
 | 3. Check | `check` | Nothing: the same text always gives the same result |
 | 4. Find repeated messages | `patterns`, `patterns --check` | Picks the real patterns and writes one string for each |
-| See the results | `view` | Writes the front-page cards in `headlines.csv` |
+| See the results | `view` | Writes the Evals, Case study and About tabs |
 | Use it on new text | `skill` | Nothing: the skill is generated from the glossary and patterns |
 
 The viewer is published from `docs/` on GitHub Pages, with a robots tag that keeps it out
-of search. Its Check tab lists one term per row, with the strings that break it. The
-analysis is the front-page cards and the Patterns tab.
+of search. Its Terms tab lists one term per row, with the strings that break it, and
+the Patterns tab shows each message's versions beside the string to reuse.
 
 ## Later
 
@@ -81,7 +81,7 @@ fact.
 
 The pplx-content skill applies the glossary and the patterns to new text. It's
 generated from the committed data, and its check script carries the check's own matching
-matching (`src/content/matching.py`) word for word, so the two judge text the same way. Its
+(`src/content/matching.py`) word for word, so the two judge text the same way. Its
 `SKILL.md` follows the order of Perplexity's public `pplx-graph` skill package (downloaded
 once from the Brand Hub, read for its structure and deleted): principles first, when to
 load it, routing, tracks, an operating flow and a QA report. The changelog, critique

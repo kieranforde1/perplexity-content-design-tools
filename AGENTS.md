@@ -238,7 +238,7 @@ Each of these came from the owner. Don't undo one without asking, and update the
   read backwards. They come back the right way round when the check can run on a full cache.
 - **No cards (2026-12-03).** The Highlights box and its cards were removed from the viewer,
   because readers couldn't tell which were terms and which were patterns. Every problem is
-  already on the Terms or Patterns tab. `headlines.csv` stays in the repo, unused. This
+  already on the Terms or Patterns tab. `headlines.csv` was left unused (deleted later that day). This
   replaces the earlier entries about front-page cards.
 - **The Terms tab (2026-12-03).** The tab that was labeled Check is labeled Terms, to match
   Patterns. The step is still called Check, and the code keeps the `check` IDs. The Patterns
@@ -281,6 +281,20 @@ Each of these came from the owner. Don't undo one without asking, and update the
   account names, file paths, the owner's projects and sessions, language and voice choices,
   version numbers and the sync code words were left out. The excerpt cap went from 1,700 to 1,900. The rows were added to the tables
   directly, because a full extract would rebuild them from the partial cache.
+- **Pattern strings revisited (2026-12-03).** `enterprise-data-protection` names the data
+  privacy measures and user access controls again, because every version does.
+  `plans-that-include` says "all paid plans" instead of listing them: name plans only
+  when some are left out. `subscription-ends` has no slot, because a help article has no
+  billing date to fill it with. `turned-off-by-organization` was rejected, because its
+  strings were Help Center sentences about different statuses, not one message. The viewer
+  lists `teammates-definition` first (`patterns.first` in the config), and the case study
+  uses it in place of the rejected pattern. This replaces the earlier entries about these
+  four patterns and their order.
+- **No "our" (2026-12-03).** Suggested strings and new product text don't call the product,
+  its plans or its features "our", because the product belongs to the user. The skill says
+  so. It isn't a glossary term, so the check doesn't flag it.
+- **Leftover files removed (2026-12-03).** `HANDOVER.md` and `headlines.csv` were deleted.
+  Earlier entries that mention them are history.
 - **Patterns read as before and after (2026-12-01).** Each pattern lists today's
   versions, the one on the most pages first, each with its pages, then the suggested
   string. In a version, the words the suggested string doesn't use are underlined,
@@ -311,7 +325,7 @@ Each of these came from the owner. Don't undo one without asking, and update the
 | `src/content/evidence.py` | Decides which excerpts are committed |
 | `src/content/skill.py`, `skill_template.md`, `skill_check_text.py` | `content skill`: builds the pplx-content skill from the template, the check script and matching.py's matching |
 | `src/content/viewer_check.js` | The Try it box: a JavaScript copy of the matching, held to the Python answers by a test over every committed excerpt |
-| `data/<target>/` | Committed outputs: the public strings table, terms, term candidates, typed app strings, patterns, front-page headlines |
+| `data/<target>/` | Committed outputs: the public strings table, terms, term candidates, typed app strings, patterns |
 | `pplx-content/` | The generated skill, named by the config's `skill.name`. Committed, never edited by hand |
 | `DESIGN.md` | The viewer's design language, in the DESIGN.md format. Its "Voice & Content Strategy" section is the one in `pplx-content/design-md-section.md`, and a test holds them equal |
 | `evals/` | Test cases for the skill: `script` cases that tests run, and `writing` cases that need a model |
@@ -406,8 +420,6 @@ leave out anything personal: usernames, account details and the person's own cha
 standard_id, category, string_id, flagged (the words the check marked), source_url,
 right (blank, yes or no) and note. Its strings are committed as evidence, so they count
 toward `max_committed_excerpts`.
-
-`headlines.csv` held the viewer's front-page cards. Nothing reads it now.
 
 `pplx-content/` (the folder named by the config's `skill.name`) is written by `content skill` and by nothing
 else: `SKILL.md` (150 lines at most, so the lists live in `references/terms.md`, `patterns.md`,
