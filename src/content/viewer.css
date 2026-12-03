@@ -151,9 +151,6 @@
   .patterns { max-width: 80ch; }
   .pattern { border-top: 1px solid var(--line); padding: 32px 0; }
   .pattern:first-child { border-top: 0; padding-top: 0; }
-  .pattern .examples { list-style: none; margin: 0; padding: 0; }
-  .pattern .examples > li { margin-bottom: 12px; }
-  .pattern .examples > li:last-child { margin-bottom: 0; }
   /* Before and after side by side, stacked on a narrow screen. */
   .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 16px; }
   .ba-side { border-left: 3px solid var(--line); padding: 4px 0 4px 16px; }
@@ -168,8 +165,11 @@
   .meta { color: var(--muted); font-size: 14px; }
   /* Today's versions sit on a grey line and the suggested string on a turquoise one, set in
      the same type, so the two read as before and after. */
-  .pattern .versions { list-style: none; margin: 8px 0 0; padding: 0; }
-  .pattern .versions > li { border-left: 3px solid var(--line); padding: 4px 0 4px 16px; margin-bottom: 12px; }
+  .pattern .versions { list-style: none; margin: 0; padding: 0; }
+  .pattern .versions > li { margin-bottom: 12px; }
+  .pattern .why { font: 14px/1.5 var(--font-sans); color: var(--muted); margin: 8px 0 0; }
+  .controls .check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+  .controls .check input { flex: none; width: 18px; height: 18px; accent-color: var(--accent); }
   .version-text { font-family: var(--font-serif); font-size: 17px; }
   /* A mark here is a difference, not a broken rule, so it keeps the underline and drops the
      fill. Most of a version can be marked, and a fill would read as an error report. */
@@ -304,8 +304,6 @@
   }
   mark.flag:hover .tip, mark.flag:focus .tip { display: block; }
   mark.flag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .today { margin-top: 16px; }
-  .today > summary { cursor: pointer; font-weight: 600; color: var(--link); }
 
   /* Precision sample: Yes and No are buttons, so a mark is one click. */
   .mark-buttons { display: flex; gap: 8px; }

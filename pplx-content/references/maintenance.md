@@ -19,7 +19,7 @@ It exists to stop wording drift: one thing with three names, a retired name that
 
 Use these to test the skill. Most have an answer that the glossary or a pattern settles.
 
-- Write the docs text for this message: To call the API, create an API key in the API Console and set it as an environment variable.
+- Write the docs text for this message: To call the API, create an API key in the API Console.
 - Write the help text for this message: You can't fix this yourself, so ask your organization admin and say what to ask for.
 - Write the help text for this message: Each plan has one short line that says what it gives and who it's for.
 - Write the help text for this message: When a paid subscription ends, the account moves to the Free plan.

@@ -214,8 +214,11 @@ Each of these came from the owner. Don't undo one without asking, and update the
   owner's first person, with numbers from EVALS.md. Change a number there in the same pull
   request as the eval it comes from. The case study's "what happened" is the measured result,
   because an outside-in project can't say what the company shipped.
-- **Patterns tab (2026-12-02).** A pattern has no visible headline. It shows up to three typical
-  versions beside the suggested string, then the question, then every version. The most widely
+- **Patterns tab (2026-12-02, restructured 2026-12-03).** A pattern has no visible headline.
+  It shows one list of today's versions beside the suggested string, then the question. The
+  first three versions show, and one button shows the rest in the same list, so the question
+  stays below them. Under the suggested string are the glossary's reasons for the words to
+  avoid and retired names that the versions use. The tab doesn't explain the underlines. The most widely
   repeated message comes first. The suggested strings were cut to one or two short sentences.
   `plan-one-liners` is one line, for Perplexity Pro. `enterprise-data-protection` still joins two
   messages and waits for the full cache to be split.
@@ -247,6 +250,13 @@ Each of these came from the owner. Don't undo one without asking, and update the
   incomplete. The new term has no findings until `content check` can run on a full cache.
 - **Card retitled (2026-12-01).** "The audit key has two names" became "The audit log
   API key has two names", which uses the glossary's term. No numbers on the cards moved.
+- **In the product (2026-12-03).** Both tabs can be narrowed to the product, meaning the web
+  app, iOS app and Comet surfaces: "In the product only" in the Terms tab's surface list, and
+  a checkbox on the Patterns tab.
+- **The API key pattern (2026-12-03).** At the owner's request, its string is "Create an API
+  key in the API Console." It keeps only the three versions that tell you to create a key.
+  The four about setting an environment variable, or naming where a key came from, are a
+  different message and were taken out.
 - **Patterns read as before and after (2026-12-01).** Each pattern lists today's
   versions, the one on the most pages first, each with its pages, then the suggested
   string. In a version, the words the suggested string doesn't use are underlined,

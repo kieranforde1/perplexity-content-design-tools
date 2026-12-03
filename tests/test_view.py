@@ -100,7 +100,7 @@ def test_glossary_and_rules_are_included(tmp_path: Path) -> None:
         "categories": ["capitalization"], "count": 2, "surfaces": ["docs"],
         # "Search API" is the glossary form, so nothing in this string is marked.
         "strings": [{
-            "id": normal.id, "parts": [("Use the Search API.", False)],
+            "id": normal.id, "surface": normal.surface, "parts": [("Use the Search API.", False)],
             "source_url": normal.source_url,
         }],
         # An ID the table doesn't have is still counted, so the gap is visible.
@@ -341,9 +341,11 @@ def test_patterns_carry_their_advice_and_versions(tmp_path: Path) -> None:
             "how_to_use": "Put it first on the page.",
             "versions": [
                 # Every word is one the shared wording uses, so nothing is marked.
-                {"parts": [("Use the Search API.", False)], "pages": [normal.source_url]},
-                {"parts": [], "pages": [hostile.source_url]},
+                {"parts": [("Use the Search API.", False)], "pages": [normal.source_url],
+                 "product": False},
+                {"parts": [], "pages": [hostile.source_url], "product": False},
             ],
+            "reasons": [],
         }
     ]
     assert data["overview"]["patterns"] == 1  # type: ignore[index]
@@ -366,6 +368,20 @@ def test_versions_put_strings_together_by_text_and_mark_what_changes() -> None:
     # Capitals don't count, and words next to each other are marked as one.
     assert [p for p, marked in versions[0]["parts"] if marked] == [  # type: ignore[attr-defined]
         "reverts", "version after", "cycle",
+    ]
+
+
+def test_a_pattern_says_why_where_the_glossary_does() -> None:
+    glossary_rows = [
+        {"term": "Admin Portal", "status": "avoid", "use_instead": "Admin Console",
+         "reason": "it's another name for the Admin Console"},
+        {"term": "portal", "status": "avoid", "use_instead": "Admin Console",
+         "reason": "it's another name for the Admin Console"},
+    ]
+    texts = [("Open the Admin Portal.", "sentence"), ("Open the Admin Portal.", "sentence")]
+    # Each term once, and "portal" inside "Admin Portal" belongs to the longer term.
+    assert view.pattern_reasons(texts, glossary_rows, "Example", {}) == [
+        {"term": "Admin Portal", "reason": "it's another name for the Admin Console"},
     ]
 
 

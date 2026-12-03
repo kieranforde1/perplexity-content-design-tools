@@ -90,6 +90,10 @@ __VIEWER_CSS__
   <section role="tabpanel" id="panel-patterns" aria-labelledby="tab-patterns" hidden>
     <h2 class="sr-only">Patterns</h2>
     <p class="intro">Some messages appear on many pages using different words. Using patterns to consistently explain things builds trust and improves usability.</p>
+    <div class="controls">
+      <label class="check"><input type="checkbox" id="patterns-product"> In the product only</label>
+      <span class="count" id="pattern-count" aria-live="polite"></span>
+    </div>
     <div class="patterns" id="pattern-list"></div>
     <p class="empty" id="pattern-empty" hidden>No patterns yet.</p>
   </section>

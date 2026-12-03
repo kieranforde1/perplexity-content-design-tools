@@ -234,6 +234,7 @@ def check_rules(
                 # can fall past its end. Strings that show them go first.
                 (marked if spans or not entry else unmarked).append({
                     "id": string_id,
+                    "surface": s.surface,
                     "parts": string_parts(s.excerpt, spans),
                     "source_url": s.source_url,
                 })
@@ -282,6 +283,38 @@ def how_to_use(note: str) -> str:
     return re.split(r"(?<=\.)\s+(?=[A-Z])", rest, maxsplit=1)[0]
 
 
+# The surfaces a person reads inside the product, which the viewer can filter to.
+PRODUCT_SURFACES = ("web-app", "ios-app", "comet")
+
+
+def pattern_reasons(
+    texts: list[tuple[str, str]],
+    glossary_rows: list[dict[str, str]],
+    company: str,
+    other_things: Mapping[str, tuple[str, ...]],
+) -> list[dict[str, str]]:
+    """Why today's versions need changing, where the glossary says: each word to avoid or
+    retired name used in them, once, with its reason. `texts` is (text, kind) pairs."""
+    found: dict[str, dict[str, str]] = {}
+    for text, kind in texts:
+        hits = [
+            (start, end, entry)
+            for entry in glossary_rows
+            if entry["status"] != "use" and (entry.get("reason") or "").strip()
+            for start, end in check.marks(
+                entry, text, kind, company, other_things.get(entry["term"], ())
+            )
+        ]
+        for start, end, entry in hits:
+            # "portal" inside "API Portal" belongs to the longer term.
+            if any(s <= start and end <= e and e - s > end - start for s, e, _ in hits):
+                continue
+            found.setdefault(
+                entry["term"], {"term": entry["term"], "reason": entry["reason"].strip()}
+            )
+    return list(found.values())
+
+
 def pattern_versions(pattern: dict[str, str], by_id: dict[str, String]) -> list[dict[str, object]]:
     """The pattern's strings put together by text, so each version is shown once with all
     its pages, the version on the most pages first.
@@ -298,21 +331,38 @@ def pattern_versions(pattern: dict[str, str], by_id: dict[str, String]) -> list[
     for group in groups.values():
         text = next((s.excerpt for s in group if s.excerpt), "")
         pages = list(dict.fromkeys(s.source_url for s in group))
-        versions.append((pages, string_parts(text, unused_words(text, pattern["shared_wording"]))))
+        in_product = any(s.surface in PRODUCT_SURFACES for s in group)
+        parts = string_parts(text, unused_words(text, pattern["shared_wording"]))
+        versions.append((pages, parts, in_product))
     versions.sort(key=lambda v: -len(v[0]))
-    return [{"parts": parts, "pages": pages} for pages, parts in versions]
+    return [
+        {"parts": parts, "pages": pages, "product": in_product}
+        for pages, parts, in_product in versions
+    ]
 
 
-def read_patterns(target: Target, by_id: dict[str, String]) -> list[dict[str, object]]:
-    """patterns.csv, each row with its how-to-use line from the proposal and its versions."""
+def read_patterns(
+    target: Target, by_id: dict[str, String], glossary_rows: list[dict[str, str]]
+) -> list[dict[str, object]]:
+    """patterns.csv, each row with its how-to-use line from the proposal, its versions and
+    the glossary's reasons for changing them."""
     advice = {
         p["pattern_id"]: how_to_use(p.get("note", ""))
         for p in pattern_table.read(target.pattern_proposals)
     }
-    return [
-        {**p, "how_to_use": advice.get(p["pattern_id"], ""), "versions": pattern_versions(p, by_id)}
-        for p in pattern_table.read(target.pattern_table)
-    ]
+    rows: list[dict[str, object]] = []
+    for p in pattern_table.read(target.pattern_table):
+        used = [by_id[i] for i in p.get("string_ids", "").split() if i in by_id]
+        rows.append({
+            **p,
+            "how_to_use": advice.get(p["pattern_id"], ""),
+            "versions": pattern_versions(p, by_id),
+            "reasons": pattern_reasons(
+                [(s.excerpt, s.kind) for s in used if s.excerpt],
+                glossary_rows, target.display_name, target.check.other_things,
+            ),
+        })
+    return rows
 
 
 def build_data(
@@ -323,8 +373,8 @@ def build_data(
     # string whose excerpt isn't in this build.
     by_id = {s.id: s for s in rows}
     findings = read_csv(target.data_dir / "findings.csv")
-    patterns = read_patterns(target, by_id)
     glossary_rows = glossary.read(target.glossary)
+    patterns = read_patterns(target, by_id, glossary_rows)
     wordings = {str(p["pattern_id"]): str(p["shared_wording"]) for p in patterns}
     messages = {str(p["pattern_id"]): str(p["message"]) for p in patterns}
     rules = check_rules(

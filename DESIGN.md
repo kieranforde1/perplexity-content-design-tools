@@ -144,7 +144,7 @@ Built from Perplexity's public text by `content skill`, unofficially. It covers 
   - Use "using", not "leveraging"
   - Reword without "Enterprise-grade" or "simply"
 - **Shared strings:** 9 messages have one string to reuse, in `pplx-content/references/patterns.csv`. Use it word for word and fill only its slots.
-  - `api-key-setup`: To call the API, create an API key in the API Console and set it as an environment variable.
+  - `api-key-setup`: To call the API, create an API key in the API Console.
   - `turned-off-by-organization`: An organization admin has turned this off for you, so you can't use it.
   - `ask-organization-admin`: You can't fix this yourself, so ask your organization admin and say what to ask for.
   - `plan-one-liners`: Each plan has one short line that says what it gives and who it's for.

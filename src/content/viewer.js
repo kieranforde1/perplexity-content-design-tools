@@ -516,6 +516,22 @@
   var ruleSurface = document.getElementById("rule-surface");
   var ruleSurfaces = {};
   rules.forEach(function (r) { r.surfaces.forEach(function (s) { ruleSurfaces[s] = true; }); });
+  // The surfaces a person reads inside the product, as in view.py's PRODUCT_SURFACES.
+  var PRODUCT_SURFACES = ["web-app", "ios-app", "comet"];
+  var PRODUCT = "product";
+  ruleSurface.appendChild(el("option", { value: PRODUCT, text: "In the product only" }));
+  // A row cut down to its in-product strings, or null if it has none.
+  function inProduct(r) {
+    var shown = r.strings.filter(function (s) { return PRODUCT_SURFACES.indexOf(s.surface) !== -1; });
+    if (!shown.length) return null;
+    var cut = {};
+    Object.keys(r).forEach(function (k) { cut[k] = r[k]; });
+    cut.strings = shown;
+    cut.count = shown.length;
+    cut.more = { strings: 0, pages: [] };
+    cut.surfaces = r.surfaces.filter(function (s) { return PRODUCT_SURFACES.indexOf(s) !== -1; });
+    return cut;
+  }
   Object.keys(ruleSurfaces).sort().forEach(function (s) {
     ruleSurface.appendChild(el("option", { value: s, text: label(SURFACE_LABELS, s) }));
   });
@@ -755,9 +771,10 @@
     var surface = ruleSurface.value;
     var list = document.getElementById("rule-list");
     list.textContent = "";
-    var rows = rules.filter(function (r) {
+    var pool = surface === PRODUCT ? rules.map(inProduct).filter(Boolean) : rules;
+    var rows = pool.filter(function (r) {
       if (category && r.categories.indexOf(category) === -1) return false;
-      if (surface && r.surfaces.indexOf(surface) === -1) return false;
+      if (surface && surface !== PRODUCT && r.surfaces.indexOf(surface) === -1) return false;
       var haystack = [r.standard_id, r.term, r.use_instead, r.reason, r.message, r.wording].concat(r.forms).join(" ").toLowerCase();
       return !q || haystack.indexOf(q) !== -1;
     });
@@ -780,70 +797,73 @@
     ])]);
   }
 
-  var VERSIONS_SHOWN = 5;
-
-  // One example of today's wording: the words, then the pages that use them.
-  function exampleItem(v) {
-    var text = v.parts.length
-      ? el("div", { className: "version-text" }, markedParts(v.parts))
-      : el("div", { className: "meta", text: "This version's text isn't in this copy." });
-    return el("li", {}, [text, el("div", { className: "meta", text: plural(v.pages.length, "page", "pages") })]);
-  }
-
   // The most common versions of the message, from the one on the most pages down.
-  var EXAMPLES_SHOWN = 3;
+  var VERSIONS_SHOWN = 3;
 
-  // A pattern is a few typical examples beside the one string to reuse, then the question for the
-  // team, then every version for anyone who wants the evidence. It has no visible headline: the
-  // examples say what the message is.
-  function patternBlock(p) {
-    var examples = p.versions.slice(0, EXAMPLES_SHOWN);
-    var label = "Today: " + plural(p.variants, "version", "versions") + " on " + plural(p.pages, "page", "pages");
-    var beforeAfter = el("div", { className: "before-after" }, [
-      el("div", { className: "ba-side today" }, [
-        el("div", { className: "ba-label", text: label }),
-        el("ul", { className: "examples" }, examples.map(exampleItem))
-      ]),
-      el("div", { className: "ba-side suggested" }, [
-        el("div", { className: "ba-label", text: "Suggested string" }),
-        el("div", { className: "version-text", text: p.shared_wording })
-      ])
-    ]);
-
-    var list = el("ul", { className: "versions" }, p.versions.slice(0, VERSIONS_SHOWN).map(versionItem));
-    var inside = [
-      el("p", { className: "meta", text: "Underlined words are ones the suggested string doesn't use." }),
-      list
+  // Today's versions beside the one string to reuse, then the question for the team. One
+  // button shows the rest of the versions in the same list, so the question stays below
+  // them. A pattern has no visible headline: the versions say what the message is.
+  function patternBlock(p, productOnly) {
+    var versions = productOnly ? p.versions.filter(function (v) { return v.product; }) : p.versions;
+    var count = plural(versions.length, "version", "versions");
+    var pages = {};
+    versions.forEach(function (v) { v.pages.forEach(function (url) { pages[url] = true; }); });
+    var label = productOnly
+      ? "In the product: " + count
+      : "Today: " + count + " on " + plural(Object.keys(pages).length, "page", "pages");
+    var items = versions.map(versionItem);
+    var rest = items.slice(VERSIONS_SHOWN);
+    var listId = "versions-" + p.pattern_id;
+    var today = [
+      el("div", { className: "ba-label", text: label }),
+      el("ul", { className: "versions", id: listId }, items)
     ];
-    var rest = p.versions.slice(VERSIONS_SHOWN);
     if (rest.length) {
-      var more = el("button", { className: "linkish", type: "button", text: "Show " + plural(rest.length, "more version", "more versions") });
-      more.addEventListener("click", function () {
-        rest.forEach(function (v) { list.appendChild(versionItem(v)); });
-        more.hidden = true;
+      rest.forEach(function (item) { item.hidden = true; });
+      var all = "Show all " + count;
+      var toggle = el("button", { className: "linkish", type: "button", "aria-expanded": "false",
+        "aria-controls": listId, text: all });
+      toggle.addEventListener("click", function () {
+        var open = toggle.getAttribute("aria-expanded") !== "true";
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.textContent = open ? "Show fewer" : all;
+        rest.forEach(function (item) { item.hidden = !open; });
       });
-      inside.push(more);
+      today.push(toggle);
     }
-    if (p.how_to_use) inside.unshift(el("p", { text: "How to use it: " + p.how_to_use }));
-    var all = el("details", { className: "today" }, [
-      el("summary", { text: "All " + plural(p.variants, "version", "versions") })
-    ].concat(inside));
+    var suggested = [
+      el("div", { className: "ba-label", text: "Suggested string" }),
+      el("div", { className: "version-text", text: p.shared_wording })
+    ];
+    (p.reasons || []).forEach(function (r) {
+      suggested.push(el("p", { className: "why", text:
+        "Don't use " + quoted(r.term) + ", because " + r.reason.replace(/\.+$/, "") + "." }));
+    });
+    if (p.how_to_use) suggested.push(el("p", { className: "why", text: "How to use it: " + p.how_to_use }));
 
     return el("article", { className: "pattern", id: "pattern-" + p.pattern_id }, [
       el("h3", { className: "sr-only", text: p.message }),
-      beforeAfter,
-      el("p", { className: "ask" }, [el("strong", { text: "Question: " }), document.createTextNode(p.question)]),
-      all
+      el("div", { className: "before-after" }, [
+        el("div", { className: "ba-side today" }, today),
+        el("div", { className: "ba-side suggested" }, suggested)
+      ]),
+      el("p", { className: "ask" }, [el("strong", { text: "Question: " }), document.createTextNode(p.question)])
     ]);
   }
+
+  var patternsProduct = document.getElementById("patterns-product");
+  patternsProduct.addEventListener("change", renderPatterns);
 
   function renderPatterns() {
     var list = document.getElementById("pattern-list");
     list.textContent = "";
-    // The most widely repeated message first.
-    var rows = patterns.slice().sort(function (a, b) { return b.pages - a.pages || b.variants - a.variants; });
-    rows.forEach(function (p) { list.appendChild(patternBlock(p)); });
-    document.getElementById("pattern-empty").hidden = patterns.length > 0;
+    var productOnly = patternsProduct.checked;
+    var rows = patterns.filter(function (p) {
+      return !productOnly || p.versions.some(function (v) { return v.product; });
+    }).sort(function (a, b) { return b.pages - a.pages || b.variants - a.variants; });
+    rows.forEach(function (p) { list.appendChild(patternBlock(p, productOnly)); });
+    document.getElementById("pattern-count").textContent = rows.length + " of " + plural(patterns.length, "pattern", "patterns");
+    document.getElementById("pattern-empty").hidden = rows.length > 0;
   }
 
   // App strings (review mode only)
