@@ -339,7 +339,7 @@ def test_a_patterns_card_names_a_pattern(tmp_path: Path) -> None:
 
 def test_check_tab_holds_the_cards_in_a_collapsible_block(tmp_path: Path) -> None:
     html = view.run(make_target(tmp_path), log=lambda _: None).read_text()
-    block = re.search(r'<details class="highlights" id="highlights">.*?</details>', html, re.S)
+    block = re.search(r'<details class="highlights box" id="highlights">.*?</details>', html, re.S)
     assert block, "the cards aren't in a collapsible block"
     assert 'id="headline-cards"' in block[0]
     # The two sections have different names: picked by hand, and the full list.

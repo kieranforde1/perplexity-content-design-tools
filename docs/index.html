@@ -87,7 +87,11 @@
   .prose, .lede, .intro, .notice, .steps, .method { max-width: 70ch; }
   .lede { color: var(--muted); font-size: 18px; margin: 0 0 8px; }
   .notice { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
-  .intro { margin: 0 0 24px; }
+  /* The line under the tabs says what the page is for, so it reads as a standfirst. */
+  .intro {
+    font: 400 20px/1.5 var(--font-serif); color: var(--strong);
+    margin: 8px 0 32px; padding-bottom: 24px; border-bottom: 1px solid var(--line);
+  }
   .sr-only {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
     clip: rect(0 0 0 0); white-space: nowrap;
@@ -143,15 +147,30 @@
     border-radius: 6px; background: var(--bg); color: var(--text); cursor: pointer;
   }
   .secondary:hover { border-color: var(--accent); }
-  .highlights { border: 2px solid var(--accent); border-radius: 8px; margin: 0 0 32px; }
-  .highlights > summary {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; cursor: pointer;
-    padding: 16px 20px; background: var(--chip-bg); border-radius: 6px;
+  /* Highlights and All problems are two boxes built the same way: a shaded head, then a body. */
+  .box { border: 2px solid var(--accent); border-radius: 8px; margin: 0 0 32px; }
+  .box-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+    padding: 16px 20px; background: var(--chip-bg); border-radius: 6px 6px 0 0;
   }
-  .highlights[open] > summary { border-radius: 6px 6px 0 0; }
-  .summary-title { font: 600 21px/1.35 var(--font-serif); color: var(--strong); }
-  .summary-sub { color: var(--muted); font-size: 14px; }
-  .highlights > .cards { padding: 20px; }
+  .box-head h3 { margin: 0; border: 0; padding: 0; }
+  .box-sub { color: var(--muted); font-size: 14px; }
+  .box-body { padding: 20px; }
+  .box-body > :last-child { margin-bottom: 0; }
+  /* Highlights opens and closes: the head is a button-like row with a chevron and a word. */
+  .highlights > summary { cursor: pointer; list-style: none; align-items: center; }
+  .highlights > summary::-webkit-details-marker { display: none; }
+  .highlights:not([open]) > summary { border-radius: 6px; }
+  .highlights > summary:hover { background: var(--line); }
+  .box-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--link); font-size: 15px; }
+  .box-toggle::before { content: "Show"; }
+  .highlights[open] .box-toggle::before { content: "Hide"; }
+  .box-toggle::after {
+    content: ""; width: 9px; height: 9px; margin-top: -4px;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg); transition: transform 0.15s;
+  }
+  .highlights[open] .box-toggle::after { transform: rotate(-135deg); margin-top: 4px; }
   .footnote { color: var(--muted); font-size: 14px; margin-top: 48px; }
 
   /* About */
@@ -293,9 +312,7 @@
   .banner { background: var(--chip-bg); color: var(--text); border-bottom: 1px solid var(--line); font-size: 14px; padding: 8px 16px; text-align: center; }
 
   /* Check: summary tiles, then one table. A row opens to show its strings. */
-  .found { margin: 0 0 24px; }
-  .found h3 { margin: 0 0 4px; }
-  .found p { margin: 0 0 12px; color: var(--muted); }
+  .found .tiles { margin-bottom: 20px; }
   .tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
   .tile { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; padding: 12px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
   .tile:hover { border-color: var(--accent); }
@@ -407,34 +424,38 @@
   <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
     <h2 class="sr-only">Check</h2>
     <p class="intro">The check tests every public string against the glossary. Highlights are the inconsistencies I picked out by hand. All problems is the full list, by term.</p>
-    <details class="highlights" id="highlights">
-      <summary><span class="summary-title">Highlights</span><span class="summary-sub" id="highlights-sub">Inconsistencies picked out by hand</span></summary>
-      <div class="cards" id="headline-cards"></div>
+    <details class="highlights box" id="highlights">
+      <summary class="box-head"><h3>Highlights</h3><span class="box-sub" id="highlights-sub">Inconsistencies picked out by hand</span><span class="box-toggle" aria-hidden="true"></span></summary>
+      <div class="box-body"><div class="cards" id="headline-cards"></div></div>
     </details>
-    <section class="found" aria-labelledby="found-heading">
-      <h3 id="found-heading">All problems</h3>
-      <p id="found-line"></p>
-      <div class="tiles" id="rule-tiles"></div>
+    <section class="found box" aria-labelledby="found-heading">
+      <div class="box-head">
+        <h3 id="found-heading">All problems</h3>
+        <span class="box-sub" id="found-line"></span>
+      </div>
+      <div class="box-body">
+        <div class="tiles" id="rule-tiles"></div>
+      <div class="controls">
+        <label for="rule-search" class="sr-only">Search terms</label>
+        <input type="search" id="rule-search" placeholder="Search terms">
+        <label for="rule-category" class="sr-only">Kind of problem</label>
+        <select id="rule-category"><option value="">All kinds of problem</option></select>
+        <label for="rule-surface" class="sr-only">Where</label>
+        <select id="rule-surface"><option value="">Everywhere</option></select>
+        <span class="count" id="rule-count" aria-live="polite"></span>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Terms to review">
+        <table class="check-table">
+          <thead><tr>
+            <th scope="col">Term</th><th scope="col">Kind of problem</th>
+            <th scope="col">What to do</th><th scope="col">Where</th><th scope="col">Strings</th>
+          </tr></thead>
+          <tbody id="rule-list"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="rule-empty" hidden>No terms match.</p>
+      </div>
     </section>
-    <div class="controls">
-      <label for="rule-search" class="sr-only">Search terms</label>
-      <input type="search" id="rule-search" placeholder="Search terms">
-      <label for="rule-category" class="sr-only">Kind of problem</label>
-      <select id="rule-category"><option value="">All kinds of problem</option></select>
-      <label for="rule-surface" class="sr-only">Where</label>
-      <select id="rule-surface"><option value="">Everywhere</option></select>
-      <span class="count" id="rule-count" aria-live="polite"></span>
-    </div>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Terms to review">
-      <table class="check-table">
-        <thead><tr>
-          <th scope="col">Term</th><th scope="col">Kind of problem</th>
-          <th scope="col">What to do</th><th scope="col">Where</th><th scope="col">Strings</th>
-        </tr></thead>
-        <tbody id="rule-list"></tbody>
-      </table>
-    </div>
-    <p class="empty" id="rule-empty" hidden>No terms match.</p>
   </section>
 
   <section role="tabpanel" id="panel-patterns" aria-labelledby="tab-patterns" hidden>
@@ -1769,7 +1790,7 @@ if (typeof module !== "undefined" && module.exports) {
   });
   if (data.overview) {
     document.getElementById("found-line").textContent = plural(data.overview.term_strings, "string has", "strings have") +
-      " a problem. Pick a kind or search to narrow the table.";
+      " a problem";
   }
 
   function renderRules() {

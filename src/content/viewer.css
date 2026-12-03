@@ -78,7 +78,11 @@
   .prose, .lede, .intro, .notice, .steps, .method { max-width: 70ch; }
   .lede { color: var(--muted); font-size: 18px; margin: 0 0 8px; }
   .notice { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
-  .intro { margin: 0 0 24px; }
+  /* The line under the tabs says what the page is for, so it reads as a standfirst. */
+  .intro {
+    font: 400 20px/1.5 var(--font-serif); color: var(--strong);
+    margin: 8px 0 32px; padding-bottom: 24px; border-bottom: 1px solid var(--line);
+  }
   .sr-only {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
     clip: rect(0 0 0 0); white-space: nowrap;
@@ -134,15 +138,30 @@
     border-radius: 6px; background: var(--bg); color: var(--text); cursor: pointer;
   }
   .secondary:hover { border-color: var(--accent); }
-  .highlights { border: 2px solid var(--accent); border-radius: 8px; margin: 0 0 32px; }
-  .highlights > summary {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; cursor: pointer;
-    padding: 16px 20px; background: var(--chip-bg); border-radius: 6px;
+  /* Highlights and All problems are two boxes built the same way: a shaded head, then a body. */
+  .box { border: 2px solid var(--accent); border-radius: 8px; margin: 0 0 32px; }
+  .box-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+    padding: 16px 20px; background: var(--chip-bg); border-radius: 6px 6px 0 0;
   }
-  .highlights[open] > summary { border-radius: 6px 6px 0 0; }
-  .summary-title { font: 600 21px/1.35 var(--font-serif); color: var(--strong); }
-  .summary-sub { color: var(--muted); font-size: 14px; }
-  .highlights > .cards { padding: 20px; }
+  .box-head h3 { margin: 0; border: 0; padding: 0; }
+  .box-sub { color: var(--muted); font-size: 14px; }
+  .box-body { padding: 20px; }
+  .box-body > :last-child { margin-bottom: 0; }
+  /* Highlights opens and closes: the head is a button-like row with a chevron and a word. */
+  .highlights > summary { cursor: pointer; list-style: none; align-items: center; }
+  .highlights > summary::-webkit-details-marker { display: none; }
+  .highlights:not([open]) > summary { border-radius: 6px; }
+  .highlights > summary:hover { background: var(--line); }
+  .box-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--link); font-size: 15px; }
+  .box-toggle::before { content: "Show"; }
+  .highlights[open] .box-toggle::before { content: "Hide"; }
+  .box-toggle::after {
+    content: ""; width: 9px; height: 9px; margin-top: -4px;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg); transition: transform 0.15s;
+  }
+  .highlights[open] .box-toggle::after { transform: rotate(-135deg); margin-top: 4px; }
   .footnote { color: var(--muted); font-size: 14px; margin-top: 48px; }
 
   /* About */
@@ -284,9 +303,7 @@
   .banner { background: var(--chip-bg); color: var(--text); border-bottom: 1px solid var(--line); font-size: 14px; padding: 8px 16px; text-align: center; }
 
   /* Check: summary tiles, then one table. A row opens to show its strings. */
-  .found { margin: 0 0 24px; }
-  .found h3 { margin: 0 0 4px; }
-  .found p { margin: 0 0 12px; color: var(--muted); }
+  .found .tiles { margin-bottom: 20px; }
   .tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
   .tile { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; padding: 12px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
   .tile:hover { border-color: var(--accent); }

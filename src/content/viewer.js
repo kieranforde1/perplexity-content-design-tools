@@ -709,7 +709,7 @@
   });
   if (data.overview) {
     document.getElementById("found-line").textContent = plural(data.overview.term_strings, "string has", "strings have") +
-      " a problem. Pick a kind or search to narrow the table.";
+      " a problem";
   }
 
   function renderRules() {

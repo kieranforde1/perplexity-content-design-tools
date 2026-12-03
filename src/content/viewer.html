@@ -57,34 +57,38 @@ __VIEWER_CSS__
   <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
     <h2 class="sr-only">Check</h2>
     <p class="intro">The check tests every public string against the glossary. Highlights are the inconsistencies I picked out by hand. All problems is the full list, by term.</p>
-    <details class="highlights" id="highlights">
-      <summary><span class="summary-title">Highlights</span><span class="summary-sub" id="highlights-sub">Inconsistencies picked out by hand</span></summary>
-      <div class="cards" id="headline-cards"></div>
+    <details class="highlights box" id="highlights">
+      <summary class="box-head"><h3>Highlights</h3><span class="box-sub" id="highlights-sub">Inconsistencies picked out by hand</span><span class="box-toggle" aria-hidden="true"></span></summary>
+      <div class="box-body"><div class="cards" id="headline-cards"></div></div>
     </details>
-    <section class="found" aria-labelledby="found-heading">
-      <h3 id="found-heading">All problems</h3>
-      <p id="found-line"></p>
-      <div class="tiles" id="rule-tiles"></div>
+    <section class="found box" aria-labelledby="found-heading">
+      <div class="box-head">
+        <h3 id="found-heading">All problems</h3>
+        <span class="box-sub" id="found-line"></span>
+      </div>
+      <div class="box-body">
+        <div class="tiles" id="rule-tiles"></div>
+      <div class="controls">
+        <label for="rule-search" class="sr-only">Search terms</label>
+        <input type="search" id="rule-search" placeholder="Search terms">
+        <label for="rule-category" class="sr-only">Kind of problem</label>
+        <select id="rule-category"><option value="">All kinds of problem</option></select>
+        <label for="rule-surface" class="sr-only">Where</label>
+        <select id="rule-surface"><option value="">Everywhere</option></select>
+        <span class="count" id="rule-count" aria-live="polite"></span>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Terms to review">
+        <table class="check-table">
+          <thead><tr>
+            <th scope="col">Term</th><th scope="col">Kind of problem</th>
+            <th scope="col">What to do</th><th scope="col">Where</th><th scope="col">Strings</th>
+          </tr></thead>
+          <tbody id="rule-list"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="rule-empty" hidden>No terms match.</p>
+      </div>
     </section>
-    <div class="controls">
-      <label for="rule-search" class="sr-only">Search terms</label>
-      <input type="search" id="rule-search" placeholder="Search terms">
-      <label for="rule-category" class="sr-only">Kind of problem</label>
-      <select id="rule-category"><option value="">All kinds of problem</option></select>
-      <label for="rule-surface" class="sr-only">Where</label>
-      <select id="rule-surface"><option value="">Everywhere</option></select>
-      <span class="count" id="rule-count" aria-live="polite"></span>
-    </div>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Terms to review">
-      <table class="check-table">
-        <thead><tr>
-          <th scope="col">Term</th><th scope="col">Kind of problem</th>
-          <th scope="col">What to do</th><th scope="col">Where</th><th scope="col">Strings</th>
-        </tr></thead>
-        <tbody id="rule-list"></tbody>
-      </table>
-    </div>
-    <p class="empty" id="rule-empty" hidden>No terms match.</p>
   </section>
 
   <section role="tabpanel" id="panel-patterns" aria-labelledby="tab-patterns" hidden>
