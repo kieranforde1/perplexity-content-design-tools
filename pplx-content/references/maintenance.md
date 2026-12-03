@@ -45,7 +45,7 @@ pplx-content/
     critique.md          sentences for pointing out a problem
     output.md            what to return
     maintenance.md       this file
-    glossary.csv         102 settled terms, words to avoid and retired names
+    glossary.csv         101 settled terms, words to avoid and retired names
     exceptions.csv       phrases that contain a term but name something else
     patterns.csv         11 patterns, each with a string to reuse
   scripts/

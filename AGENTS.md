@@ -271,6 +271,11 @@ Each of these came from the owner. Don't undo one without asking, and update the
   and short labels use mono. Headings and page intros are in the text color, and turquoise
   marks links, the active tab, suggested strings and edges. This follows the brand page's
   type roles without its typefaces, which are internal.
+- **Glossary tightened (2026-12-03).** Sources that didn't support their definitions were
+  replaced. Words to avoid that were defined only as another name for a term have no
+  definition, because the replacement and reason say it. Retired names say what happened.
+  `Comet browser` and `Incognito mode` stay as accepted descriptions. `AI-powered` was
+  removed, with its one finding.
 - **Patterns read as before and after (2026-12-01).** Each pattern lists today's
   versions, the one on the most pages first, each with its pages, then the suggested
   string. In a version, the words the suggested string doesn't use are underlined,

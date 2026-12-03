@@ -107,7 +107,7 @@ Controls have 6px corners. Cards, tiles and table boxes have 8px corners. Chips 
 
 Built from Perplexity's public text by `content skill`, unofficially. It covers terms and shared strings. Tone of voice and brand expression belong to the Brand Hub.
 
-- **Terminology:** Use the glossary's term for every product, feature, plan, role and setting. 102 terms are settled in `pplx-content/references/glossary.csv`. Pick one word per concept and keep it.
+- **Terminology:** Use the glossary's term for every product, feature, plan, role and setting. 101 terms are settled in `pplx-content/references/glossary.csv`. Pick one word per concept and keep it.
 - **Retired names:** Write the current name.
   - Use "Agent API", not "Sonar"
   - Use "Choose sources", not "Focus"
@@ -129,7 +129,7 @@ Built from Perplexity's public text by `content skill`, unofficially. It covers 
   - Use "complete" or "full", not "comprehensive"
   - Use "Free plan", not "Free (Standard) plan" or "free Standard tier"
   - Use "gaps" or "can't see", not "blind"
-  - Use "main switch" or "main toggle", not "master"
+  - Use "main switch", not "master"
   - Use "organization admin", not "Enterprise admin", "Enterprise administrator", "org admin" or "organization administrator"
   - Use "organization analytics API key", not "Analytics API key"
   - Use "quick check", not "sanity check"
