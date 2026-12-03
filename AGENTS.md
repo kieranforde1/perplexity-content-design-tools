@@ -219,6 +219,17 @@ Each of these came from the owner. Don't undo one without asking, and update the
   repeated message comes first. The suggested strings were cut to one or two short sentences.
   `plan-one-liners` is one line, for Perplexity Pro. `enterprise-data-protection` still joins two
   messages and waits for the full cache to be split.
+- **The Terms table (2026-12-03).** The first column is "Flagged": the words found, so a
+  capitalization row is named by the wrong forms and its fix names the right one. Forms of
+  one verb, and words with the same replacement, share a row. A suggested fix keeps the
+  form of the flagged word (plural, "-s" verb, a leading company name). The page has no
+  subhead, which replaces the entry below.
+- **Fast Search (2026-12-03).** "Fast Search" is a current search type. Only the code value
+  `fast-search` is retired, and its replacement is `fast`. All 35 strings the check had
+  listed were Fast Search, so the finding was removed and "fast search" is an exception.
+  `preset` now has the replacement "effort level". The findings for `Comet Browser`, `File
+  Uploads` and `File Connectors` were removed too: they were left from older spellings and
+  read backwards. They come back the right way round when the check can run on a full cache.
 - **No cards (2026-12-03).** The Highlights box and its cards were removed from the viewer,
   because readers couldn't tell which were terms and which were patterns. Every problem is
   already on the Terms or Patterns tab. `headlines.csv` stays in the repo, unused. This

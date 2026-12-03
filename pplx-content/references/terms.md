@@ -7,10 +7,10 @@
 | Retired name | Current name |
 | --- | --- |
 | Azure AD | Microsoft Entra ID |
-| fast-search | fast (effort level) |
+| fast-search | fast |
 | Focus | Choose sources |
 | OneDrive connector | Microsoft 365 connector |
-| preset | effort |
+| preset | effort level |
 | seat-tier caps | usage limits |
 | SharePoint connector | Microsoft 365 connector |
 | Sonar | Agent API |

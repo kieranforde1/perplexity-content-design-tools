@@ -37,7 +37,7 @@ PARTS = {
     "__VIEWER_JS__": HERE / "viewer.js",
     "__CHECK_TEXT_JS__": HERE / "viewer_check.js",
 }
-# The company name is written into the title and lede at build time, so a reader that
+# The company name is written into the title at build time, so a reader that
 # doesn't run scripts, such as a link preview, still sees what the page is.
 COMPANY = "__COMPANY__"
 
@@ -144,6 +144,42 @@ def rule_kind(source: str, entry: dict[str, str] | None) -> str:
     return "retired" if entry["status"] == "deprecated" else "replace"
 
 
+# Words to avoid whose forms are separate glossary rows: "enable", "Enabled", "enabling".
+VERBS = ("enable", "disable", "kill", "leverage")
+
+
+def family(entry: dict[str, str]) -> str:
+    """The verb a term is a form of, or ''."""
+    term = entry["term"].lower()
+    for verb in VERBS:
+        stem = verb.removesuffix("e")
+        if term in (verb, verb + "s", stem + "ed", stem + "ing"):
+            return verb
+    return ""
+
+
+def row_groups(
+    by_rule: dict[str, list[dict[str, str]]], entries: dict[str, dict[str, str]]
+) -> list[list[str]]:
+    """Which standards share a row on the Terms tab. Words with the same status go
+    together when they're forms of one verb, or have the same replacement. Each group
+    lists the standard with the most strings first."""
+    groups: dict[str, list[str]] = {}
+    for standard_id in by_rule:
+        source, _, name = standard_id.partition(":")
+        entry = entries.get(name) if source == "glossary" else None
+        key = standard_id
+        if entry and entry["status"] != "use" and entry["use_instead"].strip():
+            same = family(entry) or entry["use_instead"].strip().lower()
+            key = f"{entry['status']}:{same}"
+        groups.setdefault(key, []).append(standard_id)
+
+    def size(standard_id: str) -> int:
+        return len({i for f in by_rule[standard_id] for i in f["string_ids"].split()})
+
+    return [sorted(g, key=lambda s: (-size(s), s.lower())) for g in groups.values()]
+
+
 def check_rules(
     findings: list[dict[str, str]],
     glossary_rows: list[dict[str, str]],
@@ -165,9 +201,16 @@ def check_rules(
         by_rule.setdefault(f["standard_id"], []).append(f)
     entries = {g["term"]: g for g in glossary_rows}
     ranked: list[tuple[tuple[int, int, str], dict[str, object]]] = []
-    for standard_id, group in by_rule.items():
+    for standards in row_groups(by_rule, entries):
+        standard_id = standards[0]
+        group = [f for s in standards for f in by_rule[s]]
         source, _, name = standard_id.partition(":")
         entry = entries.get(name) if source == "glossary" else None
+        members = [
+            entries[n] for n in (s.partition(":")[2] for s in standards) if n in entries
+        ] if source == "glossary" else []
+        if members:
+            name = ", ".join(m["term"] for m in members)
         kind = rule_kind(source, entry)
         categories = [c for c in READING_ORDER if any(f["category"] == c for f in group)]
         ids = list(dict.fromkeys(i for f in group for i in f["string_ids"].split()))
@@ -180,8 +223,13 @@ def check_rules(
         for string_id in ids:
             s = by_id.get(string_id)
             if s and s.excerpt:
-                phrases = (other_things or {}).get(entry["term"], ()) if entry else ()
-                spans = check.marks(entry, s.excerpt, s.kind, company, phrases) if entry else []
+                spans = [
+                    span
+                    for m in members
+                    for span in check.marks(
+                        m, s.excerpt, s.kind, company, (other_things or {}).get(m["term"], ())
+                    )
+                ]
                 # An excerpt stops at 20 words, so the words that break a glossary rule
                 # can fall past its end. Strings that show them go first.
                 (marked if spans or not entry else unmarked).append({
@@ -197,6 +245,14 @@ def check_rules(
             "standard_id": standard_id,
             "kind": kind,
             "term": name,
+            "members": [
+                {
+                    "term": m["term"],
+                    "use_instead": m["use_instead"].strip(),
+                    "reason": (m.get("reason") or "").strip(),
+                }
+                for m in members
+            ],
             "use_instead": entry["use_instead"].strip() if entry else "",
             "reason": (entry.get("reason") or "").strip() if entry else "",
             "message": (messages or {}).get(name, "") if source == "pattern" else "",

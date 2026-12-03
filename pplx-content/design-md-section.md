@@ -6,8 +6,8 @@ Built from Perplexity's public text by `content skill`, unofficially. It covers 
 - **Retired names:** Write the current name.
   - Use "Agent API", not "Sonar"
   - Use "Choose sources", not "Focus"
-  - Use "effort", not "preset"
-  - Use "fast (effort level)", not "fast-search"
+  - Use "effort level", not "preset"
+  - Use "fast", not "fast-search"
   - Use "Microsoft 365 connector", not "OneDrive connector" or "SharePoint connector"
   - Use "Microsoft Entra ID", not "Azure AD"
   - Use "Project", not "Space"

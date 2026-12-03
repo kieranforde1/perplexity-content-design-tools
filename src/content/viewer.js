@@ -529,19 +529,47 @@
     if (words.length < 3) return words.join(" or ");
     return words.slice(0, -1).join(", ") + ", or " + words[words.length - 1];
   }
+  // True where the word before a flagged word is the first word of a two-word option, as in
+  // "effort presets" with "effort level" to use. Only the second word is swapped in.
+  function wordBefore(parts, i) {
+    var left = /(\S+)\s+$/.exec(parts.slice(0, i).map(function (p) { return p[0]; }).join(""));
+    return left ? left[1].toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "") : "";
+  }
+
+  // The options for one flagged word, in its form: plural, "-s" verb, or a capital where it
+  // starts the string or a sentence.
+  function fitted(parts, i, member) {
+    var form = parts[i][0];
+    var before = parts.slice(0, i).map(function (p) { return p[0]; }).join("");
+    var starts = !before.trim() || /[.!?]\s+$/.test(before);
+    return optionsOf(member).map(function (option) {
+      var out = agree(form, member.term, option, company);
+      return starts && /^[A-Z]/.test(form) ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+    });
+  }
+
   function optionsOf(r) {
     return (r.use_instead || "").split(",").map(function (o) { return o.trim(); }).filter(Boolean);
   }
 
   // What to do about a term or pattern, in a few words.
   function ruleAction(r) {
-    var options = optionsOf(r);
     if (r.kind === "pattern") return "Use the suggested string (see Patterns)";
-    if (r.kind === "write") {
-      return "Write " + quoted(r.term) + (r.forms.length ? ", not " + listOf(r.forms.map(quoted)) : "");
-    }
+    if (r.kind === "write") return "Change to " + quoted(r.term);
+    var options = [];
+    (r.members && r.members.length ? r.members : [r]).forEach(function (m) {
+      optionsOf(m).forEach(function (o) { if (options.indexOf(o) === -1) options.push(o); });
+    });
     if (options.length) return "Replace with " + listOf(options.map(quoted));
     return "Reword without " + quoted(r.term);
+  }
+
+  // What the row is called: the words that were flagged. A term to use is flagged for the
+  // other ways it's written, so those are the name.
+  function ruleName(r) {
+    if (r.kind === "pattern") return r.message || r.term;
+    if (r.kind === "write" && r.forms.length) return r.forms.join(", ");
+    return r.term;
   }
 
   // True where the word before or after a flagged word is already the replacement, as in
@@ -561,15 +589,13 @@
     });
   }
 
-  // The tooltip on a flagged word says the same as the script's message.
-  function flagTip(r, form, repeats) {
-    if (r.kind === "write") return "Write " + quoted(r.term) + ".";
-    var options = repeats ? [] : optionsOf(r);
-    var fix = options.length
-      ? "Use " + options.map(quoted).join(" or ") + " instead."
-      : "Reword without " + quoted(r.term) + ".";
-    var why = (r.reason || "").trim().replace(/\.+$/, "");
-    return "Don't use " + quoted(form) + (why ? ", because " + why : "") + ". " + fix;
+  // The tooltip on a flagged word says why, then what to write.
+  function flagTip(r, parts, i) {
+    var form = parts[i][0];
+    if (r.kind === "write") return "Write " + quoted(agree(form, r.term, r.term, company)) + ".";
+    var member = memberFor(r, form, company);
+    var why = (member.reason || "").trim().replace(/\.+$/, "");
+    return "Don't use " + quoted(form) + (why ? ", because " + why : "") + ". " + fixFor(r, parts, i) + ".";
   }
 
   // Text in parts, as the build cut it, with the marked parts in <mark>.
@@ -585,7 +611,7 @@
       if (!part[1]) return document.createTextNode(part[0]);
       return el("mark", { className: "flag", tabindex: "0" }, [
         document.createTextNode(part[0]),
-        el("span", { className: "tip", text: flagTip(r, part[0], repeatsNeighbor(parts, i, r)) })
+        el("span", { className: "tip", text: flagTip(r, parts, i) })
       ]);
     });
   }
@@ -593,9 +619,20 @@
   var STRINGS_SHOWN = 5;
 
   // The change for one flagged word, said in words: what is written now, and what to write.
-  function fixFor(r, form, repeats) {
-    if (r.kind === "write") return "Change " + quoted(form) + " to " + quoted(r.term);
-    var options = repeats ? [] : optionsOf(r);
+  function fixFor(r, parts, i) {
+    var form = parts[i][0];
+    if (r.kind === "write") {
+      return "Change " + quoted(form) + " to " + quoted(agree(form, r.term, r.term, company));
+    }
+    var member = memberFor(r, form, company);
+    var options = fitted(parts, i, member);
+    if (options.length && repeatsNeighbor(parts, i, member)) {
+      var split = options[0].split(" ");
+      if (split.length > 1 && wordBefore(parts, i) === split[0].toLowerCase()) {
+        return "Change " + quoted(form) + " to " + quoted(split.slice(1).join(" "));
+      }
+      options = [];
+    }
     if (options.length) return "Change " + quoted(form) + " to " + listOf(options.map(quoted));
     return "Reword without " + quoted(form);
   }
@@ -605,7 +642,7 @@
     var fixes = [];
     s.parts.forEach(function (part, i) {
       if (!part[1]) return;
-      var fix = fixFor(r, part[0], repeatsNeighbor(s.parts, i, r));
+      var fix = fixFor(r, s.parts, i);
       if (fixes.indexOf(fix) === -1) fixes.push(fix);
     });
     // An excerpt stops at 20 words, so the flagged words can fall past its end.
@@ -661,7 +698,7 @@
     var caret = el("span", { className: "row-caret", "aria-hidden": "true", text: "▸" });
     var toggle = el("button", { className: "row-toggle", type: "button", "aria-expanded": "false", "aria-controls": id }, [
       caret,
-      el("span", { className: "row-name", text: r.kind === "pattern" ? (r.message || r.term) : r.term })
+      el("span", { className: "row-name", text: ruleName(r) })
     ]);
     toggle.addEventListener("click", function () {
       var open = toggle.getAttribute("aria-expanded") !== "true";
@@ -721,7 +758,7 @@
     var rows = rules.filter(function (r) {
       if (category && r.categories.indexOf(category) === -1) return false;
       if (surface && r.surfaces.indexOf(surface) === -1) return false;
-      var haystack = [r.standard_id, r.use_instead, r.reason, r.message, r.wording].concat(r.forms).join(" ").toLowerCase();
+      var haystack = [r.standard_id, r.term, r.use_instead, r.reason, r.message, r.wording].concat(r.forms).join(" ").toLowerCase();
       return !q || haystack.indexOf(q) !== -1;
     });
     rows.forEach(function (r, i) { ruleRows(r, i).forEach(function (tr) { list.appendChild(tr); }); });

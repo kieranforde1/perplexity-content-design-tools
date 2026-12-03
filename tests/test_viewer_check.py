@@ -168,6 +168,43 @@ def test_no_replacement_where_a_neighbor_is_already_the_replacement() -> None:
 
 
 @NODE
+def test_a_suggested_fix_keeps_the_form_of_the_flagged_word() -> None:
+    cases = [
+        ("Spaces", "Space", "Project", "Projects"),
+        ("presets", "preset", "effort level", "effort levels"),
+        ("enables", "enable", "turn on", "turns on"),
+        ("enable", "enable", "lets", "let"),
+        ("enables", "enable", "lets", "lets"),
+        ("Workflow", "Workflows", "Skills", "Skill"),
+        ("API Keys", "API key", "API key", "API keys"),
+        ("Pro searches", "Pro Search", "Pro Search", "Pro Searches"),
+        ("seat tier cap", "seat-tier caps", "usage limits", "usage limit"),
+        ("Focus", "Focus", "Choose sources", "Choose sources"),
+        ("Example API Portals", "API Portal", "API Console", "Example API Consoles"),
+        ("Example enables", "enable", "turn on", "Example turns on"),
+        ("API platform", "Example API Platform", "Example API Platform", "API Platform"),
+    ]
+    script = (
+        "const {agree} = require(process.argv[1]);"
+        "const cases = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
+        "console.log(JSON.stringify(cases.map(c => agree(c[0], c[1], c[2], 'Example'))));"
+    )
+    result = subprocess.run(
+        ["node", "-e", script, str(SRC / "viewer_check.js")],
+        input=json.dumps(cases), capture_output=True, text=True, check=True,
+    )
+    assert json.loads(result.stdout) == [c[3] for c in cases]
+
+
+@NODE
+def test_a_two_word_replacement_is_not_repeated() -> None:
+    entries = [{"term": "preset", "status": "avoid", "use_instead": "effort level"}]
+    expected, got = both_checkers("A higher effort preset.", entries, COMPANY)
+    assert got == expected
+    assert "Reword without 'preset'" in str(expected[0][2])
+
+
+@NODE
 def test_an_exception_phrase_only_matches_whole_words() -> None:
     """"master the" is an exception for "master", but it must not hide "master they"."""
     entries = [{"term": "master", "status": "avoid", "use_instead": "main switch"}]

@@ -32,7 +32,7 @@ def test_viewer_is_offline_and_labeled(tmp_path: Path) -> None:
     out = view.run(target, today=lambda: date(2026, 11, 26), log=lambda _: None)
     html = out.read_text()
     assert out == tmp_path / "viewer" / "example" / "index.html"
-    assert "Tools to build content standards into design systems at " in html
+    assert 'id="lede"' not in html
     # Nothing loads from the web, and no font is bundled.
     assert not re.search(r'<(script|link|img)[^>]+(src|href)="https?://', html)
     assert "@font-face" not in html and "url(" not in html
@@ -95,6 +95,7 @@ def test_glossary_and_rules_are_included(tmp_path: Path) -> None:
     assert data["glossary"] == glossary.read(target.glossary)
     assert data["rules"] == [{
         "standard_id": "glossary:Search API", "kind": "write", "term": "Search API",
+        "members": [{"term": "Search API", "use_instead": "", "reason": ""}],
         "use_instead": "", "reason": "", "message": "", "wording": "", "forms": ["search API"],
         "categories": ["capitalization"], "count": 2, "surfaces": ["docs"],
         # "Search API" is the glossary form, so nothing in this string is marked.
@@ -184,6 +185,29 @@ def test_rules_are_stated_from_the_data_and_sorted_for_reading() -> None:
     assert [p for p, marked in api_key["strings"][0]["parts"] if marked] == [  # type: ignore[index]
         "API Key", "API-key",
     ]
+
+
+def test_forms_of_a_word_share_one_row() -> None:
+    glossary_rows = [
+        {"term": "enable", "status": "avoid", "use_instead": "turn on"},
+        {"term": "Enabled", "status": "avoid", "use_instead": "turned on"},
+        {"term": "org admin", "status": "avoid", "use_instead": "organization admin"},
+        {"term": "Enterprise admin", "status": "avoid", "use_instead": "organization admin"},
+    ]
+    a = string("Enable it. It was enabled.", "https://e.com/a")
+    b = string("Ask the org admin or Enterprise admin.", "https://e.com/b")
+    findings = [
+        finding("glossary:enable", "avoided term", [a.id, "x"]),
+        finding("glossary:Enabled", "avoided term", [a.id]),
+        finding("glossary:org admin", "avoided term", [b.id]),
+        finding("glossary:Enterprise admin", "avoided term", [b.id]),
+    ]
+    rules = view.check_rules(findings, glossary_rows, {}, {s.id: s for s in (a, b)}, "Example")
+    assert [(r["term"], r["count"]) for r in rules] == [
+        ("enable, Enabled", 2), ("Enterprise admin, org admin", 1),
+    ]
+    marked = [p for p, m in rules[0]["strings"][0]["parts"] if m]  # type: ignore[index]
+    assert marked == ["Enable", "enabled"]
 
 
 def test_strings_without_text_are_one_line_with_their_pages() -> None:

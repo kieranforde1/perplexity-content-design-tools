@@ -61,8 +61,8 @@ sanity check,avoid,quick check,it can carry ableist connotations,,recommendation
 blind,avoid,"gaps, can't see",it can carry ableist connotations,,recommendation,
 kill,avoid,"stop, end",it's unnecessarily violent,,recommendation,
 Focus,deprecated,Choose sources,it's a retired name,,published,https://www.perplexity.ai/help-center/en/articles/10352914-what-is-internal-knowledge-search.md
-preset,deprecated,effort,it's a retired name,,published,https://docs.perplexity.ai/docs/resources/changelog.md
-fast-search,deprecated,fast (effort level),it's a retired name,,published,https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/how-to.md
+preset,deprecated,effort level,it's a retired name,"The old name for an effort level in the Agent API. In code, the preset parameter is now effort.",published,https://docs.perplexity.ai/docs/resources/changelog.md
+fast-search,deprecated,fast,it's a retired name,"The old code value for the fast effort level in the Agent API. Fast Search, the Search API search type, is a current name.",published,https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/how-to.md
 SharePoint connector,deprecated,Microsoft 365 connector,it's a retired name,,published,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md
 OneDrive connector,deprecated,Microsoft 365 connector,it's a retired name,,published,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md
 Azure AD,deprecated,Microsoft Entra ID,it's a retired name,,observed,https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive.md

@@ -101,6 +101,19 @@ def test_glossary_proposals_can_be_applied(path: Path) -> None:
 
 
 @pytest.mark.parametrize(
+    "path", sorted(REPO_ROOT.glob("data/*/findings.csv")), ids=lambda p: p.parent.name
+)
+def test_findings_name_terms_as_the_glossary_writes_them(path: Path) -> None:
+    # A finding left over from an older spelling of a term reads backwards on the Terms tab.
+    terms = {r["term"] for r in glossary.read(path.parent / "glossary.csv")}
+    stale = [
+        r["term"] for r in rows(path)
+        if r["standard_id"].startswith("glossary:") and r["term"] not in terms
+    ]
+    assert not stale
+
+
+@pytest.mark.parametrize(
     "path", sorted(REPO_ROOT.glob("data/*/pattern_proposals.csv")), ids=lambda p: p.parent.name
 )
 def test_pattern_files_pass_their_check(path: Path) -> None:
