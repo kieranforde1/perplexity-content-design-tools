@@ -97,12 +97,9 @@ All five steps work. Scoring tone across the product is planned for later. See
 
 Next, in order:
 
-1. **Mark the precision sample.** Run `uv run content review --target perplexity`, open the
-   Precision sample tab and mark each string yes (a real problem) or no (the check is
-   wrong), with a note where the answer isn't obvious. Then run `content sample --score`,
-   rebuild the live page (see "Keep the work safe") and record the score in
-   [EVALS.md](EVALS.md).
-2. **Before the link is shared:** re-check every front-page card in
+1. **Split the `enterprise-data-protection` pattern**, which joins two messages. It needs the full cache.
+2. **Catch lowercase hyphenated words to avoid**, such as "auto top-up", which the check skips as code IDs.
+3. **Before the link is shared:** re-check every front-page card in
    `data/perplexity/headlines.csv` against the data.
 
 Questions only the Perplexity team can answer, shown in the viewer:
@@ -111,8 +108,8 @@ Questions only the Perplexity team can answer, shown in the viewer:
 - Is the free Pro Search limit five a day or three?
 - Is "Ask thread" a deliberate name?
 
-[EVALS.md](EVALS.md) has the evals, which test whether the tools give right answers. The
-first, how often the check is right, is ready to score. Three more are planned.
+[EVALS.md](EVALS.md) has four evals, which test whether the tools give right answers, with
+each one's results and limits.
 
 ## Run it
 
@@ -142,9 +139,9 @@ table from those pages. `terms` writes `data/<target>/terms.csv` for review and
 nothing is dropped silently.
 
 On a fresh clone, run `fetch` and `extract` before `terms`. The viewer also works from
-the committed data alone. Its Overview page explains the method and leads with the cards
-in `data/<target>/headlines.csv`, which a person writes. The first four rows are shown
-first.
+the committed data alone. Its Overview page explains the method. The Check tab leads with
+the cards in `data/<target>/headlines.csv`, which a person writes, and shows the first two
+until "Show all" is pressed.
 
 ### Review terms and add app strings
 

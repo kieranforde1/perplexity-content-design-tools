@@ -349,6 +349,13 @@ def test_check_tab_shows_two_cards_and_the_rest_behind_a_button(tmp_path: Path) 
     assert ">Highlights</h3>" in html and ">All problems</h3>" in html
 
 
+def test_a_pattern_card_keeps_every_pattern_on_the_tab(tmp_path: Path) -> None:
+    html = view.run(make_target(tmp_path), log=lambda _: None).read_text()
+    assert 'id="pattern-filter"' not in html
+    # The card scrolls to its pattern and outlines it.
+    assert 'block.classList.add("opened")' in html and "block.scrollIntoView()" in html
+
+
 PATTERN = {
     "pattern_id": "search-api-intro", "message": "Say what the Search API does.",
     "shared_wording": "Use the Search API to [task].", "basis": "recommendation",

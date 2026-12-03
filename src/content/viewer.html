@@ -34,6 +34,7 @@ __VIEWER_CSS__
   </div>
 
   <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+    <p class="intro">I made these tools to show how I'd keep __COMPANY__'s product language consistent.</p>
     <h2>How it works</h2>
     <ol class="steps" id="steps"></ol>
     <p class="method">This is just a proof of concept, based on limited content and some big
@@ -56,7 +57,6 @@ __VIEWER_CSS__
 
   <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
     <h2 class="sr-only">Check</h2>
-    <p class="intro">The check tests every public string against the glossary. Highlights are the inconsistencies I picked out by hand. All problems is the full list, by term.</p>
     <p class="intro">These are terms that need to be reviewed. They could be words to avoid, retired names, or terms with capitalization or spelling issues.</p>
     <section class="highlights box" id="highlights" aria-labelledby="highlights-heading">
       <div class="box-head">
@@ -102,17 +102,13 @@ __VIEWER_CSS__
   <section role="tabpanel" id="panel-patterns" aria-labelledby="tab-patterns" hidden>
     <h2 class="sr-only">Patterns</h2>
     <p class="intro">Some messages appear on many pages using different words. Using patterns to consistently explain things builds trust and improves usability.</p>
-    <div class="filter-note" id="pattern-filter" hidden>
-      <span class="count" id="pattern-count"></span>
-      <button class="linkish" type="button" id="pattern-clear"></button>
-    </div>
     <div class="patterns" id="pattern-list"></div>
     <p class="empty" id="pattern-empty" hidden>No patterns yet.</p>
   </section>
 
   <section role="tabpanel" id="panel-glossary" aria-labelledby="tab-glossary" hidden>
     <h2 class="sr-only">Glossary</h2>
-    <p class="intro">A list of the important terms used across Perplexity content, with assumed definitions and replacements. This is what the tool and skills check against.</p>
+    <p class="intro">A list of the important terms used across Perplexity content, with assumed definitions and replacements. This is what the tool and the skill check against.</p>
     <div class="controls">
       <label for="glossary-search" class="sr-only">Search the glossary</label>
       <input type="search" id="glossary-search" placeholder="Search terms or definitions">
@@ -141,7 +137,7 @@ __VIEWER_CSS__
 
   <section role="tabpanel" id="panel-evals" aria-labelledby="tab-evals" hidden>
     <h2 class="sr-only">Evals</h2>
-    <p class="intro">Four tests of the tools, run on 2 December 2026. Each one says what was asked,
+    <p class="intro">Four tests of the tools, run on December 2, 2026. Each one says what was asked,
       what came back and what the test can't show.</p>
     <div class="evals">
       <article class="eval">
@@ -257,7 +253,7 @@ plainer and pairs with 'turn off'. Use 'turn on' or 'lets' instead.</pre>
 
       <h3>What happened</h3>
       <p>This is outside-in work, so I can't say what the company shipped. What I can show is the measured result: the check is right on
-        93 of 101 flagged strings, finds 126 of 135 planted problems, and a writer using the skill had no problems in 20 of 20 answers
+        93 of 101 flagged strings and finds 126 of 135 planted problems. With the skill, 20 of 20 answers Claude wrote had no problems,
         against 16 of 20 without it. See the Evals tab for the limits of each number.</p>
 
       <h3>What I did and what I'd ask the team</h3>

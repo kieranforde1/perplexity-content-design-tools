@@ -224,6 +224,12 @@ Each of these came from the owner. Don't undo one without asking, and update the
   repeated message comes first. The suggested strings were cut to one or two short sentences.
   `plan-one-liners` is one line, for Perplexity Pro. `enterprise-data-protection` still joins two
   messages and waits for the full cache to be split.
+- **Cards and patterns (2026-12-03).** The Patterns tab always shows every pattern. A
+  pattern card on the Check tab scrolls to its pattern, outlines it and opens its versions.
+  The question is labeled "Question:". The plan card is now "Plans are described differently
+  from page to page", and the API card says the two names are used interchangeably. The
+  Overview has a standfirst above "How it works", and its Skills step says the skill's
+  script catches term problems only.
 - **The findings cards live on the Check tab (2026-12-02).** The overview is how it works and the
   test box. The cards sit in a "Highlights" box that shows two, with the rest behind "Show all", above "All problems" (the tiles and terms table), and a card
   scrolls to its rows. This replaces "What the check found" on the overview.

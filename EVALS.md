@@ -4,11 +4,9 @@ How we test whether the tools give right answers, as opposed to whether the code
 (that's `tests/`). Each eval has a plan and a results section. Results are filled in only
 when the eval has been run, with the date.
 
-Not every eval is built. The status line under each heading says which are.
-
 ## 1. Precision of the check
 
-Status: run on 2026-12-02. The fixes below are not made yet.
+Status: run on 2026-12-02. The pattern strings were shortened afterwards. The split and the capitalization questions are open.
 
 **Question.** When `content check` flags a string, is it a real problem?
 

@@ -742,12 +742,6 @@
   }
 
   // Patterns
-  var patternFilter = null;
-  document.getElementById("pattern-clear").addEventListener("click", function () {
-    patternFilter = null;
-    renderPatterns();
-  });
-
   // One version of the message as it's written today, with the pages that use it.
   function versionItem(v) {
     var text = v.parts.length
@@ -808,10 +802,10 @@
       el("summary", { text: "All " + plural(p.variants, "version", "versions") })
     ].concat(inside));
 
-    return el("article", { className: "pattern", id: "pattern-" + p.pattern_id }, [
+    return el("article", { className: "pattern", id: "pattern-" + p.pattern_id, tabindex: "-1" }, [
       el("h3", { className: "sr-only", text: p.message }),
       beforeAfter,
-      el("p", { className: "ask" }, [el("strong", { text: "Question for the team. " }), document.createTextNode(p.question)]),
+      el("p", { className: "ask" }, [el("strong", { text: "Question: " }), document.createTextNode(p.question)]),
       all
     ]);
   }
@@ -820,19 +814,21 @@
     var list = document.getElementById("pattern-list");
     list.textContent = "";
     // The most widely repeated message first.
-    var rows = patterns.filter(function (p) { return !patternFilter || p.pattern_id === patternFilter; })
-      .sort(function (a, b) { return b.pages - a.pages || b.variants - a.variants; });
+    var rows = patterns.slice().sort(function (a, b) { return b.pages - a.pages || b.variants - a.variants; });
     rows.forEach(function (p) { list.appendChild(patternBlock(p)); });
     document.getElementById("pattern-empty").hidden = patterns.length > 0;
-    document.getElementById("pattern-filter").hidden = !patternFilter;
-    document.getElementById("pattern-count").textContent = "Showing 1 of " + plural(patterns.length, "pattern", "patterns") + ".";
-    document.getElementById("pattern-clear").textContent = "Show all";
   }
 
+  // Every pattern stays on the tab. The one asked for is outlined and scrolled to.
   function openPattern(id) {
-    patternFilter = id;
     renderPatterns();
     selectTab(document.getElementById("tab-patterns"));
+    var block = document.getElementById("pattern-" + id);
+    if (!block) return;
+    block.classList.add("opened");
+    block.querySelector("details.today").open = true;
+    block.focus({ preventScroll: true });
+    block.scrollIntoView();
   }
 
   // App strings (review mode only)
@@ -1020,17 +1016,17 @@
         "sentences, headings, API parameters, buttons, and so on."),
       step("Define.", "I built a glossary of the major terms used across Perplexity content, and took some " +
         "informed guesses at their definitions, retired names, and a list of words to avoid."),
-      step("Check.", "I built checks that compare strings with the glossary. " +
+      step("Check.", "I built checks that compare strings with the glossary and the patterns. " +
         plural(o.breaking_strings, "string has", "strings have") + " at least one problem, like using a word to avoid, " +
         "using a retired name, or using inconsistent capital letters and spelling."),
       step("Patterns.", "I used an LLM to look at places where similar messages are written using different words. " +
         "I built prototype patterns to standardize those messages."),
       step("Skills.", [
-        document.createTextNode(" The check is also packaged as "),
+        document.createTextNode(" I also packaged the glossary and patterns as the "),
         el("a", { href: "https://github.com/kieranforde1/perplexity-content-design-tools/tree/main/pplx-content",
           target: "_blank", rel: "noopener noreferrer", text: "pplx-content skill" }),
-        document.createTextNode(", so that anyone at Perplexity can run it on UI text in a prototype or in code, " +
-          "or can build it into code review tools to catch term and pattern problems before they ship.")
+        document.createTextNode(", which helps a writer or an AI tool use the right words and shared strings. " +
+          "Its script catches term problems in a draft, in code or in a code review, before they ship.")
       ])
     ].forEach(function (li) { steps.appendChild(li); });
 
