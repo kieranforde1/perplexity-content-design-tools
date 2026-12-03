@@ -164,6 +164,7 @@ Built from Perplexity's public text by `content skill`, unofficially. It covers 
 - **Buttons** are turquoise with Off White text, and a secondary button is an outline.
 - **Chips** name a surface or a kind of problem, and carry no action.
 - **Tiles** count a kind of problem, and clicking one filters the table.
+- **Stats, cards and bars** show the eval results. Every bar has its count in words beside it.
 - **Underlined words** show a term or pattern problem, and say why on hover or focus.
 
 ## Do's and Don'ts
