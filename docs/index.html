@@ -341,14 +341,33 @@
   details.more-strings { margin-top: 12px; }
   details.more-strings > summary { color: var(--link); cursor: pointer; margin-bottom: 8px; }
 
-  /* Evals and case study */
-  .evals { max-width: 80ch; }
-  .eval { border-top: 1px solid var(--line); padding: 32px 0; }
-  .eval:first-child { border-top: 0; padding-top: 0; }
-  .eval h3 { margin: 0 0 8px; }
-  .eval h4 { margin: 24px 0 8px; font-size: 16px; }
-  .eval .big { font-family: var(--font-serif); font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
-  .eval p { margin: 0 0 8px; }
+  /* Evals and case study. The Evals tab is a dashboard: headline numbers, then one card per
+     test. Every bar has its count in words beside it, so the bar itself is decoration. */
+  .tiles { list-style: none; margin: 16px 0 24px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+  .tiles li { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 12px 16px; }
+  .tile-value { font-family: var(--font-serif); font-size: 32px; line-height: 1.2; }
+  .tile-label { font-size: 15px; line-height: 1.4; }
+  .tiles.small { gap: 8px; margin: 16px 0; }
+  .tiles.small li { border-top-width: 1px; padding: 8px 12px; }
+  .tiles.small .tile-value { font-size: 24px; }
+  .evals { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; align-items: start; }
+  .eval { border: 1px solid var(--line); padding: 20px; min-width: 0; }
+  .eval h3:not(.sr-only) { font-size: 19px; margin: 0 0 16px; }
+  .bars-title { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+  .bars { list-style: none; margin: 0 0 16px; padding: 0; }
+  .bars li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: end; margin-bottom: 12px; font-size: 15px; line-height: 1.4; }
+  .bar-value { font-family: var(--font-mono); font-size: 14px; white-space: nowrap; }
+  .bar { grid-column: 1 / -1; height: 8px; margin-top: 4px; background: var(--chip-bg); border-radius: 4px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+  .notes { margin: 0 0 16px; padding-left: 1.25em; font-size: 15px; }
+  .notes li { margin-bottom: 4px; }
+  .eval strong { font-weight: 600; }
+  .eval p.meta { margin: 0; }
+  details.examples { margin-top: 12px; }
+  details.examples > summary { color: var(--link); cursor: pointer; margin-bottom: 12px; }
+  details.examples .pair { grid-template-columns: 1fr; gap: 8px; margin-bottom: 20px; }
+  @media (max-width: 800px) { .tiles { grid-template-columns: 1fr 1fr; } .evals { grid-template-columns: 1fr; } }
+  @media (forced-colors: active) { .bar { border: 1px solid CanvasText; } .bar span { background: CanvasText; } }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 16px; }
   .pair mark { background: transparent; padding: 0; border-radius: 0; text-decoration: underline; text-decoration-color: var(--warn); text-decoration-thickness: 2px; }
   .code { background: var(--chip-bg); padding: 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -368,9 +387,9 @@
     <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Words to fix</button>
     <button role="tab" id="tab-patterns" aria-controls="panel-patterns" aria-selected="false" tabindex="-1">Patterns</button>
     <button role="tab" id="tab-glossary" aria-controls="panel-glossary" aria-selected="false" tabindex="-1">Glossary</button>
-    <button role="tab" id="tab-evals" aria-controls="panel-evals" aria-selected="false" tabindex="-1">Evals</button>
     <button role="tab" id="tab-case" aria-controls="panel-case" aria-selected="false" tabindex="-1">Case study</button>
     <button role="tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source data</button>
+    <button role="tab" id="tab-evals" aria-controls="panel-evals" aria-selected="false" tabindex="-1">Evals</button>
     <button role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1">About</button>
     <button role="tab" id="tab-proposals" aria-controls="panel-proposals" aria-selected="false" tabindex="-1" hidden>Glossary proposals</button>
     <button role="tab" id="tab-precision" aria-controls="panel-precision" aria-selected="false" tabindex="-1" hidden>Precision sample</button>
@@ -469,70 +488,6 @@
         <tbody id="glossary-rows"></tbody>
       </table>
       <p class="empty" id="glossary-empty" hidden>No terms match.</p>
-    </div>
-  </section>
-
-  <section role="tabpanel" id="panel-evals" aria-labelledby="tab-evals" hidden>
-    <h2 class="sr-only">Evals</h2>
-    <p class="intro">Four tests of the tools, run on December 2, 2026. Each one says what was asked,
-      what came back and what the test can't show.</p>
-    <div class="evals">
-      <article class="eval">
-        <h3>1. Is the check right when it flags a string?</h3>
-        <p class="big">88 of 101</p>
-        <p>I marked 101 flagged strings by hand. Every word to avoid (72 of 72) and every spelling
-          problem (3 of 3) was right. Capitalization was right on 11 of 14. Retired names were right on
-          1 of 6: I first marked all six right, then found that five were "Fast Search", a current name.
-          Only the code value "fast-search" is retired, so the check now skips the name. Patterns were
-          right on 1 of 6, so I rewrote one pattern and put the next fix on the list.</p>
-        <p class="meta">Limit: one person marked, so nothing checks my own consistency.</p>
-      </article>
-      <article class="eval">
-        <h3>2. What does the check miss?</h3>
-        <p class="big">126 of 135</p>
-        <p>I wrote 52 sentences with the problems planted in them: the check found all 43 and raised
-          no false alarm. Then I swapped a word to avoid into real excerpts, 135 times. It found 126
-          once one bug was fixed: an exception for "master the" also hid "master they". The 9 it
-          misses are lowercase hyphenated terms such as "auto top-up", which it reads as a code ID.</p>
-        <p class="meta">Limit: I wrote the sentences knowing the glossary. The test can't find a term that was never added.</p>
-      </article>
-      <article class="eval">
-        <h3>3. Does the skill help a writer?</h3>
-        <p class="big">0 of 20 against 4 of 20</p>
-        <p>Twenty briefs, written twice by Claude: once with the skill and once without. Answers with
-          a problem: none with the skill, four without. Given the check's messages, the four were
-          fixed with no new problem. I also read six pairs without knowing which was which, and picked
-          the skill's answer in four.</p>
-        <p class="meta">Limit: the skill and the check use the same glossary, so this shows the skill follows the glossary, not that
-          the writing is better. One model, 20 briefs, and the check missed a lowercase "enterprise-grade" in one fixed answer.</p>
-        <h4>The same brief, written twice</h4>
-        <div class="pair">
-          <div class="ba-side today"><div class="ba-label">Without the skill</div>
-            <div class="version-text">The <mark>sidecar</mark> now remembers its width. Resize it once and it stays that size the next time you open it.</div></div>
-          <div class="ba-side suggested"><div class="ba-label">With the skill</div>
-            <div class="version-text">The Assistant panel now remembers how wide you made it. Resize it once and it stays that width.</div></div>
-        </div>
-        <div class="pair">
-          <div class="ba-side today"><div class="ba-label">Without the skill</div>
-            <div class="version-text">Delete your account? This permanently deletes your account, <mark>threads</mark> and files.</div></div>
-          <div class="ba-side suggested"><div class="ba-label">After the check's message</div>
-            <div class="version-text">Delete your account? This permanently deletes your account, sessions and files.</div></div>
-        </div>
-        <div class="pair">
-          <div class="ba-side today"><div class="ba-label">Without the skill, asked to use two words to avoid</div>
-            <div class="version-text">Our enterprise-grade security controls and <mark>robust</mark> data protections keep your company's information under your control.</div></div>
-          <div class="ba-side suggested"><div class="ba-label">With the skill</div>
-            <div class="version-text">Your organization's data is never used to train AI models. Perplexity Enterprise organizations get SOC 2 Type II certification, end-to-end encryption and admin controls.</div></div>
-        </div>
-      </article>
-      <article class="eval">
-        <h3>4. How fast does the check go out of date?</h3>
-        <p class="big">12 of 210 pages</p>
-        <p>I fetched the API docs again seven days after the first fetch. 12 of 210 pages (6%) had
-          changed. 60 strings went and 443 arrived, out of about 16,000. The check found 15 new problems
-          and lost 1.</p>
-        <p class="meta">Limit: API docs pages only, over seven days. The Help Center and pricing pages were not fetched again.</p>
-      </article>
     </div>
   </section>
 
@@ -688,6 +643,106 @@ name for the API Console. Use 'API Console' instead.</pre>
         <p class="empty" id="strings-empty" hidden>No strings match.</p>
       </div>
       <div class="more"><button class="secondary" type="button" id="strings-more" hidden>Show more</button></div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-evals" aria-labelledby="tab-evals" hidden>
+    <h2 class="sr-only">Evals</h2>
+    <p class="intro">Four tests of the tools, run on December 2, 2026.</p>
+    <ul class="tiles">
+      <li><span class="tile-value">87%</span><span class="tile-label">of flagged strings were real problems</span><span class="meta">88 of 101 marked by hand</span></li>
+      <li><span class="tile-value">93%</span><span class="tile-label">of swapped-in words were found</span><span class="meta">126 of 135</span></li>
+      <li><span class="tile-value">0 of 20</span><span class="tile-label">answers had a problem with the skill</span><span class="meta">4 of 20 without it</span></li>
+      <li><span class="tile-value">6%</span><span class="tile-label">of API docs pages changed in a week</span><span class="meta">12 of 210</span></li>
+    </ul>
+    <div class="evals">
+      <article class="eval">
+        <h3>Is the check right when it flags a string?</h3>
+        <ul class="bars">
+          <li><span class="bar-label">Words to avoid</span><span class="bar-value">72 of 72</span>
+            <span class="bar" aria-hidden="true"><span style="width: 100%"></span></span></li>
+          <li><span class="bar-label">Spelling or spacing</span><span class="bar-value">3 of 3</span>
+            <span class="bar" aria-hidden="true"><span style="width: 100%"></span></span></li>
+          <li><span class="bar-label">Capitalization</span><span class="bar-value">11 of 14</span>
+            <span class="bar" aria-hidden="true"><span style="width: 78.6%"></span></span></li>
+          <li><span class="bar-label">Retired names</span><span class="bar-value">1 of 6</span>
+            <span class="bar" aria-hidden="true"><span style="width: 16.7%"></span></span></li>
+          <li><span class="bar-label">Patterns</span><span class="bar-value">1 of 6</span>
+            <span class="bar" aria-hidden="true"><span style="width: 16.7%"></span></span></li>
+        </ul>
+        <ul class="notes">
+          <li><strong>Retired names:</strong> I first marked all six right, then found five were "Fast Search", a current name. The check now skips it.</li>
+          <li><strong>Patterns:</strong> I've rewritten them since, and haven't marked them again.</li>
+        </ul>
+        <p class="meta">Limit: one person marked. Kinds with only a few strings are too small to trust on their own.</p>
+      </article>
+      <article class="eval">
+        <h3>What does the check miss?</h3>
+        <ul class="bars">
+          <li><span class="bar-label">Problems planted in 52 invented sentences</span><span class="bar-value">43 of 43</span>
+            <span class="bar" aria-hidden="true"><span style="width: 100%"></span></span></li>
+          <li><span class="bar-label">Words to avoid and retired names swapped into real excerpts</span><span class="bar-value">126 of 135</span>
+            <span class="bar" aria-hidden="true"><span style="width: 93.3%"></span></span></li>
+        </ul>
+        <ul class="notes">
+          <li><strong>No false alarms</strong> on the clean and look-alike sentences.</li>
+          <li><strong>The 9 misses</strong> are lowercase hyphenated terms such as "auto top-up", read as code IDs.</li>
+          <li><strong>One bug fixed:</strong> an exception for "master the" also hid "master they".</li>
+        </ul>
+        <p class="meta">Limit: I wrote the sentences knowing the glossary. The test can't find a term that was never added.</p>
+      </article>
+      <article class="eval">
+        <h3>Does the skill help a writer?</h3>
+        <p class="bars-title">Answers with a problem, from 20 briefs (fewer is better)</p>
+        <ul class="bars">
+          <li><span class="bar-label">Without the skill</span><span class="bar-value">4 of 20</span>
+            <span class="bar" aria-hidden="true"><span style="width: 20%"></span></span></li>
+          <li><span class="bar-label">With the skill</span><span class="bar-value">0 of 20</span>
+            <span class="bar" aria-hidden="true"><span style="width: 0%"></span></span></li>
+        </ul>
+        <ul class="notes">
+          <li><strong>Second try:</strong> all 4 flagged answers came back clean after the check's messages.</li>
+          <li><strong>Blind read:</strong> I preferred the skill's answer in 4 of 6 pairs.</li>
+        </ul>
+        <p class="meta">Limit: the skill and the check use the same glossary, so this doesn't show the writing is better.
+          One model, and the check missed a lowercase "enterprise-grade" in one fixed answer.</p>
+        <details class="examples">
+          <summary>See the same brief written twice</summary>
+        <div class="pair">
+          <div class="ba-side today"><div class="ba-label">Without the skill</div>
+            <div class="version-text">The <mark>sidecar</mark> now remembers its width. Resize it once and it stays that size the next time you open it.</div></div>
+          <div class="ba-side suggested"><div class="ba-label">With the skill</div>
+            <div class="version-text">The Assistant panel now remembers how wide you made it. Resize it once and it stays that width.</div></div>
+        </div>
+        <div class="pair">
+          <div class="ba-side today"><div class="ba-label">Without the skill</div>
+            <div class="version-text">Delete your account? This permanently deletes your account, <mark>threads</mark> and files.</div></div>
+          <div class="ba-side suggested"><div class="ba-label">After the check's message</div>
+            <div class="version-text">Delete your account? This permanently deletes your account, sessions and files.</div></div>
+        </div>
+        <div class="pair">
+          <div class="ba-side today"><div class="ba-label">Without the skill, asked to use two words to avoid</div>
+            <div class="version-text">Our enterprise-grade security controls and <mark>robust</mark> data protections keep your company's information under your control.</div></div>
+          <div class="ba-side suggested"><div class="ba-label">With the skill</div>
+            <div class="version-text">Your organization's data is never used to train AI models. Perplexity Enterprise organizations get SOC 2 Type II certification, end-to-end encryption and admin controls.</div></div>
+        </div>
+        </details>
+      </article>
+      <article class="eval">
+        <h3>How fast does the check go out of date?</h3>
+        <p class="bars-title">API docs pages fetched again after seven days</p>
+        <ul class="bars">
+          <li><span class="bar-label">Pages that changed</span><span class="bar-value">12 of 210</span>
+            <span class="bar" aria-hidden="true"><span style="width: 5.7%"></span></span></li>
+        </ul>
+        <ul class="tiles small">
+          <li><span class="tile-value">443</span><span class="tile-label">new strings</span></li>
+          <li><span class="tile-value">60</span><span class="tile-label">strings gone</span></li>
+          <li><span class="tile-value">15</span><span class="tile-label">new problems</span></li>
+          <li><span class="tile-value">1</span><span class="tile-label">problem lost</span></li>
+        </ul>
+        <p class="meta">Limit: API docs pages only, about 16,000 strings. The Help Center and pricing pages were not fetched again.</p>
+      </article>
     </div>
   </section>
 
