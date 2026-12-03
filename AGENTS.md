@@ -23,8 +23,9 @@ a systematic way of solving content problems:
 All five steps are built. A person settles the terms in a glossary and picks the real
 patterns, and `content check` tests the public text against both. `content skill` turns the
 glossary and the patterns into the pplx-content skill that a writer, or an AI writing
-tool, uses on new text. Recommendations, tone and style are paused. Their designs are
-under "Later" in [ROADMAP.md](ROADMAP.md). Don't build them unless the owner asks.
+tool, uses on new text. Recommendations, tone and style were dropped on 2026-12-03. Their notes
+are under "Dropped" and "Design notes" in [ROADMAP.md](ROADMAP.md). Don't build them
+unless the owner asks.
 
 The code has to stay simple enough for a content designer to explain every part:
 plain names, small files, and comments that say why. If a choice is between simple and
@@ -295,6 +296,23 @@ Each of these came from the owner. Don't undo one without asking, and update the
   so. It isn't a glossary term, so the check doesn't flag it.
 - **Leftover files removed (2026-12-03).** `HANDOVER.md` and `headlines.csv` were deleted.
   Earlier entries that mention them are history.
+- **Case study rewritten (2026-12-03).** The tab follows the owner's text: the problem,
+  the options, the language to ship, making standards stick, evaluating quality, and how it
+  was built. Its three examples are the ones the problem names: what Teammates are, the API
+  Console's name and the API key step. The pull request example adds "APIkey" and "API
+  Portal", and quotes the script's real output. This replaces the earlier entries about the
+  case study's sections and examples.
+- **Teammates string (2026-12-03).** At the owner's request it is "Teammates are AI agents
+  that own ongoing work."
+- **Words to fix (2026-12-03).** The tab that was labeled Terms is labeled Words to fix,
+  because "Terms" read like the Glossary. The step is still called Check. "Words to avoid"
+  still means the glossary's `avoid` rows. This replaces the tab's name in earlier entries.
+- **About tab rewritten (2026-12-03).** The owner's new text, without the list of
+  principles or the "What's next" section. Recommendations and tone are described as
+  dropped. The strings marked by hand are counted from the precision sample, so the count
+  is 101, not the 102 drawn. This replaces the earlier About tab entry.
+- **No evidence notice (2026-12-03).** The published Source data tab no longer says it shows
+  only the strings cited as evidence.
 - **Patterns read as before and after (2026-12-01).** Each pattern lists today's
   versions, the one on the most pages first, each with its pages, then the suggested
   string. In a version, the words the suggested string doesn't use are underlined,

@@ -108,6 +108,20 @@
     });
   });
 
+  // Links in the case study that open another tab, at a pattern when they name one.
+  document.querySelectorAll("a[data-goto], a[data-pattern]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      var id = link.getAttribute("data-pattern");
+      selectTab(document.getElementById("tab-" + (id ? "patterns" : link.getAttribute("data-goto"))));
+      if (!id) { window.scrollTo(0, 0); return; }
+      // The filter could be hiding the pattern.
+      var filter = document.getElementById("patterns-product");
+      if (filter.checked) filter.click();
+      document.getElementById("pattern-" + id).scrollIntoView();
+    });
+  });
+
   // What the glossary or the patterns say about a flagged string's term or pattern, so a
   // person can judge it without leaving the page. A term marked "use" is here because the check
   // flags another way of writing it, such as other capital letters.
@@ -449,7 +463,7 @@
       renderGlossary();
       renderProposals();
       applyStatus.textContent = result.applied + (result.applied === 1 ? " row" : " rows") +
-        " applied to glossary.csv. Run `content check` to update the Terms tab.";
+        " applied to glossary.csv. Run `content check` to update the Words to fix tab.";
     }).catch(function (e) {
       applyStatus.className = "status error";
       applyStatus.textContent = e.message;

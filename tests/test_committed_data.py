@@ -104,7 +104,7 @@ def test_glossary_proposals_can_be_applied(path: Path) -> None:
     "path", sorted(REPO_ROOT.glob("data/*/findings.csv")), ids=lambda p: p.parent.name
 )
 def test_findings_name_terms_as_the_glossary_writes_them(path: Path) -> None:
-    # A finding left over from an older spelling of a term reads backwards on the Terms tab.
+    # A finding left over from an older spelling of a term reads backwards on the Words to fix tab.
     terms = {r["term"] for r in glossary.read(path.parent / "glossary.csv")}
     stale = [
         r["term"] for r in rows(path)

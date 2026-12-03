@@ -75,7 +75,7 @@ def overview(
         # A string that breaks two rules is counted once.
         "breaking_strings": len({i for f in findings for i in f["string_ids"].split()}),
         "rules": len({f["standard_id"] for f in findings}),
-        # The Terms tab lists terms only, so it counts the strings that break one.
+        # The Words to fix tab lists terms only, so it counts the strings that break one.
         "term_strings": len({
             i for f in findings if f["standard_id"].startswith("glossary:")
             for i in f["string_ids"].split()
@@ -84,7 +84,7 @@ def overview(
     }
 
 
-# The Terms tab's default order: the problems a newcomer understands at once come first, so
+# The Words to fix tab's default order: the problems a newcomer understands at once come first, so
 # one message in many wordings, then old names and two spellings of one thing. Style
 # choices come last.
 READING_ORDER = (
@@ -132,7 +132,7 @@ def unused_words(text: str, wording: str) -> list[tuple[int, int]]:
 
 
 def rule_kind(source: str, entry: dict[str, str] | None) -> str:
-    """How the Terms tab states a rule: "pattern" (one string to reuse), "write" (the
+    """How the Words to fix tab states a rule: "pattern" (one string to reuse), "write" (the
     glossary form), "replace" or "retired" (a word and what to use instead), or "avoid"
     (a word with nothing to use instead)."""
     if entry is None:
@@ -161,7 +161,7 @@ def family(entry: dict[str, str]) -> str:
 def row_groups(
     by_rule: dict[str, list[dict[str, str]]], entries: dict[str, dict[str, str]]
 ) -> list[list[str]]:
-    """Which standards share a row on the Terms tab. Words with the same status go
+    """Which standards share a row on the Words to fix tab. Words with the same status go
     together when they're forms of one verb, or have the same replacement. Each group
     lists the standard with the most strings first."""
     groups: dict[str, list[str]] = {}
@@ -189,7 +189,7 @@ def check_rules(
     other_things: Mapping[str, tuple[str, ...]] | None = None,
     messages: Mapping[str, str] | None = None,
 ) -> list[dict[str, object]]:
-    """One row per rule for the Terms tab. A rule can have several findings, one per
+    """One row per rule for the Words to fix tab. A rule can have several findings, one per
     surface or kind of variant, so they're put together and each string counted once.
 
     Strings with text in this build are listed with the words that break the rule marked.
@@ -386,18 +386,13 @@ def build_data(
     if evidence_only:
         rows = [s for s in rows if s.excerpt]
     terms = read_csv(target.data_dir / "terms.csv")
-    # Said on the Source data tab, only when it holds fewer strings than the numbers count.
-    if evidence_only:
-        notice = (
-            "This copy shows only the strings cited as evidence. "
-            "The full table stays on the computer that built it."
-        )
-    elif not full:
+    # Said on the Source data tab of a local build whose strings have mostly no text. The
+    # published copy shows only the evidence, and says nothing about it.
+    notice = ""
+    if not full and not evidence_only:
         notice = (
             "Most of the strings' text isn't on this computer. Run `content extract` to get it."
         )
-    else:
-        notice = ""
     return {
         "display_name": target.display_name,
         "editable": editable,
@@ -411,14 +406,14 @@ def build_data(
             "stage": list(strings.STAGES),
             "glossary_status": list(glossary.STATUSES),
             "glossary_basis": list(glossary.BASES),
-            # The Terms tab offers categories in this order.
+            # The Words to fix tab offers categories in this order.
             "finding_category": list(READING_ORDER),
         },
         "terms": terms,
         # The About tab's counts, read from the files, so its steps stay right after a re-run.
         "about": {
             "candidates": len(read_csv(target.data_dir / "term_candidates.csv")),
-            "sample": len(precision.read(target)),
+            "sample": sum(1 for r in precision.read(target) if r.get("right")),
         },
         "glossary": glossary_rows,
         # The Try it box skips the same phrases the check and the skill skip.
