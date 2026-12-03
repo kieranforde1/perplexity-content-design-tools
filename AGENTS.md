@@ -101,7 +101,7 @@ cards and commit messages)
 Each of these came from the owner. Don't undo one without asking, and update the entry in the pull request that changes it.
 
 - **Publishing.** Pages stays published with the noindex tag. The repo has no homepage
-  link, and nothing in the repo links to the Pages address. GitHub set the homepage on
+  link. The README links to the Pages address near the top, at the owner's request on 2026-12-03. GitHub set the homepage on
   its own after the rename, and it was cleared on 2026-11-28, so check it after any repo
   setting change. Any pull request that changes the viewer or committed data rebuilds
   `docs/index.html` (see "Rebuild the Pages copy" below). `test_pages` enforces it.
@@ -225,7 +225,7 @@ Each of these came from the owner. Don't undo one without asking, and update the
   `plan-one-liners` is one line, for Perplexity Pro. `enterprise-data-protection` still joins two
   messages and waits for the full cache to be split.
 - **The findings cards live on the Check tab (2026-12-02).** The overview is how it works and the
-  test box. The cards, under "Inconsistencies it found", sit above the terms table, and a card
+  test box. The cards sit in a "Highlights" box that shows two, with the rest behind "Show all", above "All problems" (the tiles and terms table), and a card
   scrolls to its rows. This replaces "What the check found" on the overview.
 - **Card retitled (2026-12-01).** "The audit key has two names" became "The audit log
   API key has two names", which uses the glossary's term. No numbers on the cards moved.

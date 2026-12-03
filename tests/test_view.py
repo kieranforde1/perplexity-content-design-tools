@@ -337,14 +337,16 @@ def test_a_patterns_card_names_a_pattern(tmp_path: Path) -> None:
         view.read_headlines(path, {"other-pattern"})
 
 
-def test_front_page_leads_with_four_cards_and_more_behind_a_button(tmp_path: Path) -> None:
+def test_check_tab_shows_two_cards_and_the_rest_behind_a_button(tmp_path: Path) -> None:
     html = view.run(make_target(tmp_path), log=lambda _: None).read_text()
-    assert "var LEAD_CARDS = 4;" in html
+    assert "var LEAD_CARDS = 2;" in html
     button = re.search(r'<button[^>]+id="more-cards-button"[^>]*>', html)
-    assert button, "no Show more button"
+    assert button, "no button to show the other cards"
     # A real button, so it works from the keyboard, and it says whether it's open.
     assert 'aria-expanded="false"' in button[0] and 'aria-controls="more-cards"' in button[0]
     assert '<div class="cards" id="more-cards" hidden>' in html
+    # The two sections have different names: picked by hand, and the full list.
+    assert ">Highlights</h3>" in html and ">All problems</h3>" in html
 
 
 PATTERN = {
