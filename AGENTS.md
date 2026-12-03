@@ -219,6 +219,9 @@ Each of these came from the owner. Don't undo one without asking, and update the
   repeated message comes first. The suggested strings were cut to one or two short sentences.
   `plan-one-liners` is one line, for Perplexity Pro. `enterprise-data-protection` still joins two
   messages and waits for the full cache to be split.
+- **Fast Search marks (2026-12-03).** At the owner's request, the five `Fast Search` rows
+  in `precision_sample.csv` were changed from yes to no, with a note. The check is right on
+  88 of 101.
 - **The Terms table (2026-12-03).** The first column is "Flagged": the words found, so a
   capitalization row is named by the wrong forms and its fix names the right one. Forms of
   one verb, and words with the same replacement, share a row. A suggested fix keeps the
