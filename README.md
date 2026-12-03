@@ -1,5 +1,7 @@
 Unofficial: no affiliation with Perplexity.
 
+[See it live](https://kieranforde1.github.io/perplexity-content-design-tools/)
+
 # Perplexity content design tools
 
 Tools for keeping Perplexity's product language consistent. They find where the words
