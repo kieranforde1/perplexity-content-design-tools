@@ -57,10 +57,18 @@ __VIEWER_CSS__
   <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
     <h2 class="sr-only">Check</h2>
     <p class="intro">The check tests every public string against the glossary. Highlights are the inconsistencies I picked out by hand. All problems is the full list, by term.</p>
-    <details class="highlights box" id="highlights">
-      <summary class="box-head"><h3>Highlights</h3><span class="box-sub" id="highlights-sub">Inconsistencies picked out by hand</span><span class="box-toggle" aria-hidden="true"></span></summary>
-      <div class="box-body"><div class="cards" id="headline-cards"></div></div>
-    </details>
+    <p class="intro">These are terms that need to be reviewed. They could be words to avoid, retired names, or terms with capitalization or spelling issues.</p>
+    <section class="highlights box" id="highlights" aria-labelledby="highlights-heading">
+      <div class="box-head">
+        <h3 id="highlights-heading">Highlights</h3>
+        <span class="box-sub" id="highlights-sub">Inconsistencies picked out by hand</span>
+        <button class="box-toggle" type="button" id="more-cards-button" aria-expanded="false" aria-controls="more-cards" hidden></button>
+      </div>
+      <div class="box-body">
+        <div class="cards" id="headline-cards"></div>
+        <div class="cards" id="more-cards" hidden></div>
+      </div>
+    </section>
     <section class="found box" aria-labelledby="found-heading">
       <div class="box-head">
         <h3 id="found-heading">All problems</h3>
@@ -93,8 +101,7 @@ __VIEWER_CSS__
 
   <section role="tabpanel" id="panel-patterns" aria-labelledby="tab-patterns" hidden>
     <h2 class="sr-only">Patterns</h2>
-    <p class="intro">A pattern is a message said in more than one place. Each one shows typical
-      wording today beside one string to reuse, the most widely repeated first.</p>
+    <p class="intro">Some messages appear on many pages using different words. Using patterns to consistently explain things builds trust and improves usability.</p>
     <div class="filter-note" id="pattern-filter" hidden>
       <span class="count" id="pattern-count"></span>
       <button class="linkish" type="button" id="pattern-clear"></button>

@@ -225,7 +225,7 @@ Each of these came from the owner. Don't undo one without asking, and update the
   `plan-one-liners` is one line, for Perplexity Pro. `enterprise-data-protection` still joins two
   messages and waits for the full cache to be split.
 - **The findings cards live on the Check tab (2026-12-02).** The overview is how it works and the
-  test box. The cards sit in a collapsible "Highlights" block above "All problems" (the tiles and terms table), and a card
+  test box. The cards sit in a "Highlights" box that shows two, with the rest behind "Show all", above "All problems" (the tiles and terms table), and a card
   scrolls to its rows. This replaces "What the check found" on the overview.
 - **Card retitled (2026-12-01).** "The audit key has two names" became "The audit log
   API key has two names", which uses the glossary's term. No numbers on the cards moved.

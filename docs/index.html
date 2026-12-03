@@ -92,6 +92,8 @@
     font: 400 20px/1.5 var(--font-serif); color: var(--strong);
     margin: 8px 0 32px; padding-bottom: 24px; border-bottom: 1px solid var(--line);
   }
+  .intro:has(+ .intro) { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+  .intro + .intro { margin-top: 12px; }
   .sr-only {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
     clip: rect(0 0 0 0); white-space: nowrap;
@@ -157,20 +159,23 @@
   .box-sub { color: var(--muted); font-size: 14px; }
   .box-body { padding: 20px; }
   .box-body > :last-child { margin-bottom: 0; }
-  /* Highlights opens and closes: the head is a button-like row with a chevron and a word. */
-  .highlights > summary { cursor: pointer; list-style: none; align-items: center; }
-  .highlights > summary::-webkit-details-marker { display: none; }
-  .highlights:not([open]) > summary { border-radius: 6px; }
-  .highlights > summary:hover { background: var(--line); }
-  .box-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--link); font-size: 15px; }
-  .box-toggle::before { content: "Show"; }
-  .highlights[open] .box-toggle::before { content: "Hide"; }
+  /* Highlights shows two cards, and a button on the right of its head shows the rest. */
+  .box-toggle {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    background: none; border: 0; padding: 4px; font: 600 15px/1.4 var(--font-sans); color: var(--link);
+  }
+  .box-toggle[hidden] { display: none; }
+  .box-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .box-toggle::before { content: "Show all"; }
+  .box-toggle[aria-expanded="true"]::before { content: "Show fewer"; }
   .box-toggle::after {
     content: ""; width: 9px; height: 9px; margin-top: -4px;
     border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
     transform: rotate(45deg); transition: transform 0.15s;
   }
-  .highlights[open] .box-toggle::after { transform: rotate(-135deg); margin-top: 4px; }
+  .box-toggle[aria-expanded="true"]::after { transform: rotate(-135deg); margin-top: 4px; }
+  #more-cards { margin-top: 16px; }
+  #more-cards[hidden] { display: none; }
   .footnote { color: var(--muted); font-size: 14px; margin-top: 48px; }
 
   /* About */
@@ -424,10 +429,18 @@
   <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
     <h2 class="sr-only">Check</h2>
     <p class="intro">The check tests every public string against the glossary. Highlights are the inconsistencies I picked out by hand. All problems is the full list, by term.</p>
-    <details class="highlights box" id="highlights">
-      <summary class="box-head"><h3>Highlights</h3><span class="box-sub" id="highlights-sub">Inconsistencies picked out by hand</span><span class="box-toggle" aria-hidden="true"></span></summary>
-      <div class="box-body"><div class="cards" id="headline-cards"></div></div>
-    </details>
+    <p class="intro">These are terms that need to be reviewed. They could be words to avoid, retired names, or terms with capitalization or spelling issues.</p>
+    <section class="highlights box" id="highlights" aria-labelledby="highlights-heading">
+      <div class="box-head">
+        <h3 id="highlights-heading">Highlights</h3>
+        <span class="box-sub" id="highlights-sub">Inconsistencies picked out by hand</span>
+        <button class="box-toggle" type="button" id="more-cards-button" aria-expanded="false" aria-controls="more-cards" hidden></button>
+      </div>
+      <div class="box-body">
+        <div class="cards" id="headline-cards"></div>
+        <div class="cards" id="more-cards" hidden></div>
+      </div>
+    </section>
     <section class="found box" aria-labelledby="found-heading">
       <div class="box-head">
         <h3 id="found-heading">All problems</h3>
@@ -460,8 +473,7 @@
 
   <section role="tabpanel" id="panel-patterns" aria-labelledby="tab-patterns" hidden>
     <h2 class="sr-only">Patterns</h2>
-    <p class="intro">A pattern is a message said in more than one place. Each one shows typical
-      wording today beside one string to reuse, the most widely repeated first.</p>
+    <p class="intro">Some messages appear on many pages using different words. Using patterns to consistently explain things builds trust and improves usability.</p>
     <div class="filter-note" id="pattern-filter" hidden>
       <span class="count" id="pattern-count"></span>
       <button class="linkish" type="button" id="pattern-clear"></button>
@@ -2052,6 +2064,7 @@ if (typeof module !== "undefined" && module.exports) {
     glossary: { search: glossarySearch, reset: [glossaryStatus, glossaryBasis], render: renderGlossary },
     terms: { search: termSearch, reset: [termStatus, termReview], render: renderTerms }
   };
+  var LEAD_CARDS = 2;
   // headlines.csv keeps the value `findings` for the Check tab.
   var tabNames = { findings: "Check", glossary: "Glossary", terms: "Source data", patterns: "Patterns" };
   // The front page leads with this many cards. The rest wait behind "Show more".
@@ -2119,7 +2132,19 @@ if (typeof module !== "undefined" && module.exports) {
     document.getElementById("highlights-sub").textContent =
       plural(headlines.length, "inconsistency", "inconsistencies") + " picked out by hand";
     var lead = document.getElementById("headline-cards");
-    headlines.forEach(function (h) { lead.appendChild(card(h)); });
+    headlines.slice(0, LEAD_CARDS).forEach(function (h) { lead.appendChild(card(h)); });
+    var rest = headlines.slice(LEAD_CARDS);
+    if (rest.length) {
+      var more = document.getElementById("more-cards");
+      var button = document.getElementById("more-cards-button");
+      rest.forEach(function (h) { more.appendChild(card(h)); });
+      button.hidden = false;
+      button.addEventListener("click", function () {
+        var open = button.getAttribute("aria-expanded") !== "true";
+        button.setAttribute("aria-expanded", open ? "true" : "false");
+        more.hidden = !open;
+      });
+    }
   }
 
   // About: its counts come from the data, so they stay right after a re-run.

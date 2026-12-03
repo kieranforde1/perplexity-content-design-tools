@@ -83,6 +83,8 @@
     font: 400 20px/1.5 var(--font-serif); color: var(--strong);
     margin: 8px 0 32px; padding-bottom: 24px; border-bottom: 1px solid var(--line);
   }
+  .intro:has(+ .intro) { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+  .intro + .intro { margin-top: 12px; }
   .sr-only {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
     clip: rect(0 0 0 0); white-space: nowrap;
@@ -148,20 +150,23 @@
   .box-sub { color: var(--muted); font-size: 14px; }
   .box-body { padding: 20px; }
   .box-body > :last-child { margin-bottom: 0; }
-  /* Highlights opens and closes: the head is a button-like row with a chevron and a word. */
-  .highlights > summary { cursor: pointer; list-style: none; align-items: center; }
-  .highlights > summary::-webkit-details-marker { display: none; }
-  .highlights:not([open]) > summary { border-radius: 6px; }
-  .highlights > summary:hover { background: var(--line); }
-  .box-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--link); font-size: 15px; }
-  .box-toggle::before { content: "Show"; }
-  .highlights[open] .box-toggle::before { content: "Hide"; }
+  /* Highlights shows two cards, and a button on the right of its head shows the rest. */
+  .box-toggle {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    background: none; border: 0; padding: 4px; font: 600 15px/1.4 var(--font-sans); color: var(--link);
+  }
+  .box-toggle[hidden] { display: none; }
+  .box-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .box-toggle::before { content: "Show all"; }
+  .box-toggle[aria-expanded="true"]::before { content: "Show fewer"; }
   .box-toggle::after {
     content: ""; width: 9px; height: 9px; margin-top: -4px;
     border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
     transform: rotate(45deg); transition: transform 0.15s;
   }
-  .highlights[open] .box-toggle::after { transform: rotate(-135deg); margin-top: 4px; }
+  .box-toggle[aria-expanded="true"]::after { transform: rotate(-135deg); margin-top: 4px; }
+  #more-cards { margin-top: 16px; }
+  #more-cards[hidden] { display: none; }
   .footnote { color: var(--muted); font-size: 14px; margin-top: 48px; }
 
   /* About */

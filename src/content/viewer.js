@@ -971,6 +971,7 @@
     glossary: { search: glossarySearch, reset: [glossaryStatus, glossaryBasis], render: renderGlossary },
     terms: { search: termSearch, reset: [termStatus, termReview], render: renderTerms }
   };
+  var LEAD_CARDS = 2;
   // headlines.csv keeps the value `findings` for the Check tab.
   var tabNames = { findings: "Check", glossary: "Glossary", terms: "Source data", patterns: "Patterns" };
   // The front page leads with this many cards. The rest wait behind "Show more".
@@ -1038,7 +1039,19 @@
     document.getElementById("highlights-sub").textContent =
       plural(headlines.length, "inconsistency", "inconsistencies") + " picked out by hand";
     var lead = document.getElementById("headline-cards");
-    headlines.forEach(function (h) { lead.appendChild(card(h)); });
+    headlines.slice(0, LEAD_CARDS).forEach(function (h) { lead.appendChild(card(h)); });
+    var rest = headlines.slice(LEAD_CARDS);
+    if (rest.length) {
+      var more = document.getElementById("more-cards");
+      var button = document.getElementById("more-cards-button");
+      rest.forEach(function (h) { more.appendChild(card(h)); });
+      button.hidden = false;
+      button.addEventListener("click", function () {
+        var open = button.getAttribute("aria-expanded") !== "true";
+        button.setAttribute("aria-expanded", open ? "true" : "false");
+        more.hidden = !open;
+      });
+    }
   }
 
   // About: its counts come from the data, so they stay right after a re-run.
