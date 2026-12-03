@@ -65,7 +65,7 @@ The surface decides the track, and the track decides what matters most.
 
 ## Terms
 
-107 terms are settled. `references/terms.md` lists the words to avoid and the retired names. `references/glossary.csv` has every term with its definition and where it comes from. Use the glossary form of a term, and flag a term that isn't in it.
+102 terms are settled. `references/terms.md` lists the words to avoid and the retired names. `references/glossary.csv` has every term with its definition and where it comes from. Use the glossary form of a term, and flag a term that isn't in it.
 
 ## Patterns
 

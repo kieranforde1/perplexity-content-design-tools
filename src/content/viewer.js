@@ -447,7 +447,7 @@
       renderGlossary();
       renderProposals();
       applyStatus.textContent = result.applied + (result.applied === 1 ? " row" : " rows") +
-        " applied to glossary.csv. Run `content check` to update the Check tab.";
+        " applied to glossary.csv. Run `content check` to update the Terms tab.";
     }).catch(function (e) {
       applyStatus.className = "status error";
       applyStatus.textContent = e.message;
@@ -731,16 +731,6 @@
   }
   [ruleSearch, ruleCategory, ruleSurface].forEach(function (c) { c.addEventListener("input", renderRules); });
 
-  function openCheck(term) {
-    ruleSearch.value = term;
-    ruleCategory.value = "";
-    ruleSurface.value = "";
-    renderRules();
-    selectTab(document.getElementById("tab-check"));
-    // The cards sit above the table on this tab, so bring the matching rows into view.
-    document.querySelector("#panel-check .controls").scrollIntoView();
-  }
-
   // Patterns
   // One version of the message as it's written today, with the pages that use it.
   function versionItem(v) {
@@ -802,7 +792,7 @@
       el("summary", { text: "All " + plural(p.variants, "version", "versions") })
     ].concat(inside));
 
-    return el("article", { className: "pattern", id: "pattern-" + p.pattern_id, tabindex: "-1" }, [
+    return el("article", { className: "pattern", id: "pattern-" + p.pattern_id }, [
       el("h3", { className: "sr-only", text: p.message }),
       beforeAfter,
       el("p", { className: "ask" }, [el("strong", { text: "Question: " }), document.createTextNode(p.question)]),
@@ -817,18 +807,6 @@
     var rows = patterns.slice().sort(function (a, b) { return b.pages - a.pages || b.variants - a.variants; });
     rows.forEach(function (p) { list.appendChild(patternBlock(p)); });
     document.getElementById("pattern-empty").hidden = patterns.length > 0;
-  }
-
-  // Every pattern stays on the tab. The one asked for is outlined and scrolled to.
-  function openPattern(id) {
-    renderPatterns();
-    selectTab(document.getElementById("tab-patterns"));
-    var block = document.getElementById("pattern-" + id);
-    if (!block) return;
-    block.classList.add("opened");
-    block.querySelector("details.today").open = true;
-    block.focus({ preventScroll: true });
-    block.scrollIntoView();
   }
 
   // App strings (review mode only)
@@ -961,42 +939,6 @@
   }
 
   // Overview
-  // A headline card opens its tab searched for the card's term, with the other filters reset,
-  // so the evidence is the first thing on screen.
-  var headlineTabs = {
-    glossary: { search: glossarySearch, reset: [glossaryStatus, glossaryBasis], render: renderGlossary },
-    terms: { search: termSearch, reset: [termStatus, termReview], render: renderTerms }
-  };
-  var LEAD_CARDS = 2;
-  // headlines.csv keeps the value `findings` for the Check tab.
-  var tabNames = { findings: "Check", glossary: "Glossary", terms: "Source data", patterns: "Patterns" };
-  // The front page leads with this many cards. The rest wait behind "Show more".
-
-  function openHeadline(h) {
-    if (h.tab === "findings") return openCheck(h.term);
-    if (h.tab === "patterns") return openPattern(h.term);
-    var target = headlineTabs[h.tab];
-    target.search.value = h.term;
-    target.reset.forEach(function (select) { select.value = ""; });
-    target.render();
-    if (h.tab === "terms") {
-      showSource("terms");
-      selectTab(document.getElementById("tab-source"));
-    } else {
-      selectTab(document.getElementById("tab-" + h.tab));
-    }
-  }
-
-  function card(h) {
-    var c = el("button", { className: "card", type: "button" }, [
-      el("span", { className: "card-title", text: h.title }),
-      el("span", { className: "card-line", text: h.line }),
-      el("span", { className: "card-link", text: h.tab === "findings" ? "See the strings" : "Open in " + tabNames[h.tab] })
-    ]);
-    c.addEventListener("click", function () { openHeadline(h); });
-    return c;
-  }
-
   function step(lead, rest) {
     var parts = typeof rest === "string" ? [document.createTextNode(" " + rest)] : rest;
     return el("li", {}, [el("strong", { text: lead })].concat(parts));
@@ -1029,25 +971,6 @@
           "Its script catches term problems in a draft, in code or in a code review, before they ship.")
       ])
     ].forEach(function (li) { steps.appendChild(li); });
-
-    var headlines = data.headlines || [];
-    document.getElementById("highlights").hidden = headlines.length === 0;
-    document.getElementById("highlights-sub").textContent =
-      plural(headlines.length, "inconsistency", "inconsistencies") + " picked out by hand";
-    var lead = document.getElementById("headline-cards");
-    headlines.slice(0, LEAD_CARDS).forEach(function (h) { lead.appendChild(card(h)); });
-    var rest = headlines.slice(LEAD_CARDS);
-    if (rest.length) {
-      var more = document.getElementById("more-cards");
-      var button = document.getElementById("more-cards-button");
-      rest.forEach(function (h) { more.appendChild(card(h)); });
-      button.hidden = false;
-      button.addEventListener("click", function () {
-        var open = button.getAttribute("aria-expanded") !== "true";
-        button.setAttribute("aria-expanded", open ? "true" : "false");
-        more.hidden = !open;
-      });
-    }
   }
 
   // About: its counts come from the data, so they stay right after a re-run.

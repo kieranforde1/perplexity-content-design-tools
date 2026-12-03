@@ -2,7 +2,7 @@
 
 Built from Perplexity's public text by `content skill`, unofficially. It covers terms and shared strings. Tone of voice and brand expression belong to the Brand Hub.
 
-- **Terminology:** Use the glossary's term for every product, feature, plan, role and setting. 107 terms are settled in `pplx-content/references/glossary.csv`. Pick one word per concept and keep it.
+- **Terminology:** Use the glossary's term for every product, feature, plan, role and setting. 102 terms are settled in `pplx-content/references/glossary.csv`. Pick one word per concept and keep it.
 - **Retired names:** Write the current name.
   - Use "Agent API", not "Sonar"
   - Use "Choose sources", not "Focus"

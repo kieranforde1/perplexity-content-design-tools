@@ -5,8 +5,6 @@ from dataclasses import asdict, replace
 from datetime import date
 from pathlib import Path
 
-import pytest
-
 from content import check, config, glossary, pattern_table, precision, strings, terms, view
 
 
@@ -34,7 +32,7 @@ def test_viewer_is_offline_and_labeled(tmp_path: Path) -> None:
     out = view.run(target, today=lambda: date(2026, 11, 26), log=lambda _: None)
     html = out.read_text()
     assert out == tmp_path / "viewer" / "example" / "index.html"
-    assert "Content rules and tools to build content standards into design systems at " in html
+    assert "Tools to build content standards into design systems at " in html
     # Nothing loads from the web, and no font is bundled.
     assert not re.search(r'<(script|link|img)[^>]+(src|href)="https?://', html)
     assert "@font-face" not in html and "url(" not in html
@@ -44,10 +42,8 @@ def test_viewer_is_offline_and_labeled(tmp_path: Path) -> None:
     assert [t for t, hidden in tabs if not hidden] == [
         "overview", "check", "patterns", "glossary", "evals", "case", "source", "about",
     ]
-    assert ">Check</button>" in html and ">Findings</button>" not in html
+    assert ">Terms</button>" in html and ">Findings</button>" not in html
     assert ">Source data</button>" in html
-    # headlines.csv keeps `findings` as the tab's value, and a card names the tab Check.
-    assert 'findings: "Check"' in html
 
 
 def test_page_asks_crawlers_not_to_index_or_train(tmp_path: Path) -> None:
@@ -293,67 +289,6 @@ def test_about_counts_come_from_the_files(tmp_path: Path) -> None:
     ])
     write_csv(target.precision_sample, precision.COLUMNS, [{"standard_id": "glossary:Widget"}])
     assert view.build_data(target, date(2026, 11, 26))["about"] == {"candidates": 2, "sample": 1}
-
-
-HEADLINES = (
-    "title,line,tab,term\n"
-    '"Two names, one thing","The Widget page and the Gadget page name the same tool.",'
-    "findings,Widget\n"
-    "Settled,The glossary says Search API.,glossary,Search API\n"
-)
-
-
-def test_headlines_are_read_from_the_committed_file(tmp_path: Path) -> None:
-    target = make_target(tmp_path)
-    assert view.build_data(target, date(2026, 11, 26))["headlines"] == []
-    (target.data_dir / "headlines.csv").write_text(HEADLINES)
-    assert view.build_data(target, date(2026, 11, 26))["headlines"] == [
-        {"title": "Two names, one thing",
-         "line": "The Widget page and the Gadget page name the same tool.",
-         "tab": "findings", "term": "Widget"},
-        {"title": "Settled", "line": "The glossary says Search API.", "tab": "glossary",
-         "term": "Search API"},
-    ]
-
-
-def test_a_bad_headline_stops_the_build(tmp_path: Path) -> None:
-    path = tmp_path / "headlines.csv"
-    long_line = " ".join(["word"] * (view.HEADLINE_MAX_WORDS + 1))
-    for bad, problem in [
-        (f"Long,{long_line},findings,Widget", "keep the line"),
-        ("Nowhere,A short line.,strings,Widget", "tab must be one of"),
-        ("No term,A short line.,findings,", "term is blank"),
-    ]:
-        path.write_text("title,line,tab,term\n" + bad + "\n")
-        with pytest.raises(ValueError, match=problem):
-            view.read_headlines(path)
-
-
-def test_a_patterns_card_names_a_pattern(tmp_path: Path) -> None:
-    path = tmp_path / "headlines.csv"
-    path.write_text("title,line,tab,term\nTwo limits,A short line.,patterns,plan-lines\n")
-    assert view.read_headlines(path, {"plan-lines"})[0]["tab"] == "patterns"
-    with pytest.raises(ValueError, match="not a pattern_id"):
-        view.read_headlines(path, {"other-pattern"})
-
-
-def test_check_tab_shows_two_cards_and_the_rest_behind_a_button(tmp_path: Path) -> None:
-    html = view.run(make_target(tmp_path), log=lambda _: None).read_text()
-    assert "var LEAD_CARDS = 2;" in html
-    button = re.search(r'<button[^>]+id="more-cards-button"[^>]*>', html)
-    assert button, "no button to show the other cards"
-    # A real button, so it works from the keyboard, and it says whether it's open.
-    assert 'aria-expanded="false"' in button[0] and 'aria-controls="more-cards"' in button[0]
-    assert '<div class="cards" id="more-cards" hidden>' in html
-    # The two sections have different names: picked by hand, and the full list.
-    assert ">Highlights</h3>" in html and ">All problems</h3>" in html
-
-
-def test_a_pattern_card_keeps_every_pattern_on_the_tab(tmp_path: Path) -> None:
-    html = view.run(make_target(tmp_path), log=lambda _: None).read_text()
-    assert 'id="pattern-filter"' not in html
-    # The card scrolls to its pattern and outlines it.
-    assert 'block.classList.add("opened")' in html and "block.scrollIntoView()" in html
 
 
 PATTERN = {

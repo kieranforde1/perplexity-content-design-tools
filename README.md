@@ -42,7 +42,7 @@ each time.
    decides which to use, which to avoid and what each one means, and why. That's the
    glossary.
 3. **Check.** Every string is tested against the glossary and the patterns, like a spell
-   checker: the same text always gives the same result. The Check tab lists each term with a problem, how
+   checker: the same text always gives the same result. The Terms tab lists each term with a problem, how
    many strings break it and where, with the words that break it marked.
 4. **Patterns.** The tool groups sentences that say the same thing in different words. A
    person picks the real ones and writes one string to reuse, so a change made once
@@ -99,8 +99,6 @@ Next, in order:
 
 1. **Split the `enterprise-data-protection` pattern**, which joins two messages. It needs the full cache.
 2. **Catch lowercase hyphenated words to avoid**, such as "auto top-up", which the check skips as code IDs.
-3. **Before the link is shared:** re-check every front-page card in
-   `data/perplexity/headlines.csv` against the data.
 
 Questions only the Perplexity team can answer, shown in the viewer:
 
@@ -139,9 +137,7 @@ table from those pages. `terms` writes `data/<target>/terms.csv` for review and
 nothing is dropped silently.
 
 On a fresh clone, run `fetch` and `extract` before `terms`. The viewer also works from
-the committed data alone. Its Overview page explains the method. The Check tab leads with
-the cards in `data/<target>/headlines.csv`, which a person writes, and shows the first two
-until "Show all" is pressed.
+the committed data alone. Its Overview page explains the method.
 
 ### Review terms and add app strings
 

@@ -7,7 +7,6 @@ shape never drifts.
 """
 
 import csv
-import re
 from pathlib import Path
 
 import pytest
@@ -96,28 +95,9 @@ def test_glossary_proposals_can_be_applied(path: Path) -> None:
     for r in proposals:
         assert r["change"] in glossary.CHANGES, r["term"]
         assert r["decision"] in ("", "accept", "reject", "applied"), r["term"]
-        if r["change"] == "update":
+        # An applied proposal is history: its term can be renamed or removed later.
+        if r["change"] == "update" and r["decision"] != "applied":
             assert glossary.key(r["term"]) in have, f"{r['term']}: no glossary row to update"
-
-
-@pytest.mark.parametrize(
-    "path", sorted(REPO_ROOT.glob("data/*/headlines.csv")), ids=lambda p: p.parent.name
-)
-def test_headlines_are_short_and_lead_to_evidence(path: Path) -> None:
-    pattern_ids = {p["pattern_id"] for p in pattern_table.read(path.parent / "patterns.csv")}
-    headlines = view.read_headlines(path, pattern_ids)
-    assert headlines, "headlines.csv has no rows"
-    glossary_terms = {glossary.key(r["term"]) for r in glossary.read(path.parent / "glossary.csv")}
-    for h in headlines:
-        # A patterns card opens one pattern, so its term has to be a pattern_id. Every other
-        # card opens its tab searched for the term, so the term has to be a glossary term.
-        if h["tab"] == "patterns":
-            assert h["term"] in pattern_ids, f"{h['term']}: not in patterns.csv"
-        else:
-            assert glossary.key(h["term"]) in glossary_terms, f"{h['term']}: not in the glossary"
-        # Anything quoted from the company's text follows the excerpt limit.
-        for quote in re.findall(r'"([^"]+)"', h["line"]):
-            assert len(quote.split()) <= strings.EXCERPT_MAX_WORDS, quote
 
 
 @pytest.mark.parametrize(

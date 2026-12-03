@@ -41,12 +41,6 @@ PARTS = {
 # doesn't run scripts, such as a link preview, still sees what the page is.
 COMPANY = "__COMPANY__"
 
-# A headline card opens one of these tabs, searched for the card's term. A patterns card
-# opens the Patterns tab at one pattern, so its term is a pattern_id.
-HEADLINE_TABS = ("findings", "glossary", "terms", "patterns")
-HEADLINE_COLUMNS = ("title", "line", "tab", "term")
-# The front page is for scanning, so a headline's line stays short.
-HEADLINE_MAX_WORDS = 24
 # A pattern proposal's note can start with advice for the team. Only that first sentence
 # is shown, because the rest of the note is about how the draft was made.
 HOW_TO_USE = "How to use it:"
@@ -62,28 +56,6 @@ def read_csv(path: Path | None) -> list[dict[str, str]]:
         return []
     with path.open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
-
-
-def read_headlines(path: Path, pattern_ids: set[str] | None = None) -> list[dict[str, str]]:
-    """The front page's headline cards, written by a person in headlines.csv.
-
-    A mistake stops the build with the line number, rather than showing a broken card.
-    Given `pattern_ids`, a patterns card's term has to be one of them."""
-    rows = read_csv(path)
-    for line, row in enumerate(rows, start=2):
-        missing = [c for c in HEADLINE_COLUMNS if not (row.get(c) or "").strip()]
-        if missing:
-            raise ValueError(f"{path} line {line}: {', '.join(missing)} is blank")
-        if row["tab"] not in HEADLINE_TABS:
-            raise ValueError(
-                f"{path} line {line}: tab must be one of {', '.join(HEADLINE_TABS)}"
-            )
-        if len(row["line"].split()) > HEADLINE_MAX_WORDS:
-            raise ValueError(f"{path} line {line}: keep the line to {HEADLINE_MAX_WORDS} words")
-        if row["tab"] == "patterns" and pattern_ids is not None:
-            if row["term"].strip() not in pattern_ids:
-                raise ValueError(f"{path} line {line}: {row['term']} is not a pattern_id")
-    return [{c: row[c].strip() for c in HEADLINE_COLUMNS} for row in rows]
 
 
 def overview(
@@ -325,9 +297,6 @@ def build_data(
         "today": today.isoformat(),
         "notice": notice,
         "overview": numbers,
-        "headlines": read_headlines(
-            target.data_dir / "headlines.csv", {str(p["pattern_id"]) for p in patterns}
-        ),
         "values": {"surface": sorted({s.surface for s in rows})},
         "allowed": {
             "kind": list(strings.KINDS),

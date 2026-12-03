@@ -81,7 +81,7 @@ cards and commit messages)
   "leverage", "seamless", "robust" or "comprehensive", and no clever or question titles.
 - Say a fact once, where it belongs. No label or boilerplate repeated on every row or card.
 - Keep the deterministic tools (glossary, check, patterns, skill) apart from the analysis
-  (the front-page cards and the Patterns tab).
+  (the Patterns tab).
 - This is a demo of a method for one reader, not a production system. Build what shows
   the method; leave out what only production would need.
 
@@ -105,13 +105,6 @@ Each of these came from the owner. Don't undo one without asking, and update the
   its own after the rename, and it was cleared on 2026-11-28, so check it after any repo
   setting change. Any pull request that changes the viewer or committed data rebuilds
   `docs/index.html` (see "Rebuild the Pages copy" below). `test_pages` enforces it.
-- **The front-page cards are hand-written** (`data/perplexity/headlines.csv`). Whenever
-  the data changes, re-check every number and claim on each card, and list any that
-  moved for the owner to approve before the link is shared. All 14 were checked on
-  2026-11-30. Two were rewritten with the owner's go-ahead: "Help still calls some
-  sessions threads" (32 help strings on 19 pages) and "One help article calls the Free
-  plan Standard" (the second article said "standard plan availability", which isn't
-  the Free plan).
 - **Precision sample (2026-11-30).** `data/perplexity/precision_sample.csv` was drawn
   once (seed 20261130). It's the owner's to mark. Never redraw or overwrite it. Its
   strings count toward the excerpt cap.
@@ -212,7 +205,9 @@ Each of these came from the owner. Don't undo one without asking, and update the
 - **Capitalization (2026-12-02).** A term is capitalized only when it is a branded name:
   Comet, Deep Research, Pro Search, Perplexity API Platform. A generic feature word is lower
   case and takes a capital only at the start of a sentence or in a title or label.
-  `file uploads`, `file connectors` and `Comet browser` changed under this rule. `Incognito
+  `file uploads`, `file connectors` and `Comet browser` changed under this rule. `Free plan`
+  and `Project` keep their capital as the names of a plan and a feature, and a project in
+  general is lower case (2026-12-03). `Incognito
   mode` stays as it is until the team says whether "Incognito" is a feature name. Check each
   new row against it.
 - **Evals tab and Case study tab (2026-12-02).** Both are hand-written in `viewer.html`, in the
@@ -224,15 +219,18 @@ Each of these came from the owner. Don't undo one without asking, and update the
   repeated message comes first. The suggested strings were cut to one or two short sentences.
   `plan-one-liners` is one line, for Perplexity Pro. `enterprise-data-protection` still joins two
   messages and waits for the full cache to be split.
-- **Cards and patterns (2026-12-03).** The Patterns tab always shows every pattern. A
-  pattern card on the Check tab scrolls to its pattern, outlines it and opens its versions.
-  The question is labeled "Question:". The plan card is now "Plans are described differently
-  from page to page", and the API card says the two names are used interchangeably. The
-  Overview has a standfirst above "How it works", and its Skills step says the skill's
-  script catches term problems only.
-- **The findings cards live on the Check tab (2026-12-02).** The overview is how it works and the
-  test box. The cards sit in a "Highlights" box that shows two, with the rest behind "Show all", above "All problems" (the tiles and terms table), and a card
-  scrolls to its rows. This replaces "What the check found" on the overview.
+- **No cards (2026-12-03).** The Highlights box and its cards were removed from the viewer,
+  because readers couldn't tell which were terms and which were patterns. Every problem is
+  already on the Terms or Patterns tab. `headlines.csv` stays in the repo, unused. This
+  replaces the earlier entries about front-page cards.
+- **The Terms tab (2026-12-03).** The tab that was labeled Check is labeled Terms, to match
+  Patterns. The step is still called Check, and the code keeps the `check` IDs. The Patterns
+  tab always shows every pattern, and its question is labeled "Question:". The page subhead
+  is "Tools to build content standards into design systems at Perplexity."
+- **Glossary tidy-up (2026-12-03).** `My organization`, `Content Generation`, `OS`, `App
+  Connectors` and `Home` were removed, and `Role-based` became `role-based access control`.
+  Their two findings were taken out of `findings.csv` by hand, because the cache is
+  incomplete. The new term has no findings until `content check` can run on a full cache.
 - **Card retitled (2026-12-01).** "The audit key has two names" became "The audit log
   API key has two names", which uses the glossary's term. No numbers on the cards moved.
 - **Patterns read as before and after (2026-12-01).** Each pattern lists today's
@@ -361,10 +359,7 @@ standard_id, category, string_id, flagged (the words the check marked), source_u
 right (blank, yes or no) and note. Its strings are committed as evidence, so they count
 toward `max_committed_excerpts`.
 
-`headlines.csv` holds the viewer's front-page cards, written by a person: title, line (24
-words at most), tab (findings, glossary or terms) and term. A card opens that tab searched
-for the term, so the term must be in the glossary. Anything quoted in a line is 20 words
-at most. A test checks both.
+`headlines.csv` held the viewer's front-page cards. Nothing reads it now.
 
 `pplx-content/` (the folder named by the config's `skill.name`) is written by `content skill` and by nothing
 else: `SKILL.md` (150 lines at most, so the lists live in `references/terms.md`, `patterns.md`,

@@ -14,14 +14,14 @@ __VIEWER_CSS__
 <div class="banner" id="banner">Unofficial prototype, built by <a href="https://kieran-forde.vercel.app/" target="_blank" rel="noopener noreferrer">Kieran Forde</a></div>
 <header>
   <h1 id="title">__COMPANY__ content design tools</h1>
-  <p class="lede" id="lede">Content rules and tools to build content standards into design systems at __COMPANY__.</p>
+  <p class="lede" id="lede">Tools to build content standards into design systems at __COMPANY__.</p>
   <p class="notice" id="review-note" hidden>Review mode: edits save to this computer.</p>
 </header>
 <main>
   <noscript><p class="intro">This page needs JavaScript to show the glossary, the patterns and the evidence.</p></noscript>
   <div role="tablist" aria-label="Views">
     <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
-    <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Check</button>
+    <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Terms</button>
     <button role="tab" id="tab-patterns" aria-controls="panel-patterns" aria-selected="false" tabindex="-1">Patterns</button>
     <button role="tab" id="tab-glossary" aria-controls="panel-glossary" aria-selected="false" tabindex="-1">Glossary</button>
     <button role="tab" id="tab-evals" aria-controls="panel-evals" aria-selected="false" tabindex="-1">Evals</button>
@@ -56,19 +56,8 @@ __VIEWER_CSS__
   </section>
 
   <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
-    <h2 class="sr-only">Check</h2>
+    <h2 class="sr-only">Terms</h2>
     <p class="intro">These are terms that need to be reviewed. They could be words to avoid, retired names, or terms with capitalization or spelling issues.</p>
-    <section class="highlights box" id="highlights" aria-labelledby="highlights-heading">
-      <div class="box-head">
-        <h3 id="highlights-heading">Highlights</h3>
-        <span class="box-sub" id="highlights-sub">Inconsistencies picked out by hand</span>
-        <button class="box-toggle" type="button" id="more-cards-button" aria-expanded="false" aria-controls="more-cards" hidden></button>
-      </div>
-      <div class="box-body">
-        <div class="cards" id="headline-cards"></div>
-        <div class="cards" id="more-cards" hidden></div>
-      </div>
-    </section>
     <section class="found box" aria-labelledby="found-heading">
       <div class="box-head">
         <h3 id="found-heading">All problems</h3>
@@ -210,7 +199,7 @@ __VIEWER_CSS__
       <ul>
         <li><strong>Fix the pages one by one.</strong> Fast, but the next page repeats the problem.</li>
         <li><strong>Write a style guide.</strong> A document is read once. It can't stop a string in a pull request.</li>
-        <li><strong>Build the rules as tools.</strong> One glossary, one check, one skill. This is what I built, because it
+        <li><strong>Build the standards into tools.</strong> One glossary, one check, one skill. This is what I built, because it
           holds for a person, an AI writing tool and a build.</li>
       </ul>
 
@@ -397,7 +386,7 @@ plainer and pairs with 'turn off'. Use 'turn on' or 'lets' instead.</pre>
   <section role="tabpanel" id="panel-precision" aria-labelledby="tab-precision" hidden>
     <h2 class="sr-only">Precision sample</h2>
     <p class="intro">Strings the check flagged, drawn at random. Mark each one: is it a real
-      problem? Each mark saves straight away, and the Check tab counts them.</p>
+      problem? Each mark saves straight away, and the Terms tab counts them.</p>
     <p class="count" id="precision-count" aria-live="polite"></p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Precision sample table">
       <table>
