@@ -519,3 +519,214 @@ Your free preview of advanced search has expired for today.,heading,"iOS app, an
 Answers will now use basic search. Upgrade for advanced search and top models.,sentence,"iOS app, answer screen, preview expired",ios-app,upgrade,2026-12-02
 Upgrade,button,"iOS app, answer screen, preview expired",ios-app,upgrade,2026-12-02
 Ask a follow up…,label,"iOS app, answer screen, ask box",ios-app,answering,2026-12-02
+Sync code,heading,"Comet, Sync code dialog",comet,settings,2026-12-03
+"On your target computer, navigate to Comet Sync in settings and click the “I have a Code” button.",sentence,"Comet, Sync code dialog",comet,settings,2026-12-03
+Enter the sync code words shown below.,sentence,"Comet, Sync code dialog",comet,settings,2026-12-03
+"Keep in mind that the passphrase only works with your account, and devices sync only if both the account and…",sentence,"Comet, Sync code dialog",comet,settings,2026-12-03
+Please save the passphrase so you can easily reconnect to Sync if needed.,sentence,"Comet, Sync code dialog",comet,settings,2026-12-03
+Done,button,"Comet, Sync code dialog",comet,settings,2026-12-03
+You and Comet,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+Sync,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+Autofill and passwords,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+Privacy and security,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+Performance,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+Appearance,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+Notifications,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+Search engine,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+Default browser,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+On startup,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+Languages,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+Downloads,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+Accessibility,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+Shortcuts,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+System,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+Reset settings,nav,"Comet, Settings, sidebar",comet,settings,2026-12-03
+You and Comet,heading,"Comet, Settings, You and Comet",comet,settings,2026-12-03
+Manage your synced devices,nav,"Comet, Settings, You and Comet",comet,settings,2026-12-03
+Import from another browser,nav,"Comet, Settings, You and Comet",comet,settings,2026-12-03
+Comet Assistant,heading,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+"Allow Comet to access your browser history, navigate the web, and interact with sites",sentence,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+Block personal search for these websites,label,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+This will cause Comet Assistant to not work on these websites,sentence,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+Add,button,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+No sites added,label,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+How Comet Assistant uses your data,heading,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+Your data stays on your device by default,heading,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+"All browsing data, including websites you visit and cookies, is stored only on your device by default.",sentence,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+Comet sends data to Perplexity only when necessary to complete your request,heading,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+"Comet shares only the minimum data needed: the context of the current page for tasks like booking a restaurant, and…",sentence,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+Perplexity never sells your data.,sentence,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+You control how Comet accesses other services,heading,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+"If Comet needs to use a service like your Gmail to complete a task, it may request access.",sentence,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+"You choose whether to grant it, and it's only used for that specific request.",sentence,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+Privacy notice,nav,"Comet, Settings, Comet Assistant",comet,settings,2026-12-03
+General,heading,"Comet, Settings, Performance",comet,settings,2026-12-03
+Performance issue alerts,label,"Comet, Settings, Performance",comet,settings,2026-12-03
+Get notifications that suggest ways to improve detected performance issues,sentence,"Comet, Settings, Performance",comet,settings,2026-12-03
+Inactive tabs appearance,label,"Comet, Settings, Performance",comet,settings,2026-12-03
+A dotted circle appears around site icons,sentence,"Comet, Settings, Performance",comet,settings,2026-12-03
+Tab hover preview card appearance,label,"Comet, Settings, Performance",comet,settings,2026-12-03
+Choose to show memory usage and images in the tab hover preview card,sentence,"Comet, Settings, Performance",comet,settings,2026-12-03
+Always keep these sites active,label,"Comet, Settings, Performance",comet,settings,2026-12-03
+Sites you add will always stay active and memory won't be freed up from them,sentence,"Comet, Settings, Performance",comet,settings,2026-12-03
+Add,button,"Comet, Settings, Performance",comet,settings,2026-12-03
+No sites added,label,"Comet, Settings, Performance",comet,settings,2026-12-03
+Memory,heading,"Comet, Settings, Performance",comet,settings,2026-12-03
+Memory Saver,label,"Comet, Settings, Performance",comet,settings,2026-12-03
+Comet frees up memory from inactive tabs.,sentence,"Comet, Settings, Performance",comet,settings,2026-12-03
+This gives active tabs and other apps more computer resources and keeps Comet fast.,sentence,"Comet, Settings, Performance",comet,settings,2026-12-03
+Your inactive tabs automatically become active again when you go back to them.,sentence,"Comet, Settings, Performance",comet,settings,2026-12-03
+Moderate,label,"Comet, Settings, Performance",comet,settings,2026-12-03
+Get moderate memory savings. Your tabs become inactive after a longer period of time.,sentence,"Comet, Settings, Performance",comet,settings,2026-12-03
+Balanced (recommended),label,"Comet, Settings, Performance",comet,settings,2026-12-03
+Get balanced memory savings. Your tabs become inactive after an optimal period of time.,sentence,"Comet, Settings, Performance",comet,settings,2026-12-03
+Maximum,label,"Comet, Settings, Performance",comet,settings,2026-12-03
+Get maximum memory savings. Your tabs become inactive after a shorter period of time.,sentence,"Comet, Settings, Performance",comet,settings,2026-12-03
+Speed,heading,"Comet, Settings, Performance",comet,settings,2026-12-03
+Preload pages,label,"Comet, Settings, Performance",comet,settings,2026-12-03
+Comet preloads pages which makes browsing and searching faster.,sentence,"Comet, Settings, Performance",comet,settings,2026-12-03
+Extended preloading,label,"Comet, Settings, Performance",comet,settings,2026-12-03
+More pages are preloaded. Pages may be preloaded through Google servers when requested by other sites.,sentence,"Comet, Settings, Performance",comet,settings,2026-12-03
+Standard preloading,label,"Comet, Settings, Performance",comet,settings,2026-12-03
+Some of the pages you visit are preloaded,sentence,"Comet, Settings, Performance",comet,settings,2026-12-03
+Appearance,heading,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Theme,label,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Show home button,label,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Show bookmarks bar,label,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Show bookmarks bar on new tab page,label,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Show tab groups in bookmarks bar,label,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Always Show Full URLs,label,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Automatic picture-in-picture,label,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Sites can enter picture-in-picture automatically,sentence,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Automatically pin new tab groups created on any device to the bookmarks bar,label,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Show memory usage on tab hover preview card,label,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Font size,label,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Medium (Recommended),label,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Customize fonts,nav,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Page zoom,label,"Comet, Settings, Appearance",comet,settings,2026-12-03
+"Pressing Tab on a webpage highlights links, as well as form fields",label,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Show warning before quitting with ⌘Q,label,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Allow split view drag-and-drop on left or right edge of window,label,"Comet, Settings, Appearance",comet,settings,2026-12-03
+Notifications,heading,"Comet, Settings, Notifications",comet,settings,2026-12-03
+Notifications badge,label,"Comet, Settings, Notifications",comet,settings,2026-12-03
+Show a badge when a Perplexity query is completed on an inactive tab,sentence,"Comet, Settings, Notifications",comet,settings,2026-12-03
+Website Notifications,nav,"Comet, Settings, Notifications",comet,settings,2026-12-03
+Search engine,heading,"Comet, Settings, Search engine",comet,settings,2026-12-03
+The search engine you choose will be used for features like searching from the address bar and from images on…,sentence,"Comet, Settings, Search engine",comet,settings,2026-12-03
+Change,button,"Comet, Settings, Search engine",comet,settings,2026-12-03
+Manage search engines and site search,nav,"Comet, Settings, Search engine",comet,settings,2026-12-03
+Default browser,heading,"Comet, Settings, Default browser",comet,settings,2026-12-03
+Make Comet the default browser,sentence,"Comet, Settings, Default browser",comet,settings,2026-12-03
+Make default,button,"Comet, Settings, Default browser",comet,settings,2026-12-03
+Preferred languages,heading,"Comet, Settings, Languages",comet,settings,2026-12-03
+Websites in your languages,label,"Comet, Settings, Languages",comet,settings,2026-12-03
+Let websites know the languages you speak.,sentence,"Comet, Settings, Languages",comet,settings,2026-12-03
+"They'll show content in those languages, when possible.",sentence,"Comet, Settings, Languages",comet,settings,2026-12-03
+Add languages,button,"Comet, Settings, Languages",comet,settings,2026-12-03
+This language is used when translating pages,sentence,"Comet, Settings, Languages",comet,settings,2026-12-03
+Google Translate,heading,"Comet, Settings, Languages",comet,settings,2026-12-03
+Use Google Translate,label,"Comet, Settings, Languages",comet,settings,2026-12-03
+"When on, Google Translate will offer to translate sites into your preferred language.",sentence,"Comet, Settings, Languages",comet,settings,2026-12-03
+It can also automatically translate sites.,sentence,"Comet, Settings, Languages",comet,settings,2026-12-03
+Translate into this language,label,"Comet, Settings, Languages",comet,settings,2026-12-03
+Automatically translate these languages,label,"Comet, Settings, Languages",comet,settings,2026-12-03
+No languages added,label,"Comet, Settings, Languages",comet,settings,2026-12-03
+Never offer to translate these languages,label,"Comet, Settings, Languages",comet,settings,2026-12-03
+Downloads,heading,"Comet, Settings, Downloads",comet,settings,2026-12-03
+Location,label,"Comet, Settings, Downloads",comet,settings,2026-12-03
+Change,button,"Comet, Settings, Downloads",comet,settings,2026-12-03
+Ask where to save each file before downloading,label,"Comet, Settings, Downloads",comet,settings,2026-12-03
+Show downloads when they're done,label,"Comet, Settings, Downloads",comet,settings,2026-12-03
+Accessibility,heading,"Comet, Settings, Accessibility",comet,settings,2026-12-03
+Show a quick highlight on the focused object,label,"Comet, Settings, Accessibility",comet,settings,2026-12-03
+Navigate pages with a text cursor,label,"Comet, Settings, Accessibility",comet,settings,2026-12-03
+"To turn caret browsing on or off, use the shortcut F7",sentence,"Comet, Settings, Accessibility",comet,settings,2026-12-03
+Swipe between pages,label,"Comet, Settings, Accessibility",comet,settings,2026-12-03
+"Select the More Gestures tab, then turn on Swipe between pages to navigate back and forward",sentence,"Comet, Settings, Accessibility",comet,settings,2026-12-03
+Copied to clipboard confirmations,label,"Comet, Settings, Accessibility",comet,settings,2026-12-03
+"Shows a confirmation when you copy links, images, or videos",sentence,"Comet, Settings, Accessibility",comet,settings,2026-12-03
+Add accessibility features,label,"Comet, Settings, Accessibility",comet,settings,2026-12-03
+Open Chrome Web Store,nav,"Comet, Settings, Accessibility",comet,settings,2026-12-03
+Shortcuts,heading,"Comet, Settings, Shortcuts",comet,settings,2026-12-03
+Search shortcuts…,label,"Comet, Settings, Shortcuts",comet,settings,2026-12-03
+Go back in history,heading,"Comet, Settings, Shortcuts",comet,settings,2026-12-03
+Built-in,label,"Comet, Settings, Shortcuts",comet,settings,2026-12-03
+Add new shortcut,label,"Comet, Settings, Shortcuts",comet,settings,2026-12-03
+Not set,label,"Comet, Settings, Shortcuts",comet,settings,2026-12-03
+Print using system dialog,heading,"Comet, Settings, Shortcuts",comet,settings,2026-12-03
+Bookmark all tabs,heading,"Comet, Settings, Shortcuts",comet,settings,2026-12-03
+System,heading,"Comet, Settings, System",comet,settings,2026-12-03
+Use graphics acceleration when available,label,"Comet, Settings, System",comet,settings,2026-12-03
+Open your computer's proxy settings,nav,"Comet, Settings, System",comet,settings,2026-12-03
+Extensions,title,"Comet, Extensions page",comet,other,2026-12-03
+Search extensions,label,"Comet, Extensions page",comet,other,2026-12-03
+My extensions,nav,"Comet, Extensions page",comet,other,2026-12-03
+Keyboard shortcuts,nav,"Comet, Extensions page",comet,other,2026-12-03
+Discover more extensions and themes on the Chrome Web Store,sentence,"Comet, Extensions page",comet,other,2026-12-03
+All Extensions,heading,"Comet, Extensions page",comet,other,2026-12-03
+Details,button,"Comet, Extensions page",comet,other,2026-12-03
+Remove,button,"Comet, Extensions page",comet,other,2026-12-03
+About Comet,heading,"Comet, Settings, About Comet",comet,other,2026-12-03
+Nearly up to date! Relaunch Comet to finish updating.,sentence,"Comet, Settings, About Comet",comet,other,2026-12-03
+Relaunch,button,"Comet, Settings, About Comet",comet,other,2026-12-03
+Get help with Comet,nav,"Comet, Settings, About Comet",comet,other,2026-12-03
+Report an issue,nav,"Comet, Settings, About Comet",comet,other,2026-12-03
+"Comet is made possible by the Chromium open source project, Adblock-rust and other open source software.",sentence,"Comet, Settings, About Comet",comet,other,2026-12-03
+Terms of Service,nav,"Comet, Settings, About Comet",comet,other,2026-12-03
+Ask anything…,label,"Comet, Assistant panel, ask box",comet,answering,2026-12-03
+Do anything…,label,"Comet, Assistant panel, ask box",comet,answering,2026-12-03
+Dictation,label,"Comet, Assistant panel, ask box",comet,answering,2026-12-03
+Add images and files,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Screenshot,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Use a plugin,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Work in a project,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Deep Research,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Included in Pro,label,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Model Council,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Control Browser,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Learn Step by Step,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Skills,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Settings,button,"Comet, Assistant panel, add menu",comet,answering,2026-12-03
+Access the top AI models,button,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Max,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+GPT-6.2 Sol,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+GPT-6.2 Astra,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Gemini 4 Neon,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Gemini 4 Hydrogen,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Claude Sonnet 5.5,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Claude Opus 5.5,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Claude Fable 5.2,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Kimi K3,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+GLM 5.3,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Grok 4.7,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Nemotron 3.5 Super VL,label,"Comet, Assistant panel, model menu",comet,upgrade,2026-12-03
+Say something…,heading,"Comet, voice mode",comet,answering,2026-12-03
+Got any quick ideas for lunch?,label,"Comet, voice mode",comet,answering,2026-12-03
+Settings,title,"Comet, voice mode, settings",comet,settings,2026-12-03
+Conversation Language,nav,"Comet, voice mode, settings",comet,settings,2026-12-03
+Voice Style,nav,"Comet, voice mode, settings",comet,settings,2026-12-03
+Free plan,label,"Comet, home",comet,first-use,2026-12-03
+Upgrade,button,"Comet, home",comet,first-use,2026-12-03
+New session,nav,"Comet, home",comet,first-use,2026-12-03
+Automations,nav,"Comet, home",comet,first-use,2026-12-03
+Artifacts,nav,"Comet, home",comet,first-use,2026-12-03
+Plugins,nav,"Comet, home",comet,first-use,2026-12-03
+More,nav,"Comet, home",comet,first-use,2026-12-03
+Teammates,heading,"Comet, home",comet,first-use,2026-12-03
+Hire your first teammate,heading,"Comet, home",comet,first-use,2026-12-03
+Persistent agents that work for you.,sentence,"Comet, home",comet,first-use,2026-12-03
+Create new teammate,button,"Comet, home",comet,first-use,2026-12-03
+Projects,heading,"Comet, home",comet,first-use,2026-12-03
+Sessions,heading,"Comet, home",comet,first-use,2026-12-03
+What do you want to know?,heading,"Comet, home",comet,first-use,2026-12-03
+Type / for search modes,label,"Comet, home",comet,first-use,2026-12-03
+Search,button,"Comet, home",comet,first-use,2026-12-03
+Computer,button,"Comet, home",comet,first-use,2026-12-03
+Model,button,"Comet, home",comet,first-use,2026-12-03
+Customize,button,"Comet, home",comet,first-use,2026-12-03
+Terms of Service,nav,"Comet, home",comet,first-use,2026-12-03
+Privacy Notice,nav,"Comet, home",comet,first-use,2026-12-03
+You’re incognito,heading,"Comet, home, incognito",comet,other,2026-12-03
+Ask anything…,label,"Comet, home, incognito",comet,other,2026-12-03
+Sessions you create won't save to your history and expire after 24 hours,sentence,"Comet, home, incognito",comet,other,2026-12-03
+No recent sessions,label,"Comet, home, incognito",comet,other,2026-12-03

@@ -7,7 +7,7 @@ metadata:
   version: '0.4'
   target: 'perplexity'
   generated_by: 'content skill --target perplexity'
-  evidence_captured: '2026-11-25 to 2026-11-27'
+  evidence_captured: '2026-11-25 to 2026-12-03'
 ---
 
 > Unofficial: built from Perplexity's public, first-party text by an outside reviewer, not by Perplexity.

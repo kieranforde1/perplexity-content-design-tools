@@ -423,12 +423,12 @@ patterns:
 # The committed strings table only fills in excerpts for evidence rows, and an 8-word
 # window for the other strings a glossary finding lists. A test fails if it holds more
 # than this many, windows included.
-max_committed_excerpts: 1700
+max_committed_excerpts: 1900
 # How many of each finding's strings keep their excerpt, to illustrate it rather than
 # list every one.
 evidence_per_finding: 5
 
-# Strings from my own use of the web and iOS apps, typed in by hand.
+# Strings from my own use of the web app, the iOS app and Comet, typed in by hand.
 typed_strings: data/perplexity/typed_strings.csv
 
 # The skill `content skill` builds, in a folder of this name at the top of the repo. It
