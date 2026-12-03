@@ -2,7 +2,7 @@
 
 These 9 messages each have one string to reuse, in `references/patterns.csv`. The strings are the reviewer's suggestions, not wording Perplexity has published.
 
-- `api-key-setup`: To call the API, create an API key in the API Console and set it as an environment variable.
+- `api-key-setup`: To call the API, create an API key in the API Console.
 - `turned-off-by-organization`: An organization admin has turned this off for you, so you can't use it.
 - `ask-organization-admin`: You can't fix this yourself, so ask your organization admin and say what to ask for.
 - `plan-one-liners`: Each plan has one short line that says what it gives and who it's for.

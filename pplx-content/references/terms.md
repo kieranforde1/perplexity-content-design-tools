@@ -1,16 +1,16 @@
 # Terms
 
-`references/glossary.csv` has 107 terms. 9 come from Perplexity's own pages, 64 from how its public text uses them, and 34 are the reviewer's suggestions.
+`references/glossary.csv` has 102 terms. 9 come from Perplexity's own pages, 59 from how its public text uses them, and 34 are the reviewer's suggestions.
 
 ### Retired names
 
 | Retired name | Current name |
 | --- | --- |
 | Azure AD | Microsoft Entra ID |
-| fast-search | fast (effort level) |
+| fast-search | fast |
 | Focus | Choose sources |
 | OneDrive connector | Microsoft 365 connector |
-| preset | effort |
+| preset | effort level |
 | seat-tier caps | usage limits |
 | SharePoint connector | Microsoft 365 connector |
 | Sonar | Agent API |

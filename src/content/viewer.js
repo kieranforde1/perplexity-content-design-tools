@@ -447,7 +447,7 @@
       renderGlossary();
       renderProposals();
       applyStatus.textContent = result.applied + (result.applied === 1 ? " row" : " rows") +
-        " applied to glossary.csv. Run `content check` to update the Check tab.";
+        " applied to glossary.csv. Run `content check` to update the Terms tab.";
     }).catch(function (e) {
       applyStatus.className = "status error";
       applyStatus.textContent = e.message;
@@ -516,6 +516,22 @@
   var ruleSurface = document.getElementById("rule-surface");
   var ruleSurfaces = {};
   rules.forEach(function (r) { r.surfaces.forEach(function (s) { ruleSurfaces[s] = true; }); });
+  // The surfaces a person reads inside the product, as in view.py's PRODUCT_SURFACES.
+  var PRODUCT_SURFACES = ["web-app", "ios-app", "comet"];
+  var PRODUCT = "product";
+  ruleSurface.appendChild(el("option", { value: PRODUCT, text: "In the product only" }));
+  // A row cut down to its in-product strings, or null if it has none.
+  function inProduct(r) {
+    var shown = r.strings.filter(function (s) { return PRODUCT_SURFACES.indexOf(s.surface) !== -1; });
+    if (!shown.length) return null;
+    var cut = {};
+    Object.keys(r).forEach(function (k) { cut[k] = r[k]; });
+    cut.strings = shown;
+    cut.count = shown.length;
+    cut.more = { strings: 0, pages: [] };
+    cut.surfaces = r.surfaces.filter(function (s) { return PRODUCT_SURFACES.indexOf(s) !== -1; });
+    return cut;
+  }
   Object.keys(ruleSurfaces).sort().forEach(function (s) {
     ruleSurface.appendChild(el("option", { value: s, text: label(SURFACE_LABELS, s) }));
   });
@@ -529,19 +545,47 @@
     if (words.length < 3) return words.join(" or ");
     return words.slice(0, -1).join(", ") + ", or " + words[words.length - 1];
   }
+  // True where the word before a flagged word is the first word of a two-word option, as in
+  // "effort presets" with "effort level" to use. Only the second word is swapped in.
+  function wordBefore(parts, i) {
+    var left = /(\S+)\s+$/.exec(parts.slice(0, i).map(function (p) { return p[0]; }).join(""));
+    return left ? left[1].toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "") : "";
+  }
+
+  // The options for one flagged word, in its form: plural, "-s" verb, or a capital where it
+  // starts the string or a sentence.
+  function fitted(parts, i, member) {
+    var form = parts[i][0];
+    var before = parts.slice(0, i).map(function (p) { return p[0]; }).join("");
+    var starts = !before.trim() || /[.!?]\s+$/.test(before);
+    return optionsOf(member).map(function (option) {
+      var out = agree(form, member.term, option, company);
+      return starts && /^[A-Z]/.test(form) ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+    });
+  }
+
   function optionsOf(r) {
     return (r.use_instead || "").split(",").map(function (o) { return o.trim(); }).filter(Boolean);
   }
 
   // What to do about a term or pattern, in a few words.
   function ruleAction(r) {
-    var options = optionsOf(r);
     if (r.kind === "pattern") return "Use the suggested string (see Patterns)";
-    if (r.kind === "write") {
-      return "Write " + quoted(r.term) + (r.forms.length ? ", not " + listOf(r.forms.map(quoted)) : "");
-    }
+    if (r.kind === "write") return "Change to " + quoted(r.term);
+    var options = [];
+    (r.members && r.members.length ? r.members : [r]).forEach(function (m) {
+      optionsOf(m).forEach(function (o) { if (options.indexOf(o) === -1) options.push(o); });
+    });
     if (options.length) return "Replace with " + listOf(options.map(quoted));
     return "Reword without " + quoted(r.term);
+  }
+
+  // What the row is called: the words that were flagged. A term to use is flagged for the
+  // other ways it's written, so those are the name.
+  function ruleName(r) {
+    if (r.kind === "pattern") return r.message || r.term;
+    if (r.kind === "write" && r.forms.length) return r.forms.join(", ");
+    return r.term;
   }
 
   // True where the word before or after a flagged word is already the replacement, as in
@@ -561,15 +605,13 @@
     });
   }
 
-  // The tooltip on a flagged word says the same as the script's message.
-  function flagTip(r, form, repeats) {
-    if (r.kind === "write") return "Write " + quoted(r.term) + ".";
-    var options = repeats ? [] : optionsOf(r);
-    var fix = options.length
-      ? "Use " + options.map(quoted).join(" or ") + " instead."
-      : "Reword without " + quoted(r.term) + ".";
-    var why = (r.reason || "").trim().replace(/\.+$/, "");
-    return "Don't use " + quoted(form) + (why ? ", because " + why : "") + ". " + fix;
+  // The tooltip on a flagged word says why, then what to write.
+  function flagTip(r, parts, i) {
+    var form = parts[i][0];
+    if (r.kind === "write") return "Write " + quoted(agree(form, r.term, r.term, company)) + ".";
+    var member = memberFor(r, form, company);
+    var why = (member.reason || "").trim().replace(/\.+$/, "");
+    return "Don't use " + quoted(form) + (why ? ", because " + why : "") + ". " + fixFor(r, parts, i) + ".";
   }
 
   // Text in parts, as the build cut it, with the marked parts in <mark>.
@@ -585,7 +627,7 @@
       if (!part[1]) return document.createTextNode(part[0]);
       return el("mark", { className: "flag", tabindex: "0" }, [
         document.createTextNode(part[0]),
-        el("span", { className: "tip", text: flagTip(r, part[0], repeatsNeighbor(parts, i, r)) })
+        el("span", { className: "tip", text: flagTip(r, parts, i) })
       ]);
     });
   }
@@ -593,9 +635,20 @@
   var STRINGS_SHOWN = 5;
 
   // The change for one flagged word, said in words: what is written now, and what to write.
-  function fixFor(r, form, repeats) {
-    if (r.kind === "write") return "Change " + quoted(form) + " to " + quoted(r.term);
-    var options = repeats ? [] : optionsOf(r);
+  function fixFor(r, parts, i) {
+    var form = parts[i][0];
+    if (r.kind === "write") {
+      return "Change " + quoted(form) + " to " + quoted(agree(form, r.term, r.term, company));
+    }
+    var member = memberFor(r, form, company);
+    var options = fitted(parts, i, member);
+    if (options.length && repeatsNeighbor(parts, i, member)) {
+      var split = options[0].split(" ");
+      if (split.length > 1 && wordBefore(parts, i) === split[0].toLowerCase()) {
+        return "Change " + quoted(form) + " to " + quoted(split.slice(1).join(" "));
+      }
+      options = [];
+    }
     if (options.length) return "Change " + quoted(form) + " to " + listOf(options.map(quoted));
     return "Reword without " + quoted(form);
   }
@@ -605,7 +658,7 @@
     var fixes = [];
     s.parts.forEach(function (part, i) {
       if (!part[1]) return;
-      var fix = fixFor(r, part[0], repeatsNeighbor(s.parts, i, r));
+      var fix = fixFor(r, s.parts, i);
       if (fixes.indexOf(fix) === -1) fixes.push(fix);
     });
     // An excerpt stops at 20 words, so the flagged words can fall past its end.
@@ -661,7 +714,7 @@
     var caret = el("span", { className: "row-caret", "aria-hidden": "true", text: "▸" });
     var toggle = el("button", { className: "row-toggle", type: "button", "aria-expanded": "false", "aria-controls": id }, [
       caret,
-      el("span", { className: "row-name", text: r.kind === "pattern" ? (r.message || r.term) : r.term })
+      el("span", { className: "row-name", text: ruleName(r) })
     ]);
     toggle.addEventListener("click", function () {
       var open = toggle.getAttribute("aria-expanded") !== "true";
@@ -718,10 +771,11 @@
     var surface = ruleSurface.value;
     var list = document.getElementById("rule-list");
     list.textContent = "";
-    var rows = rules.filter(function (r) {
+    var pool = surface === PRODUCT ? rules.map(inProduct).filter(Boolean) : rules;
+    var rows = pool.filter(function (r) {
       if (category && r.categories.indexOf(category) === -1) return false;
-      if (surface && r.surfaces.indexOf(surface) === -1) return false;
-      var haystack = [r.standard_id, r.use_instead, r.reason, r.message, r.wording].concat(r.forms).join(" ").toLowerCase();
+      if (surface && surface !== PRODUCT && r.surfaces.indexOf(surface) === -1) return false;
+      var haystack = [r.standard_id, r.term, r.use_instead, r.reason, r.message, r.wording].concat(r.forms).join(" ").toLowerCase();
       return !q || haystack.indexOf(q) !== -1;
     });
     rows.forEach(function (r, i) { ruleRows(r, i).forEach(function (tr) { list.appendChild(tr); }); });
@@ -731,23 +785,7 @@
   }
   [ruleSearch, ruleCategory, ruleSurface].forEach(function (c) { c.addEventListener("input", renderRules); });
 
-  function openCheck(term) {
-    ruleSearch.value = term;
-    ruleCategory.value = "";
-    ruleSurface.value = "";
-    renderRules();
-    selectTab(document.getElementById("tab-check"));
-    // The cards sit above the table on this tab, so bring the matching rows into view.
-    document.querySelector("#panel-check .controls").scrollIntoView();
-  }
-
   // Patterns
-  var patternFilter = null;
-  document.getElementById("pattern-clear").addEventListener("click", function () {
-    patternFilter = null;
-    renderPatterns();
-  });
-
   // One version of the message as it's written today, with the pages that use it.
   function versionItem(v) {
     var text = v.parts.length
@@ -759,80 +797,73 @@
     ])]);
   }
 
-  var VERSIONS_SHOWN = 5;
-
-  // One example of today's wording: the words, then the pages that use them.
-  function exampleItem(v) {
-    var text = v.parts.length
-      ? el("div", { className: "version-text" }, markedParts(v.parts))
-      : el("div", { className: "meta", text: "This version's text isn't in this copy." });
-    return el("li", {}, [text, el("div", { className: "meta", text: plural(v.pages.length, "page", "pages") })]);
-  }
-
   // The most common versions of the message, from the one on the most pages down.
-  var EXAMPLES_SHOWN = 3;
+  var VERSIONS_SHOWN = 3;
 
-  // A pattern is a few typical examples beside the one string to reuse, then the question for the
-  // team, then every version for anyone who wants the evidence. It has no visible headline: the
-  // examples say what the message is.
-  function patternBlock(p) {
-    var examples = p.versions.slice(0, EXAMPLES_SHOWN);
-    var label = "Today: " + plural(p.variants, "version", "versions") + " on " + plural(p.pages, "page", "pages");
-    var beforeAfter = el("div", { className: "before-after" }, [
-      el("div", { className: "ba-side today" }, [
-        el("div", { className: "ba-label", text: label }),
-        el("ul", { className: "examples" }, examples.map(exampleItem))
-      ]),
-      el("div", { className: "ba-side suggested" }, [
-        el("div", { className: "ba-label", text: "Suggested string" }),
-        el("div", { className: "version-text", text: p.shared_wording })
-      ])
-    ]);
-
-    var list = el("ul", { className: "versions" }, p.versions.slice(0, VERSIONS_SHOWN).map(versionItem));
-    var inside = [
-      el("p", { className: "meta", text: "Underlined words are ones the suggested string doesn't use." }),
-      list
+  // Today's versions beside the one string to reuse, then the question for the team. One
+  // button shows the rest of the versions in the same list, so the question stays below
+  // them. A pattern has no visible headline: the versions say what the message is.
+  function patternBlock(p, productOnly) {
+    var versions = productOnly ? p.versions.filter(function (v) { return v.product; }) : p.versions;
+    var count = plural(versions.length, "version", "versions");
+    var pages = {};
+    versions.forEach(function (v) { v.pages.forEach(function (url) { pages[url] = true; }); });
+    var label = productOnly
+      ? "In the product: " + count
+      : "Today: " + count + " on " + plural(Object.keys(pages).length, "page", "pages");
+    var items = versions.map(versionItem);
+    var rest = items.slice(VERSIONS_SHOWN);
+    var listId = "versions-" + p.pattern_id;
+    var today = [
+      el("div", { className: "ba-label", text: label }),
+      el("ul", { className: "versions", id: listId }, items)
     ];
-    var rest = p.versions.slice(VERSIONS_SHOWN);
     if (rest.length) {
-      var more = el("button", { className: "linkish", type: "button", text: "Show " + plural(rest.length, "more version", "more versions") });
-      more.addEventListener("click", function () {
-        rest.forEach(function (v) { list.appendChild(versionItem(v)); });
-        more.hidden = true;
+      rest.forEach(function (item) { item.hidden = true; });
+      var all = "Show all " + count;
+      var toggle = el("button", { className: "linkish", type: "button", "aria-expanded": "false",
+        "aria-controls": listId, text: all });
+      toggle.addEventListener("click", function () {
+        var open = toggle.getAttribute("aria-expanded") !== "true";
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.textContent = open ? "Show fewer" : all;
+        rest.forEach(function (item) { item.hidden = !open; });
       });
-      inside.push(more);
+      today.push(toggle);
     }
-    if (p.how_to_use) inside.unshift(el("p", { text: "How to use it: " + p.how_to_use }));
-    var all = el("details", { className: "today" }, [
-      el("summary", { text: "All " + plural(p.variants, "version", "versions") })
-    ].concat(inside));
+    var suggested = [
+      el("div", { className: "ba-label", text: "Suggested string" }),
+      el("div", { className: "version-text", text: p.shared_wording })
+    ];
+    (p.reasons || []).forEach(function (r) {
+      suggested.push(el("p", { className: "why", text:
+        "Don't use " + quoted(r.term) + ", because " + r.reason.replace(/\.+$/, "") + "." }));
+    });
+    if (p.how_to_use) suggested.push(el("p", { className: "why", text: "How to use it: " + p.how_to_use }));
 
     return el("article", { className: "pattern", id: "pattern-" + p.pattern_id }, [
       el("h3", { className: "sr-only", text: p.message }),
-      beforeAfter,
-      el("p", { className: "ask" }, [el("strong", { text: "Question for the team. " }), document.createTextNode(p.question)]),
-      all
+      el("div", { className: "before-after" }, [
+        el("div", { className: "ba-side today" }, today),
+        el("div", { className: "ba-side suggested" }, suggested)
+      ]),
+      el("p", { className: "ask" }, [el("strong", { text: "Question: " }), document.createTextNode(p.question)])
     ]);
   }
+
+  var patternsProduct = document.getElementById("patterns-product");
+  patternsProduct.addEventListener("change", renderPatterns);
 
   function renderPatterns() {
     var list = document.getElementById("pattern-list");
     list.textContent = "";
-    // The most widely repeated message first.
-    var rows = patterns.filter(function (p) { return !patternFilter || p.pattern_id === patternFilter; })
-      .sort(function (a, b) { return b.pages - a.pages || b.variants - a.variants; });
-    rows.forEach(function (p) { list.appendChild(patternBlock(p)); });
-    document.getElementById("pattern-empty").hidden = patterns.length > 0;
-    document.getElementById("pattern-filter").hidden = !patternFilter;
-    document.getElementById("pattern-count").textContent = "Showing 1 of " + plural(patterns.length, "pattern", "patterns") + ".";
-    document.getElementById("pattern-clear").textContent = "Show all";
-  }
-
-  function openPattern(id) {
-    patternFilter = id;
-    renderPatterns();
-    selectTab(document.getElementById("tab-patterns"));
+    var productOnly = patternsProduct.checked;
+    var rows = patterns.filter(function (p) {
+      return !productOnly || p.versions.some(function (v) { return v.product; });
+    }).sort(function (a, b) { return b.pages - a.pages || b.variants - a.variants; });
+    rows.forEach(function (p) { list.appendChild(patternBlock(p, productOnly)); });
+    document.getElementById("pattern-count").textContent = rows.length + " of " + plural(patterns.length, "pattern", "patterns");
+    document.getElementById("pattern-empty").hidden = rows.length > 0;
   }
 
   // App strings (review mode only)
@@ -965,42 +996,6 @@
   }
 
   // Overview
-  // A headline card opens its tab searched for the card's term, with the other filters reset,
-  // so the evidence is the first thing on screen.
-  var headlineTabs = {
-    glossary: { search: glossarySearch, reset: [glossaryStatus, glossaryBasis], render: renderGlossary },
-    terms: { search: termSearch, reset: [termStatus, termReview], render: renderTerms }
-  };
-  var LEAD_CARDS = 2;
-  // headlines.csv keeps the value `findings` for the Check tab.
-  var tabNames = { findings: "Check", glossary: "Glossary", terms: "Source data", patterns: "Patterns" };
-  // The front page leads with this many cards. The rest wait behind "Show more".
-
-  function openHeadline(h) {
-    if (h.tab === "findings") return openCheck(h.term);
-    if (h.tab === "patterns") return openPattern(h.term);
-    var target = headlineTabs[h.tab];
-    target.search.value = h.term;
-    target.reset.forEach(function (select) { select.value = ""; });
-    target.render();
-    if (h.tab === "terms") {
-      showSource("terms");
-      selectTab(document.getElementById("tab-source"));
-    } else {
-      selectTab(document.getElementById("tab-" + h.tab));
-    }
-  }
-
-  function card(h) {
-    var c = el("button", { className: "card", type: "button" }, [
-      el("span", { className: "card-title", text: h.title }),
-      el("span", { className: "card-line", text: h.line }),
-      el("span", { className: "card-link", text: h.tab === "findings" ? "See the strings" : "Open in " + tabNames[h.tab] })
-    ]);
-    c.addEventListener("click", function () { openHeadline(h); });
-    return c;
-  }
-
   function step(lead, rest) {
     var parts = typeof rest === "string" ? [document.createTextNode(" " + rest)] : rest;
     return el("li", {}, [el("strong", { text: lead })].concat(parts));
@@ -1020,38 +1015,19 @@
         "sentences, headings, API parameters, buttons, and so on."),
       step("Define.", "I built a glossary of the major terms used across Perplexity content, and took some " +
         "informed guesses at their definitions, retired names, and a list of words to avoid."),
-      step("Check.", "I built checks that compare strings with the glossary. " +
+      step("Check.", "I built checks that compare strings with the glossary and the patterns. " +
         plural(o.breaking_strings, "string has", "strings have") + " at least one problem, like using a word to avoid, " +
         "using a retired name, or using inconsistent capital letters and spelling."),
       step("Patterns.", "I used an LLM to look at places where similar messages are written using different words. " +
         "I built prototype patterns to standardize those messages."),
       step("Skills.", [
-        document.createTextNode(" The check is also packaged as "),
+        document.createTextNode(" I also packaged the glossary and patterns as the "),
         el("a", { href: "https://github.com/kieranforde1/perplexity-content-design-tools/tree/main/pplx-content",
           target: "_blank", rel: "noopener noreferrer", text: "pplx-content skill" }),
-        document.createTextNode(", so that anyone at Perplexity can run it on UI text in a prototype or in code, " +
-          "or can build it into code review tools to catch term and pattern problems before they ship.")
+        document.createTextNode(", which helps a writer or an AI tool use the right words and shared strings. " +
+          "Its script catches term problems in a draft, in code or in a code review, before they ship.")
       ])
     ].forEach(function (li) { steps.appendChild(li); });
-
-    var headlines = data.headlines || [];
-    document.getElementById("highlights").hidden = headlines.length === 0;
-    document.getElementById("highlights-sub").textContent =
-      plural(headlines.length, "inconsistency", "inconsistencies") + " picked out by hand";
-    var lead = document.getElementById("headline-cards");
-    headlines.slice(0, LEAD_CARDS).forEach(function (h) { lead.appendChild(card(h)); });
-    var rest = headlines.slice(LEAD_CARDS);
-    if (rest.length) {
-      var more = document.getElementById("more-cards");
-      var button = document.getElementById("more-cards-button");
-      rest.forEach(function (h) { more.appendChild(card(h)); });
-      button.hidden = false;
-      button.addEventListener("click", function () {
-        var open = button.getAttribute("aria-expanded") !== "true";
-        button.setAttribute("aria-expanded", open ? "true" : "false");
-        more.hidden = !open;
-      });
-    }
   }
 
   // About: its counts come from the data, so they stay right after a re-run.

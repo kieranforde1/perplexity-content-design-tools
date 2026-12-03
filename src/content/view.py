@@ -37,16 +37,10 @@ PARTS = {
     "__VIEWER_JS__": HERE / "viewer.js",
     "__CHECK_TEXT_JS__": HERE / "viewer_check.js",
 }
-# The company name is written into the title and lede at build time, so a reader that
+# The company name is written into the title at build time, so a reader that
 # doesn't run scripts, such as a link preview, still sees what the page is.
 COMPANY = "__COMPANY__"
 
-# A headline card opens one of these tabs, searched for the card's term. A patterns card
-# opens the Patterns tab at one pattern, so its term is a pattern_id.
-HEADLINE_TABS = ("findings", "glossary", "terms", "patterns")
-HEADLINE_COLUMNS = ("title", "line", "tab", "term")
-# The front page is for scanning, so a headline's line stays short.
-HEADLINE_MAX_WORDS = 24
 # A pattern proposal's note can start with advice for the team. Only that first sentence
 # is shown, because the rest of the note is about how the draft was made.
 HOW_TO_USE = "How to use it:"
@@ -62,28 +56,6 @@ def read_csv(path: Path | None) -> list[dict[str, str]]:
         return []
     with path.open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
-
-
-def read_headlines(path: Path, pattern_ids: set[str] | None = None) -> list[dict[str, str]]:
-    """The front page's headline cards, written by a person in headlines.csv.
-
-    A mistake stops the build with the line number, rather than showing a broken card.
-    Given `pattern_ids`, a patterns card's term has to be one of them."""
-    rows = read_csv(path)
-    for line, row in enumerate(rows, start=2):
-        missing = [c for c in HEADLINE_COLUMNS if not (row.get(c) or "").strip()]
-        if missing:
-            raise ValueError(f"{path} line {line}: {', '.join(missing)} is blank")
-        if row["tab"] not in HEADLINE_TABS:
-            raise ValueError(
-                f"{path} line {line}: tab must be one of {', '.join(HEADLINE_TABS)}"
-            )
-        if len(row["line"].split()) > HEADLINE_MAX_WORDS:
-            raise ValueError(f"{path} line {line}: keep the line to {HEADLINE_MAX_WORDS} words")
-        if row["tab"] == "patterns" and pattern_ids is not None:
-            if row["term"].strip() not in pattern_ids:
-                raise ValueError(f"{path} line {line}: {row['term']} is not a pattern_id")
-    return [{c: row[c].strip() for c in HEADLINE_COLUMNS} for row in rows]
 
 
 def overview(
@@ -172,6 +144,42 @@ def rule_kind(source: str, entry: dict[str, str] | None) -> str:
     return "retired" if entry["status"] == "deprecated" else "replace"
 
 
+# Words to avoid whose forms are separate glossary rows: "enable", "Enabled", "enabling".
+VERBS = ("enable", "disable", "kill", "leverage")
+
+
+def family(entry: dict[str, str]) -> str:
+    """The verb a term is a form of, or ''."""
+    term = entry["term"].lower()
+    for verb in VERBS:
+        stem = verb.removesuffix("e")
+        if term in (verb, verb + "s", stem + "ed", stem + "ing"):
+            return verb
+    return ""
+
+
+def row_groups(
+    by_rule: dict[str, list[dict[str, str]]], entries: dict[str, dict[str, str]]
+) -> list[list[str]]:
+    """Which standards share a row on the Terms tab. Words with the same status go
+    together when they're forms of one verb, or have the same replacement. Each group
+    lists the standard with the most strings first."""
+    groups: dict[str, list[str]] = {}
+    for standard_id in by_rule:
+        source, _, name = standard_id.partition(":")
+        entry = entries.get(name) if source == "glossary" else None
+        key = standard_id
+        if entry and entry["status"] != "use" and entry["use_instead"].strip():
+            same = family(entry) or entry["use_instead"].strip().lower()
+            key = f"{entry['status']}:{same}"
+        groups.setdefault(key, []).append(standard_id)
+
+    def size(standard_id: str) -> int:
+        return len({i for f in by_rule[standard_id] for i in f["string_ids"].split()})
+
+    return [sorted(g, key=lambda s: (-size(s), s.lower())) for g in groups.values()]
+
+
 def check_rules(
     findings: list[dict[str, str]],
     glossary_rows: list[dict[str, str]],
@@ -193,9 +201,16 @@ def check_rules(
         by_rule.setdefault(f["standard_id"], []).append(f)
     entries = {g["term"]: g for g in glossary_rows}
     ranked: list[tuple[tuple[int, int, str], dict[str, object]]] = []
-    for standard_id, group in by_rule.items():
+    for standards in row_groups(by_rule, entries):
+        standard_id = standards[0]
+        group = [f for s in standards for f in by_rule[s]]
         source, _, name = standard_id.partition(":")
         entry = entries.get(name) if source == "glossary" else None
+        members = [
+            entries[n] for n in (s.partition(":")[2] for s in standards) if n in entries
+        ] if source == "glossary" else []
+        if members:
+            name = ", ".join(m["term"] for m in members)
         kind = rule_kind(source, entry)
         categories = [c for c in READING_ORDER if any(f["category"] == c for f in group)]
         ids = list(dict.fromkeys(i for f in group for i in f["string_ids"].split()))
@@ -208,12 +223,18 @@ def check_rules(
         for string_id in ids:
             s = by_id.get(string_id)
             if s and s.excerpt:
-                phrases = (other_things or {}).get(entry["term"], ()) if entry else ()
-                spans = check.marks(entry, s.excerpt, s.kind, company, phrases) if entry else []
+                spans = [
+                    span
+                    for m in members
+                    for span in check.marks(
+                        m, s.excerpt, s.kind, company, (other_things or {}).get(m["term"], ())
+                    )
+                ]
                 # An excerpt stops at 20 words, so the words that break a glossary rule
                 # can fall past its end. Strings that show them go first.
                 (marked if spans or not entry else unmarked).append({
                     "id": string_id,
+                    "surface": s.surface,
                     "parts": string_parts(s.excerpt, spans),
                     "source_url": s.source_url,
                 })
@@ -225,6 +246,14 @@ def check_rules(
             "standard_id": standard_id,
             "kind": kind,
             "term": name,
+            "members": [
+                {
+                    "term": m["term"],
+                    "use_instead": m["use_instead"].strip(),
+                    "reason": (m.get("reason") or "").strip(),
+                }
+                for m in members
+            ],
             "use_instead": entry["use_instead"].strip() if entry else "",
             "reason": (entry.get("reason") or "").strip() if entry else "",
             "message": (messages or {}).get(name, "") if source == "pattern" else "",
@@ -254,6 +283,38 @@ def how_to_use(note: str) -> str:
     return re.split(r"(?<=\.)\s+(?=[A-Z])", rest, maxsplit=1)[0]
 
 
+# The surfaces a person reads inside the product, which the viewer can filter to.
+PRODUCT_SURFACES = ("web-app", "ios-app", "comet")
+
+
+def pattern_reasons(
+    texts: list[tuple[str, str]],
+    glossary_rows: list[dict[str, str]],
+    company: str,
+    other_things: Mapping[str, tuple[str, ...]],
+) -> list[dict[str, str]]:
+    """Why today's versions need changing, where the glossary says: each word to avoid or
+    retired name used in them, once, with its reason. `texts` is (text, kind) pairs."""
+    found: dict[str, dict[str, str]] = {}
+    for text, kind in texts:
+        hits = [
+            (start, end, entry)
+            for entry in glossary_rows
+            if entry["status"] != "use" and (entry.get("reason") or "").strip()
+            for start, end in check.marks(
+                entry, text, kind, company, other_things.get(entry["term"], ())
+            )
+        ]
+        for start, end, entry in hits:
+            # "portal" inside "API Portal" belongs to the longer term.
+            if any(s <= start and end <= e and e - s > end - start for s, e, _ in hits):
+                continue
+            found.setdefault(
+                entry["term"], {"term": entry["term"], "reason": entry["reason"].strip()}
+            )
+    return list(found.values())
+
+
 def pattern_versions(pattern: dict[str, str], by_id: dict[str, String]) -> list[dict[str, object]]:
     """The pattern's strings put together by text, so each version is shown once with all
     its pages, the version on the most pages first.
@@ -270,21 +331,38 @@ def pattern_versions(pattern: dict[str, str], by_id: dict[str, String]) -> list[
     for group in groups.values():
         text = next((s.excerpt for s in group if s.excerpt), "")
         pages = list(dict.fromkeys(s.source_url for s in group))
-        versions.append((pages, string_parts(text, unused_words(text, pattern["shared_wording"]))))
+        in_product = any(s.surface in PRODUCT_SURFACES for s in group)
+        parts = string_parts(text, unused_words(text, pattern["shared_wording"]))
+        versions.append((pages, parts, in_product))
     versions.sort(key=lambda v: -len(v[0]))
-    return [{"parts": parts, "pages": pages} for pages, parts in versions]
+    return [
+        {"parts": parts, "pages": pages, "product": in_product}
+        for pages, parts, in_product in versions
+    ]
 
 
-def read_patterns(target: Target, by_id: dict[str, String]) -> list[dict[str, object]]:
-    """patterns.csv, each row with its how-to-use line from the proposal and its versions."""
+def read_patterns(
+    target: Target, by_id: dict[str, String], glossary_rows: list[dict[str, str]]
+) -> list[dict[str, object]]:
+    """patterns.csv, each row with its how-to-use line from the proposal, its versions and
+    the glossary's reasons for changing them."""
     advice = {
         p["pattern_id"]: how_to_use(p.get("note", ""))
         for p in pattern_table.read(target.pattern_proposals)
     }
-    return [
-        {**p, "how_to_use": advice.get(p["pattern_id"], ""), "versions": pattern_versions(p, by_id)}
-        for p in pattern_table.read(target.pattern_table)
-    ]
+    rows: list[dict[str, object]] = []
+    for p in pattern_table.read(target.pattern_table):
+        used = [by_id[i] for i in p.get("string_ids", "").split() if i in by_id]
+        rows.append({
+            **p,
+            "how_to_use": advice.get(p["pattern_id"], ""),
+            "versions": pattern_versions(p, by_id),
+            "reasons": pattern_reasons(
+                [(s.excerpt, s.kind) for s in used if s.excerpt],
+                glossary_rows, target.display_name, target.check.other_things,
+            ),
+        })
+    return rows
 
 
 def build_data(
@@ -295,8 +373,8 @@ def build_data(
     # string whose excerpt isn't in this build.
     by_id = {s.id: s for s in rows}
     findings = read_csv(target.data_dir / "findings.csv")
-    patterns = read_patterns(target, by_id)
     glossary_rows = glossary.read(target.glossary)
+    patterns = read_patterns(target, by_id, glossary_rows)
     wordings = {str(p["pattern_id"]): str(p["shared_wording"]) for p in patterns}
     messages = {str(p["pattern_id"]): str(p["message"]) for p in patterns}
     rules = check_rules(
@@ -325,9 +403,6 @@ def build_data(
         "today": today.isoformat(),
         "notice": notice,
         "overview": numbers,
-        "headlines": read_headlines(
-            target.data_dir / "headlines.csv", {str(p["pattern_id"]) for p in patterns}
-        ),
         "values": {"surface": sorted({s.surface for s in rows})},
         "allowed": {
             "kind": list(strings.KINDS),

@@ -1,6 +1,6 @@
 title,line,tab,term
-The pricing page gives the Free plan two different limits,"The plan card says daily limits. The FAQ on the same page says weekly. The suggested string leaves the period to the team.",patterns,plan-one-liners
-API Portal and API Console name the same dashboard,"Both names link to the same console, and no page uses both.",findings,API Portal
+Plans are described differently from page to page,"Each plan needs one short line. The Free plan's limit is daily in one place and weekly in another.",patterns,plan-one-liners
+API Portal and API Console names are used interchangeably,"Both names link to the same console. Choose one name and use it consistently.",findings,API Portal
 "Sonar is retired, but the Audit API pages still mention it","Sonar support ended in September 2026. The Audit API pages still say ""Sonar API keys"".",findings,Sonar
 Help disagrees on whether Pro Search can be turned on,"One page says ""nothing to turn on"", another ""turn on Pro Search"". Is the free limit five a day, or three?",glossary,Pro Search
 """Disabled"" describes settings, accounts and buttons","On the firewall page it describes two toggles with opposite results.",findings,Disabled

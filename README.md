@@ -42,7 +42,7 @@ each time.
    decides which to use, which to avoid and what each one means, and why. That's the
    glossary.
 3. **Check.** Every string is tested against the glossary and the patterns, like a spell
-   checker: the same text always gives the same result. The Check tab lists each term with a problem, how
+   checker: the same text always gives the same result. The Terms tab lists each term with a problem, how
    many strings break it and where, with the words that break it marked.
 4. **Patterns.** The tool groups sentences that say the same thing in different words. A
    person picks the real ones and writes one string to reuse, so a change made once
@@ -97,13 +97,8 @@ All five steps work. Scoring tone across the product is planned for later. See
 
 Next, in order:
 
-1. **Mark the precision sample.** Run `uv run content review --target perplexity`, open the
-   Precision sample tab and mark each string yes (a real problem) or no (the check is
-   wrong), with a note where the answer isn't obvious. Then run `content sample --score`,
-   rebuild the live page (see "Keep the work safe") and record the score in
-   [EVALS.md](EVALS.md).
-2. **Before the link is shared:** re-check every front-page card in
-   `data/perplexity/headlines.csv` against the data.
+1. **Split the `enterprise-data-protection` pattern**, which joins two messages. It needs the full cache.
+2. **Catch lowercase hyphenated words to avoid**, such as "auto top-up", which the check skips as code IDs.
 
 Questions only the Perplexity team can answer, shown in the viewer:
 
@@ -111,8 +106,8 @@ Questions only the Perplexity team can answer, shown in the viewer:
 - Is the free Pro Search limit five a day or three?
 - Is "Ask thread" a deliberate name?
 
-[EVALS.md](EVALS.md) has the evals, which test whether the tools give right answers. The
-first, how often the check is right, is ready to score. Three more are planned.
+[EVALS.md](EVALS.md) has four evals, which test whether the tools give right answers, with
+each one's results and limits.
 
 ## Run it
 
@@ -142,9 +137,7 @@ table from those pages. `terms` writes `data/<target>/terms.csv` for review and
 nothing is dropped silently.
 
 On a fresh clone, run `fetch` and `extract` before `terms`. The viewer also works from
-the committed data alone. Its Overview page explains the method and leads with the cards
-in `data/<target>/headlines.csv`, which a person writes. The first four rows are shown
-first.
+the committed data alone. Its Overview page explains the method.
 
 ### Review terms and add app strings
 

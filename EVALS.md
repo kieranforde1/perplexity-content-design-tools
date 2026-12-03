@@ -4,11 +4,9 @@ How we test whether the tools give right answers, as opposed to whether the code
 (that's `tests/`). Each eval has a plan and a results section. Results are filled in only
 when the eval has been run, with the date.
 
-Not every eval is built. The status line under each heading says which are.
-
 ## 1. Precision of the check
 
-Status: run on 2026-12-02. The fixes below are not made yet.
+Status: run on 2026-12-02. The pattern strings were shortened afterwards. The split and the capitalization questions are open.
 
 **Question.** When `content check` flags a string, is it a real problem?
 
@@ -38,13 +36,17 @@ when the number is shown.
 | Kind of problem | Right | Likely range |
 | --- | --- | --- |
 | Avoided term | 72 of 72 (100%) | 95% to 100% |
-| Retired name | 6 of 6 (100%) | 61% to 100% |
+| Retired name | 1 of 6 (17%) | 3% to 56% |
 | Spelling or spacing | 3 of 3 (100%) | 44% to 100% |
 | Capitalization | 11 of 14 (79%) | 52% to 92% |
 | Same message, different words | 1 of 6 (17%) | 3% to 56% |
 
-- **Terms hold up.** The check is right on every avoided term, retired name and spelling
-  problem marked.
+- **Words to avoid and spelling hold up.** The check is right on every one marked.
+- **Retired names were re-marked on 2026-12-03.** All six were first marked yes. Five were
+  "Fast Search", a current search type: only the code value `fast-search` is retired. The
+  owner had the five changed to no, which took the total from 93 to 88 of 101. "fast search"
+  is now an exception in the config. The first marks missed it because one person marked
+  and the glossary said the name was retired.
 - **Capitalization marks follow the glossary as it stands.** `AI models`, `File uploads` and
   `Incognito mode` were marked no. The yes marks on `Comet Browser`, `File connectors`,
   `Perplexity API Platform` and `MCP server` carry notes asking whether each is a branded

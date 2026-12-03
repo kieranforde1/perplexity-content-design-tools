@@ -5,8 +5,6 @@ from dataclasses import asdict, replace
 from datetime import date
 from pathlib import Path
 
-import pytest
-
 from content import check, config, glossary, pattern_table, precision, strings, terms, view
 
 
@@ -34,7 +32,7 @@ def test_viewer_is_offline_and_labeled(tmp_path: Path) -> None:
     out = view.run(target, today=lambda: date(2026, 11, 26), log=lambda _: None)
     html = out.read_text()
     assert out == tmp_path / "viewer" / "example" / "index.html"
-    assert "Content rules and tools to build content standards into design systems at " in html
+    assert 'id="lede"' not in html
     # Nothing loads from the web, and no font is bundled.
     assert not re.search(r'<(script|link|img)[^>]+(src|href)="https?://', html)
     assert "@font-face" not in html and "url(" not in html
@@ -44,10 +42,8 @@ def test_viewer_is_offline_and_labeled(tmp_path: Path) -> None:
     assert [t for t, hidden in tabs if not hidden] == [
         "overview", "check", "patterns", "glossary", "evals", "case", "source", "about",
     ]
-    assert ">Check</button>" in html and ">Findings</button>" not in html
+    assert ">Terms</button>" in html and ">Findings</button>" not in html
     assert ">Source data</button>" in html
-    # headlines.csv keeps `findings` as the tab's value, and a card names the tab Check.
-    assert 'findings: "Check"' in html
 
 
 def test_page_asks_crawlers_not_to_index_or_train(tmp_path: Path) -> None:
@@ -99,11 +95,12 @@ def test_glossary_and_rules_are_included(tmp_path: Path) -> None:
     assert data["glossary"] == glossary.read(target.glossary)
     assert data["rules"] == [{
         "standard_id": "glossary:Search API", "kind": "write", "term": "Search API",
+        "members": [{"term": "Search API", "use_instead": "", "reason": ""}],
         "use_instead": "", "reason": "", "message": "", "wording": "", "forms": ["search API"],
         "categories": ["capitalization"], "count": 2, "surfaces": ["docs"],
         # "Search API" is the glossary form, so nothing in this string is marked.
         "strings": [{
-            "id": normal.id, "parts": [("Use the Search API.", False)],
+            "id": normal.id, "surface": normal.surface, "parts": [("Use the Search API.", False)],
             "source_url": normal.source_url,
         }],
         # An ID the table doesn't have is still counted, so the gap is visible.
@@ -188,6 +185,29 @@ def test_rules_are_stated_from_the_data_and_sorted_for_reading() -> None:
     assert [p for p, marked in api_key["strings"][0]["parts"] if marked] == [  # type: ignore[index]
         "API Key", "API-key",
     ]
+
+
+def test_forms_of_a_word_share_one_row() -> None:
+    glossary_rows = [
+        {"term": "enable", "status": "avoid", "use_instead": "turn on"},
+        {"term": "Enabled", "status": "avoid", "use_instead": "turned on"},
+        {"term": "org admin", "status": "avoid", "use_instead": "organization admin"},
+        {"term": "Enterprise admin", "status": "avoid", "use_instead": "organization admin"},
+    ]
+    a = string("Enable it. It was enabled.", "https://e.com/a")
+    b = string("Ask the org admin or Enterprise admin.", "https://e.com/b")
+    findings = [
+        finding("glossary:enable", "avoided term", [a.id, "x"]),
+        finding("glossary:Enabled", "avoided term", [a.id]),
+        finding("glossary:org admin", "avoided term", [b.id]),
+        finding("glossary:Enterprise admin", "avoided term", [b.id]),
+    ]
+    rules = view.check_rules(findings, glossary_rows, {}, {s.id: s for s in (a, b)}, "Example")
+    assert [(r["term"], r["count"]) for r in rules] == [
+        ("enable, Enabled", 2), ("Enterprise admin, org admin", 1),
+    ]
+    marked = [p for p, m in rules[0]["strings"][0]["parts"] if m]  # type: ignore[index]
+    assert marked == ["Enable", "enabled"]
 
 
 def test_strings_without_text_are_one_line_with_their_pages() -> None:
@@ -295,60 +315,6 @@ def test_about_counts_come_from_the_files(tmp_path: Path) -> None:
     assert view.build_data(target, date(2026, 11, 26))["about"] == {"candidates": 2, "sample": 1}
 
 
-HEADLINES = (
-    "title,line,tab,term\n"
-    '"Two names, one thing","The Widget page and the Gadget page name the same tool.",'
-    "findings,Widget\n"
-    "Settled,The glossary says Search API.,glossary,Search API\n"
-)
-
-
-def test_headlines_are_read_from_the_committed_file(tmp_path: Path) -> None:
-    target = make_target(tmp_path)
-    assert view.build_data(target, date(2026, 11, 26))["headlines"] == []
-    (target.data_dir / "headlines.csv").write_text(HEADLINES)
-    assert view.build_data(target, date(2026, 11, 26))["headlines"] == [
-        {"title": "Two names, one thing",
-         "line": "The Widget page and the Gadget page name the same tool.",
-         "tab": "findings", "term": "Widget"},
-        {"title": "Settled", "line": "The glossary says Search API.", "tab": "glossary",
-         "term": "Search API"},
-    ]
-
-
-def test_a_bad_headline_stops_the_build(tmp_path: Path) -> None:
-    path = tmp_path / "headlines.csv"
-    long_line = " ".join(["word"] * (view.HEADLINE_MAX_WORDS + 1))
-    for bad, problem in [
-        (f"Long,{long_line},findings,Widget", "keep the line"),
-        ("Nowhere,A short line.,strings,Widget", "tab must be one of"),
-        ("No term,A short line.,findings,", "term is blank"),
-    ]:
-        path.write_text("title,line,tab,term\n" + bad + "\n")
-        with pytest.raises(ValueError, match=problem):
-            view.read_headlines(path)
-
-
-def test_a_patterns_card_names_a_pattern(tmp_path: Path) -> None:
-    path = tmp_path / "headlines.csv"
-    path.write_text("title,line,tab,term\nTwo limits,A short line.,patterns,plan-lines\n")
-    assert view.read_headlines(path, {"plan-lines"})[0]["tab"] == "patterns"
-    with pytest.raises(ValueError, match="not a pattern_id"):
-        view.read_headlines(path, {"other-pattern"})
-
-
-def test_check_tab_shows_two_cards_and_the_rest_behind_a_button(tmp_path: Path) -> None:
-    html = view.run(make_target(tmp_path), log=lambda _: None).read_text()
-    assert "var LEAD_CARDS = 2;" in html
-    button = re.search(r'<button[^>]+id="more-cards-button"[^>]*>', html)
-    assert button, "no button to show the other cards"
-    # A real button, so it works from the keyboard, and it says whether it's open.
-    assert 'aria-expanded="false"' in button[0] and 'aria-controls="more-cards"' in button[0]
-    assert '<div class="cards" id="more-cards" hidden>' in html
-    # The two sections have different names: picked by hand, and the full list.
-    assert ">Highlights</h3>" in html and ">All problems</h3>" in html
-
-
 PATTERN = {
     "pattern_id": "search-api-intro", "message": "Say what the Search API does.",
     "shared_wording": "Use the Search API to [task].", "basis": "recommendation",
@@ -375,9 +341,11 @@ def test_patterns_carry_their_advice_and_versions(tmp_path: Path) -> None:
             "how_to_use": "Put it first on the page.",
             "versions": [
                 # Every word is one the shared wording uses, so nothing is marked.
-                {"parts": [("Use the Search API.", False)], "pages": [normal.source_url]},
-                {"parts": [], "pages": [hostile.source_url]},
+                {"parts": [("Use the Search API.", False)], "pages": [normal.source_url],
+                 "product": False},
+                {"parts": [], "pages": [hostile.source_url], "product": False},
             ],
+            "reasons": [],
         }
     ]
     assert data["overview"]["patterns"] == 1  # type: ignore[index]
@@ -400,6 +368,20 @@ def test_versions_put_strings_together_by_text_and_mark_what_changes() -> None:
     # Capitals don't count, and words next to each other are marked as one.
     assert [p for p, marked in versions[0]["parts"] if marked] == [  # type: ignore[attr-defined]
         "reverts", "version after", "cycle",
+    ]
+
+
+def test_a_pattern_says_why_where_the_glossary_does() -> None:
+    glossary_rows = [
+        {"term": "Admin Portal", "status": "avoid", "use_instead": "Admin Console",
+         "reason": "it's another name for the Admin Console"},
+        {"term": "portal", "status": "avoid", "use_instead": "Admin Console",
+         "reason": "it's another name for the Admin Console"},
+    ]
+    texts = [("Open the Admin Portal.", "sentence"), ("Open the Admin Portal.", "sentence")]
+    # Each term once, and "portal" inside "Admin Portal" belongs to the longer term.
+    assert view.pattern_reasons(texts, glossary_rows, "Example", {}) == [
+        {"term": "Admin Portal", "reason": "it's another name for the Admin Console"},
     ]
 
 

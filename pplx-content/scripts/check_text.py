@@ -185,7 +185,8 @@ def repeats_neighbor(text: str, start: int, end: int, use_instead: str) -> bool:
         words = option.lower().split()
         if not words:
             continue
-        if left and bare(left.group(1)) == words[-1]:
+        # A two-word option repeats on its first word too: "effort level" after "effort".
+        if left and bare(left.group(1)) in {words[-1], words[0]}:
             return True
         if right and bare(right.group(1)) == words[0]:
             return True

@@ -318,6 +318,9 @@ check:
     - /migrate-from-sonar/
   # Glossary term -> phrases that contain the term but name something else.
   other_things:
+    # Fast Search is a current search type. The retired name is the code value "fast-search".
+    fast-search:
+      - fast search
     # NVIDIA graphics cards.
     Perplexity Pro:
       - RTX PRO

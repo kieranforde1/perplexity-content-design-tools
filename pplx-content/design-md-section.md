@@ -2,12 +2,12 @@
 
 Built from Perplexity's public text by `content skill`, unofficially. It covers terms and shared strings. Tone of voice and brand expression belong to the Brand Hub.
 
-- **Terminology:** Use the glossary's term for every product, feature, plan, role and setting. 107 terms are settled in `pplx-content/references/glossary.csv`. Pick one word per concept and keep it.
+- **Terminology:** Use the glossary's term for every product, feature, plan, role and setting. 102 terms are settled in `pplx-content/references/glossary.csv`. Pick one word per concept and keep it.
 - **Retired names:** Write the current name.
   - Use "Agent API", not "Sonar"
   - Use "Choose sources", not "Focus"
-  - Use "effort", not "preset"
-  - Use "fast (effort level)", not "fast-search"
+  - Use "effort level", not "preset"
+  - Use "fast", not "fast-search"
   - Use "Microsoft 365 connector", not "OneDrive connector" or "SharePoint connector"
   - Use "Microsoft Entra ID", not "Azure AD"
   - Use "Project", not "Space"
@@ -42,7 +42,7 @@ Built from Perplexity's public text by `content skill`, unofficially. It covers 
   - Use "using", not "leveraging"
   - Reword without "Enterprise-grade" or "simply"
 - **Shared strings:** 9 messages have one string to reuse, in `pplx-content/references/patterns.csv`. Use it word for word and fill only its slots.
-  - `api-key-setup`: To call the API, create an API key in the API Console and set it as an environment variable.
+  - `api-key-setup`: To call the API, create an API key in the API Console.
   - `turned-off-by-organization`: An organization admin has turned this off for you, so you can't use it.
   - `ask-organization-admin`: You can't fix this yourself, so ask your organization admin and say what to ask for.
   - `plan-one-liners`: Each plan has one short line that says what it gives and who it's for.

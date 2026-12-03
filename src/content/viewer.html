@@ -14,14 +14,13 @@ __VIEWER_CSS__
 <div class="banner" id="banner">Unofficial prototype, built by <a href="https://kieran-forde.vercel.app/" target="_blank" rel="noopener noreferrer">Kieran Forde</a></div>
 <header>
   <h1 id="title">__COMPANY__ content design tools</h1>
-  <p class="lede" id="lede">Content rules and tools to build content standards into design systems at __COMPANY__.</p>
   <p class="notice" id="review-note" hidden>Review mode: edits save to this computer.</p>
 </header>
 <main>
   <noscript><p class="intro">This page needs JavaScript to show the glossary, the patterns and the evidence.</p></noscript>
   <div role="tablist" aria-label="Views">
     <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
-    <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Check</button>
+    <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Terms</button>
     <button role="tab" id="tab-patterns" aria-controls="panel-patterns" aria-selected="false" tabindex="-1">Patterns</button>
     <button role="tab" id="tab-glossary" aria-controls="panel-glossary" aria-selected="false" tabindex="-1">Glossary</button>
     <button role="tab" id="tab-evals" aria-controls="panel-evals" aria-selected="false" tabindex="-1">Evals</button>
@@ -34,6 +33,7 @@ __VIEWER_CSS__
   </div>
 
   <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+    <p class="intro">I made these tools to show how I'd keep __COMPANY__'s product language consistent.</p>
     <h2>How it works</h2>
     <ol class="steps" id="steps"></ol>
     <p class="method">This is just a proof of concept, based on limited content and some big
@@ -55,20 +55,8 @@ __VIEWER_CSS__
   </section>
 
   <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
-    <h2 class="sr-only">Check</h2>
-    <p class="intro">The check tests every public string against the glossary. Highlights are the inconsistencies I picked out by hand. All problems is the full list, by term.</p>
+    <h2 class="sr-only">Terms</h2>
     <p class="intro">These are terms that need to be reviewed. They could be words to avoid, retired names, or terms with capitalization or spelling issues.</p>
-    <section class="highlights box" id="highlights" aria-labelledby="highlights-heading">
-      <div class="box-head">
-        <h3 id="highlights-heading">Highlights</h3>
-        <span class="box-sub" id="highlights-sub">Inconsistencies picked out by hand</span>
-        <button class="box-toggle" type="button" id="more-cards-button" aria-expanded="false" aria-controls="more-cards" hidden></button>
-      </div>
-      <div class="box-body">
-        <div class="cards" id="headline-cards"></div>
-        <div class="cards" id="more-cards" hidden></div>
-      </div>
-    </section>
     <section class="found box" aria-labelledby="found-heading">
       <div class="box-head">
         <h3 id="found-heading">All problems</h3>
@@ -88,7 +76,7 @@ __VIEWER_CSS__
       <div class="table-wrap" tabindex="0" role="region" aria-label="Terms to review">
         <table class="check-table">
           <thead><tr>
-            <th scope="col">Term</th><th scope="col">Kind of problem</th>
+            <th scope="col">Flagged</th><th scope="col">Kind of problem</th>
             <th scope="col">What to do</th><th scope="col">Where</th><th scope="col">Strings</th>
           </tr></thead>
           <tbody id="rule-list"></tbody>
@@ -102,9 +90,9 @@ __VIEWER_CSS__
   <section role="tabpanel" id="panel-patterns" aria-labelledby="tab-patterns" hidden>
     <h2 class="sr-only">Patterns</h2>
     <p class="intro">Some messages appear on many pages using different words. Using patterns to consistently explain things builds trust and improves usability.</p>
-    <div class="filter-note" id="pattern-filter" hidden>
-      <span class="count" id="pattern-count"></span>
-      <button class="linkish" type="button" id="pattern-clear"></button>
+    <div class="controls">
+      <label class="check"><input type="checkbox" id="patterns-product"> In the product only</label>
+      <span class="count" id="pattern-count" aria-live="polite"></span>
     </div>
     <div class="patterns" id="pattern-list"></div>
     <p class="empty" id="pattern-empty" hidden>No patterns yet.</p>
@@ -112,7 +100,7 @@ __VIEWER_CSS__
 
   <section role="tabpanel" id="panel-glossary" aria-labelledby="tab-glossary" hidden>
     <h2 class="sr-only">Glossary</h2>
-    <p class="intro">A list of the important terms used across Perplexity content, with assumed definitions and replacements. This is what the tool and skills check against.</p>
+    <p class="intro">A list of the important terms used across Perplexity content, with assumed definitions and replacements. This is what the tool and the skill check against.</p>
     <div class="controls">
       <label for="glossary-search" class="sr-only">Search the glossary</label>
       <input type="search" id="glossary-search" placeholder="Search terms or definitions">
@@ -141,15 +129,17 @@ __VIEWER_CSS__
 
   <section role="tabpanel" id="panel-evals" aria-labelledby="tab-evals" hidden>
     <h2 class="sr-only">Evals</h2>
-    <p class="intro">Four tests of the tools, run on 2 December 2026. Each one says what was asked,
+    <p class="intro">Four tests of the tools, run on December 2, 2026. Each one says what was asked,
       what came back and what the test can't show.</p>
     <div class="evals">
       <article class="eval">
         <h3>1. Is the check right when it flags a string?</h3>
-        <p class="big">93 of 101</p>
-        <p>I marked 101 flagged strings by hand. Every word to avoid (72 of 72), every retired name
-          (6 of 6) and every spelling problem (3 of 3) was right. Capitalization was right on 11 of
-          14. Patterns were right on 1 of 6, so I rewrote one pattern and put the next fix on the list.</p>
+        <p class="big">88 of 101</p>
+        <p>I marked 101 flagged strings by hand. Every word to avoid (72 of 72) and every spelling
+          problem (3 of 3) was right. Capitalization was right on 11 of 14. Retired names were right on
+          1 of 6: I first marked all six right, then found that five were "Fast Search", a current name.
+          Only the code value "fast-search" is retired, so the check now skips the name. Patterns were
+          right on 1 of 6, so I rewrote one pattern and put the next fix on the list.</p>
         <p class="meta">Limit: one person marked, so nothing checks my own consistency.</p>
       </article>
       <article class="eval">
@@ -214,7 +204,7 @@ __VIEWER_CSS__
       <ul>
         <li><strong>Fix the pages one by one.</strong> Fast, but the next page repeats the problem.</li>
         <li><strong>Write a style guide.</strong> A document is read once. It can't stop a string in a pull request.</li>
-        <li><strong>Build the rules as tools.</strong> One glossary, one check, one skill. This is what I built, because it
+        <li><strong>Build the standards into tools.</strong> One glossary, one check, one skill. This is what I built, because it
           holds for a person, an AI writing tool and a build.</li>
       </ul>
 
@@ -257,7 +247,7 @@ plainer and pairs with 'turn off'. Use 'turn on' or 'lets' instead.</pre>
 
       <h3>What happened</h3>
       <p>This is outside-in work, so I can't say what the company shipped. What I can show is the measured result: the check is right on
-        93 of 101 flagged strings, finds 126 of 135 planted problems, and a writer using the skill had no problems in 20 of 20 answers
+        88 of 101 flagged strings and finds 126 of 135 planted problems. With the skill, 20 of 20 answers Claude wrote had no problems,
         against 16 of 20 without it. See the Evals tab for the limits of each number.</p>
 
       <h3>What I did and what I'd ask the team</h3>
@@ -392,8 +382,9 @@ plainer and pairs with 'turn off'. Use 'turn on' or 'lets' instead.</pre>
 
       <h3>What's next</h3>
       <p>I marked 101 of the 102 strings in the precision sample. The check is right on every
-        word to avoid and retired name I marked, and on 11 of 14 capitalization problems. It is
-        right on 1 of 6 patterns, so the patterns come next. The code, the data, and AGENTS.md are
+        word to avoid I marked, and on 11 of 14 capitalization problems. It was right on 1 of 6
+        retired names, where five were a current name that it now skips, and on 1 of 6 patterns,
+        so the patterns come next. The code, the data, and AGENTS.md are
         <a href="https://github.com/kieranforde1/perplexity-content-design-tools" target="_blank" rel="noopener noreferrer">on GitHub</a>.</p>
     </div>
   </section>
@@ -401,7 +392,7 @@ plainer and pairs with 'turn off'. Use 'turn on' or 'lets' instead.</pre>
   <section role="tabpanel" id="panel-precision" aria-labelledby="tab-precision" hidden>
     <h2 class="sr-only">Precision sample</h2>
     <p class="intro">Strings the check flagged, drawn at random. Mark each one: is it a real
-      problem? Each mark saves straight away, and the Check tab counts them.</p>
+      problem? Each mark saves straight away, and the Terms tab counts them.</p>
     <p class="count" id="precision-count" aria-live="polite"></p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Precision sample table">
       <table>

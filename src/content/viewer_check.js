@@ -61,7 +61,8 @@ function checkText(text, entries, company, exceptions) {
     return options.some(function (option) {
       var list = option.toLowerCase().split(/\s+/).filter(Boolean);
       if (!list.length) return false;
-      return Boolean((left && bare(left[1]) === list[list.length - 1]) ||
+      // A two-word option repeats on its first word too: "effort level" after "effort".
+      return Boolean((left && (bare(left[1]) === list[list.length - 1] || bare(left[1]) === list[0])) ||
         (right && bare(right[1]) === list[0]));
     });
   }
@@ -196,6 +197,55 @@ function checkText(text, entries, company, exceptions) {
   return { lines: lines, problems: found };
 }
 
+// The replacement in the same form as the flagged word, so "Spaces" becomes "Projects" and
+// "enables" becomes "turns on". Used for the suggested fixes on the Terms tab.
+var VERBS = ["enable", "disable", "kill", "leverage"];
+
+function agree(form, term, option, company) {
+  "use strict";
+  function squash(text) { return text.toLowerCase().replace(/['\u2019]s$/, "").replace(/[\s-]/g, ""); }
+  var f = squash(form);
+  var c = squash(company || "");
+  var t = squash(term);
+  var prefix = "";
+  if (c && f.indexOf(c) === 0 && t.indexOf(c) !== 0) {
+    // A company name in front of the flagged word stays: "Perplexity enables" keeps it.
+    f = f.slice(c.length);
+    if (squash(option).indexOf(c) !== 0) prefix = company + " ";
+  } else if (c && t.indexOf(c) === 0 && f.indexOf(c) !== 0 && option === term) {
+    // Written without the company name, so the fix doesn't add it: "API platform".
+    option = option.slice(company.length).trim();
+    term = term.slice(company.length).trim();
+    t = squash(term);
+  }
+  var list = option.split(" ");
+  if (VERBS.indexOf(term.toLowerCase()) !== -1) {
+    if (option === "lets") list = ["let"];
+    if (f === t + "s") list[0] += "s";
+  } else {
+    var last = list.length - 1;
+    if ((f === t + "s" || f === t + "es") && !/s$/.test(list[last])) {
+      list[last] += /(ch|sh|x)$/i.test(list[last]) ? "es" : "s";
+    } else if (t === f + "s") {
+      list[last] = list[last].replace(/s$/, "");
+    }
+  }
+  return prefix + list.join(" ");
+}
+
+// The term in a row of several that a flagged word belongs to: the same word first, then
+// one it's a plural or "-s" form of, then the row's first term.
+function memberFor(rule, form, company) {
+  "use strict";
+  var members = rule.members && rule.members.length ? rule.members : [rule];
+  function squash(text) { return text.toLowerCase().replace(/[\s-]/g, ""); }
+  var f = squash(form);
+  if (company && f.indexOf(squash(company)) === 0) f = f.slice(squash(company).length);
+  var exact = members.filter(function (m) { return squash(m.term) === f; });
+  var near = members.filter(function (m) { var t = squash(m.term); return f === t + "s" || f === t + "es"; });
+  return exact[0] || near[0] || members[0];
+}
+
 // Up to three sample strings for the box, taken from the Check tab's glossary rows, so
 // every sample is published text the check found, not invented copy. One per kind of
 // rule where it can, the shortest string in each, and only strings checkText flags.
@@ -215,7 +265,8 @@ function sampleLines(rules, entries, company) {
     var texts = rule.strings.map(function (s) {
       return s.parts.map(function (part) { return part[0]; }).join("");
     }).filter(function (text) {
-      return readsAsCopy(text) && checkText(text, entries, company).problems.some(function (p) { return p.term === rule.term; });
+      var terms = (rule.members || [rule]).map(function (m) { return m.term; });
+      return readsAsCopy(text) && checkText(text, entries, company).problems.some(function (p) { return terms.indexOf(p.term) !== -1; });
     }).sort(function (a, b) { return a.length - b.length; });
     if (!texts.length) return;
     picked.push(texts[0]);
@@ -225,5 +276,5 @@ function sampleLines(rules, entries, company) {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { checkText: checkText, sampleLines: sampleLines };
+  module.exports = { checkText: checkText, sampleLines: sampleLines, agree: agree, memberFor: memberFor };
 }

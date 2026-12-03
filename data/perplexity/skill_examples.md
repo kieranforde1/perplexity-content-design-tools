@@ -9,7 +9,7 @@ pattern disagree, the glossary or pattern wins.
 | --- | --- | --- |
 | Enable file uploads in Settings. | Turn on file uploads in Settings. | "Enable" is a word to avoid. |
 | Create a key in the API Portal. | Create a key in the API Console. | One dashboard, one name. |
-| Create a Space for your research. | Create a project for your research. | "Space" is retired. |
+| Create a Space for your research. | Create a Project for your research. | "Space" is retired. "Project" takes a capital when it means the feature. |
 | Simply select Save. | Select Save. | Delete the word. There's nothing to swap in. |
 | Choose a higher effort preset. | Choose a higher effort. | Swapping the word alone gives "effort effort". Reword. |
 | Open the thread to keep researching. | Open the session to keep researching. | "Session" is the saved conversation. |
@@ -65,7 +65,7 @@ Request: "Use the data protection block for the new calendar connector."
 Request: "Tell readers that Spaces are now projects."
 
 - Don't: drop the old name, or use it all through the article.
-- Do: "Spaces are now projects. <!-- check-text: ignore -->" and say in the QA report that the line keeps the old name so readers can find it.
+- Do: "Spaces are now Projects. <!-- check-text: ignore -->" and say in the QA report that the line keeps the old name so readers can find it.
 
 ### The flagged word is a code value or quoted from a screen
 - Don't: change a parameter name or a quoted label to make the script pass.
