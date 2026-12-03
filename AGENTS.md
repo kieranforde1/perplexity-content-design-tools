@@ -101,7 +101,7 @@ cards and commit messages)
 Each of these came from the owner. Don't undo one without asking, and update the entry in the pull request that changes it.
 
 - **Publishing.** Pages stays published with the noindex tag. The repo has no homepage
-  link, and nothing in the repo links to the Pages address. GitHub set the homepage on
+  link. The README links to the Pages address near the top, at the owner's request on 2026-12-03. GitHub set the homepage on
   its own after the rename, and it was cleared on 2026-11-28, so check it after any repo
   setting change. Any pull request that changes the viewer or committed data rebuilds
   `docs/index.html` (see "Rebuild the Pages copy" below). `test_pages` enforces it.
