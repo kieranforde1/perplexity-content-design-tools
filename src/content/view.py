@@ -418,6 +418,7 @@ def build_data(
             "sample": sum(1 for r in precision.read(target) if r.get("right")),
         },
         "glossary": glossary_rows,
+        "try_samples": list(target.try_samples),
         # The Try it box skips the same phrases the check and the skill skip.
         "check_exceptions": {
             term: list(phrases) for term, phrases in target.check.other_things.items()
