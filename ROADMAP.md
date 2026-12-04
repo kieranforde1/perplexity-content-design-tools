@@ -15,7 +15,7 @@ for the team. It doesn't need to be perfect or ready for production.
 | 2. Settle the terms | `terms`, `review`, `glossary --check` | Accepts or rejects terms, writes the glossary |
 | 3. Check | `check` | Nothing: the same text always gives the same result |
 | 4. Find repeated messages | `patterns`, `patterns --check` | Picks the real patterns and writes one string for each |
-| See the results | `view` | Writes the Evals, Case study and About tabs |
+| See the results | `view` | Builds the viewer page. The case study, evals and "How I made this" are written by hand |
 | Use it on new text | `skill` | Nothing: the skill is generated from the glossary and patterns |
 
 The viewer is published from `docs/` on GitHub Pages, with a robots tag that keeps it out

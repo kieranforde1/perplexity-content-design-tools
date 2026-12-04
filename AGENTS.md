@@ -332,7 +332,7 @@ Each of these came from the owner. Don't undo one without asking, and update the
   Perplexity's product language consistent through content design infrastructure." Source
   data's is "The strings behind the findings." This replaces earlier page subheads.
 - **Five tabs and a footer (2026-12-04).** The tabs run Try it, Words to fix, Patterns,
-  Glossary, Case study. About (linked as "How I built this"), Evals, Source data and the
+  Glossary, Case study. About (linked as "How I made this"), Evals, Source data and the
   code on GitHub are links at the foot of the page. This replaces the tab order in
   earlier entries.
 - **Try it (2026-12-04).** The first tab is labeled Try it, with the test box above "How it
