@@ -137,7 +137,7 @@ table from those pages. `terms` writes `data/<target>/terms.csv` for review and
 nothing is dropped silently.
 
 On a fresh clone, run `fetch` and `extract` before `terms`. The viewer also works from
-the committed data alone. Its Overview page explains the method.
+the committed data alone. Its first tab, Try it, has a test box and explains the method.
 
 ### Review terms and add app strings
 
@@ -147,7 +147,7 @@ uv run content review --target perplexity    # opens http://127.0.0.1:8765
 
 This opens the viewer with editing switched on:
 
-- **Source data tab:** accept or reject each term and write its definition.
+- **Source data** (linked at the foot of the page): accept or reject each term and write its definition.
 - **Glossary proposals tab:** accept or reject drafted glossary rows, then apply the
   accepted ones.
 - **Precision sample tab:** mark each flagged string as a real problem or not.

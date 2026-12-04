@@ -1,4 +1,6 @@
 import csv
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -156,3 +158,21 @@ def test_patterns_check_command(tmp_path: Path, capsys: pytest.CaptureFixture[st
     assert "pattern_proposals.csv line 2: decision 'ok' isn't blank, accept or reject" in out
     # The check only reads. It never writes the candidate list.
     assert not (target.cache_dir / "pattern_candidates.csv").exists()
+
+
+def test_places_belong_to_a_pattern_and_pass_the_glossary(tmp_path: Path) -> None:
+    target = config.load("perplexity")
+    places = pattern_table.read_places(target.pattern_places)
+    ids = {p["pattern_id"] for p in pattern_table.read(target.pattern_table)}
+    assert places and set(places) <= ids
+    drafts = []
+    for rows in places.values():
+        for row in rows:
+            assert len(row["wording"].split()) <= 20
+            # A published line is quoted as it is, so only the drafts are checked.
+            if "as published" not in row["place"]:
+                drafts.append(row["wording"])
+    draft = tmp_path / "places.txt"
+    draft.write_text("\n".join(drafts), encoding="utf-8")
+    script = target.root / target.skill_name / "scripts" / "check_text.py"
+    assert subprocess.run([sys.executable, str(script), str(draft)]).returncode == 0

@@ -162,6 +162,11 @@ class Target:
         return self.data_dir / "pattern_proposals.csv"
 
     @property
+    def pattern_places(self) -> Path:
+        """How a pattern is worded in other places, such as a label. Written by a person."""
+        return self.data_dir / "pattern_places.csv"
+
+    @property
     def full_text(self) -> Path:
         """Each string's full text by ID, for counting. Gitignored."""
         return self.cache_dir / "full_text.csv"

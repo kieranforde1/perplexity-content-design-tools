@@ -91,14 +91,33 @@
 
   // Tabs
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]:not([hidden])'));
-  function selectTab(tab) {
+  // About, Evals and Source data open from the foot of the page, so no tab is selected then.
+  var footLinks = Array.prototype.slice.call(document.querySelectorAll(".site-foot a[data-goto]"));
+  function showView(name) {
     tabs.forEach(function (t) {
-      var on = t === tab;
+      var on = t.id === "tab-" + name;
       t.setAttribute("aria-selected", on ? "true" : "false");
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
     });
+    // One tab always stays reachable from the keyboard.
+    if (!tabs.some(function (t) { return t.tabIndex === 0; })) tabs[0].tabIndex = 0;
+    footLinks.forEach(function (link) {
+      var on = link.getAttribute("data-goto") === name;
+      if (on) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+      document.getElementById("panel-" + link.getAttribute("data-goto")).hidden = !on;
+    });
+  }
+  function selectTab(tab) {
+    showView(tab.id.replace("tab-", ""));
     tab.focus();
+  }
+  function openView(name) {
+    var tab = document.getElementById("tab-" + name);
+    if (tab) { selectTab(tab); return; }
+    showView(name);
+    document.getElementById("panel-" + name).focus({ preventScroll: true });
   }
   tabs.forEach(function (tab, i) {
     tab.addEventListener("click", function () { selectTab(tab); });
@@ -108,16 +127,15 @@
     });
   });
 
-  // Links in the case study that open another tab, at a pattern when they name one.
+  // Links that open another view, at a pattern when they name one.
   document.querySelectorAll("a[data-goto], a[data-pattern]").forEach(function (link) {
     link.addEventListener("click", function (e) {
       e.preventDefault();
       var id = link.getAttribute("data-pattern");
-      selectTab(document.getElementById("tab-" + (id ? "patterns" : link.getAttribute("data-goto"))));
+      openView(id ? "patterns" : link.getAttribute("data-goto"));
       if (!id) { window.scrollTo(0, 0); return; }
       // The filter could be hiding the pattern.
-      var filter = document.getElementById("patterns-product");
-      if (filter.checked) filter.click();
+      document.getElementById("patterns-all").click();
       document.getElementById("pattern-" + id).scrollIntoView();
     });
   });
@@ -856,6 +874,13 @@
         "Don't use " + quoted(r.term) + ", because " + r.reason.replace(/\.+$/, "") + "." }));
     });
     if (p.how_to_use) suggested.push(el("p", { className: "why", text: "How to use it: " + p.how_to_use }));
+    // The same idea worded for other places, where one string for everywhere would read wrong.
+    if ((p.places || []).length) {
+      suggested.push(el("div", { className: "ba-label places-label", text: "In other places (drafts)" }));
+      suggested.push(el("dl", { className: "places" }, [].concat.apply([], p.places.map(function (x) {
+        return [el("dt", { text: x.place }), el("dd", { className: "version-text", text: x.wording })];
+      }))));
+    }
 
     return el("article", { className: "pattern", id: "pattern-" + p.pattern_id }, [
       el("h3", { className: "sr-only", text: p.message }),
@@ -867,15 +892,25 @@
     ]);
   }
 
+  var patternsAll = document.getElementById("patterns-all");
   var patternsProduct = document.getElementById("patterns-product");
-  patternsProduct.addEventListener("change", renderPatterns);
+  function inProduct(p) { return p.versions.some(function (v) { return v.product; }); }
+  [patternsAll, patternsProduct].forEach(function (button) {
+    button.addEventListener("click", function () {
+      patternsAll.setAttribute("aria-pressed", String(button === patternsAll));
+      patternsProduct.setAttribute("aria-pressed", String(button === patternsProduct));
+      renderPatterns();
+    });
+  });
 
   function renderPatterns() {
     var list = document.getElementById("pattern-list");
     list.textContent = "";
-    var productOnly = patternsProduct.checked;
+    var productOnly = patternsProduct.getAttribute("aria-pressed") === "true";
+    patternsAll.querySelector(".count").textContent = formatNumber(patterns.length);
+    patternsProduct.querySelector(".count").textContent = formatNumber(patterns.filter(inProduct).length);
     var rows = patterns.filter(function (p) {
-      return !productOnly || p.versions.some(function (v) { return v.product; });
+      return !productOnly || inProduct(p);
     }).sort(function (a, b) { return b.first - a.first || b.pages - a.pages || b.variants - a.variants; });
     rows.forEach(function (p) { list.appendChild(patternBlock(p, productOnly)); });
     document.getElementById("pattern-count").textContent = rows.length + " of " + plural(patterns.length, "pattern", "patterns");
@@ -975,7 +1010,8 @@
     shown = PAGE;
     renderStrings();
     showSource("strings");
-    selectTab(document.getElementById("tab-source"));
+    openView("source");
+    window.scrollTo(0, 0);
   }
 
   function renderStrings() {
@@ -1027,15 +1063,15 @@
     var steps = document.getElementById("steps");
     [
       step("Collect.", "I crawled " + plural(o.pages, "public Perplexity page", "public Perplexity pages") +
-        " and all the in-product content I could access on my plan. Then I split them into strings: " +
+        " and took text from my screenshots of the product. Then I split it all into strings: " +
         "sentences, headings, API parameters, buttons, and so on."),
       step("Define.", "I built a glossary of the major terms used across Perplexity content, and took some " +
         "informed guesses at their definitions, retired names, and a list of words to avoid."),
       step("Check.", "I built checks that compare strings with the glossary and the patterns. " +
         plural(o.breaking_strings, "string has", "strings have") + " at least one problem, like using a word to avoid, " +
         "using a retired name, or using inconsistent capital letters and spelling."),
-      step("Patterns.", "I used an LLM to look at places where similar messages are written using different words. " +
-        "I built prototype patterns to standardize those messages."),
+      step("Patterns.", "A script listed sentences that look alike. I used an LLM to help compare them and draft " +
+        "shared strings, then picked the real ones as prototype patterns."),
       step("Skills.", [
         document.createTextNode(" I also packaged the glossary and patterns as the "),
         el("a", { href: "https://github.com/kieranforde1/perplexity-content-design-tools/tree/main/pplx-content",

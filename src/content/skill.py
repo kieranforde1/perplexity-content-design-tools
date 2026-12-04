@@ -141,7 +141,10 @@ def terms_section(entries: list[dict[str, str]], company: str) -> str:
     return "\n".join(lines)
 
 
-def patterns_section(rows: list[dict[str, str]], company: str) -> str:
+def patterns_section(
+    rows: list[dict[str, str]], company: str,
+    places: dict[str, list[dict[str, str]]] | None = None,
+) -> str:
     """Which messages already have a string. The strings themselves, how to use them and
     the open questions are in references/patterns.csv."""
     lines = [
@@ -152,6 +155,10 @@ def patterns_section(rows: list[dict[str, str]], company: str) -> str:
     ]
     for row in rows:
         lines.append(f"- `{row['pattern_id']}`: {row['message']}")
+        for x in (places or {}).get(row["pattern_id"], []):
+            lines.append(f"  - {x['place']}: {x['wording']}")
+    if places:
+        lines += ["", "Where a place has its own wording above, use that wording there."]
     return "\n".join(lines)
 
 
@@ -286,7 +293,9 @@ def render(target: Target) -> dict[str, str]:
         "brand_link": brand_link(target),
         "stages": " | ".join(strings.STAGES),
         "terms": terms_section(entries, company),
-        "patterns": patterns_section(rows, company),
+        "patterns": patterns_section(
+            rows, company, pattern_table.read_places(target.pattern_places)
+        ),
         "benchmarks": "\n".join(f"- {p}" for p in benchmark_prompts(entries, rows, company)),
         "term_count": str(len(entries)),
         "pattern_count": str(len(rows)),

@@ -19,25 +19,18 @@ __VIEWER_CSS__
 <main>
   <noscript><p class="intro">This page needs JavaScript to show the glossary, the patterns and the evidence.</p></noscript>
   <div role="tablist" aria-label="Views">
-    <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+    <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Try it</button>
     <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Words to fix</button>
     <button role="tab" id="tab-patterns" aria-controls="panel-patterns" aria-selected="false" tabindex="-1">Patterns</button>
     <button role="tab" id="tab-glossary" aria-controls="panel-glossary" aria-selected="false" tabindex="-1">Glossary</button>
     <button role="tab" id="tab-case" aria-controls="panel-case" aria-selected="false" tabindex="-1">Case study</button>
-    <button role="tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source data</button>
-    <button role="tab" id="tab-evals" aria-controls="panel-evals" aria-selected="false" tabindex="-1">Evals</button>
-    <button role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1">About</button>
     <button role="tab" id="tab-proposals" aria-controls="panel-proposals" aria-selected="false" tabindex="-1" hidden>Glossary proposals</button>
     <button role="tab" id="tab-precision" aria-controls="panel-precision" aria-selected="false" tabindex="-1" hidden>Precision sample</button>
     <button role="tab" id="tab-app-strings" aria-controls="panel-app-strings" aria-selected="false" tabindex="-1" hidden>App strings</button>
   </div>
 
   <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
-    <p class="intro">I made these tools to show how I'd keep __COMPANY__'s product language consistent.</p>
-    <h2>How it works</h2>
-    <ol class="steps" id="steps"></ol>
-    <p class="method">This is just a proof of concept, based on limited content and some big
-      guesses! I'd love to get your thoughts on what this approach might look like in production.</p>
+    <p class="intro">I made these tools to show how I'd keep __COMPANY__'s product language consistent through content design infrastructure.</p>
     <div class="try">
       <label for="try-text">Test a line of copy</label>
       <textarea id="try-text" rows="2" placeholder="Paste a UI string or sentence…"></textarea>
@@ -51,7 +44,10 @@ __VIEWER_CSS__
       <div class="try-result" id="try-result" hidden></div>
       <ul class="try-problems" id="try-problems"></ul>
     </div>
-    <p class="footnote"><a href="https://github.com/kieranforde1/perplexity-content-design-tools#readme" target="_blank" rel="noopener noreferrer">How the tool is built</a></p>
+    <h2>How it works</h2>
+    <ol class="steps" id="steps"></ol>
+    <p class="method">This is just a proof of concept, based on limited content and some big
+      guesses! I'd love to get your thoughts on what this approach might look like in production.</p>
   </section>
 
   <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
@@ -89,11 +85,12 @@ __VIEWER_CSS__
 
   <section role="tabpanel" id="panel-patterns" aria-labelledby="tab-patterns" hidden>
     <h2 class="sr-only">Patterns</h2>
-    <p class="intro">Some messages appear on many pages using different words. Using patterns to consistently explain things builds trust and improves usability.</p>
-    <div class="controls">
-      <label class="check"><input type="checkbox" id="patterns-product"> In the product only</label>
-      <span class="count" id="pattern-count" aria-live="polite"></span>
+    <p class="intro">Some messages appear on many pages using different words. Using patterns to consistently explain things builds trust and improves usability. It also makes it easier to update content in many places at once. Patterns shouldn't be rigid, though: it's more important to use the right content in the right context.</p>
+    <div class="toggle" role="group" aria-label="Patterns to show">
+      <button type="button" id="patterns-all" aria-pressed="true" aria-controls="pattern-list">All patterns <span class="count"></span></button>
+      <button type="button" id="patterns-product" aria-pressed="false" aria-controls="pattern-list">In the product <span class="count"></span></button>
     </div>
+    <p class="sr-only" id="pattern-count" aria-live="polite"></p>
     <div class="patterns" id="pattern-list"></div>
     <p class="empty" id="pattern-empty" hidden>No patterns yet.</p>
   </section>
@@ -154,6 +151,19 @@ __VIEWER_CSS__
           of patterns, and services that check product strings against these sources. This is what I built,
           because it holds for a person, an AI writing tool, and code checks.</li>
       </ul>
+      <p>I used the brand principles from __COMPANY__'s
+        <a href="https://www.perplexity.ai/hub/brand" target="_blank" rel="noopener noreferrer">Brand Hub</a>
+        to help me steer the direction of the tools:</p>
+      <ol>
+        <li><strong>Powerful, made simple:</strong> easy to see what to change and why.</li>
+        <li><strong>Curious, not conventional:</strong> able to update standards quickly as we learn and adapt.</li>
+        <li><strong>Coherent, not identical:</strong> using consistent patterns, and in time tokens, but
+          adapting content by context where it's needed.</li>
+        <li><strong>Honest about what it does:</strong> the evals show where the check is wrong.</li>
+        <li><strong>Crafted, not decorated:</strong> designed for humans in the loop, not full automation.</li>
+      </ol>
+      <p>There would be ongoing costs: someone has to keep the glossary and patterns current, and a check can't
+        judge whether the issues these tools find suit their context.</p>
 
       <h3>The language I'd ship</h3>
       <p>Here are some examples of current wording from the product, and the changes my tool would detect and
@@ -161,10 +171,10 @@ __VIEWER_CSS__
         context.</p>
       <div class="pair">
         <div class="ba-side today"><div class="ba-label">Before: what Teammates are</div>
-          <div class="version-text">Teammates are <mark>a team of AI agents</mark>, <mark>autonomous agents</mark> or <mark>persistent agents</mark>, depending on where you read it.</div></div>
+          <div class="version-text">Teammates are <mark>AI agents</mark>, <mark>autonomous agents</mark> or <mark>persistent agents</mark>, depending on where you read it.</div></div>
         <div class="ba-side suggested"><div class="ba-label">After</div>
-          <div class="version-text">Teammates are AI agents that own ongoing work.</div>
-          <div class="meta">Question: is the brand page's definition the one to follow?</div></div>
+          <div class="version-text">Teammates are a team of AI agents that own ongoing work.</div>
+          <div class="meta">This is the Brand Hub's definition. Question: should Help and the app use it too?</div></div>
       </div>
       <div class="pair">
         <div class="ba-side today"><div class="ba-label">Before: where you manage your API</div>
@@ -202,7 +212,7 @@ name for the API Console. Use 'API Console' instead.</pre>
         flagged strings and finds 126 of 135 planted problems. With the
         <a href="https://github.com/kieranforde1/perplexity-content-design-tools/tree/main/pplx-content" target="_blank" rel="noopener noreferrer">demo skill I built</a>,
         20 of 20 answers Claude wrote had no problems, against 16 of 20 without it
-        (<a href="#" data-goto="evals">see the Evals tab</a>).</p>
+        (<a href="#" data-goto="evals">see the evals</a>).</p>
 
       <h3>How I built this and how I'd improve it at __COMPANY__</h3>
       <p>I decided the terms, wrote the reasons, marked the precision sample, and approved changes (50 PRs and
@@ -214,9 +224,9 @@ name for the API Console. Use 'API Console' instead.</pre>
     </div>
   </section>
 
-  <section role="tabpanel" id="panel-source" aria-labelledby="tab-source" hidden>
-    <h2 class="sr-only">Source data</h2>
-    <p class="intro">The strings behind the findings, each with its source.</p>
+  <section id="panel-source" aria-labelledby="foot-source" tabindex="-1" hidden>
+    <h2>Source data</h2>
+    <p class="intro">The strings behind the findings.</p>
     <p class="notice" id="notice" hidden></p>
     <div class="toggle" id="source-toggle" role="group" aria-label="Table to show" hidden>
       <button type="button" id="show-terms" aria-pressed="false" aria-controls="source-terms">Terms</button>
@@ -282,11 +292,11 @@ name for the API Console. Use 'API Console' instead.</pre>
     </div>
   </section>
 
-  <section role="tabpanel" id="panel-evals" aria-labelledby="tab-evals" hidden>
-    <h2 class="sr-only">Evals</h2>
+  <section id="panel-evals" aria-labelledby="foot-evals" tabindex="-1" hidden>
+    <h2>Evals</h2>
     <p class="intro">Four tests of the tools, run on December 2, 2026.</p>
     <ul class="stats">
-      <li><span class="stat-value">87%</span><span class="stat-label">of flagged strings were real problems</span><span class="meta">88 of 101 marked by hand</span></li>
+      <li><span class="stat-value">87%</span><span class="stat-label">of flagged strings were real problems</span><span class="meta">88 of 101, marked before the patterns were rewritten</span></li>
       <li><span class="stat-value">93%</span><span class="stat-label">of swapped-in words were found</span><span class="meta">126 of 135</span></li>
       <li><span class="stat-value">0 of 20</span><span class="stat-label">answers had a problem with the skill</span><span class="meta">4 of 20 without it</span></li>
       <li><span class="stat-value">6%</span><span class="stat-label">of API docs pages changed in a week</span><span class="meta">12 of 210</span></li>
@@ -382,7 +392,7 @@ name for the API Console. Use 'API Console' instead.</pre>
     </div>
   </section>
 
-  <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden>
+  <section id="panel-about" aria-labelledby="foot-about" tabindex="-1" hidden>
     <div class="about">
       <h2>How I made this</h2>
       <p>I made these tools to show how I'd keep __COMPANY__'s product language consistent: find where
@@ -519,6 +529,14 @@ name for the API Console. Use 'API Console' instead.</pre>
     </div>
   </section>
 </main>
+<footer class="site-foot">
+  <nav aria-label="Behind the tools">
+    <a id="foot-about" href="#panel-about" data-goto="about">How I built this</a>
+    <a id="foot-evals" href="#panel-evals" data-goto="evals">Evals</a>
+    <a id="foot-source" href="#panel-source" data-goto="source">Source data</a>
+    <a href="https://github.com/kieranforde1/perplexity-content-design-tools#readme" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+  </nav>
+</footer>
 
 <script id="page-data" type="application/json">__PAGE_DATA__</script>
 <script>

@@ -20,8 +20,8 @@ It exists to stop wording drift: one thing with three names, a retired name that
 Use these to test the skill. Most have an answer that the glossary or a pattern settles.
 
 - Write the docs text for this message: To call the API, create an API key in the API Console.
+- Write the ios-app text for this message: The Computer feature list says what files Computer can make.
 - Write the ios-app text for this message: The Computer feature list says Computer connects to your apps.
-- Write the brand text for this message: One line says what Teammates are.
 - Write the help text for this message: Connector pages say the connector is on every paid plan.
 - Rename Space to Project in a help article, and keep the old name findable once.
 - Repair a draft that uses 'Disabled', 'API Portal' and 'disable'.
