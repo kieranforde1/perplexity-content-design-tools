@@ -340,6 +340,13 @@ Each of these came from the owner. Don't undo one without asking, and update the
   order of its sections in earlier entries.
 - **Pattern filter (2026-12-04).** The checkbox was replaced with the toggle, because the
   box and its separate count were confusing.
+- **Test box samples (2026-12-04).** The owner chose the three strings under the test box,
+  one per kind of problem: a name people no longer see, capitals and a word to avoid.
+  They're listed under `try_samples` in the config. An example about racial connotations
+  was swapped for one with "disabled".
+- **The disabled entry (2026-12-04).** The owner reworded its reason to "it could have
+  ableist connotations, and 'turned off' is plainer" and cut its definition to one
+  sentence, without the advice about quoting on-screen labels.
 - **Wording by place (2026-12-04).** `pattern_places.csv` holds drafts of a pattern for
   other places, shown under its suggested string and listed in the skill. A person writes
   it. The check doesn't read it. Only `teammates-definition` has rows.

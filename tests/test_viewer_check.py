@@ -7,6 +7,7 @@ import importlib.util
 import json
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 from types import ModuleType
 
@@ -121,6 +122,22 @@ def rule(kind: str, term: str, texts: list[str]) -> dict[str, object]:
         "term": term,
         "strings": [{"parts": [[t, False]]} for t in texts],
     }
+
+
+def test_chosen_samples_are_public_strings_with_a_problem(tmp_path: Path) -> None:
+    """The page says the samples come from public pages, and a sample that passes the check
+    would look broken."""
+    target = config.load("perplexity", REPO_ROOT)
+    assert len(target.try_samples) == 3
+    with target.public_strings.open(newline="", encoding="utf-8") as f:
+        public = {r["excerpt"] for r in csv.DictReader(f) if r["method"] == "crawl"}
+    assert set(target.try_samples) <= public
+    script = REPO_ROOT / target.skill_name / "scripts" / "check_text.py"
+    for sample in target.try_samples:
+        result = subprocess.run(
+            [sys.executable, str(script)], input=sample, capture_output=True, text=True
+        )
+        assert result.returncode == 1, sample
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node isn't installed")

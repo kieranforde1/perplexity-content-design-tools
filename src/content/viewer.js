@@ -527,7 +527,10 @@
     tryResult.hidden = true;
     tryProblems.textContent = "";
   });
-  var samples = sampleLines(data.rules || [], data.glossary, company);
+  // The config can name the samples. Without that, the page picks its own.
+  var samples = (data.try_samples || []).length
+    ? data.try_samples
+    : sampleLines(data.rules || [], data.glossary, company);
   var samplesBox = document.getElementById("try-samples");
   if (samples.length) {
     document.getElementById("try-samples-label").textContent =

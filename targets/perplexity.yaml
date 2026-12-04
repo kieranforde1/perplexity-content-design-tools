@@ -431,6 +431,13 @@ max_committed_excerpts: 1900
 # list every one.
 evidence_per_finding: 5
 
+# The strings offered under the viewer's test box, chosen by hand on 2026-12-04 to show one
+# of each kind of problem. Each is a committed string from a public page.
+try_samples:
+  - Search your threads
+  - Get Your API Key
+  - Computer is disabled at the organization level.
+
 # Strings from my own use of the web app, the iOS app and Comet, typed in by hand.
 typed_strings: data/perplexity/typed_strings.csv
 

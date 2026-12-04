@@ -17,7 +17,7 @@ Organization settings,use,,,"The admin area of an Enterprise organization, where
 Skills,use,,,A set of instructions that teaches Computer how to do one kind of task well.,observed,https://www.perplexity.ai/hub/brand
 Discover,use,,,The tab where you browse skills and install the ones you want.,observed,https://www.perplexity.ai/help-center/en/articles/2026102602-what-is-a-skill.md
 Trust Center,use,,,Perplexity's public page of security and compliance documents.,observed,https://www.perplexity.ai/help-center/en/articles/10352973-what-is-enterprise-pro.md
-Disabled,avoid,turned off,"it also describes people, and 'turned off' is plainer","The state of a setting or feature that's switched off. Where a screen shows ""Disabled"" or ""Disabled by your organization"", quote the label as shown and ask the team to change it.",recommendation,
+Disabled,avoid,turned off,"it could have ableist connotations, and 'turned off' is plainer",The state of a setting or feature that's switched off.,recommendation,
 Search API,use,,,"The API that returns a ranked list of web results for a query, not a written answer.",observed,https://docs.perplexity.ai/api-reference/search-post.md
 API reference,use,,,The part of the developer docs that lists every endpoint with its full request and response details.,observed,https://docs.perplexity.ai/docs/agent-api/effort.md
 Deep Research,use,,,A mode that reads many sources and writes a detailed report on a complex question.,observed,https://www.perplexity.ai/enterprise

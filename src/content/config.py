@@ -108,6 +108,8 @@ class Target:
     patterns: PatternSettings = PatternSettings()
     max_committed_excerpts: int = 500
     evidence_per_finding: int = 5
+    # Strings offered under the viewer's test box. Blank lets the page pick its own.
+    try_samples: tuple[str, ...] = ()
     # The skill's folder name (at the top of the repo) and its title.
     skill_name: str = "content-standards"
     skill_title: str = "Content standards"
@@ -273,6 +275,7 @@ def load(name: str, root: Path = Path(".")) -> Target:
         patterns=pattern_settings,
         max_committed_excerpts=int(raw.get("max_committed_excerpts", 500)),
         evidence_per_finding=int(raw.get("evidence_per_finding", 5)),
+        try_samples=tuple(raw.get("try_samples", [])),
         skill_name=str((raw.get("skill") or {}).get("name", Target.skill_name)),
         skill_title=str((raw.get("skill") or {}).get("title", Target.skill_title)),
     )
