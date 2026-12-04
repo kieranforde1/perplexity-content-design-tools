@@ -36,14 +36,18 @@ def test_viewer_is_offline_and_labeled(tmp_path: Path) -> None:
     # Nothing loads from the web, and no font is bundled.
     assert not re.search(r'<(script|link|img)[^>]+(src|href)="https?://', html)
     assert "@font-face" not in html and "url(" not in html
-    # The overview comes first and About last. The review tabs that follow are hidden
-    # unless the page is served by `content review`.
+    # The overview comes first. The review tabs that follow are hidden unless the page is
+    # served by `content review`. About, Evals and Source data are linked at the foot.
     tabs = re.findall(r'role="tab" id="tab-([a-z-]+)"[^>]*?(hidden)?>', html)
     assert [t for t, hidden in tabs if not hidden] == [
-        "overview", "check", "patterns", "glossary", "case", "source", "evals", "about",
+        "overview", "check", "patterns", "glossary", "case",
     ]
+    assert re.findall(r'id="foot-([a-z]+)"', html) == ["about", "evals", "source"]
     assert ">Words to fix</button>" in html and ">Findings</button>" not in html
-    assert ">Source data</button>" in html
+    assert ">Source data</a>" in html
+    # The first tab is where to use the tool, so the test box comes before the method.
+    assert ">Try it</button>" in html
+    assert html.index('id="try-text"') < html.index('id="steps"')
 
 
 def test_page_asks_crawlers_not_to_index_or_train(tmp_path: Path) -> None:
@@ -343,6 +347,7 @@ def test_patterns_carry_their_advice_and_versions(tmp_path: Path) -> None:
             # Only the advice is shown, not the rest of the note.
             "how_to_use": "Put it first on the page.",
             "first": False,
+            "places": [],
             "versions": [
                 # Every word is one the shared wording uses, so nothing is marked.
                 {"parts": [("Use the Search API.", False)], "pages": [normal.source_url],

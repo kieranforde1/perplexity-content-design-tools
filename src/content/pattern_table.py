@@ -141,3 +141,19 @@ def check_file(path: Path, known: set[str], *, proposal: bool = False) -> list[t
     with path.open(newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         return check_rows(list(reader.fieldnames or []), list(reader), known, proposal=proposal)
+
+
+PLACE_COLUMNS = ("pattern_id", "place", "wording")
+
+
+def read_places(path: Path) -> dict[str, list[dict[str, str]]]:
+    """pattern_places.csv: how a pattern's message is worded in other places, by pattern.
+    Written by a person. A target without the file has none."""
+    places: dict[str, list[dict[str, str]]] = {}
+    if path.exists():
+        with path.open(newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                places.setdefault(row["pattern_id"], []).append(
+                    {"place": row["place"], "wording": row["wording"]}
+                )
+    return places

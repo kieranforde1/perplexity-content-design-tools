@@ -350,6 +350,7 @@ def read_patterns(
         p["pattern_id"]: how_to_use(p.get("note", ""))
         for p in pattern_table.read(target.pattern_proposals)
     }
+    places = pattern_table.read_places(target.pattern_places)
     rows: list[dict[str, object]] = []
     for p in pattern_table.read(target.pattern_table):
         used = [by_id[i] for i in p.get("string_ids", "").split() if i in by_id]
@@ -357,6 +358,7 @@ def read_patterns(
             **p,
             "how_to_use": advice.get(p["pattern_id"], ""),
             "first": p["pattern_id"] == target.patterns.first,
+            "places": places.get(p["pattern_id"], []),
             "versions": pattern_versions(p, by_id),
             "reasons": pattern_reasons(
                 [(s.excerpt, s.kind) for s in used if s.excerpt],

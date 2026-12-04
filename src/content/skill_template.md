@@ -134,6 +134,7 @@ Each line is pass, fail or not verified. Not verified never counts as a pass. Th
 - Pattern string used word for word: pass | fail | not verified | n/a
 - Facts in slots checked: pass | fail | not verified | n/a
 - Message comes first: pass | fail | not verified
+- Review questions in references/critique.md answered: pass | fail | not verified
 - Open decisions listed: pass | fail | n/a
 ```
 
@@ -174,6 +175,16 @@ Short, direct sentences, each pointing to a fix.
 - This label names the click, not the result.
 - This error says what went wrong but not what to do next.
 - This heading describes the section, not the task.
+
+### Review questions
+
+Ask these of any draft. They're an outside reviewer's reading of the five principles on {{display_name}}'s Brand Hub, not questions {{display_name}} published.
+
+- Powerful, made simple: can someone act on this without knowing how it works?
+- Curious, not conventional: does it sound written for this reader, or like any technology company?
+- Coherent, not identical: does this place need its own wording of the message?
+- Honest about what it does: does it promise more than the product does?
+- Crafted, not decorated: does every word do a job?
 
 <<< references/output.md >>>
 

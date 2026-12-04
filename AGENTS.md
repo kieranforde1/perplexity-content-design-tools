@@ -253,7 +253,7 @@ Each of these came from the owner. Don't undo one without asking, and update the
   API key has two names", which uses the glossary's term. No numbers on the cards moved.
 - **In the product (2026-12-03).** Both tabs can be narrowed to the product, meaning the web
   app, iOS app and Comet surfaces: "In the product only" in the Terms tab's surface list, and
-  a checkbox on the Patterns tab.
+  a two-button toggle with counts on the Patterns tab.
 - **The API key pattern (2026-12-03).** At the owner's request, its string is "Create an API
   key in the API Console." It keeps only the three versions that tell you to create a key.
   The four about setting an environment variable, or naming where a key came from, are a
@@ -317,6 +317,32 @@ Each of these came from the owner. Don't undo one without asking, and update the
   Glossary, Case study, Source data, Evals, About. The Evals tab is four headline numbers
   and a card for each test, with bars that carry their counts in words, short notes and one
   line of limits. The writing examples open on request. It's still written by hand.
+- **Brand principles (2026-12-04).** The five principles on the Brand Hub are brand
+  principles, so the viewer and the skill call their use of them a reading, not a company
+  rule. The case study's options section says, in the owner's
+  words, how they steered the tools, and the skill's critique reference
+  asks one review question for each. A scope section on the Overview and a separate
+  principles section in the case study were tried and removed. Model response style isn't
+  being worked on.
+- **Teammates is the Brand Hub's wording (2026-12-04).** At the owner's request the
+  pattern's string is the Brand Hub's definition, "Teammates are a team of AI agents that
+  own ongoing work.", with the basis `published`. This replaces the earlier Teammates
+  string entry.
+- **Subheads (2026-12-04).** The Overview's is "I made these tools to show how I'd keep
+  Perplexity's product language consistent through content design infrastructure." Source
+  data's is "The strings behind the findings." This replaces earlier page subheads.
+- **Five tabs and a footer (2026-12-04).** The tabs run Try it, Words to fix, Patterns,
+  Glossary, Case study. About (linked as "How I built this"), Evals, Source data and the
+  code on GitHub are links at the foot of the page. This replaces the tab order in
+  earlier entries.
+- **Try it (2026-12-04).** The first tab is labeled Try it, with the test box above "How it
+  works". The code keeps the `overview` IDs. This replaces the name Overview and the
+  order of its sections in earlier entries.
+- **Pattern filter (2026-12-04).** The checkbox was replaced with the toggle, because the
+  box and its separate count were confusing.
+- **Wording by place (2026-12-04).** `pattern_places.csv` holds drafts of a pattern for
+  other places, shown under its suggested string and listed in the skill. A person writes
+  it. The check doesn't read it. Only `teammates-definition` has rows.
 - **Patterns read as before and after (2026-12-01).** Each pattern lists today's
   versions, the one on the most pages first, each with its pages, then the suggested
   string. In a version, the words the suggested string doesn't use are underlined,
@@ -442,6 +468,10 @@ leave out anything personal: usernames, account details and the person's own cha
 standard_id, category, string_id, flagged (the words the check marked), source_url,
 right (blank, yes or no) and note. Its strings are committed as evidence, so they count
 toward `max_committed_excerpts`.
+
+`pattern_places.csv` is written by a person: pattern_id, place and wording (20 words at
+most), a pattern's message worded for another place. A row marked "as published" quotes
+the company.
 
 `pplx-content/` (the folder named by the config's `skill.name`) is written by `content skill` and by nothing
 else: `SKILL.md` (150 lines at most, so the lists live in `references/terms.md`, `patterns.md`,

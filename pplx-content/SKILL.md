@@ -135,5 +135,6 @@ Each line is pass, fail or not verified. Not verified never counts as a pass. Th
 - Pattern string used word for word: pass | fail | not verified | n/a
 - Facts in slots checked: pass | fail | not verified | n/a
 - Message comes first: pass | fail | not verified
+- Review questions in references/critique.md answered: pass | fail | not verified
 - Open decisions listed: pass | fail | n/a
 ```
